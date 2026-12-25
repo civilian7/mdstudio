@@ -43,10 +43,10 @@
 
 1. `## 참고` 아래 문장에서 `MDStudio 홈페이지` 를 마우스로 끌어 선택합니다.
 2. **서식 > 링크...** 를 클릭합니다. 「링크 삽입」 창이 열립니다. [해 보기](mdstudio-tutorial:05-tut-report/3)
-3. 「주소」 칸에 `https://fullbit.co.kr/products/mdstudio` 를 입력합니다.
+3. 「주소」 칸에 `https://civilian7.github.io/mdstudio` 를 입력합니다.
 4. **[확인]** 버튼을 클릭합니다.
 
-**이렇게 보입니다:** 선택한 텍스트가 `[MDStudio 홈페이지](https://fullbit.co.kr/products/mdstudio)` 로 바뀝니다.
+**이렇게 보입니다:** 선택한 텍스트가 `[MDStudio 홈페이지](https://civilian7.github.io/mdstudio)` 로 바뀝니다.
 
 ## 4단계: 저장하기
 

@@ -19,12 +19,12 @@ use lumi_shell::{ActionRegistry, ActionSpec, RegistryError};
 
 gpui_kit::actions!(md_help, [OpenManual, OpenHomepage, OpenPrivacy, CheckStoreUpdates]);
 
-/// 홈페이지 주소(`fullbit.co.kr/products/<제품>` — 사이트 저장소 `E:\works\projects\fullbit.co.kr`, 2026-11-22 GitHub Pages 에서 옮김).
-pub(crate) const HOMEPAGE_URL: &str = "https://fullbit.co.kr/products/mdstudio";
+/// 홈페이지 주소(이 저장소 뿌리의 정적 파일을 GitHub Pages 가 내준다).
+pub(crate) const HOMEPAGE_URL: &str = "https://civilian7.github.io/mdstudio";
 /// 개인정보 처리방침 주소(Microsoft Store 제출 때 입력하는 주소와 같아야 한다).
-pub(crate) const PRIVACY_URL: &str = "https://fullbit.co.kr/products/mdstudio/privacy";
+pub(crate) const PRIVACY_URL: &str = "https://civilian7.github.io/mdstudio/privacy.html";
 /// 지원·문의 페이지 주소(AI 응답 신고·문제 해결 안내가 여는 곳).
-pub(crate) const SUPPORT_URL: &str = "https://fullbit.co.kr/products/mdstudio/support";
+pub(crate) const SUPPORT_URL: &str = "https://civilian7.github.io/mdstudio/support.html";
 
 /// 후원 주소(GitHub Sponsors) — 상태 표시줄 「후원」 칸이 연다(`editing/status.rs`).
 pub(crate) const SPONSOR_URL: &str = "https://github.com/sponsors/civilian7";
@@ -145,7 +145,7 @@ pub(crate) fn shortcuts_page(cx: &App) -> String {
 
 pub(crate) fn register(reg: &mut ActionRegistry) -> Result<(), RegistryError> {
     reg.register(ActionSpec::new("help.manual", OpenManual).icon(gpui_kit::assets::IconName::BookOpen).key("f1").menu(menus::HELP, 100))?;
-    // 홈페이지(fullbit.co.kr): 도움말 메뉴와 프로그램 정보의 링크
+    // 홈페이지(GitHub Pages): 도움말 메뉴와 프로그램 정보의 링크
     reg.register(ActionSpec::new("help.homepage", OpenHomepage).icon(gpui_kit::assets::IconName::Globe).menu(menus::HELP, 400))?;
     // 개인정보 처리방침(Store 10.5.1): 도움말 메뉴와 프로그램 정보의 링크
     reg.register(ActionSpec::new("help.privacy", OpenPrivacy).icon(gpui_kit::assets::IconName::Globe).menu(menus::HELP, 410))?;

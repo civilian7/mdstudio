@@ -43,10 +43,10 @@ Add a table, an image and a link to the weekly report to turn it into a one-page
 
 1. In the sentence under `## References`, drag with the mouse to select `MDStudio homepage`.
 2. Click **Format > Link...**. The "Insert Link" dialog opens. [Try it](mdstudio-tutorial:05-tut-report/3)
-3. Type `https://fullbit.co.kr/products/mdstudio` in the "Address" box.
+3. Type `https://civilian7.github.io/mdstudio` in the "Address" box.
 4. Click **[OK]**.
 
-**What you see:** The selected text becomes `[MDStudio homepage](https://fullbit.co.kr/products/mdstudio)`.
+**What you see:** The selected text becomes `[MDStudio homepage](https://civilian7.github.io/mdstudio)`.
 
 ## Step 4: Save
 

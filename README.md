@@ -18,7 +18,7 @@ MDStudio는 Windows용 Markdown 편집기입니다. 왼쪽 편집기에 쓰면 �
 | 확장 | 자바스크립트 파일 하나로 만드는 플러그인, AI 앱이 열린 문서를 읽고 고치는 MCP 서버(기본 꺼짐) |
 | 터미널 | 아래 도구 창의 내장 터미널(PowerShell·cmd·bash) |
 
-사용법은 앱에서 F1을 누르면 나오는 설명서에 있습니다. 같은 내용을 [웹 설명서](https://fullbit.co.kr/products/mdstudio/guide)로도 볼 수 있습니다.
+사용법은 앱에서 F1을 누르면 나오는 설명서에 있습니다. 같은 내용을 [웹 설명서](https://civilian7.github.io/mdstudio/guide/01-start.html)로도 볼 수 있습니다.
 
 ## 설치
 

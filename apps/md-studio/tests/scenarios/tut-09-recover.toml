@@ -25,7 +25,7 @@ steps = [
   { command = "edit.undo" },
   { assert_contains = ["## 이번 주 실적", "| 회의 | 3건 | 2건 |"] },
   # 4단계: 「## 참고」 절 지우기 → 파일 > 저장 → 편집 > 실행 취소 → 파일 > 저장
-  { select = "## 참고\n\n[MDStudio 홈페이지](https://fullbit.co.kr/products/mdstudio)에서 사용 설명서를 볼 수 있습니다." },
+  { select = "## 참고\n\n[MDStudio 홈페이지](https://civilian7.github.io/mdstudio)에서 사용 설명서를 볼 수 있습니다." },
   { key = "delete" },
   { assert_not_contains = ["## 참고"] },
   { command = "file.save" },

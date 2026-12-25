@@ -37,13 +37,13 @@ steps = [
   { select = "MDStudio 홈페이지" },
   { command = "insert.link" },
   { assert_dialog = true },
-  { input = "https://fullbit.co.kr/products/mdstudio" },
+  { input = "https://civilian7.github.io/mdstudio" },
   { click = "md-link-ok" },
   { settle = true },
   { assert_dialog = false },
-  { assert_contains = ["[MDStudio 홈페이지](https://fullbit.co.kr/products/mdstudio)"] },
+  { assert_contains = ["[MDStudio 홈페이지](https://civilian7.github.io/mdstudio)"] },
   # 4단계: 파일 > 저장
   { command = "file.save" },
   { assert_dirty = false },
-  { assert_file = { path = "MDStudio 따라하기/05-tut-report/주간 보고.md", contains = ["| 항목", "![chart](주간%20보고.assets/주간%20보고_0001.png)", "[MDStudio 홈페이지](https://fullbit.co.kr/products/mdstudio)"] } },
+  { assert_file = { path = "MDStudio 따라하기/05-tut-report/주간 보고.md", contains = ["| 항목", "![chart](주간%20보고.assets/주간%20보고_0001.png)", "[MDStudio 홈페이지](https://civilian7.github.io/mdstudio)"] } },
 ]

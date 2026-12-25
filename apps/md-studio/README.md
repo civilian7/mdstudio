@@ -7,9 +7,9 @@ MDStudio 는 Windows 용 **Markdown 편집기**다. 왼쪽 소스 편집기에�
 문서나 개인정보를 모으지 않는다(계정·통계·광고 식별자 없음 — `docs/95-mdstudio-privacy-draft.md`).
 Delphi 로 만든 LumiMD 를 Rust 로 옮긴 것이며(ADR 0004), lumiStudio 의 세 번째 앱(SQLStudio·GenogramStudio·MDStudio)이다.
 
-**배포**: Microsoft Store(MSIX) 첫 출시 준비 중, 1.0.0, 한국어 화면. 지원 하한 Windows 10 1809(64비트). 스토어 밖 zip 판도
+**배포**: GitHub 릴리스(zip, 자동 업데이트), 한국어 화면. 지원 하한 Windows 10 1809(64비트). 스토어 밖 zip 판도
 같은 exe·같은 dist 폴더로 만든다(업데이트·데스크톱 통합은 실행 때 패키지 신원으로 고른다, docs/94 4.1절). **웹 소개 페이지**(소개·처리방침·약관)는 사이트 저장소에서 관리한다
-(`E:\works\projects\fullbit.co.kr`, 주소 `https://fullbit.co.kr/products/mdstudio`, 사용 설명서는 그 아래 `/guide`).
+(이 저장소 뿌리의 정적 파일, 주소 `https://civilian7.github.io/mdstudio`, 사용 설명서는 그 아래 `/guide`).
 
 ### 할 수 있는 것
 

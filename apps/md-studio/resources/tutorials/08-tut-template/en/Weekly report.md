@@ -15,4 +15,4 @@ Date: 2026-11-16
 
 ## References
 
-The [MDStudio homepage](https://fullbit.co.kr/products/mdstudio) has the user guide.
+The [MDStudio homepage](https://civilian7.github.io/mdstudio) has the user guide.

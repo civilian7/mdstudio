@@ -38,7 +38,7 @@ kind = "limit"
 source = "src/insert/image_ui.rs:89-92 insert_file (문서 경로 없으면 ins.image.save_first); resources/i18n/ko/insert.ftl:99"
 
 [[fact]]
-quote = "`MDStudio 홈페이지` 를 … 선택 … **서식 > 링크...** … 「링크 삽입」 창 … 「주소」 칸에 … **[확인]** … `[MDStudio 홈페이지](https://fullbit.co.kr/products/mdstudio)` 로 바뀝니다."
+quote = "`MDStudio 홈페이지` 를 … 선택 … **서식 > 링크...** … 「링크 삽입」 창 … 「주소」 칸에 … **[확인]** … `[MDStudio 홈페이지](https://civilian7.github.io/mdstudio)` 로 바뀝니다."
 kind = "behavior"
 source = "시나리오 tut-05-report(select → command insert.link → input 주소(첫 초점 = 주소 칸, src/insert/link_ui.rs:43) → click md-link-ok → assert_contains); resources/i18n/ko/insert.ftl:81 링크 삽입, :86 주소"
 
