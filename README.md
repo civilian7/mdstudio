@@ -46,3 +46,7 @@ esources\help\ko --pandoc <pandoc.exe 경로>
 - 앱 `src/ext/help.rs` 의 `HOMEPAGE_URL` 을 실제 주소로 바꿉니다.
 - 앱 `resources/legal/terms-ko.html`·`terms-en.html` 제14조(문의)와 이 폴더의 `terms.html` 을 맞춥니다(앱 쪽은 아직 `fullbit.co.kr` 을 문의처로 적고 있습니다).
 - 처리방침이 바뀌면 `docs/95-mdstudio-privacy-draft.md`(lumiStudio 저장소)와 `privacy.html` 을 같이 고칩니다.
+
+## 라이선스
+
+[MIT](LICENSE)
