@@ -147,6 +147,8 @@ pub struct Preview {
     /// 구간 보기에서 키보드로 굴렸다: 마우스가 위에 없어도 사람 손 굴리기로 보고 편집기·구간을 따라오게 한다(미리보기만 보기에서
     /// End 로 먼 빈 칸까지 가면 그 둘레로 구간을 다시 만들지 않아 빈 화면이 남던 것).
     key_scrolled: bool,
+    /// 미리보기만 보기에서 휠로 굴렸다: 맞춘 줄이 비워져도(블록 지도를 다 만든 직후 등) 숨은 편집기의 옛 줄로 되돌리지 않는다.
+    wheel_scrolled: bool,
     /// 이 미리보기를 가진 탭(미리보기만 보기 깃발을 본다 — 편집기가 숨으면 편집기 맨 윗줄은 숨기 전 그대로 멈춰 있다).
     owner_tab: Option<EntityId>,
     /// 큰 문서면 구간 보기(작은 문서는 `None` — 예전처럼 통째로).
@@ -312,6 +314,7 @@ impl Preview {
             hovered: false,
             preview_top: None,
             quiet_until: None,
+            wheel_scrolled: false,
             key_scrolled: false,
             owner_tab: None,
             win: None,
@@ -989,6 +992,7 @@ impl Render for Preview {
             // 누르면 미리보기가 초점을 받아 키로 굴릴 수 있다(링크·선택은 그대로 동작)
             .on_mouse_down(MouseButton::Left, cx.listener(|p, _, window, cx| p.focus.focus(window, cx)))
             .on_hover(cx.listener(|p, on: &bool, _, _| p.hovered = *on))
+            .on_scroll_wheel(cx.listener(|p, _, _, _| p.wheel_scrolled = true))
             // 두 번 누르기 → 그 자리 원문으로(TextView 가 낱말을 고른 뒤에 읽도록 미룬다)
             .capture_any_mouse_up(move |ev: &MouseUpEvent, window, cx| {
                 if ev.button == MouseButton::Left && ev.click_count == 2 {

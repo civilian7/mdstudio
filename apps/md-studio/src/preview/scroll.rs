@@ -62,6 +62,21 @@ impl Preview {
         // 통째로 그리는 문서도 같다(2026-12-10 사용자 보고): 숨은 편집기에 준 자리는 그려질 때까지 적용되지 않아, 옛 맨 윗줄을
         // 편집기가 움직인 것으로 보고 휠로 굴린 미리보기를 그 줄로 되돌렸다
         let hidden = self.owner_tab.is_some_and(|t| crate::cmd_gaps::preview_only(t, cx));
+        if !hidden {
+            self.wheel_scrolled = false;
+        } else if self.wheel_scrolled && self.win.is_none() && self.synced_line.is_none() {
+            // 아직 맞춘 줄이 없는데 사람이 이미 굴렸다: 블록 지도가 준비되면 지금 보이는 줄을 맞춘 줄로 삼고, 그 전에는 건드리지 않는다
+            let (ix, count) = {
+                let doc = self.doc.read(cx);
+                let list = doc.list_state();
+                (list.logical_scroll_top().item_ix, list.item_count())
+            };
+            if count > 0 && count == self.item_map().len() {
+                self.synced_line = self.item_map().line_for_block(ix.min(count - 1), 0.0);
+                self.preview_top = Some(ix.min(count - 1));
+            }
+            return;
+        }
         let top = match self.editor_top(cx) {
             Some(t) if !hidden => t,
             other if hidden || self.win.is_some() => match self.synced_line.or(other) {
