@@ -18,13 +18,13 @@
 <main><div class="wrap">
 
 <h1>MDStudio 개인정보 처리방침</h1>
-<p class="meta">시행일: 2026년 10월 1일<br>게시자: 풀빛컴퓨팅 (<a href="mailto:civilian7@gmail.com">civilian7@gmail.com</a>)</p>
+<p class="meta">시행일: 2026년 12월 26일<br>게시자: 풀빛컴퓨팅 (<a href="mailto:civilian7@gmail.com">civilian7@gmail.com</a>)</p>
 
 <h2>1. 요약</h2>
 <p>MDStudio는 사용자의 PC에서 동작하는 Markdown 편집기입니다. <strong>게시자는 사용자의 문서나 개인정보를 수집하지 않으며, 게시자가 운영하는 서버로 전송되는 정보는 없습니다.</strong> 계정 가입이 없고, 사용 통계나 광고 식별자를 보내지 않습니다.</p>
-<p>아래는 사용자가 직접 켜거나 실행했을 때만 PC 밖으로 정보가 나가는 기능과, PC 안에 저장되는 정보입니다.</p>
+<p>업데이트 확인을 빼면 PC 밖으로 정보가 나가는 기능은 사용자가 직접 켜거나 실행했을 때만 동작합니다. 아래에 그 기능들과 PC 안에 저장되는 정보를 적었습니다.</p>
 
-<h2>2. 사용자가 실행했을 때 외부로 전송되는 정보</h2>
+<h2>2. 외부로 전송되는 정보</h2>
 <div class="table-wrap"><table>
 <thead><tr><th>기능</th><th>보내는 곳</th><th>보내는 내용</th><th>언제</th></tr></thead>
 <tbody>
@@ -32,8 +32,9 @@
 <tr><td>CLI 에이전트 모드</td><td>사용자의 PC에 설치된 AI CLI(Claude Code, Codex, Gemini)</td><td>위와 같음(전송은 해당 CLI가 합니다)</td><td>에이전트 모드를 사용할 때만</td></tr>
 <tr><td>웹 문서 가져오기, 웹 그림 내려받기</td><td>사용자가 입력했거나 문서에 적힌 웹 주소</td><td>해당 주소로의 요청</td><td>그 명령을 실행할 때만(붙여넣을 때 웹 그림을 자동으로 내려받는 설정을 켜면 붙여넣을 때도)</td></tr>
 <tr><td>링크 검사 등 네트워크 권한이 있는 플러그인</td><td>플러그인이 선언한 주소</td><td>플러그인이 보내는 요청</td><td>사용자가 플러그인 실행을 허용했을 때만</td></tr>
+<tr><td>업데이트 확인·다운로드(GitHub에서 받은 zip 버전만)</td><td>GitHub(api.github.com 등 GitHub의 다운로드 서버)</td><td>앱 이름과 버전. 접속하면 IP 주소가 GitHub에 전달됩니다. 문서와 사용자 정보는 보내지 않습니다</td><td>앱을 시작할 때마다 한 번, <strong>도움말 &gt; 업데이트 확인</strong>을 누를 때, 새 버전을 다운로드할 때. 자동 확인은 설정 &gt; 업데이트에서 끌 수 있습니다. Microsoft Store 버전은 Store가 업데이트하므로 이 요청을 하지 않습니다</td></tr>
 </tbody></table></div>
-<p>AI 제공자로 전송된 내용은 각 제공자의 개인정보 처리방침에 따라 처리됩니다.</p>
+<p>AI 제공자와 GitHub로 전송된 내용은 각 회사의 개인정보 처리방침에 따라 처리됩니다.</p>
 
 <h2>3. PC 안에만 저장되는 정보</h2>
 <ul>
