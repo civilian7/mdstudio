@@ -33,8 +33,6 @@ These change when you run the action or allow it in a dialog.
 
 MCP entries registered by an earlier MDStudio version are updated to the new format at startup without asking. Entries you edited and entries for other servers are left as they are.
 
-**Help > Privacy Policy** opens the policy in your browser.
-
 ## API keys and passwords
 
 AI API keys, the MCP connection token, plugin secrets and the proxy password are stored in the operating system's key store (Windows Credential Manager). They are not written to the settings file or the logs.

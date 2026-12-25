@@ -88,7 +88,6 @@ help [900]
   100 help.manual
   110 help.markdown_guide
   800 help.homepage
-  805 help.privacy
   810 help.store_update
   910 app.about
 tools [700]

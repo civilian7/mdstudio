@@ -372,7 +372,7 @@ pub(crate) fn launch(cx: &mut App, boot: Boot) -> Result<AnyWindowHandle, String
     // 프로그램 정보: 저작권 줄과 홈페이지 링크(2026-11-07)
     config.copyright = Some("© 1999 - 2026 by Fullbit Computing".into());
     // 프로그램 정보 창의 링크: 홈페이지 | 이용약관 | 오픈소스 라이선스(뒤 둘은 별도 HTML 을 연다, 2026-11-13 사용자)
-    config.about_links = vec!["help.homepage".into(), "help.privacy".into(), "help.terms".into(), "help.licenses".into()];
+    config.about_links = vec!["help.homepage".into(), "help.terms".into(), "help.licenses".into()];
     // 첫 출시는 한국어만(Store 정책 10.7): 제목 표시줄 언어 버튼을 감춘다(명령 자리는 menu_layout.rs). 다시 열려면 이 줄을 지운다
     config.language_switch = false;
     // 프로그램 정보 창 아래의 버전 히스토리(파일로 준다, 2026-11-13 사용자 — `manage::licenses::history_text`)

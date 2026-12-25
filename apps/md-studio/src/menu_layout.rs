@@ -139,7 +139,6 @@ fn review_2026_11_08(reg: &mut ActionRegistry) -> Result<(), RegistryError> {
 
     // 도움말: [사용 설명서·문법 안내] | [홈페이지·업데이트 확인] | [라이선스·프로그램 정보](L11)
     reg.place("help.homepage", menus::HELP, 800)?;
-    reg.place("help.privacy", menus::HELP, 805)?;
     // 패키지(스토어) 판: 업데이트는 스토어가 한다 — 항목은 스토어의 「다운로드 및 업데이트」 화면만 연다(패키지 밖 실행은 아래
     // check_update 를 쓴다, `package::updater_enabled`)
     if crate::package::updater_enabled() {

@@ -4,11 +4,11 @@
 
 MDStudio 는 Windows 용 **Markdown 편집기**다. 왼쪽 소스 편집기에서 쓰고 오른쪽 미리보기에서 바로 본다. 미리보기는
 웹뷰가 아니라 앱이 직접 그린다(GPUI 포크 + 네이티브 `TextView`). 문서는 사용자 PC 에만 있고, 개발·게시하는 쪽은
-문서나 개인정보를 모으지 않는다(계정·통계·광고 식별자 없음 — `docs/95-mdstudio-privacy-draft.md`).
+문서나 개인정보를 모으지 않는다(계정·통계·광고 식별자 없음).
 Delphi 로 만든 LumiMD 를 Rust 로 옮긴 것이며(ADR 0004), lumiStudio 의 세 번째 앱(SQLStudio·GenogramStudio·MDStudio)이다.
 
 **배포**: GitHub 릴리스(zip, 자동 업데이트), 한국어 화면. 지원 하한 Windows 10 1809(64비트). 스토어 밖 zip 판도
-같은 exe·같은 dist 폴더로 만든다(업데이트·데스크톱 통합은 실행 때 패키지 신원으로 고른다, docs/94 4.1절). **웹 소개 페이지**(소개·처리방침·약관)는 사이트 저장소에서 관리한다
+같은 exe·같은 dist 폴더로 만든다(업데이트·데스크톱 통합은 실행 때 패키지 신원으로 고른다, docs/94 4.1절). **웹 소개 페이지**(소개·약관)는 사이트 저장소에서 관리한다
 (이 저장소 뿌리의 정적 파일, 주소 `https://civilian7.github.io/mdstudio`, 사용 설명서는 그 아래 `/guide`).
 
 ### 할 수 있는 것
@@ -39,7 +39,6 @@ Delphi 로 만든 LumiMD 를 Rust 로 옮긴 것이며(ADR 0004), lumiStudio 의
 | 시험 | `docs/92-mdstudio-test-plan.md`, 전체 회귀 `powershell -ExecutionPolicy Bypass -File tools\test\mdstudio-qa.ps1` |
 | 보안 점검·출시 전 점검 | `docs/93-mdstudio-security-review.md`, `docs/94-mdstudio-release-review.md` |
 | 패키징(MSIX) | `apps/md-studio/packaging/README.md`, `tools/package/mdstudio-msix.ps1` |
-| 개인정보 처리방침 | `docs/95-mdstudio-privacy-draft.md` |
 
 빌드·실행: `cargo run -p md-studio [파일.md …]`, 릴리스 `cargo build --release -p md-studio -p lumi-mcp-bridge`(배포 모양은 `tools\build\mdstudio-dist.ps1` — 다리를 `MDStudio.MCP.exe` 로 이름 바꿔 exe 옆에 둔다).
 명령줄 옵션: `--clean`(지난 세션을 되살리지 않음), `--mcp`, `--size 1024x768`(창 크기, 논리 픽셀), `--pos X,Y`(창 위치, 음수 가능), `--monitor N`(창을 둘 모니터, 1부터 —

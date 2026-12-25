@@ -26,7 +26,5 @@ action-explorer-go_up = 상위 폴더로
 action-explorer-go_up-key = U
 action-help-homepage = 홈페이지
 action-help-homepage-key = H
-action-help-privacy = 개인정보 처리방침
-action-help-privacy-key = P
 action-help-store_update = 업데이트 확인(Microsoft Store)
 action-help-store_update-key = U

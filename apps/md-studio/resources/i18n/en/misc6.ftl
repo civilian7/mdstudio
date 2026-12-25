@@ -26,7 +26,5 @@ action-explorer-go_up = Up One Folder
 action-explorer-go_up-key = U
 action-help-homepage = Homepage
 action-help-homepage-key = H
-action-help-privacy = Privacy Policy
-action-help-privacy-key = P
 action-help-store_update = Check for Updates (Microsoft Store)
 action-help-store_update-key = U

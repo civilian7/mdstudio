@@ -17,12 +17,10 @@ use lumi_shell::help_window::{HelpBook, HelpPage};
 pub(crate) use lumi_shell::help_window::page_for_stack;
 use lumi_shell::{ActionRegistry, ActionSpec, RegistryError};
 
-gpui_kit::actions!(md_help, [OpenManual, OpenHomepage, OpenPrivacy, CheckStoreUpdates]);
+gpui_kit::actions!(md_help, [OpenManual, OpenHomepage, CheckStoreUpdates]);
 
 /// 홈페이지 주소(이 저장소 뿌리의 정적 파일을 GitHub Pages 가 내준다).
 pub(crate) const HOMEPAGE_URL: &str = "https://civilian7.github.io/mdstudio";
-/// 개인정보 처리방침 주소(Microsoft Store 제출 때 입력하는 주소와 같아야 한다).
-pub(crate) const PRIVACY_URL: &str = "https://civilian7.github.io/mdstudio/privacy.html";
 /// 지원·문의 페이지 주소(AI 응답 신고·문제 해결 안내가 여는 곳).
 pub(crate) const SUPPORT_URL: &str = "https://civilian7.github.io/mdstudio/support.html";
 
@@ -147,8 +145,6 @@ pub(crate) fn register(reg: &mut ActionRegistry) -> Result<(), RegistryError> {
     reg.register(ActionSpec::new("help.manual", OpenManual).icon(gpui_kit::assets::IconName::BookOpen).key("f1").menu(menus::HELP, 100))?;
     // 홈페이지(GitHub Pages): 도움말 메뉴와 프로그램 정보의 링크
     reg.register(ActionSpec::new("help.homepage", OpenHomepage).icon(gpui_kit::assets::IconName::Globe).menu(menus::HELP, 400))?;
-    // 개인정보 처리방침(Store 10.5.1): 도움말 메뉴와 프로그램 정보의 링크
-    reg.register(ActionSpec::new("help.privacy", OpenPrivacy).icon(gpui_kit::assets::IconName::Globe).menu(menus::HELP, 410))?;
     // 업데이트 확인(Microsoft Store): 스토어 판은 스토어가 업데이트하므로 앱이 따로 내려받지 않고 스토어의 「다운로드 및 업데이트」 화면만 연다.
     // 패키지 밖 실행(zip 판)은 자체 `help.check_update` 가 있어 이 항목이 없다(`package::updater_enabled`).
     if !crate::package::updater_enabled() {
@@ -161,9 +157,6 @@ pub(crate) fn register_handlers(cx: &mut App) {
     // 바깥 주소를 OS 로 넘기는 길은 `safe_open` 관문 하나(docs/93)
     cx.on_action(|_: &OpenHomepage, cx| {
         crate::safe_open::open_url(HOMEPAGE_URL, cx);
-    });
-    cx.on_action(|_: &OpenPrivacy, cx| {
-        crate::safe_open::open_url(PRIVACY_URL, cx);
     });
     cx.on_action(|_: &CheckStoreUpdates, cx| crate::safe_open::open_store_updates(cx));
     // 설명서 본문의 [연습 파일 열기](mdstudio-tutorial:<편>) — F1 창은 이 스킴만 앱으로 넘기고, 받는 쪽은 등록된 편 이름만 본다(docs/100)
@@ -349,7 +342,7 @@ mod tests {
     /// 앱이 여는 고정 주소는 모두 바깥 주소 관문(`safe_open::openable_url`)을 지난다.
     #[test]
     fn fixed_urls_pass_the_open_gate() {
-        for url in [HOMEPAGE_URL, PRIVACY_URL, SUPPORT_URL, SPONSOR_URL] {
+        for url in [HOMEPAGE_URL, SUPPORT_URL, SPONSOR_URL] {
             assert_eq!(crate::safe_open::openable_url(url), Some(url));
         }
     }

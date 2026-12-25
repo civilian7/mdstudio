@@ -1392,7 +1392,7 @@ id = "MD-HELP-008"
 what = "홈페이지 열기(바깥 브라우저)·실제 업데이트 서버"
 kind = "manual"
 tests = []
-commands = ["help.homepage", "help.privacy", "help.store_update"]
+commands = ["help.homepage", "help.store_update"]
 
 # ───────────────────────────── TUT ─────────────────────────────
 [[case]]

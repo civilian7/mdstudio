@@ -199,12 +199,6 @@ source = 'modules/files/src/assoc.rs (현재 사용자 레지스트리만); src/
 checked = "e6e4badf"
 
 [[fact]]
-quote = '**도움말 > 개인정보 처리방침**은 브라우저로 처리방침을 엽니다.'
-kind = "menu"
-source = 'src/ext/help.rs OpenPrivacy → safe_open::open_url(PRIVACY_URL)'
-checked = "e6e4badf"
-
-[[fact]]
 quote = '예전 버전의 MDStudio 가 등록한 MCP 항목은 시작할 때 묻지 않고 새 형식으로 고칩니다.'
 kind = "behavior"
 source = 'src/mcp_connect.rs 머리말·upgrade_old_registrations (desktop_integration, 옛 판이 쓴 그대로인 항목만)'

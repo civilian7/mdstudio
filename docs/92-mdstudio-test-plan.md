@@ -463,7 +463,7 @@ steps = [
 | MD-HELP-005 | 업데이트 확인(건너뛴 판·새 판 안내 한 번·적용 모드 이름) | UI | `p15::update_notes_open_once_after_the_new_version_starts`<br>`p15::zip_build_has_check_update_only`<br>`p15::store_build_has_store_update_item_only`<br>`package::tests::desktop_integration_follows_package_and_test_override`<br>`ext::update_ui::tests::*`<br>`update_install::tests::*`<br>`external_tools::tests::latest_release_check_reads_the_fake_api` | `help.check_update` |
 | MD-HELP-006 | 문구: 하드코딩 금지(한글·영어)·카탈로그 완비·두 언어 | 단위 | `strings::*`<br>`catalogs::registry_and_catalogs_are_complete`<br>`home::home_strings_exist_in_both_languages`<br>`find_panel::tests::every_find_text_has_both_languages`<br>`ext::ai_providers::tests::page_strings_exist` |  |
 | MD-HELP-007 | 대화상자 규칙(초점 안에서 열림·Esc 닫힘·버튼 자리) | UI | `dialogs::dialogs_open_with_focus_inside_and_close_on_escape`<br>`dialogs::dialog_buttons_use_role_slots` |  |
-| MD-HELP-008 | 홈페이지 열기(바깥 브라우저)·실제 업데이트 서버 | 눈 | 수동 점검 | `help.homepage` `help.privacy` `help.store_update` |
+| MD-HELP-008 | 홈페이지 열기(바깥 브라우저)·실제 업데이트 서버 | 눈 | 수동 점검 | `help.homepage` `help.store_update` |
 
 ### TUT — 설명서 따라하기(연습 파일·짝 시나리오, docs/100)
 

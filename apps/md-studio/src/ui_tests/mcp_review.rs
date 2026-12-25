@@ -608,7 +608,7 @@ fn list_commands_menu_shortcut_runs_and_hidden_tools(cx: &mut TestAppContext) {
         "app.quit", "app.settings", "app.toggle_theme", "explorer.delete", "explorer.rename", "tools.keymap_file", "tools.mcp_claude_desktop", "list.select_all",
         "editor.gutter_goto", "file.open", "file.save", "file.save_as", "file.export", "file.export_pdf", "file.open_folder", "file.recent_0", "edit.paste",
         "edit.copy", "edit.cut", "go.follow_link", "tabs.reveal", "spot.image_open", "insert.download_images", "insert.image", "view.terminal", "terminal.new",
-        "help.homepage", "help.privacy", "help.store_update", "ai.edit.summarize", "edit.find_in_files", "tabs.close_all",
+        "help.homepage", "help.store_update", "ai.edit.summarize", "edit.find_in_files", "tabs.close_all",
     ] {
         assert!(!cmds.iter().any(|c| c["name"] == blocked), "목록에 없어야 한다: {blocked}");
         assert!(!crate::ext::mcp_tools_app::mcp_command_allowed(blocked), "{blocked}");
