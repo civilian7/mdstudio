@@ -1,0 +1,16 @@
+# 단축키 설정 쪽·편집기 단축키 배치 창이 열린다
+id = "SC-KEY-02"
+title = "단축키 설정·배치 창"
+cases = ["MD-KEY-003", "MD-KEY-004"]
+
+steps = [
+  { command = "tools.keymap" },
+  { settle = true },
+  { assert_dialog = true },
+  { assert_settings_page = "keymap" },
+  { close_dialog = true },
+  { command = "tools.keymap_presets" },
+  { settle = true },
+  { assert_dialog = true },
+  { close_dialog = true },
+]

@@ -1,0 +1,16 @@
+[package]
+name = "lumi-command"
+description = "인자를 가진 앱 명령의 정의(툴킷 독립): 식별자·문구 키·종류·인자 스키마(JSON Schema)·인자 검사·결과·노출·실행 문맥·찾기 점수 (docs/90 2절)"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+# 툴킷 독립: GPUI 를 모르는 lumi-ai·lumi-mcp·lumi-script·lumi-plugin-api 가 같이 쓴다. serde 만 쓴다(docs/90 2.1).
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"

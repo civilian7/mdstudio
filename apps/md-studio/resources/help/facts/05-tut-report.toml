@@ -1,0 +1,48 @@
+# 05-tut-report.md(따라하기: 보고서 꾸미기 — 표·그림·링크) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 모든 단계는 짝 시나리오 tests/scenarios/tut-05-report.toml 이 그대로 돈다(연습 파일은 설명서 링크와 같은 길 `tutorial`).
+# 연습 파일: resources/tutorials/05-tut-report/{ko,en}/ (img/chart.png 는 직접 그린 막대 그림 320×200, 저작권 문제 없음).
+
+[[fact]]
+quote = "`MDStudio 따라하기\\05-tut-report` 폴더로 연습 파일이 복사되고 `주간 보고.md` 탭이 열립니다."
+kind = "behavior"
+source = "시나리오 tut-05-report(tutorial 05-tut-report → wait_file MDStudio 따라하기/05-tut-report/주간 보고.md → assert_title 주간 보고.md); src/ext/tutorials.rs"
+
+[[fact]]
+quote = "**서식 > 표...** 를 클릭합니다. 「표 삽입」 창에 칸 격자가 나옵니다. … 셋째 줄 셋째 칸을 클릭 … 첫 칸에 `항목`"
+kind = "behavior"
+source = "시나리오 tut-05-report(caret_at 빈 줄 → command insert.table → assert_dialog → click md-tpick-3-3 → type 항목 → assert_contains \"## 이번 주 실적\\n\\n| 항목\", \"| --- | --- | --- |\"); resources/i18n/ko/insert.ftl:126 표..., :33 ins-table-pick_title = 표 삽입"
+
+[[fact]]
+quote = "첫 행은 머리글입니다."
+kind = "behavior"
+source = "modules/insert/src/table.rs:504 empty_table_markdown (rows 는 머리글 포함); resources/i18n/ko/insert.ftl:34"
+
+[[fact]]
+quote = "칸을 클릭하기 어려우면 방향키로 크기를 맞추고 Enter 를 누릅니다. 처음 크기는 3 × 3 입니다."
+kind = "behavior"
+source = "src/insert/table_ui.rs:3 (처음은 3 × 3, 화살표로도 고른다, Enter = 넣기), :23 rows: 3, cols: 3; 시나리오 ins-01-table-dialog (Enter 로 넣기)"
+
+[[fact]]
+quote = "**서식 > 그림...** 을 클릭합니다. 「그림 넣기」 창이 열립니다. … 폴더 모양 버튼(「그림 파일 열기」) … `chart.png` … **[확인]**"
+kind = "behavior"
+source = "시나리오 tut-05-report(command insert.image → assert_dialog → click md-img-open → answer_open img/chart.png → wait_visible md-img-loaded → click md-imgf-ok); resources/i18n/ko/media.ftl:12 ins-imgform-title = 그림 넣기, :15 ins-imgform-open = 그림 파일 열기; src/insert/image_form.rs (도구 줄 첫 단추 md-img-open)"
+
+[[fact]]
+quote = "`![chart](주간%20보고.assets/주간%20보고_0001.png)` 줄이 생깁니다. 그림 파일은 문서 옆 `주간 보고.assets` 폴더로 복사됩니다."
+kind = "behavior"
+source = "시나리오 tut-05-report(assert_contains 그 줄, assert_file 주간 보고.assets 있음); modules/insert/src/image.rs:160-176 save_with (<문서이름>.assets/<문서이름>_0001.확장자, 링크 경로는 인코딩)"
+
+[[fact]]
+quote = "「문서를 먼저 저장해야 그림을 넣을 폴더가 정해집니다.」 알림이 나오면 저장하지 않은 새 문서에서 시작한 것입니다."
+kind = "limit"
+source = "src/insert/image_ui.rs:89-92 insert_file (문서 경로 없으면 ins.image.save_first); resources/i18n/ko/insert.ftl:99"
+
+[[fact]]
+quote = "`MDStudio 홈페이지` 를 … 선택 … **서식 > 링크...** … 「링크 삽입」 창 … 「주소」 칸에 … **[확인]** … `[MDStudio 홈페이지](https://fullbit.co.kr/products/mdstudio)` 로 바뀝니다."
+kind = "behavior"
+source = "시나리오 tut-05-report(select → command insert.link → input 주소(첫 초점 = 주소 칸, src/insert/link_ui.rs:43) → click md-link-ok → assert_contains); resources/i18n/ko/insert.ftl:81 링크 삽입, :86 주소"
+
+[[fact]]
+quote = "**파일 > 저장**(Ctrl+S) … 연습 폴더의 `주간 보고.md` 에 표·그림·링크가 저장됩니다."
+kind = "behavior"
+source = "시나리오 tut-05-report(command file.save → assert_dirty false → assert_file 내용에 표·그림·링크)"

@@ -1,0 +1,49 @@
+# 「따라하기」 05-tut-report(보고서 꾸미기: 표·그림·링크, docs/100). 설명서 쪽 resources/help/{ko,en}/05-tut-report.md 의 단계를
+# 같은 순서로 돈다 — 쪽의 굵은 메뉴 경로 차례와 아래 `command` 차례가 같아야 한다(ui_tests::tutorials 짝 검사).
+# 연습 파일은 설명서 링크와 같은 길(`tutorial`)로 받는다 — 사용자가 받는 파일과 시험이 쓰는 파일이 같다.
+id = "SC-TUT-05"
+title = "따라하기: 보고서 꾸미기(표·그림·링크)"
+cases = ["MD-TUT-003"]
+
+steps = [
+  # 시작: [연습 파일 열기]
+  { tutorial = "05-tut-report" },
+  { wait_file = "MDStudio 따라하기/05-tut-report/주간 보고.md" },
+  { assert_title = "주간 보고.md" },
+  { assert_contains = ["## 이번 주 실적", "## 차트", "MDStudio 홈페이지"] },
+  # 1단계: 「이번 주 실적」 아래 빈 줄 → 서식 > 표... → 격자 셋째 줄 셋째 칸 → 첫 칸에 입력
+  { caret_at = "\n## 차트" },
+  { command = "insert.table" },
+  { assert_dialog = true },
+  { click = "md-tpick-3-3" },
+  { settle = true },
+  { assert_dialog = false },
+  { type = "항목" },
+  { assert_contains = ["## 이번 주 실적\n\n| 항목", "| --- | --- | --- |"] },
+  # 2단계: 「차트」 아래 빈 줄 → 서식 > 그림... → [그림 파일 열기] → img\chart.png → [확인]
+  { caret_at = "\n## 참고" },
+  { command = "insert.image" },
+  { settle = true },
+  { assert_dialog = true },
+  { click = "md-img-open" },
+  { answer_open = "MDStudio 따라하기/05-tut-report/img/chart.png" },
+  { wait_visible = "md-img-loaded" },
+  { click = "md-imgf-ok" },
+  { settle = true },
+  { assert_dialog = false },
+  { assert_contains = ["![chart](주간%20보고.assets/주간%20보고_0001.png)"] },
+  { assert_file = { path = "MDStudio 따라하기/05-tut-report/주간 보고.assets", exists = true } },
+  # 3단계: 「MDStudio 홈페이지」 선택 → 서식 > 링크... → 「주소」에 입력 → [확인]
+  { select = "MDStudio 홈페이지" },
+  { command = "insert.link" },
+  { assert_dialog = true },
+  { input = "https://fullbit.co.kr/products/mdstudio" },
+  { click = "md-link-ok" },
+  { settle = true },
+  { assert_dialog = false },
+  { assert_contains = ["[MDStudio 홈페이지](https://fullbit.co.kr/products/mdstudio)"] },
+  # 4단계: 파일 > 저장
+  { command = "file.save" },
+  { assert_dirty = false },
+  { assert_file = { path = "MDStudio 따라하기/05-tut-report/주간 보고.md", contains = ["| 항목", "![chart](주간%20보고.assets/주간%20보고_0001.png)", "[MDStudio 홈페이지](https://fullbit.co.kr/products/mdstudio)"] } },
+]

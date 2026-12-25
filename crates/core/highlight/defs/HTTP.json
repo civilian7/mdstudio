@@ -1,0 +1,162 @@
+{
+  "Highlighter": {
+    "Sample": [
+      "GET /api/items?id=1 HTTP/1.1\r\n",
+      "Host: example.com\r\n",
+      "Accept: application/json"
+    ],
+    "MainRules": {
+      "Attributes": {
+        "Element": "Editor"
+      },
+      "SubRules": {
+        "Range": [
+          {
+            "Type": "LineComment",
+            "Attributes": {
+              "Element": "Comment"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true,
+              "OpenBeginningOfLine": true
+            },
+            "TokenRange": {
+              "Open": "#"
+            }
+          },
+          {
+            "Type": "WebLink",
+            "Attributes": {
+              "Element": "WebLink"
+            },
+            "Delimiters": "<>\\^{|}\"()",
+            "Properties": {
+              "CloseOnTerm": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "http://",
+              "Close": " "
+            }
+          },
+          {
+            "Type": "WebLink",
+            "Attributes": {
+              "Element": "WebLink"
+            },
+            "Delimiters": "<>\\^{|}\"()",
+            "Properties": {
+              "CloseOnTerm": true,
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "https://",
+              "Close": " "
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": ": "
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "\"",
+              "Close": "\""
+            }
+          }
+        ],
+        "KeyList": [
+          {
+            "Name": "Methods",
+            "Type": "ReservedWord",
+            "Words": [
+              "CONNECT",
+              "DELETE",
+              "GET",
+              "HEAD",
+              "OPTIONS",
+              "PATCH",
+              "POST",
+              "PUT",
+              "TRACE"
+            ],
+            "Attributes": {
+              "Element": "ReservedWord"
+            }
+          },
+          {
+            "Name": "Versions",
+            "Type": "Directive",
+            "Words": [
+              "HTTP/1.0",
+              "HTTP/1.1",
+              "HTTP/2",
+              "HTTP/3"
+            ],
+            "Attributes": {
+              "Element": "Directive"
+            }
+          },
+          {
+            "Type": "Symbol",
+            "Words": [
+              ":",
+              "/",
+              "?",
+              "&",
+              "=",
+              "{",
+              "}",
+              "[",
+              "]",
+              ","
+            ],
+            "Attributes": {
+              "Element": "Symbol"
+            }
+          }
+        ],
+        "Set": [
+          {
+            "Type": "Numbers",
+            "Symbols": ".0123456789",
+            "Attributes": {
+              "Element": "Number"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "MatchingPair": {
+    "Pairs": [
+      {
+        "OpenToken": "{",
+        "CloseToken": "}"
+      },
+      {
+        "OpenToken": "[",
+        "CloseToken": "]"
+      },
+      {
+        "OpenToken": "\"",
+        "CloseToken": "\""
+      }
+    ]
+  }
+}

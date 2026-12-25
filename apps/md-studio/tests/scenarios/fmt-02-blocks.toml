@@ -1,0 +1,34 @@
+# 제목 1~6·본문, 목록 세 가지, 인용, 가로줄, 코드 블록
+id = "SC-FMT-02"
+title = "블록 서식"
+cases = ["MD-FMT-002", "MD-FMT-003"]
+
+steps = [
+  { set_text = "제목 줄‸\n" },
+  { focus_editor = true },
+  { command = "format.h2" },
+  { assert_text = "## 제목 줄\n" },
+  { command = "format.h1" },
+  { assert_text = "# 제목 줄\n" },
+  { command = "format.h6" },
+  { assert_text = "###### 제목 줄\n" },
+  { command = "format.paragraph" },
+  { assert_text = "제목 줄\n" },
+  { command = "format.bullet" },
+  { assert_text = "- 제목 줄\n" },
+  { set_text = "항목‸\n" },
+  { command = "format.ordered" },
+  { assert_text = "1. 항목\n" },
+  { set_text = "항목‸\n" },
+  { command = "format.task" },
+  { assert_text = "- [ ] 항목\n" },
+  { set_text = "인용‸\n" },
+  { command = "format.quote" },
+  { assert_text = "> 인용\n" },
+  { set_text = "‸" },
+  { command = "format.rule" },
+  { assert_contains = "---" },
+  { set_text = "‸" },
+  { command = "format.code_block" },
+  { assert_contains = "```" },
+]

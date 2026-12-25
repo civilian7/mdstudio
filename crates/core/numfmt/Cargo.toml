@@ -1,0 +1,12 @@
+[package]
+name = "lumi-numfmt"
+description = "서식 코드 엔진 (Excel 서식 코드, General, TEXT). craft gridcraft-numfmt 에서 가져왔다"
+version = "0.1.0"
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+# 최단 왕복 표현 (MIT): decimal_digits 빠른 길
+zmij = "1.0.23"

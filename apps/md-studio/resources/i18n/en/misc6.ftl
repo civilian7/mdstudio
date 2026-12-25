@@ -1,0 +1,32 @@
+## MDStudio round 6-B, remaining parts: read-only refusal, document import, root folder picker (history compare strings removed 2026-11-13 with Git).
+doc-read_only_refused = This document is read-only. Turn off Edit > Read-Only to edit it.
+docimp-no_text = This PDF has no text layer (a scanned document). Import an OCR-processed PDF or the original HWP or Word file instead.
+docimp-unknown = Not a Hangul (.hwp, .hwpx), Word (.docx), Excel (.xlsx, .xls), ODS or PDF document.
+docimp-locked = Password-protected documents of this type cannot be imported. Remove the password and try again.
+docimp-distribution = Distribution documents have an encrypted body and cannot be imported.
+docimp-too_large = The document is too large.
+action-explorer-pick_root = Change Root Folder...
+action-explorer-pick_root-key = G
+folderpick-title = Choose Root Folder
+folderpick-choose = Use as Root
+folderpick-where = Location:
+folderpick-drives = Drives
+folderpick-empty = No subfolders.
+folderpick-read_failed = Could not read the folder: { $message }
+folderpick-hint = ↑↓ select · → or double-click = open · ← = up · Enter = use the selected folder as root
+docimp-pandoc_filter = Documents Pandoc can read (ODT, EPUB, RTF, LaTeX, HTML …)
+docimp-need_pandoc = This format is imported with Pandoc. Install Pandoc yourself.
+docimp-pandoc_failed = Pandoc could not convert it: { $message }
+docimp-pw-title = Password-Protected Document
+docimp-pw-body = This document needs an open password. Enter it to import (the password is not saved).
+docimp-pw-wrong = The password is not correct. Try again.
+docimp-pw-label = Password
+docimp-pw-open = Import
+action-explorer-go_up = Up One Folder
+action-explorer-go_up-key = U
+action-help-homepage = Homepage
+action-help-homepage-key = H
+action-help-privacy = Privacy Policy
+action-help-privacy-key = P
+action-help-store_update = Check for Updates (Microsoft Store)
+action-help-store_update-key = U

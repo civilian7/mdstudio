@@ -1,0 +1,59 @@
+# 쓰기: 제목에 번호를 매기고(number_headings) 문서 끝에 한 줄을 더한다(insert_text).
+id = "number-and-append"
+title = "제목 번호와 줄 추가"
+category = "write"
+
+[[doc]]
+name = "매뉴얼.md"
+text = """
+# 사용 설명서
+
+## 설치
+
+내려받아 실행한다.
+
+## 설정
+
+값을 고른다.
+
+## 문제 해결
+
+다시 시작한다.
+"""
+
+[session]
+scope = "current"
+write = true
+review = false
+permission = "allow"
+
+[[turn]]
+user = "제목에 1. 2. 3. 번호를 매기고, 문서 맨 끝에 '검토 완료'라는 줄을 추가해 줘"
+
+[[turn.model]]
+call = "number_headings"
+args = { style = "decimal" }
+confirm = "allow"
+
+[[turn.model]]
+call = "insert_text"
+args = { text = "\n검토 완료\n", line = 14, column = 1 }
+confirm = "allow"
+
+[[turn.model]]
+say = "제목에 번호를 매기고 문서 끝에 '검토 완료'를 추가했습니다."
+
+[turn.expect]
+doc_contains = ["## 1. 설치", "## 2. 설정", "## 3. 문제 해결", "검토 완료"]
+doc_order = ["# 사용 설명서", "## 1. 설치", "## 3. 문제 해결", "검토 완료"]
+undo_steps = 2
+answer_contains = ["번호"]
+chat_error = false
+any_of_tools = [["number_headings", "edit_document"], ["insert_text", "edit_document", "insert_section"]]
+live_doc_contains = ["1. 설치", "검토 완료"]
+
+[[turn.expect.results]]
+ok = true
+
+[[turn.expect.results]]
+ok = true

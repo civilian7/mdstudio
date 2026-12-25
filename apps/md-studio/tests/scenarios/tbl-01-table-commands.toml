@@ -1,0 +1,21 @@
+# 표 안 캐럿: 행 아래·압축·맞추기·열 오른쪽, 표 밖이면 흐림
+id = "SC-TBL-01"
+title = "표 명령"
+cases = ["MD-TBL-001", "MD-TBL-002"]
+
+steps = [
+  { set_text = "| a | bb |\n|---|---|\n| 1‸ | 2 |\n" },
+  { focus_editor = true },
+  { assert_enabled = ["table.fit", "table.row_below", "table.col_right", "table.compact"] },
+  { command = "table.row_below" },
+  { assert_contains = "|     |     |" },
+  { set_text = "| a | bb |\n|---|---|\n| 1‸ | 2 |\n" },
+  { command = "table.compact" },
+  { assert_contains = "| --- | --- |", note = "구분 줄을 정규형으로 다시 쓴다" },
+  { command = "table.fit" },
+  { assert_contains = "| a   | bb  |" },
+  { command = "table.col_right" },
+  { assert_contains = "| a   |" },
+  { set_text = "본문‸\n" },
+  { assert_disabled = "table.fit" },
+]

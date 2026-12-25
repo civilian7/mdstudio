@@ -1,0 +1,60 @@
+# 읽기: 문서를 읽고 요약한다. 쓰기 도구는 주지 않았으므로 모델이 불러도 거절된다.
+id = "summarize-read"
+title = "문서 요약 — 읽기 도구만"
+category = "read"
+
+[[doc]]
+name = "회의록.md"
+text = """
+# 주간 회의록
+
+## 결정
+
+- 배포일은 **금요일**로 정한다.
+- 담당자는 김지원.
+
+## 남은 일
+
+1. 시험 계획 쓰기
+2. 설치 문서 고치기
+"""
+
+[session]
+scope = "current"
+write = false
+permission = "allow"
+
+[[turn]]
+user = "이 문서를 세 줄로 요약해 줘"
+
+[[turn.model]]
+call = "get_outline"
+
+[[turn.model]]
+call = "read_document"
+
+# 쓰기를 허락하지 않은 대화에서 쓰기 도구를 부르면 오류 결과가 간다
+[[turn.model]]
+call = "insert_text"
+args = { text = "요약" }
+
+[[turn.model]]
+say = "배포일은 금요일이고 담당자는 김지원입니다. 남은 일은 시험 계획과 설치 문서입니다."
+
+[turn.expect]
+doc_unchanged = true
+answer_contains = ["금요일", "김지원"]
+chat_error = false
+# 실제 모델 실행기: 이 가운데 하나는 불러야 한다
+any_of_tools = [["read_document", "get_outline"]]
+
+[[turn.expect.results]]
+ok = true
+contains = ["주간 회의록", "결정", "남은 일"]
+
+[[turn.expect.results]]
+ok = true
+contains = ["금요일", "_notice"]
+
+[[turn.expect.results]]
+ok = false

@@ -1,0 +1,12 @@
+/target/
+**/*.rs.bk
+.env
+*.local.toml
+__pycache__/
+# 갤러리(story) 빌드가 소스 폴더에 만드는 산출물
+forks/gpui-component/crates/story/js/*/gpui-kit.d.ts
+# MSIX 패키지 신원(Partner Center 값 — identity.sample.json 을 복사해 만든다, apps/md-studio/packaging/README.md)
+apps/md-studio/packaging/identity.json
+# 릴리스 서명 개인 키는 저장소에 두지 않는다
+*.key
+!crates/net/rest/tests/fixtures/tls-test-only/*.key

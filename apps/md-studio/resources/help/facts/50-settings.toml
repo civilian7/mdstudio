@@ -1,0 +1,447 @@
+# 50-settings.md(설정) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 메뉴 경로·단축키는 시험 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus / manual_shortcuts_match_the_menu_default_keys 가 인벤토리와 대조한다.
+# 설정 창 경로(**도구 > 설정 > 페이지**)는 같은 시험이 페이지 이름을 카탈로그 값과 대조한다(check_paths, settings_heads).
+# 기본값(kind = "default")은 코드의 Default 구현 + `--dump-ui` 덤프(ui.json settings[].default)로 확인했다.
+#   덤프: D:\lumi-target\debug\MDStudio.exe(2026-11-16 00:29 빌드) --dump-ui, MDSTUDIO_CONFIG_DIR·MDSTUDIO_DATA_DIR = 빈 임시 폴더
+#   (dump 는 crate::Prefs::default() 를 직렬화한다 — src/manual_inventory.rs:192). 기본이면 파일에 쓰지 않는 칸(skip_serializing_if)은
+#   덤프에 없다: 그 칸은 source 에 「덤프에 없음」 을 적었다.
+# 화면 문구 「…」 는 resources/i18n/ko/*.ftl 과 공용 카탈로그(crates/core/i18n/locales/ko/common.ftl, crates/ui/shell/locales/ko/shell.ftl)의 값이다.
+# 시험 없이 소스만 근거인 항목은 source 에 「(소스만)」 을 붙였다.
+
+# ── 설정 창 열기 ──
+
+[[fact]]
+quote = "**도구 > 설정**(Ctrl+Alt+S)을 클릭합니다. Ctrl+, 를 눌러도 됩니다."
+kind = "menu"
+source = "src/menu_layout.rs:19 place(app.settings, TOOLS_MENU); src/bands.rs:256 set_keys(app.settings, [secondary-,, ctrl-alt-s]); ui.json menus[] 도구 | 설정 | app.settings keys [Ctrl+,, Ctrl+Alt+S]; 도구 = resources/i18n/ko/ext.ftl:3 menu-tools; 시험 ui_tests::settings_txn::cancel_restores_values_and_leaves_the_file (run_command app.settings 로 열림)"
+checked = "ab427306"
+
+[[fact]]
+quote = "처음에는 「일반」이, 다음부터는 마지막으로 본 페이지가 열립니다."
+kind = "behavior"
+source = "src/ext/settings_ui.rs:257-258 open (settings_dialog::remembered 범주, 없으면 Page::General) (소스만); 「일반」 = resources/i18n/ko/ext.ftl:10 mdset-page-general"
+checked = "ab427306"
+
+[[fact]]
+quote = "페이지는 일반 · 문서 · 편집기 · 단축키 · 미리보기 · 구문 색 · AI · MCP · 업데이트 · 시스템 · 터미널 순서입니다(Microsoft Store 판에는 「업데이트」가 없습니다)."
+kind = "screen"
+source = "src/ext/settings_ui.rs:83-88 Page::all (ALL 에서 FileAssoc·View·ExternalTools·Media 를 뺌, Update 는 package::updater_enabled 일 때만), :100-116 ALL 순서, :119-135 key; 이름 ext.ftl:10-11 mdset-page-general·document, manage.ftl:93 mdset-page-editor, manage.ftl:11 mdkm-page, look.ftl:3 mdlook-page, look.ftl:74 mdcolor-page, ext.ftl:14-15 mdset-page-ai·mcp, system.ftl:4 mdsys-page, terminal.ftl:30 mdterm-page. 순서 전체를 보는 시험은 없음(소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "창이 열린 동안 바꾼 값은 화면에 바로 보이고, 파일에는 **[확인]** 버튼이나 Enter 로만 저장됩니다."
+kind = "behavior"
+source = "시험 ui_tests::settings_txn::cancel_restores_values_and_leaves_the_file (화면에는 바로 반영, 열려 있는 동안은 저장하지 않음), ui_tests::settings_txn::save_writes_the_changed_value (Enter 로 파일에 씀); [확인] = crates/ui/shell/src/settings_dialog.rs save_cancel_row common.ok, crates/core/i18n/locales/ko/common.ftl:3 common-ok"
+checked = "ab427306"
+
+[[fact]]
+quote = "**[취소]** 버튼이나 Esc 는 창을 열 때의 값으로 돌려놓습니다."
+kind = "behavior"
+source = "시험 ui_tests::settings_txn::cancel_restores_values_and_leaves_the_file (Esc → 열 때 값, 파일 불변); crates/ui/shell/src/settings_dialog.rs transactional on_cancel rollback_prefs_txn; common.ftl:4 common-cancel"
+checked = "ab427306"
+
+[[fact]]
+quote = "틀린 값이 있으면 빨간 문구가 나오고 **[확인]** 버튼을 눌러도 창이 닫히지 않습니다."
+kind = "behavior"
+source = "시험 ui_tests::settings_txn::invalid_value_keeps_the_dialog_open (탭 폭 0 → 오류 1, Enter 해도 열린 채); src/ext/settings_ui.rs:964 errors → dialog_kit::error_text"
+checked = "ab427306"
+
+[[fact]]
+quote = "단축키 변경, API 키 저장, MCP 토큰 새로 만들기는 바로 적용되어 **[취소]** 버튼으로 취소되지 않습니다."
+kind = "behavior"
+source = "단축키: src/manage/keymap_ui.rs:20 (바꾸는 즉시 keymap.toml, 설정 틀 밖), 시험 ui_tests::keymap_page::keymap_page_assigns_keys_and_writes_the_file; API 키: src/ext/settings_ui.rs:21-22 (키 저장소 쓰기는 틀 밖), src/ext/ai_providers.rs:492 save_key·:664 [키 저장] (소스만); MCP 토큰: src/mcp_connect.rs:93-112 regenerate (확인 뒤 키 저장소에 새 토큰, 소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "**[설정 파일 열기]** 버튼은 설정 파일 `config.toml` 을 엽니다."
+kind = "screen"
+source = "src/ext/settings_ui.rs:986 Button mdset-open-file → lumi_shell::open_settings_file; resources/i18n/ko/ext.ftl:18 mdset-open_file; crates/core/settings/src/lib.rs:6 config.toml (소스만)"
+checked = "ab427306"
+
+# ── 기본값: 일반 ──
+
+[[fact]]
+quote = "「이름」·「소속」·「이메일」 | 템플릿의 작성자·소속·이메일 | 비어 있음"
+kind = "default"
+source = "ui.json settings[] user.name·user.org·user.email = \"\"; 설명 ext.ftl mdset-user-hint (템플릿의 작성자·소속·이메일에 쓰입니다); src/ext/settings_ui.rs:563-567"
+checked = "ab427306"
+
+[[fact]]
+quote = "「UI 글꼴」·「편집기 글꼴」 | 메뉴·창 글꼴 / 편집기·코드 글꼴 | 맑은 고딕 / D2Coding"
+kind = "default"
+source = "crates/ui/shell/src/prefs.rs AppearancePrefs ui_font_family·editor_font_family 빈 값 = 테마 기본(덤프에 없음, 빈 값은 쓰지 않음); 시험 lumi_theme::tests::글꼴은_맑은_고딕과_d2coding을_먼저_고른다 (font.family Malgun Gothic/맑은 고딕, mono_font.family D2Coding); 맑은 고딕이 없는 PC 는 후보 순(crates/ui/theme/src/apply.rs:463-470)"
+checked = "ab427306"
+
+[[fact]]
+quote = "「UI 글꼴 크기」·「편집기 글꼴 크기」 | | 13 / 13"
+kind = "default"
+source = "ui.json settings[] appearance.ui_font_size = 13.0, appearance.editor_font_size = 13.0; crates/ui/shell/src/prefs.rs AppearancePrefs::default (토큰 metrics.font); 시험 lumi_theme::tests::글꼴은_맑은_고딕과_d2coding을_먼저_고른다 (UI 13, 고정폭 13)"
+checked = "ab427306"
+
+[[fact]]
+quote = "「확대 상한」 | 글꼴 크게의 한도 | 「최대」"
+kind = "default"
+source = "crates/ui/shell/src/prefs.rs AppearancePrefs zoom_max_percent 0 (덤프에 없음, 0 은 쓰지 않음); src/system_prefs.rs:333-347 zoom_rows (0 → mdsys.zoom.no_cap 「최대」, 150·200·300%); 시험 ui_tests::a6::zoom_limit_caps_zoom_in"
+checked = "ab427306"
+
+[[fact]]
+quote = "「확대 비율 기억」 | | 켬"
+kind = "default"
+source = "crates/ui/shell/src/prefs.rs AppearancePrefs::default remember_zoom true (덤프에 없음, 참은 쓰지 않음); src/system_prefs.rs:348 mdsys-zoom-remember (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "「창 위치와 크기 기억」 | | 켬"
+kind = "default"
+source = "시험 ui_tests::p15::new_setting_defaults_and_round_trip (shell.window.remember 기본 켬, 파일에 쓰지 않음 — 덤프에 없음); crates/ui/shell/src/prefs.rs WindowPrefs::default remember true; resources/i18n/ko/p15.ftl:4"
+checked = "ab427306"
+
+[[fact]]
+quote = "「문서를 미리보기로 열기」 | 연 문서를 미리보기만 보기로 | 끔"
+kind = "default"
+source = "ui.json settings[] view.start_in_preview = false; src/prefs.rs:76-79 ViewPrefs::default; 시험 ui_tests::p15::new_setting_defaults_and_round_trip, ui_tests::p15::start_in_preview_opens_files_preview_only; p15.ftl:6-7"
+checked = "ab427306"
+
+[[fact]]
+quote = "「시작할 때 홈 탭 열기」 | | 켬"
+kind = "default"
+source = "ui.json settings[] home.open_at_start = true; src/home/model.rs:24-27 HomePrefs::default; 시험 home::model::tests::prefs_default_when_missing_and_round_trip; home.ftl:36"
+checked = "ab427306"
+
+# ── 기본값: 문서 ──
+
+[[fact]]
+quote = "「저장할 때 BOM」·「저장할 때 줄 끝」 | 새 문서의 줄 끝은 CRLF | 「연 파일을 따름」"
+kind = "default"
+source = "ui.json settings[] document.save_bom = \"keep\", document.save_eol = \"keep\"; src/prefs.rs:38-42 DocumentPrefs::default; src/prefs.rs:19 (keep: 새 문서는 CRLF, 소스만); src/ext/settings_ui.rs:621-640 (Keep → mdset.doc.keep); ext.ftl mdset-doc-bom·eol·keep"
+checked = "ab427306"
+
+[[fact]]
+quote = "「탭 폭」 | 1~16, 새로 여는 탭부터 | 4"
+kind = "default"
+source = "ui.json settings[] document.tab_width = 4; src/ext/settings_ui.rs:160 TAB_WIDTH_RANGE 1..=16, :661 힌트 mdset.next_tab(「새로 여는 탭부터 적용됩니다.」); 시험 ext::settings_ui::tests::validators (0 거절, 16 상한), ui_tests::settings_txn::invalid_value_keeps_the_dialog_open"
+checked = "ab427306"
+
+[[fact]]
+quote = "「자동 저장 간격(초)」 | 0~3600, 0 은 끔, 저장한 적 있는 문서만 | 0(끔)"
+kind = "default"
+source = "ui.json settings[] workspace.autosave_secs = 0; src/prefs.rs:133-143 WorkPrefs::default; src/ext/settings_ui.rs:162 AUTOSAVE_RANGE 0..=3600; ext.ftl mdset-doc-autosave_hint (0 = 끔, 저장한 적 있는 문서만); 시험 ui_tests::save_watch::autosave_goes_through_background_save_for_small_documents"
+checked = "ab427306"
+
+[[fact]]
+quote = "「외부에서 수정했을 때」 | 편집 중인 문서를 다른 프로그램이 고쳤을 때 | 「묻기」"
+kind = "default"
+source = "ui.json settings[] workspace.external_change = \"ask\"; modules/files/src/external.rs:17-20 ExternalPolicy #[default] Ask; src/prefs.rs:125-126 (저장하지 않은 편집이 있으면); 시험 md-studio-files::external::tests::decision_table_matches_original; ext.ftl mdset-doc-external·external_ask"
+checked = "ab427306"
+
+[[fact]]
+quote = "「붙여넣은 텍스트의 웹 그림을 문서 옆에 다운로드」 | | 끔"
+kind = "default"
+source = "ui.json settings[] image.paste_download = false; src/media_prefs.rs:28-37 ImagePrefs Default; 시험 media_prefs::tests::toml_sections_and_defaults (웹 그림 받기는 기본 끔); media.ftl mdmedia-image-paste_download"
+checked = "ab427306"
+
+[[fact]]
+quote = "「내보내기 수식」 | HTML·PDF 로 내보낼 때 수식 모양 | 「그림(조판)」"
+kind = "default"
+source = "ui.json settings[] export.math = \"image\"; src/media_prefs.rs:77 (HTML·PDF 에서 수식을 그림으로, 기본); src/media_prefs.rs:384-401 (Image → mdmedia.export.math_image 「그림(조판)」, Tex → 「원문 TeX」) (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "「기본 문서 폴더」 | 비우면 지난번 폴더 | 비어 있음"
+kind = "default"
+source = "ui.json settings[] library.docs_folder = \"\"; src/media_prefs.rs:49-52 LibraryPrefs::default; media.ftl mdmedia-lib-docs_placeholder (비우면 지난번 폴더)"
+checked = "ab427306"
+
+[[fact]]
+quote = "「최근 파일 개수」 | 1~8 | 8"
+kind = "default"
+source = "ui.json settings[] library.recent_max = 8; src/media_prefs.rs:104 RECENT_MAX 8, :124 clamp(1, 8), :327 parse_in 1..8; 시험 media_prefs::tests::toml_sections_and_defaults (recent_max 읽기)"
+checked = "ab427306"
+
+# ── 기본값: 편집기 ──
+
+[[fact]]
+quote = "「줄 번호 표시」·「접기 여백 표시」·「들여쓰기 안내선 표시」 | | 켬"
+kind = "default"
+source = "ui.json settings[] editor.line_numbers·folding·indent_guides = true; src/manage/editor_prefs.rs:86-101 EditorPrefs::default; 시험 manage::editor_prefs::tests::defaults_and_partial_toml; manage.ftl:107-109"
+checked = "ab427306"
+
+[[fact]]
+quote = "「자동 줄 바꿈」·「미니 도구 모음 표시」·「커서 줄 강조」 | | 켬"
+kind = "default"
+source = "ui.json settings[] view.soft_wrap = true (src/prefs.rs:76-79), nav.context_bar = true (src/context_bar.rs:45-49), editor.active_line = true (src/manage/editor_prefs.rs:94); 화면 자리 src/ext/settings_ui.rs:705 mdset-wrap, src/system_prefs.rs:362-371 editor_rows, src/look_prefs.rs:197 mdlook-active-line"
+checked = "ab427306"
+
+[[fact]]
+quote = "「줄 간격」 | 글자 크기의 배수, 1~3 | 1.5"
+kind = "default"
+source = "ui.json settings[] editor.line_spacing = 1.5; src/manage/editor_prefs.rs:92; src/look_prefs.rs:141 parse_in 1.0..=3.0; look.ftl:5 mdlook-editor-spacing_hint"
+checked = "ab427306"
+
+[[fact]]
+quote = "「오른쪽 안내선」 | 열 수, 0 은 없음 | 0"
+kind = "default"
+source = "ui.json settings[] editor.margin_column = 0; src/manage/editor_prefs.rs:93; look.ftl:7 mdlook-editor-margin_hint (0 = 없음); 시험 manage::editor_prefs::tests::defaults_and_partial_toml"
+checked = "ab427306"
+
+[[fact]]
+quote = "「찾은 텍스트 색」·「현재 일치 색」 | | 「테마 기본」"
+kind = "default"
+source = "ui.json settings[] editor.search_color = \"theme\", editor.search_current_color = \"theme\"; src/manage/editor_prefs.rs:95-96; 시험 ui_tests::p15::new_setting_defaults_and_round_trip (search_current_color Theme); look.ftl:14 mdlook-search-theme, p15.ftl:14 mdlook-editor-search_current"
+checked = "ab427306"
+
+[[fact]]
+quote = "「박스 트리 선 모양」 | | 「괘선(├─)」"
+kind = "default"
+source = "ui.json settings[] editing.box_tree_style = \"\" (빈 값 = line); src/editing/mod.rs:34 (line 괘선, 기본); src/manage/editor_prefs.rs:247-254 box_tree_row (TreeStyle::from_name 기본 → mdlook.box_tree.line) (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "「마크다운 린트(편집기 밑줄·문제 창)」 | [문제](22-problems.md) 표시 | 켬"
+kind = "default"
+source = "ui.json settings[] editor.lint = true; src/manage/editor_prefs.rs:97; 시험 manage::editor_prefs::tests::defaults_and_partial_toml (lint 참); look.ftl:9"
+checked = "ab427306"
+
+[[fact]]
+quote = "「실시간 미리보기(편집기만 보기)」 | | 끔"
+kind = "default"
+source = "ui.json settings[] editor.live_preview = false; src/manage/editor_prefs.rs:98; 시험 manage::editor_prefs::tests::defaults_and_partial_toml (live_preview 기본 끔); look.ftl:10"
+checked = "ab427306"
+
+[[fact]]
+quote = "「입력하는 동안 자동으로 열기(끄면 Ctrl+Space 로만)」 | 자동 완성 목록 | 켬"
+kind = "default"
+source = "ui.json settings[] complete.auto_popup = true; src/look_prefs.rs:64-68 CompletePrefs::default; 시험 look_prefs::tests::defaults_and_partial_toml (auto_popup 참); look.ftl mdlook-complete-auto"
+checked = "ab427306"
+
+[[fact]]
+quote = "자동 완성 종류 다섯 가지 | 언어 이름·문법 스니펫·이모지·링크 대상·스니펫 | 모두 켬"
+kind = "default"
+source = "ui.json settings[] complete.code_languages·syntax·symbols·link_targets·snippets = true; src/look_prefs.rs:64-68; src/look_prefs.rs:220-224 칸 다섯(mdlook.complete.languages·syntax·symbols·links·snippets) (소스만)"
+checked = "ab427306"
+
+# ── 기본값: 미리보기 ──
+
+[[fact]]
+quote = "「본문 폭」 | 최대 폭(px), 0 은 창 너비에 맞춤 | 0"
+kind = "default"
+source = "ui.json settings[] preview.max_width = 0; src/look_prefs.rs:40-44 PreviewPrefs::default; look.ftl mdlook-preview-width_hint (0 = 창 너비에 맞춤); src/look_prefs.rs:137 0..=4000"
+checked = "ab427306"
+
+[[fact]]
+quote = "「문서 위 속성 표시」 | 문서 속성(프런트매터)을 위에 표시 | 켬"
+kind = "default"
+source = "ui.json settings[] preview.show_properties = true; src/look_prefs.rs:16-17 (문서 위 속성, 앞맺음); 시험 look_prefs::tests::defaults_and_partial_toml (show_properties 참)"
+checked = "ab427306"
+
+[[fact]]
+quote = "「표 도구(정렬·복사·편집)」 켬 · 「표 열 최소 폭 유지(160px)」 끔 · 「표 셀 줄 바꿈(끄면 한 줄, 늘 가로로 스크롤)」 켬"
+kind = "default"
+source = "ui.json settings[] preview.table_tools = true, preview.table_scroll = false, preview.table_wrap = true; src/look_prefs.rs:40-44; 시험 look_prefs::tests::defaults_and_partial_toml (table_layout 기본 (true,false,true))"
+checked = "ab427306"
+
+[[fact]]
+quote = "「임베드 ![[문서]] 펼치기」 | | 켬"
+kind = "default"
+source = "ui.json settings[] preview.embeds = true; 시험 look_prefs::tests::defaults_and_partial_toml (embeds 참); look.ftl mdlook-preview-embeds"
+checked = "ab427306"
+
+[[fact]]
+quote = "「미리보기를 스크롤하면 편집기도 따라 스크롤」 | | 켬"
+kind = "default"
+source = "ui.json settings[] preview.sync_from_preview = true; src/look_prefs.rs:22-23, :40-44 (소스만); look.ftl mdlook-preview-sync"
+checked = "ab427306"
+
+# ── 기본값: AI · MCP · 시스템 · 터미널 ──
+
+[[fact]]
+quote = "기본 AI 제공자(**[기본으로 쓰기]**) | AI | 설치된 CLI 하나(Claude Code CLI → Codex CLI → Gemini CLI 순서). 없으면 정하지 않음. API 키를 저장한 제공자가 있으면 자동으로 고르지 않음"
+kind = "default"
+source = "modules/ai/src/preset.rs AUTO_CLI_ORDER·AiSettings::auto_pick·user_chose_provider(키 any_key·예전 provider·작업별 제공자·사용자가 고른 기본이면 Keep), preset 기본 None(auto_preset 끔); src/ext/ai_providers.rs startup_scan·reconcile_auto; 시험 md-studio-ai preset::tests::auto_pick_follows_installed_clis_until_the_user_chooses, ui_tests::ai_autodetect::*(MD-AI-011)"
+checked = "0192781b"
+
+[[fact]]
+quote = "「최대 출력 토큰」 | AI, 256~64000 | 4096"
+kind = "default"
+source = "ui.json settings[] ai.max_tokens = 4096; modules/ai/src/preset.rs:156; src/ext/settings_ui.rs:164 MAX_TOKENS_RANGE 256..=64_000; src/ext/ai_providers.rs:699 (AI 페이지 칸); ext.ftl mdset-ai-max_tokens"
+checked = "ab427306"
+
+[[fact]]
+quote = "「답이 끝날 때마다 채팅 기록에 저장」 켬 · 「보존 기간(일, 0 = 계속)」 30"
+kind = "default"
+source = "ui.json settings[] ai.chat_history = {save:true, retention_days:30}; modules/ai/src/preset.rs:109-112 ChatHistoryPrefs::default, modules/ai/src/history.rs:25 DEFAULT_RETENTION_DAYS 30; src/ext/ai_providers.rs:704-710; aichat.ftl:116-117"
+checked = "ab427306"
+
+[[fact]]
+quote = "「MCP 서버 켜기」·「쓰기 도구 허용」 끔 · 「AI 앱에 사용자 정보(이름·소속·이메일) 제공」 끔 · 「포트」 1024~65535, 7710"
+kind = "default"
+source = "ui.json settings[] mcp.enabled = false, mcp.allow_write = false, mcp.share_user_info = false, mcp.port = 7710; src/ext/ext_prefs.rs:45 McpPrefs::default; src/ext/settings_ui.rs:166 PORT_RANGE 1024..=65_535; 시험 ext::ext_prefs::tests::toml_sections_and_defaults (mcp 기본 끔), ext::settings_ui::tests::validators (7710 허용, 80 거절)"
+checked = "ab427306"
+
+[[fact]]
+quote = "「프록시」 | 시스템 | 「시스템 설정 따르기(권장)」"
+kind = "default"
+source = "ui.json settings[] network.proxy = \"system\"; src/system_prefs.rs:48-49 #[default] System; 시험 system_prefs::tests::toml_sections_and_defaults (OS 설정 따르기); system.ftl mdsys-net-mode·mdsys-net-system"
+checked = "ab427306"
+
+[[fact]]
+quote = "「Pandoc 사용」 | 시스템 | 끔"
+kind = "default"
+source = "src/external_tools.rs:58-64 ToolPrefs use_pandoc 기본 거짓(덤프에 없음, 거짓은 쓰지 않음); 시험 ui_tests::p15::new_setting_defaults_and_round_trip (usePandoc 기본 끔); 화면 자리 src/external_tools.rs:466, src/ext/settings_ui.rs:934-945 (시스템 페이지); p15.ftl:15 mdtools-pandoc-use"
+checked = "ab427306"
+
+[[fact]]
+quote = "「이름 찾기 색인」 | 시스템 | 「폴더 직접 검색」"
+kind = "default"
+source = "src/ext/ext_prefs.rs:102-104 EverythingIndex #[default] Off (덤프에 없음, None 은 쓰지 않음); src/ext/settings_ui.rs:666-678 find_rows (Off → findx.settings.everything_off); 시험 ui_tests::a6::everything_key_migrates_to_files; findx.ftl:43-44"
+checked = "ab427306"
+
+[[fact]]
+quote = "「진단 로그 남기기」 켬 · 「로그 수준」·「로그 보관 일수」 info / 14"
+kind = "default"
+source = "ui.json settings[] diag.log = true, diag.log_level = \"info\", diag.log_days = 14; src/media_prefs.rs:67-70 DiagPrefs::default; 시험 ui_tests::p15::new_setting_defaults_and_round_trip (diagLog 기본 켬), media_prefs::tests::toml_sections_and_defaults (log_level info); 화면 자리 src/media_prefs.rs:446-454"
+checked = "ab427306"
+
+[[fact]]
+quote = "「크래시 증거(미니덤프)」 | 시스템 | 「남기고 다음 시작 때 묻기」"
+kind = "default"
+source = "ui.json settings[] crash.minidumps = \"ask\"; src/system_prefs.rs:74-75 #[default] Ask, :91-94 CrashPrefs::default; 시험 system_prefs::tests::toml_sections_and_defaults, ui_tests::a6::crash_dump_asks_for_consent_once; system.ftl mdsys-crash-minidumps·mdsys-crash-ask"
+checked = "ab427306"
+
+[[fact]]
+quote = "「셸」 「자동」 · 「스크롤백 줄 수」 5000 · 「현재 문서 경로를 환경 변수로 전달」 끔"
+kind = "default"
+source = "ui.json settings[] terminal.shell = \"auto\", terminal.scrollback = 5000, terminal.document_env = false; src/terminal.rs:67-79 TerminalPrefs::default; 시험 terminal::tests::defaults_are_safe_and_out_of_range_values_are_fixed; src/terminal.rs:344 auto → mdterm.settings.shell_auto 「자동」; terminal.ftl mdterm-settings-*"
+checked = "ab427306"
+
+# ── 기본값: 설정 창 밖 ──
+
+[[fact]]
+quote = "테마 | 제목 표시줄의 「테마 전환」 버튼 | 다크"
+kind = "default"
+source = "ui.json settings[] appearance.theme = \"dark\"; crates/ui/shell/src/prefs.rs AppearancePrefs::default theme dark; 버튼 crates/ui/shell/src/workbench.rs:770-776 lumi-shell-theme (tooltip action.app.toggle_theme); shell.ftl:16 「테마 전환」, :17 다크; 테마 메뉴는 src/menu_layout.rs:171 이 뺐다(VIEW_APPEARANCE)"
+checked = "ab427306"
+
+[[fact]]
+quote = "보기 형태 | **보기 > 보기 형태** | 편집기 + 미리보기"
+kind = "default"
+source = "ui.json settings[] view.preview = true; src/prefs.rs:76-79 ViewPrefs::default (preview true); src/view_mode.rs:23-30 current (preview 참이고 미리보기만 아니면 Split); main.ftl:17 action-view-mode_split 「편집기 + 미리보기」, :114 menu-view-mode. 처음 보기 형태를 보는 시험은 없음(소스 + 덤프)"
+checked = "ab427306"
+
+[[fact]]
+quote = "구문 색 | **도구 > 설정 > 구문 색** | 비어 있음(테마 색)"
+kind = "default"
+source = "ui.json settings[] source_colors.* = \"\"; look.ftl:75 mdcolor-hint (비우면 테마 색입니다.)"
+checked = "ab427306"
+
+[[fact]]
+quote = "도구 창 배치 | 탭·경계선 끌기, 명령 팔레트의 기본 배치로 되돌리기 | 왼쪽 탐색기·목차(창 너비의 17%, 200~260px), 오른쪽 AI 채팅 열림(창 너비의 25%, 300~420px)"
+kind = "default"
+source = "src/ext.rs LEFT_SHARE·RIGHT_SHARE·layout_default (2026-11-20 사용자 결정) → crates/ui/shell/src/lib.rs set_layout_default_with; 첫 실행(layout.json 없음)·view.reset_layout 이 그 순간 창 폭으로 계산(crates/ui/shell/src/dock/persist.rs restore_or_default, dock/host.rs reset); 시험 ui_tests::first_layout::*, lumi-shell dock::tests::app_layout_default_*; 「기본 배치로 되돌리기」 = shell.ftl action-view-reset_layout"
+checked = "ad38599e"
+
+# ── 설정 파일 위치 ──
+
+[[fact]]
+quote = "설정은 설정 폴더의 `config.toml`, 바꾼 단축키는 `keymap.toml` 에 저장됩니다."
+kind = "behavior"
+source = "crates/core/settings/src/lib.rs:6 (config.toml); src/ext/keymap_file.rs:1, :16, :23 (config_dir/keymap.toml); 시험 ui_tests::settings_txn::save_writes_the_changed_value (config 파일에 씀), ui_tests::keymap_page::keymap_page_assigns_keys_and_writes_the_file"
+checked = "ab427306"
+
+[[fact]]
+quote = "폴더 경로는 **도구 > 설정 > 문서**의 「설정 폴더」에 나오고, **[폴더 열기]** 버튼으로 엽니다."
+kind = "screen"
+source = "src/media_prefs.rs:403-432 (폴더 묶음: mdmedia.lib.config_folder 경로 · 방식, Button mdmedia-open-config mdmedia.lib.open_folder → open_with_system); 문서 페이지에 붙음 src/ext/settings_ui.rs:894-897 Page::Document 렌더(document_page + media); media.ftl mdmedia-lib-config_folder·open_folder (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "같은 줄의 버튼으로 포터블(프로그램 옆 `config` 폴더)과 설치형(사용자별 설정 폴더)을 바꿉니다. 바뀐 자리는 다음 시작부터 씁니다."
+kind = "behavior"
+source = "src/media_prefs.rs:433-441 mdmedia-switch-config; media.ftl mdmedia-lib-switch_hint (포터블은 프로그램 옆 config 폴더, 설치형은 사용자별 설정 폴더), mdmedia-lib-switch_done (다음에 시작할 때부터); modules/files/src/user_folder.rs:8 (다음에 시작할 때부터); 시험 md-studio-files::user_folder::tests::switch_both_ways_keeps_existing_files, system_location_blocks_portable"
+checked = "ab427306"
+
+[[fact]]
+quote = "환경 변수 `MDSTUDIO_CONFIG_DIR` 에 폴더를 지정하면 그 폴더를 설정 폴더로 씁니다."
+kind = "behavior"
+source = "crates/core/settings/src/paths.rs:3-5, :112-131 resolve (<APP>_CONFIG_DIR 값이 있으면 그 폴더); src/ext/ext_prefs.rs:166-172 config_dir; modules/files/src/user_folder.rs:11 (이 경우 방식을 바꿀 수 없음); 직접 확인: --dump-ui 를 이 변수로 격리해 실행(빈 폴더 그대로). 앱 전체 흐름 시험은 없음"
+checked = "ab427306"
+
+# ── 명령줄 시작 옵션 ──
+
+[[fact]]
+quote = "옵션 앞에는 `--`·`-`·`/` 를 붙일 수 있습니다."
+kind = "behavior"
+source = "modules/files/src/start.rs:5, :65-68 switch_name; 시험 md-studio-files::start::tests::switches_and_files (--clean, /MCP, -restart-after)"
+checked = "ab427306"
+
+[[fact]]
+quote = "파일 경로 | 그 문서를 엽니다. 여러 개를 줄 수 있습니다"
+kind = "behavior"
+source = "modules/files/src/start.rs:94 files.push; 시험 md-studio-files::start::tests::switches_and_files (a.md, b.md 두 파일); src/start_mode.rs:90 (절대 경로로), src/main.rs:374 open_paths"
+checked = "ab427306"
+
+[[fact]]
+quote = "`--clean` | 지난 탭과 복구 사본을 다시 열지 않고 시작합니다"
+kind = "behavior"
+source = "src/main.rs:340 (clean_start 면 recovery::restore 안 함), :362-367 (세션 복원 건너뜀); modules/files/src/start.rs:80; 시험 md-studio-files::start::tests::switches_and_files. 12-recovery 근거와 같다(--clean 전체 흐름 시험은 없음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "`--size 1280x800` | 창 크기(가로 x 세로, 각 320~8192)"
+kind = "limit"
+source = "modules/files/src/start.rs:37-38 SIZE_MIN 320·SIZE_MAX 8192, :45-50 parse_size; 시험 md-studio-files::start::tests::size_and_pos_switches, bad_size_and_pos_are_ignored_but_their_value_is_not_a_file (10x10·99999x768 거절)"
+checked = "ab427306"
+
+[[fact]]
+quote = "`--pos X,Y` | 창 위치. 음수도 됩니다"
+kind = "behavior"
+source = "modules/files/src/start.rs:58-63 parse_pos; 시험 md-studio-files::start::tests::size_and_pos_switches (-2500,40)"
+checked = "ab427306"
+
+[[fact]]
+quote = "`--monitor N` | 창을 둘 모니터 번호(1~16). `--pos` 가 없으면 그 모니터 가운데"
+kind = "limit"
+source = "modules/files/src/start.rs:32-33 (pos 가 없으면 그 모니터 작업 영역 가운데), :40 MONITOR_MAX 16, :53-55 parse_monitor; 시험 md-studio-files::start::tests::monitor_switch (0·17 거절). 가운데 놓기는 crates/ui/shell/src/window_place.rs (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "`--size=1280x800` 처럼 `=` 로 써도 됩니다. 값이 틀리면 그 옵션만 무시합니다."
+kind = "behavior"
+source = "modules/files/src/start.rs:86-91 (size=·pos=·monitor= 꼴); 시험 md-studio-files::start::tests::size_and_pos_switches (--size=1280X800), bad_size_and_pos_are_ignored_but_their_value_is_not_a_file (틀린 값 무시, 값이 파일로 새지 않음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "MDStudio 가 이미 실행 중이면 파일을 실행 중인 창에 넘깁니다."
+kind = "behavior"
+source = "src/single_app.rs:4-6 (설정 [workspace] single_instance 기본 켬, 둘째 실행은 파일 경로를 첫째에게 넘기고 끝남); ui.json settings[] workspace.single_instance = true; src/start_mode.rs hand_off_lines; 시험 start_mode::tests::mcp_start_sends_the_mark_to_the_first_instance (넘길 줄 구성만). 두 프로세스 흐름 시험은 없음(소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = '파일 연결의 **[적용]** 버튼은 바로 적용되어'
+kind = "behavior"
+source = 'src/file_assoc.rs apply (레지스트리 즉시); src/system_prefs.rs save_password (키 저장소 즉시); src/mcp_connect.rs register_*; src/ext/settings_ui.rs 머리말(틀 밖 동작)'
+checked = "e6e4badf"
+
+[[fact]]
+quote = '| 「시작할 때 파일 연결 여부 묻기」 |'
+kind = "default"
+source = 'src/prefs.rs FilePrefs.assoc_prompt_off = false'
+checked = "e6e4badf"
+
+[[fact]]
+quote = '| 「프록시 주소」·「거치지 않을 주소」·「프록시 계정」 |'
+kind = "default"
+source = 'src/system_prefs.rs NetworkPrefs, manual 일 때 칸이 켜짐; system.ftl mdsys-net-manual_hint'
+checked = "e6e4badf"
+
+[[fact]]
+quote = '| 「보관할 미니덤프 수」 | 시스템, 3·10·30·100 | 10 |'
+kind = "default"
+source = 'src/system_prefs.rs CrashPrefs::default (keep 10, notify true)·crash_rows 선택지'
+checked = "e6e4badf"
+
+[[fact]]
+quote = '| 구문 강조 | **보기 > 편집기 표시 > 구문 강조** | 켬 |'
+kind = "default"
+source = 'src/cmd_gaps.rs DisplayPrefs::default (syntax_highlight true, heading_path true)'
+checked = "e6e4badf"

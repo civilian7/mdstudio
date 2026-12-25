@@ -1,0 +1,153 @@
+[workspace]
+resolver = "3"
+members = [
+    "apps/md-studio",
+    "apps/md-studio/modules/*",
+    "crates/core/*",
+    "crates/net/*",
+    "crates/ui/*",
+]
+# 포크(GPUI·gpui-component)는 워크스페이스 밖 경로 의존이다(forks/README.md).
+exclude = ["forks"]
+
+[workspace.package]
+edition = "2024"
+license = "MIT"
+rust-version = "1.99"
+
+[workspace.dependencies]
+# 우리 크레이트
+lumi-data = { path = "crates/core/data" }
+lumi-numfmt = { path = "crates/core/numfmt" }
+lumi-jsassist = { path = "crates/core/jsassist" }
+lumi-theme = { path = "crates/ui/theme" }
+lumi-i18n = { path = "crates/core/i18n" }
+lumi-shell = { path = "crates/ui/shell" }
+lumi-atomic = { path = "crates/core/atomic" }
+lumi-single-instance = { path = "crates/core/single-instance" }
+lumi-settings = { path = "crates/core/settings" }
+lumi-diag = { path = "crates/core/diag" }
+lumi-grid = { path = "crates/ui/grid" }
+lumi-ai = { path = "crates/core/ai" }
+lumi-script = { path = "crates/core/script" }
+lumi-terminal = { path = "crates/core/terminal" }
+lumi-terminal-view = { path = "crates/ui/terminal-view" }
+lumi-filesearch = { path = "crates/core/filesearch" }
+lumi-filetree = { path = "crates/core/filetree" }
+lumi-file-explorer = { path = "crates/ui/file-explorer" }
+lumi-ai-ui = { path = "crates/ui/ai-ui" }
+lumi-report-list = { path = "crates/ui/report-list" }
+lumi-file-assoc = { path = "crates/core/file-assoc" }
+
+# UI: 우리가 관리하는 GPUI·gpui-component 포크(forks/README.md).
+# 공통 문법은 Markdown·JavaScript 만 — MDStudio 는 자기 Cargo.toml 에서 나머지를 켠다.
+gpui-kit = { path = "forks/gpui-component/crates/kit", features = ["tree-sitter-javascript", "tree-sitter-markdown"] }
+
+# 데이터 타입
+rust_decimal = "1.43"
+chrono = { version = "0.4.45", default-features = false, features = ["clock", "std"] }
+
+# 대화 기록(md-studio-ai): 표준 SQLite 번들
+rusqlite = { version = "0.40.2", default-features = false, features = ["bundled"] }
+
+# 비동기, 오류
+tokio = { version = "1.53", features = ["rt-multi-thread", "macros", "sync"] }
+async-trait = "0.1.92"
+thiserror = "2.0.21"
+
+# 시험
+tempfile = "3.27"
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+dbg_macro = "warn"
+
+# 배포 빌드(docs/94 6절·12절, docs/16): fat LTO + codegen-units 1 로 코드 크기를 줄이고, 줄 번호 디버그 정보(pdb)를 남겨
+# 크래시 덤프를 풀 수 있게 한다. `panic = "abort"` 는 쓰지 않는다 — markdown 파서 panic 을 `catch_unwind` 로 가둔다.
+# fat LTO 는 thin 보다 MDStudio.exe 를 약 3MB 줄이지만 빌드가 느리다(전체 약 20분, 앱만 고친 뒤 다시 링크 약 16분 — thin 은
+# 13분·7.5분). 측정용으로 자주 빌드할 때는 `cargo build --release --config profile.release.lto='"thin"'`.
+[profile.release]
+lto = "fat"
+codegen-units = 1
+debug = "line-tables-only"
+
+# 성능에 덜 민감한(사용자가 고를 때 한 번 도는) 크레이트만 크기 우선 최적화(docs/94 12절 — 채택 근거·측정값).
+# 편집기·GPUI·텍스트 배치·markdown 파서·수식(ratex)·이미지 코덱·`md-studio-export` 는 O3 그대로 둔다:
+# `md-studio-export` 를 "s" 로 하면 그 안에서 펼쳐지는 제네릭 때문에 내보내기가 37% 느려졌다.
+# 네트워크(reqwest·rustls·hyper·lumi-rest)·스크립트 엔진(lumi-script)은 넣지 않는다.
+# mermaid(merman·dugong·manatee)·graphviz(layout-rs)와 merman 전용 판 resvg/usvg 0.47: 그림 하나에 약 +2%
+[profile.release.package.merman]
+opt-level = "s"
+[profile.release.package.merman-core]
+opt-level = "s"
+[profile.release.package.merman-render]
+opt-level = "s"
+[profile.release.package.merman-export]
+opt-level = "s"
+[profile.release.package.merman-unicode-linebreak]
+opt-level = "s"
+[profile.release.package.dugong]
+opt-level = "s"
+[profile.release.package.dugong-graphlib]
+opt-level = "s"
+[profile.release.package.manatee]
+opt-level = "s"
+[profile.release.package.layout-rs]
+opt-level = "s"
+[profile.release.package."resvg@0.47.0"]
+opt-level = "s"
+[profile.release.package."usvg@0.47.0"]
+opt-level = "s"
+# PDF 쓰기(krilla 와 그 글꼴 부분 집합·쓰기): PDF 내보내기 약 +4%
+[profile.release.package.krilla]
+opt-level = "s"
+[profile.release.package.pdf-writer]
+opt-level = "s"
+[profile.release.package.subsetter]
+opt-level = "s"
+[profile.release.package.write-fonts]
+opt-level = "s"
+[profile.release.package.xmp-writer]
+opt-level = "s"
+[profile.release.package.skrifa]
+opt-level = "s"
+# PDF·HTML·엑셀 가져오기, 드문 그림 형식(OpenEXR·TIFF)
+[profile.release.package.pdf-extract]
+opt-level = "s"
+[profile.release.package.lopdf]
+opt-level = "s"
+[profile.release.package.adobe-cmap-parser]
+opt-level = "s"
+[profile.release.package.type1-encoding-parser]
+opt-level = "s"
+[profile.release.package.cff-parser]
+opt-level = "s"
+[profile.release.package.htmd]
+opt-level = "s"
+[profile.release.package.dom_smoothie]
+opt-level = "s"
+[profile.release.package.dom_query]
+opt-level = "s"
+[profile.release.package.calamine]
+opt-level = "s"
+[profile.release.package.ammonia]
+opt-level = "s"
+[profile.release.package.exr]
+opt-level = "s"
+[profile.release.package.tiff]
+opt-level = "s"
+# MCP 서버·AI 요청·플러그인 실행 조율(네트워크 왕복이 지배)
+[profile.release.package.rmcp]
+opt-level = "s"
+[profile.release.package.axum]
+opt-level = "s"
+[profile.release.package.md-studio-mcp]
+opt-level = "s"
+[profile.release.package.lumi-ai]
+opt-level = "s"
+[profile.release.package.md-studio-ai]
+opt-level = "s"
+[profile.release.package.md-studio-scripts]
+opt-level = "s"

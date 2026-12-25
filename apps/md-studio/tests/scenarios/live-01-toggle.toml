@@ -1,0 +1,17 @@
+# 실시간 미리보기: 편집기만 보기에서 켜고 끈다(분할 보기에서는 꺼진 셈), 글은 그대로
+id = "SC-LIVE-01"
+title = "실시간 미리보기 켜고 끄기"
+cases = ["MD-LIVE-001"]
+
+steps = [
+  { set_text = "# 제목\n\n**굵게** 와 `코드`\n\n| a | b |\n|---|---|\n| 1 | 2 |\n" },
+  { command = "view.mode_editor" },
+  { command = "view.live_preview" },
+  { assert_checked = "view.live_preview" },
+  { focus_editor = true },
+  { caret_at = "| 1" },
+  { type = "x" },
+  { assert_contains = "x| 1 | 2 |" },
+  { command = "view.live_preview" },
+  { assert_unchecked = "view.live_preview" },
+]

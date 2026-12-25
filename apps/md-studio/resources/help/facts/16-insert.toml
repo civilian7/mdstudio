@@ -1,0 +1,305 @@
+# 16-insert.md(그림·링크·기호·다이어그램·수식) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 앱 실행 확인은 하지 않았다. 소스·시험·카탈로그(ftl)로만 확인했다. checked = 작성 기준 커밋.
+# 메뉴 경로는 시험 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus 가 인벤토리와 대조한다.
+# 서식 메뉴의 항목 이름은 메뉴 전용 짧은 이름(action-insert-*-menu: 그림... 링크... 기호... 다이어그램)이다.
+# 표 절은 15-tables 로 옮겼다(이 쪽에는 링크만).
+
+# ── 그림 넣기 ──
+
+[[fact]]
+quote = "**서식 > 그림**을 클릭합니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt format 310 insert.image; resources/i18n/ko/main.ftl:37 menu-format = 서식; resources/i18n/ko/insert.ftl:127 action-insert-image-menu = 그림...; src/menu_layout.rs:57 (insert.image 를 서식 메뉴 310 에 둠)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "「문서를 먼저 저장해야 그림을 넣을 폴더가 정해집니다.」 알림이 나오고 그림을 넣을 수 없습니다."
+kind = "screen"
+source = "resources/i18n/ko/insert.ftl:99 ins-image-save_first; src/insert/image_ui.rs:91-94 (문서 경로가 없으면 알리고 끝); modules/insert/src/image.rs:161·165 DropError::SaveFirst, 시험 modules/insert image::tests::numbered_files_never_overwrite (save_bytes(None…) = SaveFirst)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "「그림 넣기」 창이 열립니다."
+kind = "screen"
+source = "resources/i18n/ko/media.ftl:10 ins-imgform-title = 그림 넣기; src/insert/image_form.rs:356-380 open (제목 ins.imgform.title, [확인]·[취소]); src/insert/image_ui.rs:96-105 (빈 그림 넣기 창). 창을 여는 시험은 없다 — 코드로 확인"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "창 위쪽의 폴더 아이콘(「그림 파일 열기」)을 클릭하고 그림 파일을 선택합니다."
+kind = "screen"
+source = "src/insert/image_form.rs:~340-350 (도구 줄 첫 아이콘 md-img-open, 툴팁 ins.imgform.open), :239-250 open_file (파일 선택창 → load); resources/i18n/ko/media.ftl:13 ins-imgform-open = 그림 파일 열기. 시험 없음 — 코드로 확인"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "「보여줄 텍스트」를 입력합니다. 비우면 파일 이름이 들어갑니다."
+kind = "behavior"
+source = "resources/i18n/ko/media.ftl:11-12 ins-imgform-alt = 보여줄 텍스트, ins-imgform-alt_placeholder (비우면 파일 이름); modules/insert/src/image.rs:139-148 save_bytes_with (alt 가 비면 원본 파일 이름); 시험 image::tests::numbered_files_never_overwrite (alt = \"shot\")"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "**[확인]** 버튼을 클릭합니다."
+kind = "screen"
+source = "src/insert/image_form.rs:372-377 (button_row ok = common.ok); crates/core/i18n/locales/ko/common.ftl:3 common-ok = 확인; 같은 규칙 링크 창 src/insert/link_ui.rs:60-70, 기호 창 src/insert/symbol_ui.rs:52-72"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "그림 파일은 문서 옆 `<문서 이름>.assets` 폴더에 `<문서 이름>_0001.png` 처럼 번호를 붙여 복사됩니다."
+kind = "behavior"
+source = "modules/insert/src/image.rs:48-57 folder_for, :160-176 save_with (`{base}_{i:04}.{ext}`); 시험 image::tests::numbered_files_never_overwrite (\"내%20메모.assets/내%20메모_0001.png\"); src/ui_tests/flows.rs:244 paste_image_saves_asset_and_inserts_markdown (<문서>.assets 아래 .png 하나)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "커서 자리에는 `![텍스트](보고서.assets/보고서_0001.png)` 가 들어갑니다."
+kind = "behavior"
+source = "modules/insert/src/image.rs:30-34 Drop::markdown, :174-176 relative(폴더/파일, 공백 등은 퍼센트 인코딩); src/insert/image_ui.rs:25-33 insert_drop (캐럿 자리 replace); 시험 image::tests::numbered_files_never_overwrite (markdown() = \"![shot](내%20메모.assets/내%20메모_0001.png)\"). 예의 한글 이름은 인코딩 없이 그대로"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "번호는 폴더의 가장 큰 번호 다음이고, 기존 파일은 덮어쓰지 않습니다."
+kind = "behavior"
+source = "modules/insert/src/image.rs:107-121 last_image_number, :123-131 create_new(create_new 로 시도), :169-172; 시험 image::tests::numbered_files_never_overwrite (1 을 지워도 다음은 3)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "그림 위에서 끌어 영역을 선택하고 자르기 아이콘을 클릭하면 자릅니다. 너비·높이를 입력해 크기도 바꿉니다. SVG 는 자르거나 크기를 바꿀 수 없습니다."
+kind = "behavior"
+source = "src/insert/image_form.rs:1-13 머리 주석 (자를 자리는 미리보기에서 끌어 고름, SVG 에는 자르기·크기 바꾸기를 걸지 않음), :131-133 raster(), :~316-330 apply (Op::Crop·Op::Resize), 도구 줄 아이콘 툴팁 resources/i18n/ko/media.ftl:16-18 ins-imgform-crop·ratio·resize. 창 시험 없음 — 코드로만 확인(modules/insert crop·image_edit 단위 시험은 있음)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "커서가 문서 옆 그림 위에 있으면 같은 창에 그 그림이 열립니다."
+kind = "behavior"
+source = "src/insert/image_ui.rs:44-52 local_image, :78-90 insert_file (캐럿이 로컬 그림이면 edit_existing → image_form::open(Some(full)…)), :108-130 edit_existing; 시험 image_ui::tests::rooted_image_targets_never_touch_the_disk (local_image 규칙). 창 자체는 시험 없음 — 코드로 확인"
+checked = "f9d8e927"
+
+# ── 붙여넣기와 끌어 놓기 ──
+
+[[fact]]
+quote = "클립보드에 그림만 있으면 Ctrl+V 로 같은 방식으로 들어갑니다. 텍스트가 함께 있으면(엑셀 셀 등) 텍스트가 붙습니다."
+kind = "behavior"
+source = "src/insert.rs:462-501 smart_paste (텍스트가 있으면 텍스트, 없으면 image_ui::paste_clipboard), src/insert/image_ui.rs:37-42 (글이 있으면 그림으로 다루지 않음); 시험 ui_tests::flows::paste_image_saves_asset_and_inserts_markdown (명령 insert.paste_image 로 .assets 에 저장·그림 줄). Ctrl+V 키 흐름 자체는 시험 없음 — 코드로 확인"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "파일 탐색기에서 그림 파일을 편집기로 끌어 놓아도 복사해 넣습니다. 여러 개면 한 줄에 하나씩 들어갑니다."
+kind = "behavior"
+source = "src/tab.rs:641-645 (편집기 on_drop ExternalPaths → image_drop::drop_images), src/image_drop.rs:18 IMAGE_EXTS, :53-110 drop_images (parts.join(\"\\n\")). 끌어 놓기 자체 시험 없음 — 코드로 확인"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "한 번에 2,000장, 한 장 100MB, 합계 1GB 를 넘는 그림은 건너뛰고 「상한을 넘은 그림」 알림이 나옵니다."
+kind = "limit"
+source = "modules/export/src/import_limits.rs:14-18 MAX_IMAGES=2_000·MAX_IMAGE_BYTES=100<<20·MAX_TOTAL_BYTES=1<<30, :191 (기본 Limits 시험 단언); src/image_drop.rs:34-45 skipped_note; resources/i18n/ko/insert.ftl:104 ins-image-limit_skipped; 시험 image_drop::tests::dropped_images_over_the_limits_are_skipped_and_counted"
+checked = "f9d8e927"
+
+# ── 웹 그림 내려받기 ──
+
+[[fact]]
+quote = "**도구 > 웹 그림 다운로드**를 클릭합니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt tools 210 insert.download_images; resources/i18n/ko/media.ftl:4 action-insert-download_images = 웹 그림 다운로드; src/menu_layout.rs:66·128"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "`![](https://…)` 처럼 웹 주소로 건 그림을 문서 옆 폴더로 내려받고 링크를 상대 경로로 바꿉니다."
+kind = "behavior"
+source = "src/insert/web_images.rs:1-4 머리 주석, :127-215 download (image::save_bytes_with 로 .assets 에 저장, webimages::rewrite_remote 로 주소 교체); modules/insert/src/webimages.rs:187 list_remote. 내려받기 흐름 시험은 없다(네트워크) — 코드로 확인"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "알림에 저장한 그림 수가 나옵니다. 실행 취소(Ctrl+Z) 한 번에 원래 주소로 돌아옵니다."
+kind = "behavior"
+source = "src/insert/web_images.rs:190-214 (guarded_edits 한 번 = 바뀐 구간 하나, 머리 주석 :8 실행 취소 한 번), :208-216 mdmedia.web.saved/partial 알림; resources/i18n/ko/media.ftl:33-34. 시험 없음 — 코드로 확인"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "문서를 저장합니다."
+kind = "behavior"
+source = "src/insert/web_images.rs:139-142 (문서 경로가 없으면 mdmedia.web.save_first 알림 — resources/i18n/ko/media.ftl:30 「문서를 먼저 저장해야 그림을 저장할 폴더가 정해집니다.」)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "내려받지 못한 그림은 웹 주소 그대로 남습니다. 한 번에 100개, 한 장 20MB, 합계 200MB 를 넘는 그림은 건너뜁니다."
+kind = "limit"
+source = "modules/insert/src/webimages.rs:16-21 MAX_COUNT=100·MAX_MB=20·TOTAL_MB=200; src/insert/web_images.rs:36-58 cap_count·limit_note, :62-120 download_all; resources/i18n/ko/media.ftl:34-35 (웹 주소 그대로 두었습니다); 시험 web_images::tests::count_limit_cuts_and_reports_the_rest, total_limit_boundary"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "**도구 > 설정 > 문서**의 「붙여넣은 텍스트의 웹 그림을 문서 옆에 다운로드」를 켜면, 붙여넣은 텍스트 속 웹 그림을 자동으로 내려받습니다."
+kind = "menu"
+source = "resources/i18n/ko/media.ftl:90 mdmedia-image-paste_download; src/ext/settings_ui.rs:80-96 (파일·그림 쪽은 「문서」 쪽에 합쳐져 보임 — Page::shown), :896 (document_page 에 media 쪽을 이어 붙임); src/media_prefs.rs:375 Checkbox; src/insert/web_images.rs:231-243 after_paste, src/insert.rs:494 (붙여넣기 뒤 호출). 기본값은 쓰지 않았다"
+checked = "f9d8e927"
+
+# ── 링크 넣기 ──
+
+[[fact]]
+quote = "**서식 > 링크**를 클릭합니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt format 300 insert.link; resources/i18n/ko/insert.ftl:128 action-insert-link-menu = 링크...; src/menu_layout.rs:56"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "「링크 삽입」 창이 열립니다."
+kind = "screen"
+source = "resources/i18n/ko/insert.ftl:81 ins-link-new_title = 링크 삽입; src/insert/link_ui.rs:36-50 open (제목 키 선택); 시험 ui_tests::dialogs::dialogs_open_with_focus_inside_and_close_on_escape (insert.link 이 대화상자를 연다)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "「주소」에 `https://…` 또는 `문서.md#제목` 을 입력합니다. 「글자」와 「설명」은 필요하면 고칩니다."
+kind = "screen"
+source = "resources/i18n/ko/insert.ftl:84-88 ins-link-text = 글자, ins-link-url = 주소, ins-link-desc = 설명, ins-link-url_hint = https://… 또는 문서.md#제목; src/insert/link_ui.rs:97-108 render (필드 셋)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "링크로 만들 텍스트를 선택합니다."
+kind = "behavior"
+source = "src/insert/link_ui.rs:28-34 open_at_caret (새 링크는 고른 글이 글자 칸 — doc[sel] 을 InlineLink.text 로)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "`[글자](주소 \"설명\")` 가 들어갑니다. 주소를 비우면 「주소를 적어 주세요.」가 나옵니다."
+kind = "behavior"
+source = "modules/insert/src/links.rs:339-352 InlineLink::markdown (`[text](dest \"title\")`, 공백 있는 주소는 `<…>`), 시험 links::tests::edits_inline_link_at_caret; src/insert/link_ui.rs:56-64 (주소가 비면 적용하지 않고 ins.link.url_required); resources/i18n/ko/insert.ftl:89"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "커서가 링크나 그림 위에 있으면 Ctrl+Enter 로도 그 링크·그림을 고치는 창이 열립니다."
+kind = "key"
+source = "src/cmd_gaps.rs:185 (edit.edit_object key secondary-enter), :322-337 edit_object (그림 → insert.image, 링크·아무것도 아님 → insert.link); 시험 ui_tests::keymap (list.activate_alt/edit.edit_object ctrl-enter 겹침이 의도임), ui_tests::b6::edit_object_opens_html_table_before_images (같은 길). 링크·그림 쪽 시험은 없다 — 코드로 확인"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "링크를 오른쪽 클릭하면 「링크 따라가기」·「링크 편집」·「주소 복사」·「링크 해제(텍스트만 남김)」가, 그림을 오른쪽 클릭하면 「그림 편집」·「그림 파일 열기」·「경로 복사」·「파일 탐색기에서 보기」가 나옵니다."
+kind = "screen"
+source = "src/ui_tests/menu_map.txt md_editor_at/link (go.follow_link·spot.link_edit·link_copy_url·link_unwrap), md_editor_at/image (spot.image_edit·image_open·image_copy_path·image_reveal); resources/i18n/ko/spotmenu.ftl:3-16, nav.ftl:18; 시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (링크 묶음 이름 [\"링크 따라가기\", \"링크 편집...\", \"주소 복사\", \"링크 해제(텍스트만 남김)\"]), clicked_place_commands_edit_that_place (주소 복사·링크 풀기). 그림 묶음 이름은 ftl 로만 확인(묶음이 그림 위에서 뜨는 것은 같은 시험)"
+checked = "f9d8e927"
+
+# ── 깨진 링크 찾기 ──
+
+[[fact]]
+quote = "저장한 문서에서 가리키는 파일이나 그림이 문서 폴더에 없으면 깨진 링크입니다."
+kind = "behavior"
+source = "modules/insert/src/links.rs:376-408 broken_matches (문서 폴더 기준 상대 경로, `#`·`?` 뒤 무시), :410-428 broken_refs; modules/structure/src/lint.rs:142-151 report_with_files (저장한 적 없는 문서는 MD057 을 걸지 않음); 시험 links::tests::finds_broken_local_refs, structure lint 시험(report_with_files)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "문제 창과 편집기 밑줄에 「링크한 파일을 찾을 수 없습니다.」가 나옵니다([화면 구성](03-layout.md))."
+kind = "screen"
+source = "resources/i18n/ko/structure.ftl:75 lint-MD057; src/lint_marks.rs:57·149 (MD057 오류 밑줄·메시지); src/problems_panel.rs:222·377; 시험 ui_tests::quick_fix::broken_link_quick_fix_unlinks_and_undoes_once (MD057 진단). 문제 창 쪽 설정(마크다운 린트)은 03-layout 몫"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "문제를 오른쪽 클릭해 「이 문제 수정」을 선택하면 「링크 해제(텍스트만 남김)」 또는 「그림 제거」를 선택할 수 있습니다."
+kind = "screen"
+source = "resources/i18n/ko/problems.ftl:25-26 problems-fix-unlink·problems-fix-drop-image, :41 problems-menu-fix-one = 이 문제 수정; src/problems_panel.rs:373-382 fix_one (MD057 은 빠른 수정 목록을 연다); 시험 ui_tests::quick_fix::broken_link_quick_fix_unlinks_and_undoes_once (제목 [\"링크 해제(텍스트만 남김): 없는파일.md\"]). 그림 제거 항목은 ftl·src/lint_fixes.rs:5 로만 확인, 오른쪽 클릭 메뉴 열기 흐름은 시험 없음 — 코드로 확인"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "한꺼번에 보려면 명령 팔레트(Ctrl+K)에서 「깨진 링크·그림 찾기」를 실행합니다. 방향키로 이동하고 Enter 를 누르면 그 줄로 갑니다."
+kind = "behavior"
+source = "resources/i18n/ko/insert.ftl:11 action-insert-check_links; src/menu_layout.rs:194 (메뉴에서 뺌, 명령 팔레트에는 있음); src/insert/link_ui.rs:106-150 check_links, :152-185 BrokenList::key; 시험 ui_tests::quick_fix::broken_links_list_moves_with_arrow_keys_and_enter_goes. Ctrl+K = app.command_palette"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "웹 주소, `#제목` 링크, 드라이브·네트워크 경로, 코드 블록 안은 검사하지 않습니다."
+kind = "behavior"
+source = "modules/insert/src/links.rs:81-92 file_target (스킴·`#` 만 있는 주소 제외), :396-400 (뿌리 있는 경로·UNC 는 디스크를 보지 않음), 코드 블록은 blank_code 로 지움(:413); 시험 links::tests::finds_broken_local_refs, rooted_and_unc_refs_never_touch_the_disk"
+checked = "f9d8e927"
+
+# ── 기호 넣기 ──
+
+[[fact]]
+quote = "**서식 > 기호**(Ctrl+.)를 클릭합니다. 「기호 삽입」 창이 열립니다."
+kind = "key"
+source = "src/ui_tests/menu_map.txt format 360 insert.symbol; src/insert.rs:95 (key secondary-.); resources/i18n/ko/insert.ftl:129 action-insert-symbol-menu = 기호..., :113 ins-symbol-title = 기호 삽입; 시험 ui_tests::delphi_parity (\"ctrl-.\" → insert.symbol), ui_tests::quick_fix::code_action_menu_lists_the_fixes (Ctrl+. 이 InsertSymbol), ui_tests::dialogs (insert.symbol 이 대화상자를 연다)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "왼쪽에서 「최근 쓴 것」·「전체」·종류를 선택하고, 격자에서 기호를 선택합니다."
+kind = "screen"
+source = "resources/i18n/ko/insert.ftl:114-115 ins-symbol-recent = 최근 쓴 것, ins-symbol-all = 전체 ({ $count }); src/insert/symbol_ui.rs:140-175 render (왼쪽 갈래 목록 + 오른쪽 격자). 기호 개수는 쓰지 않았다(창 제목 옆 숫자로 보임)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "더블클릭하거나 Space 를 눌러 「삽입할 기호」 칸에 모읍니다."
+kind = "screen"
+source = "src/insert/symbol_ui.rs:186-190 (click_count >= 2 → add_to_basket), :206-210 (space); resources/i18n/ko/insert.ftl:117-118 ins-symbol-basket = 삽입할 기호, ins-symbol-hint"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "모은 기호가 없으면 선택한 기호 하나를 넣습니다."
+kind = "behavior"
+source = "src/insert/symbol_ui.rs:99-106 result (칸이 비면 선택한 글자), :52-62 on_submit; resources/i18n/ko/insert.ftl:118 ins-symbol-hint"
+checked = "f9d8e927"
+
+# ── 다이어그램 그리기 ──
+
+[[fact]]
+quote = "**서식 > 다이어그램**은 커서 자리에 순서도 예제가 든 코드 블록을 넣습니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt format 340 insert.diagram; resources/i18n/ko/insert.ftl:135 action-insert-diagram-menu = 다이어그램; src/insert.rs:60-71 diagram_block, :113 handler; 시험 ui_tests::doc_kinds::insert_menu_has_one_diagram_sample_that_renders (```mermaid\\nflowchart TD, 캐럿은 블록 다음 줄, 예제가 그려짐)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "예제를 고쳐 씁니다."
+kind = "behavior"
+source = "본문 예제 코드 블록은 설명서가 직접 쓴 flowchart 예(앱이 넣는 예제와 같은 문법 조각). 앱이 넣는 예제의 간선 이름(예·아니오)은 번역 문구가 없어 본문에 싣지 않았다 — 앱 결함 의심, 보고서 참고 (src/insert.rs:44-45 DIAGRAM_WORDS 의 yes·no 키 mddiag.yes·mddiag.no 가 ko·en ftl 에 없음)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "코드 블록 언어가 `mermaid` 면 mermaid, `dot`·`graphviz` 면 Graphviz 로 그립니다."
+kind = "behavior"
+source = "modules/render/src/lib.rs:87-95 diagram_kind (mermaid·mmd, dot·graphviz·gv), 시험 render::tests (diagram_kind 단언 mermaid·dot·graphviz); src/preview_ext.rs:366-416 (미리보기); 시험 ui_tests::live_view6::diagram_and_math_fences_draw_pictures_in_the_source (```dot 가 그려짐), ui_tests::doc_kinds (mermaid 예제가 그려짐). resources/i18n/ko/editing.ftl:181 「다이어그램 — 순서도·시퀀스·간트」는 본문에 싣지 않았다"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "미리보기에서 다이어그램에 마우스를 올리면 「그림으로 복사」 아이콘이 나옵니다."
+kind = "screen"
+source = "src/preview_ext.rs:395-410 (group_hover 로 보이는 복사 아이콘, 툴팁 prv.diagram.copy); resources/i18n/ko/preview.ftl:12 prv-diagram-copy = 그림으로 복사; 시험 ui_tests::mouse_only::diagram_copy_button_puts_the_picture_on_the_clipboard"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "실시간 미리보기에서는 그림을 더블클릭하면 코드를 편집하고, 커서가 블록을 나가면 다시 그림이 됩니다."
+kind = "behavior"
+source = "src/live_blocks.rs:1308 (툴팁 mdlive.diagram.edit_tip = 두 번 클릭하면 코드를 편집합니다); 시험 ui_tests::live_view6::diagram_and_math_fences_draw_pictures_in_the_source (double_click 으로 원문, 캐럿이 나가면 다시 그림). 실시간 미리보기는 편집기만 보기에서만(시험 주석 2026-11-08)이며 이 설명은 03-layout 이 맡는다"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "그릴 수 없는 코드는 그림 대신 원문 그대로 보입니다."
+kind = "behavior"
+source = "src/preview_ext.rs:413 (Slot::Failed → source_box), :307 (수식도 같음); 시험 ui_tests::live_view6::broken_diagram_stays_plain_source_without_an_error (실시간 미리보기: 오류 문구도 그림도 없이 원문). 미리보기 쪽은 시험 없음 — 코드로 확인"
+checked = "f9d8e927"
+
+# ── 수식 쓰기 ──
+
+[[fact]]
+quote = "수식을 넣는 메뉴는 없습니다. LaTeX 로 직접 입력합니다."
+kind = "behavior"
+source = "src/insert.rs:89-98 register (삽입 명령에 수식 없음), src/cmd_gaps.rs:322-330 (수식 위 Ctrl+Enter 는 아무 일도 하지 않음, 수식 편집 창은 2026-11-12 제거); 시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (수식 위 문맥 메뉴 묶음 없음); src/preview_ext.rs:301-340 (math_png(tex))"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "블록: `$$` 줄 사이에 쓰거나 ```` ```math ```` 코드 블록에 씁니다."
+kind = "behavior"
+source = "modules/preview/src/liveblock.rs:111-113 is_math_lang; src/preview_ext.rs:290-294 (lumi-math-block); 시험 ui_tests::live_widgets::math_blocks_reserve_rows_and_preview_below_the_source ($$ 블록), ui_tests::live_view6::diagram_and_math_fences_draw_pictures_in_the_source (```math 가 그려짐)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "문장 안: `$a^2+b^2=c^2$`"
+kind = "behavior"
+source = "src/preview_ext.rs:319-340 (lumi-math-inline), modules/preview/src/inline_math.rs:10-24 math_body; 시험 ui_tests::live_widgets::inline_math_is_drawn_in_a_gap_off_the_caret_line ($a^2+b$ 가 줄 안 칸으로)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "`$` 바로 뒤나 닫는 `$` 바로 앞이 공백이거나 닫는 `$` 바로 뒤가 숫자면 수식이 아닙니다. `$5 그리고 $10` 같은 금액은 그대로 둡니다."
+kind = "limit"
+source = "modules/preview/src/inline_math.rs:1-6·10-24 math_body; 시험 inline_math::tests::pandoc_dollar_rules (\"$5 그리고 $\" 뒤가 숫자·\"$ a$\" 모두 수식 아님). 실시간 미리보기 쪽 규칙은 modules/insert/src/math.rs 머리 주석(여는 $ 다음·닫는 $ 앞 공백이면 아님)과 같다"
+checked = "f9d8e927"
+
+# ── 쪽 구성 ──
+
+[[fact]]
+quote = "표는 [표](15-tables.md)를 봅니다."
+kind = "behavior"
+source = "docs/96 2절 목차안: 표 절은 15-tables 로 옮김(다른 에이전트가 씀). 이 쪽에는 링크만 남김. 시험 ui_tests::manual (쪽 링크가 실제 파일을 가리키는지 검사)"
+checked = "f9d8e927"

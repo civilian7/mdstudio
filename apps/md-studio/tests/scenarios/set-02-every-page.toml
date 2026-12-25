@@ -1,0 +1,18 @@
+# 설정 창 10쪽을 차례로 연다(각 쪽이 패닉 없이 그려진다)
+id = "SC-SET-02"
+title = "설정 10쪽 둘러보기"
+cases = ["MD-SET-004"]
+
+steps = [
+  { settings_page = "general" }, { assert_settings_page = "general" }, { close_dialog = true },
+  { settings_page = "document" }, { assert_settings_page = "document" }, { close_dialog = true },
+  { settings_page = "editor" }, { assert_settings_page = "editor" }, { close_dialog = true },
+  { settings_page = "keymap" }, { assert_settings_page = "keymap" }, { close_dialog = true },
+  { settings_page = "look" }, { assert_settings_page = "look" }, { close_dialog = true },
+  { settings_page = "colors" }, { assert_settings_page = "colors" }, { close_dialog = true },
+  { settings_page = "ai" }, { assert_settings_page = "ai" }, { close_dialog = true },
+  { settings_page = "mcp" }, { assert_settings_page = "mcp" }, { close_dialog = true },
+  { settings_page = "network" }, { assert_settings_page = "network" }, { close_dialog = true },
+  { settings_page = "terminal" }, { assert_settings_page = "terminal" }, { close_dialog = true },
+  { assert_dialog = false },
+]

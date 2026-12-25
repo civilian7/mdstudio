@@ -1,0 +1,15 @@
+# 연 파일의 BOM·줄 끝(LF)을 저장해도 그대로 둔다(keep 정책)
+id = "SC-FILE-02"
+title = "BOM·LF 파일을 고쳐 저장해도 인코딩과 줄 끝이 그대로"
+cases = ["MD-FILE-003", "MD-FILE-004"]
+
+steps = [
+  { open = "fixtures/bom-lf.md" },
+  { assert_tab_count = 2 },
+  { assert_text = "line1\nline2\n", note = "편집기 글은 BOM 없이 LF" },
+  { set_text = "line1\nline2\nline3\n" },
+  { command = "file.save" },
+  { assert_dirty = false },
+  { assert_file = { path = "bom-lf.md", starts_with_bytes = [239, 187, 191], not_contains = ["\r\n"] } },
+  { assert_file = { path = "bom-lf.md", contains = ["line3"] } },
+]

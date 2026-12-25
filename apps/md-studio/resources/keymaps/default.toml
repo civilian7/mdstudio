@@ -1,0 +1,10 @@
+# 원본 단축키 배치 `COMPONENT\TextEditor\Keymaps\Default.json`(default) 를 MDStudio 명령 ID 로 옮긴 것(7차 C).
+# 원본 설명: 이 편집기의 기본 단축키 배치입니다.
+# 기본 배치와 다른 것만 적는다(원본과 같은 원칙). 옮기지 못한 것은 아래 주석에 까닭을 남긴다.
+
+[preset]
+id = "default"
+title = "기본"
+
+[bindings]
+

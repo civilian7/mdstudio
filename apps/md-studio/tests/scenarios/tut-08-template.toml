@@ -1,0 +1,61 @@
+# 「따라하기」 08-tut-template(매주 쓰는 보고를 템플릿으로, docs/100). 설명서 쪽 resources/help/{ko,en}/08-tut-template.md 의 단계를
+# 같은 순서로 돈다 — 쪽의 굵은 메뉴 경로 차례와 아래 `command` 차례가 같아야 한다(ui_tests::tutorials 짝 검사).
+# 토큰은 값을 확인할 수 있는 것만 쓴다: `{{날짜}}` = 오늘(`<today>` 자리표시 — scenario.rs `vars`, 템플릿 토큰과 같은 지역 날짜·형식).
+id = "SC-TUT-08"
+title = "따라하기: 매주 쓰는 보고를 템플릿으로"
+cases = ["MD-TUT-007"]
+
+steps = [
+  # 시작: [연습 파일 열기]
+  { tutorial = "08-tut-template" },
+  { wait_file = "MDStudio 따라하기/08-tut-template/주간 보고.md" },
+  { assert_title = "주간 보고.md" },
+  { assert_contains = ["# 주간 보고\n\n작성일: 2026-11-16\n"] },
+  # 1단계: 날짜를 선택해 {{날짜}} 입력 → Ctrl+A·Ctrl+C
+  { select = "2026-11-16" },
+  { type = "{{날짜}}" },
+  { assert_contains = ["작성일: {{날짜}}\n"] },
+  { key = "secondary-a" },
+  { key = "secondary-c" },
+  { assert_clipboard = "작성일: {{날짜}}" },
+  # 2단계: 파일 > 템플릿으로 새 문서 → 「새 템플릿」 → 이름 → [확인] → 「편집기에서 열어 편집」
+  { command = "file.new_from_template" },
+  { settle = true },
+  { assert_dialog = true },
+  { click = "mdman-tpl-new" },
+  { input = "우리 팀 주간 보고" },
+  { click = "md-name-ok" },
+  { settle = true },
+  { click = "mdman-tpl-open" },
+  { wait_text_contains = "{{커서}}", note = "창을 닫은 뒤 템플릿 파일을 탭으로 연다(늦게 열릴 수 있다)" },
+  { assert_dialog = false },
+  { assert_tab_count = 3 },
+  { assert_title = "우리 팀 주간 보고.md" },
+  { assert_text = "# {{커서}}\n" },
+  # 3단계: Ctrl+A·Ctrl+V → 파일 > 저장
+  { focus_editor = true },
+  { key = "secondary-a" },
+  { key = "secondary-v" },
+  { assert_contains = ["# 주간 보고\n\n작성일: {{날짜}}\n", "## 이번 주 실적"] },
+  { assert_not_contains = ["{{커서}}"] },
+  { command = "file.save" },
+  { assert_dirty = false },
+  # 4단계: 파일 > 템플릿으로 새 문서 → 찾기 칸 「우리 팀」 → [만들기]
+  { command = "file.new_from_template" },
+  { settle = true },
+  { assert_dialog = true },
+  { input = "우리 팀" },
+  { click = "mdman-tpl-create" },
+  { wait_text_contains = "작성일: <today>", note = "[만들기]는 창을 닫은 뒤 새 탭을 만든다" },
+  { assert_dialog = false },
+  { assert_tab_count = 4 },
+  { assert_contains = ["# 주간 보고\n\n작성일: <today>\n", "## 이번 주 실적", "| 회의 | 3건 | 2건 |"] },
+  { assert_not_contains = ["{{날짜}}"] },
+  # 5단계: 파일 > 저장 → 저장 창 → 연습 폴더의 우리 팀 주간 보고.md
+  { command = "file.save" },
+  { answer_save = "MDStudio 따라하기/08-tut-template/우리 팀 주간 보고.md" },
+  { wait_file = "MDStudio 따라하기/08-tut-template/우리 팀 주간 보고.md" },
+  { assert_title = "우리 팀 주간 보고.md" },
+  { assert_dirty = false },
+  { assert_file = { path = "MDStudio 따라하기/08-tut-template/우리 팀 주간 보고.md", contains = ["작성일: <today>\n", "## 이번 주 실적"], not_contains = ["{{날짜}}"] } },
+]

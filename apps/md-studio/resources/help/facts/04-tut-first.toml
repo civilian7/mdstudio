@@ -1,0 +1,39 @@
+# 04-tut-first.md(따라하기: 새 문서를 만들어 저장하기) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 2026-11-20 옛 02-first-document 를 옮겨 따라하기 꼴로 손질(docs/100) — 표·PDF 단계는 05·06 편으로 갔다.
+# 모든 단계는 짝 시나리오 tests/scenarios/tut-04-first.toml 이 그대로 돈다(쪽 메뉴 경로 차례 = 시나리오 command 차례:
+# ui_tests::tutorials::tutorial_pages_follow_their_scenarios). 메뉴 경로·단축키는 ui_tests::manual_text 가 인벤토리와 대조한다.
+
+[[fact]]
+quote = "**보기 > 보기 형태 > 편집기 + 미리보기**를 선택합니다."
+kind = "menu"
+source = "src/menu_layout.rs:101 (view.mode_split → 보기 > 보기 형태); resources/i18n/ko/main.ftl:17; 시나리오 tut-04-first 1~2단계(command view.mode_split → assert_checked)"
+
+[[fact]]
+quote = "가운데가 왼쪽 소스 편집기와 오른쪽 미리보기로 나뉩니다."
+kind = "screen"
+source = "apps/md-studio/README.md:5 (왼쪽 소스 편집기·오른쪽 미리보기); 20-preview.md 보기 형태 표; 시험 ui_tests::view_modes::three_view_modes_and_split_only_in_editor_mode"
+
+[[fact]]
+quote = "**파일 > 새 문서**(Ctrl+N) … 문서 탭 줄에 「새 문서」 탭이 생기고"
+kind = "key"
+source = "src/ui_tests/menu_map.txt file 100 file.new; resources/i18n/ko/main.ftl:22 doc-untitled = 새 문서; 시나리오 tut-04-first(command file.new → assert_tab_count 2, assert_title 새 문서)"
+
+[[fact]]
+quote = "`주간 보고` 를 입력합니다. **서식 > 제목 > 제목 1**(Alt+1) … `# 주간 보고` 가 됩니다."
+kind = "behavior"
+source = "시나리오 tut-04-first(type 주간 보고 → command format.h1 → assert_text \"# 주간 보고\"); menu_map.txt format/heading 210 format.h1"
+
+[[fact]]
+quote = "제목 줄 끝에서 Enter … 한 줄에 하나씩 입력 … 세 줄을 끌어 선택 … **서식 > 글머리 기호 목록**(Alt+7) … 세 줄 앞에 모두 `- ` 가 붙습니다."
+kind = "behavior"
+source = "시나리오 tut-04-first(key end·enter, type 세 줄, select 세 줄 → command format.bullet → assert_text 세 줄 모두 \"- \"); src/menu_layout.rs:52 format.bullet → 서식"
+
+[[fact]]
+quote = "목록 서식은 선택한 줄에만 붙습니다."
+kind = "behavior"
+source = "modules/document/src/format.rs:305 list_formats_apply_to_every_selected_line_and_toggle (선택한 줄마다); 시험 ui_tests::flows::format_commands_apply_to_the_editor (선택 없으면 캐럿 줄)"
+
+[[fact]]
+quote = "**파일 > 저장**(Ctrl+S) … 저장 창에서 폴더를 선택하고 파일 이름에 `주간 보고.md` … 탭 이름이 `주간 보고.md` 로 바뀝니다."
+kind = "behavior"
+source = "시나리오 tut-04-first(command file.save → answer_save 주간 보고.md → wait_file → assert_title 주간 보고.md·assert_dirty false·assert_file 내용); src/area.rs:786 prompt_for_new_path (OS 저장 창)"

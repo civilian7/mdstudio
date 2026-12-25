@@ -1,0 +1,53 @@
+[package]
+name = "lumi-ai"
+version = "0.1.0"
+description = "AI 제공자 계층: 메시지·도구 호출 모델, 스트리밍(SSE), 취소, 재시도, 토큰 근사, 툴킷 독립."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+async-trait.workspace = true
+thiserror.workspace = true
+tokio = { workspace = true, features = ["time", "process", "io-util"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+# HTTP: reqwest(MIT/Apache) + rustls. 우리 클라이언트는 ring 공급자·OS 인증서 검증기로 TLS 를 직접 만들어 넘긴다
+# (PG 드라이버와 같은 구성). reqwest 기능은 `rustls`(aws-lc-rs 기본 공급자)로 둔다: 워크스페이스는 이미
+# aws-lc-rs 를 빌드하고(tiberius), `rustls-no-provider`로 기능이 합쳐지면 다른 크레이트의 `reqwest::Client::new()`가
+# 공급자 없음으로 패닉한다. http2 는 쓰지 않는다(SSE 는 HTTP/1.1 로 충분).
+reqwest = { version = "0.13.5", default-features = false, features = ["rustls", "stream", "system-proxy"] }
+rustls = { version = "0.23.45", default-features = false, features = ["ring", "std", "tls12", "logging"] }
+rustls-platform-verifier = "0.7.1"
+# 앱이 정한 사내 프록시(직접 지정·OS 설정·PAC)를 같이 따른다(`lumi_rest::configure_reqwest`). CLI 자식 환경 변수도
+lumi-rest = { path = "../../net/rest" }
+# SSE 줄·UTF-8 경계 처리(MIT OR Apache-2.0). 직접 만들지 않는다.
+eventsource-stream = "0.2.3"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+tokio-util = { version = "0.7.20", default-features = false }
+# 응답 Markdown 에서 코드 블록 뽑기. 포크 TextView 가 이미 쓰는 판(markdown-rs, MIT)
+markdown = "1.0.0"
+# 지식 팩(사람이 편집하는 TOML). 워크스페이스가 이미 쓰는 판
+toml_edit = { version = "0.25", features = ["serde"] }
+regex = "1"
+# CLI 제공자(cli): 실행마다 빈 임시 작업 폴더. 워크스페이스가 이미 쓰는 판
+tempfile.workspace = true
+
+# CLI 제공자: 취소·시간 초과 때 자식 프로세스 트리를 끝낸다(Windows Job 객체, 내장 터미널 엔진과 같은 판 — 그 엔진에 기대지는 않는다).
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_Security"] }
+
+# CLI 제공자: Unix 는 프로세스 그룹째 끝낸다(killpg). 잠금에 있던 판
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["time", "net"] }
+# 가짜 서버(SSE·오류·지연). 3-tier 서버 계획(docs/11)과 같은 axum
+axum = { version = "0.8.9", default-features = false, features = ["http1", "tokio"] }
+tempfile.workspace = true
+
+[lints]
+workspace = true

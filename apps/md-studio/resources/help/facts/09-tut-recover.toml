@@ -1,0 +1,34 @@
+# 09-tut-recover.md(따라하기: 실수했을 때 되살리기) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 모든 단계는 짝 시나리오 tests/scenarios/tut-09-recover.toml 이 그대로 돈다(연습 파일은 설명서 링크와 같은 길 `tutorial`).
+# 복구 사본·세션 복원 절은 뺐다: 시간·앱 재시작(비정상 종료 뒤 다시 실행)이 있어야 확인되는데 시나리오 실행기에 그 동작이 없다.
+# 쪽은 방법 쪽 12-recovery 로 링크만 하고 그 동작에 대한 문장은 쓰지 않는다(docs/100 11.2).
+
+[[fact]]
+quote = "`MDStudio 따라하기\\09-tut-recover` 폴더의 `주간 보고.md` 탭이 열립니다."
+kind = "behavior"
+source = "시나리오 tut-09-recover(tutorial → wait_file → assert_title)"
+
+[[fact]]
+quote = "`## 이번 주 실적` 줄부터 표의 마지막 줄까지 … Delete … 제목과 표가 사라집니다. 탭 이름에 수정됨 표시가 붙습니다."
+kind = "behavior"
+source = "시나리오 tut-09-recover(select → key delete → assert_not_contains → assert_dirty true)"
+
+[[fact]]
+quote = "**편집 > 실행 취소**를 클릭합니다. Ctrl+Z 를 눌러도 됩니다. … 지운 제목과 표가 그 자리에 다시 나옵니다."
+kind = "behavior"
+source = "시나리오 tut-09-recover(command edit.undo → assert_contains \"## 이번 주 실적\\n\\n| 항목 …\"); src/edit_cmds.rs (edit.undo 편집 메뉴 10 — 키는 포크 입력란 키맵 Ctrl+Z 라 메뉴 표에 없어 괄호 표기 대신 문장으로 적었다, 시험 manual_shortcuts_match_the_menu_default_keys)"
+
+[[fact]]
+quote = "**편집 > 다시 실행**을 클릭합니다. Ctrl+Y 를 눌러도 됩니다. … 다시 실행으로 지워졌던 제목과 표가 실행 취소로 돌아옵니다."
+kind = "behavior"
+source = "시나리오 tut-09-recover(command edit.redo → assert_not_contains → command edit.undo → assert_contains); src/edit_cmds.rs:36 (포크 키맵 Ctrl+Y, Ctrl+Shift+Z 도)"
+
+[[fact]]
+quote = "실행 취소를 너무 많이 눌러 더 앞으로 돌아갔으면 다시 실행(Ctrl+Y)으로 한 단계씩 되돌립니다."
+kind = "behavior"
+source = "시나리오 tut-09-recover(실행 취소 한 번 ↔ 다시 실행 한 번); 시나리오 edit-01-undo-redo-lines"
+
+[[fact]]
+quote = "저장한 뒤에도 실행 취소로 지운 절이 돌아오고 탭에 수정됨 표시가 다시 붙습니다. 다시 저장하면 파일에도 `## 참고` 절이 들어갑니다."
+kind = "behavior"
+source = "시나리오 tut-09-recover(지우기 → command file.save → assert_file not_contains ## 참고 → command edit.undo → assert_contains → assert_dirty true → command file.save → assert_file contains ## 참고)"

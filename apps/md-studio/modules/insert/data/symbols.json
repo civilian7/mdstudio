@@ -1,0 +1,3481 @@
+{
+  "$comment": "넣을 만한 문자(이모지·기호)의 목록과, 모노스페이스 격자에서 두 칸을 차지하는 코드포인트. TextEditor.SCSymbols 가 읽는다. 한 줄에 하나씩, 손으로 고쳐도 되는 파일이다.",
+  "wideRanges": [
+    "2E80-303E",
+    "3041-33FF",
+    "3400-4DBF",
+    "4E00-9FFF",
+    "A000-A4CF",
+    "AC00-D7A3",
+    "F900-FAFF",
+    "FE30-FE4F",
+    "FF00-FF60",
+    "FFE0-FFE6",
+    "2460-24FF",
+    "231A-231B",
+    "23E9-23EC",
+    "23F0",
+    "23F3",
+    "25FD-25FE",
+    "2614-2615",
+    "2648-2653",
+    "267F",
+    "2693",
+    "26A1",
+    "26AA-26AB",
+    "26BD-26BE",
+    "26C4-26C5",
+    "26CE",
+    "26D4",
+    "26EA",
+    "26F2-26F3",
+    "26F5",
+    "26FA",
+    "26FD",
+    "2705",
+    "270A-270B",
+    "2728",
+    "274C",
+    "274E",
+    "2753-2755",
+    "2757",
+    "2795-2797",
+    "27B0",
+    "27BF",
+    "2B1B-2B1C",
+    "2B50",
+    "2B55"
+  ],
+  "groups": [
+    {
+      "name": "자주 씀",
+      "items": [
+        {
+          "text": "✅",
+          "name": "확인",
+          "keys": "check ok done 완료 체크 성공 됨 맞음 초록"
+        },
+        {
+          "text": "☑️",
+          "name": "네모 확인",
+          "keys": "checkbox 체크박스 선택 완료 항목"
+        },
+        {
+          "text": "✔️",
+          "name": "체크",
+          "keys": "check 확인 표시 맞음 참"
+        },
+        {
+          "text": "❌",
+          "name": "가위표",
+          "keys": "cross x 아니오 실패 없음 취소 오류 틀림 빨강"
+        },
+        {
+          "text": "❎",
+          "name": "네모 가위표",
+          "keys": "cross 취소 아니오 거부"
+        },
+        {
+          "text": "⛔",
+          "name": "금지",
+          "keys": "forbidden 막힘 금지 통행금지 안됨"
+        },
+        {
+          "text": "⚠️",
+          "name": "경고",
+          "keys": "warning caution 주의 위험 조심 노랑"
+        },
+        {
+          "text": "❗",
+          "name": "느낌표",
+          "keys": "exclamation 중요 강조 주의"
+        },
+        {
+          "text": "❓",
+          "name": "물음표",
+          "keys": "question 질문 의문 모름"
+        },
+        {
+          "text": "💡",
+          "name": "전구",
+          "keys": "idea 아이디어 착상 생각 힌트 제안"
+        },
+        {
+          "text": "📌",
+          "name": "압정",
+          "keys": "pin 고정 중요 표시 꽂기"
+        },
+        {
+          "text": "📍",
+          "name": "위치",
+          "keys": "location 지점 여기 자리 표시"
+        },
+        {
+          "text": "📝",
+          "name": "메모",
+          "keys": "memo note 기록 적기 쪽지 노트 작성"
+        },
+        {
+          "text": "📄",
+          "name": "문서",
+          "keys": "document page 파일 종이 글"
+        },
+        {
+          "text": "📁",
+          "name": "폴더",
+          "keys": "folder 디렉터리 갈무리"
+        },
+        {
+          "text": "📂",
+          "name": "열린 폴더",
+          "keys": "folder 디렉터리 열기"
+        },
+        {
+          "text": "📊",
+          "name": "막대 그래프",
+          "keys": "chart 그래프 통계 분석 자료"
+        },
+        {
+          "text": "📈",
+          "name": "오름 그래프",
+          "keys": "chart up 증가 상승 성장 개선"
+        },
+        {
+          "text": "📉",
+          "name": "내림 그래프",
+          "keys": "chart down 감소 하락 악화"
+        },
+        {
+          "text": "📋",
+          "name": "클립보드",
+          "keys": "clipboard 목록 복사 붙여넣기 명세"
+        },
+        {
+          "text": "🔍",
+          "name": "돋보기",
+          "keys": "search 검색 찾기 조회 살피기"
+        },
+        {
+          "text": "🔒",
+          "name": "잠김",
+          "keys": "lock 잠금 보안 비밀 닫힘"
+        },
+        {
+          "text": "🔓",
+          "name": "풀림",
+          "keys": "unlock 잠금해제 열림 허용"
+        },
+        {
+          "text": "🔑",
+          "name": "열쇠",
+          "keys": "key 키 비밀번호 인증 권한"
+        },
+        {
+          "text": "🔧",
+          "name": "스패너",
+          "keys": "wrench 도구 설정 수리 고치기"
+        },
+        {
+          "text": "🔨",
+          "name": "망치",
+          "keys": "hammer 도구 만들기 빌드 두드리기"
+        },
+        {
+          "text": "🛠️",
+          "name": "연장",
+          "keys": "tools 도구 설정 유지보수 손질"
+        },
+        {
+          "text": "⚙️",
+          "name": "톱니바퀴",
+          "keys": "gear settings 설정 환경 구성 옵션 장치"
+        },
+        {
+          "text": "🧩",
+          "name": "조각",
+          "keys": "puzzle 부품 모듈 플러그인 맞추기"
+        },
+        {
+          "text": "🚀",
+          "name": "로켓",
+          "keys": "rocket 배포 출시 발사 시작 빠름"
+        },
+        {
+          "text": "🔥",
+          "name": "불",
+          "keys": "fire hot 인기 뜨거움 화재 열"
+        },
+        {
+          "text": "⭐",
+          "name": "별",
+          "keys": "star 즐겨찾기 중요 평가 점수"
+        },
+        {
+          "text": "✨",
+          "name": "반짝임",
+          "keys": "sparkles 새것 개선 빛남 새로움"
+        },
+        {
+          "text": "🎯",
+          "name": "과녁",
+          "keys": "target 목표 정확 명중 초점"
+        },
+        {
+          "text": "🎉",
+          "name": "폭죽",
+          "keys": "party 축하 완료 잔치 기쁨"
+        },
+        {
+          "text": "🏆",
+          "name": "트로피",
+          "keys": "trophy 우승 성과 수상 일등"
+        },
+        {
+          "text": "👍",
+          "name": "엄지 척",
+          "keys": "thumbsup 좋아요 찬성 승인 잘함"
+        },
+        {
+          "text": "👎",
+          "name": "엄지 아래",
+          "keys": "thumbsdown 싫어요 반대 거부"
+        },
+        {
+          "text": "🙏",
+          "name": "두 손",
+          "keys": "pray 부탁 감사 기도 빌기"
+        },
+        {
+          "text": "🤝",
+          "name": "악수",
+          "keys": "handshake 합의 협력 계약 제휴"
+        },
+        {
+          "text": "💬",
+          "name": "말풍선",
+          "keys": "speech 대화 댓글 말 의견"
+        },
+        {
+          "text": "💭",
+          "name": "생각 풍선",
+          "keys": "thought 생각 상상 궁리"
+        },
+        {
+          "text": "🧠",
+          "name": "뇌",
+          "keys": "brain 두뇌 지능 인공지능 기억"
+        },
+        {
+          "text": "🤖",
+          "name": "로봇",
+          "keys": "robot 봇 인공지능 자동 기계"
+        },
+        {
+          "text": "👤",
+          "name": "사람 그림자",
+          "keys": "user 사용자 계정 개인"
+        },
+        {
+          "text": "👥",
+          "name": "두 사람",
+          "keys": "users 사용자 그룹 팀 여럿"
+        },
+        {
+          "text": "🌐",
+          "name": "지구본",
+          "keys": "globe web 인터넷 웹 국제 전역 누리"
+        },
+        {
+          "text": "🔗",
+          "name": "고리",
+          "keys": "link 링크 연결 주소 url"
+        },
+        {
+          "text": "📎",
+          "name": "클립",
+          "keys": "paperclip 첨부 끼움"
+        },
+        {
+          "text": "📦",
+          "name": "상자",
+          "keys": "package 꾸러미 패키지 배포 짐"
+        },
+        {
+          "text": "🗑️",
+          "name": "쓰레기통",
+          "keys": "trash 삭제 버리기 휴지통 지우기"
+        },
+        {
+          "text": "♻️",
+          "name": "재활용",
+          "keys": "recycle 재사용 순환 되살림"
+        },
+        {
+          "text": "⏱️",
+          "name": "스톱워치",
+          "keys": "timer 시간 측정 성능 속도"
+        },
+        {
+          "text": "⏳",
+          "name": "모래시계",
+          "keys": "hourglass 대기 기다림 남은시간"
+        },
+        {
+          "text": "⏰",
+          "name": "자명종",
+          "keys": "alarm clock 시간 알람 깨움"
+        },
+        {
+          "text": "📅",
+          "name": "달력",
+          "keys": "calendar 날짜 일정 예정"
+        },
+        {
+          "text": "🔔",
+          "name": "종",
+          "keys": "bell 알림 소리"
+        },
+        {
+          "text": "🔕",
+          "name": "꺼진 종",
+          "keys": "mute 알림끄기 조용"
+        },
+        {
+          "text": "📢",
+          "name": "확성기",
+          "keys": "announce 공지 알림 발표 안내"
+        },
+        {
+          "text": "🚧",
+          "name": "공사 중",
+          "keys": "construction 작업중 미완성 주의 진행중"
+        },
+        {
+          "text": "🐛",
+          "name": "벌레",
+          "keys": "bug 버그 결함 오류 잡기"
+        },
+        {
+          "text": "🩹",
+          "name": "반창고",
+          "keys": "fix 수정 패치 임시 땜질"
+        },
+        {
+          "text": "💾",
+          "name": "플로피",
+          "keys": "save 저장 디스크 백업"
+        },
+        {
+          "text": "🖨️",
+          "name": "프린터",
+          "keys": "print 인쇄 출력"
+        },
+        {
+          "text": "🖥️",
+          "name": "모니터",
+          "keys": "desktop 컴퓨터 화면 데스크톱"
+        },
+        {
+          "text": "💻",
+          "name": "노트북",
+          "keys": "laptop 컴퓨터 개발 코딩 작업"
+        },
+        {
+          "text": "⌨️",
+          "name": "자판",
+          "keys": "keyboard 키보드 입력 타자"
+        },
+        {
+          "text": "🖱️",
+          "name": "마우스",
+          "keys": "mouse 클릭 포인터"
+        },
+        {
+          "text": "🔋",
+          "name": "전지",
+          "keys": "battery 배터리 전원 충전"
+        },
+        {
+          "text": "🔌",
+          "name": "플러그",
+          "keys": "plug 전원 연결 콘센트"
+        },
+        {
+          "text": "📡",
+          "name": "접시 안테나",
+          "keys": "satellite 통신 전파 위성 수신"
+        },
+        {
+          "text": "🗺️",
+          "name": "지도",
+          "keys": "map 길 안내 위치"
+        },
+        {
+          "text": "🧭",
+          "name": "나침반",
+          "keys": "compass 방향 길잡이 탐색"
+        },
+        {
+          "text": "⚖️",
+          "name": "저울",
+          "keys": "scale 균형 공정 법 견줌"
+        },
+        {
+          "text": "🎓",
+          "name": "학사모",
+          "keys": "graduation 졸업 학습 교육 배움"
+        },
+        {
+          "text": "🏁",
+          "name": "체크기",
+          "keys": "finish 결승 완료 끝 시작"
+        }
+      ]
+    },
+    {
+      "name": "얼굴",
+      "items": [
+        {
+          "text": "😀",
+          "name": "활짝 웃음",
+          "keys": "grin 웃음 기쁨 미소"
+        },
+        {
+          "text": "😃",
+          "name": "크게 웃음",
+          "keys": "smile 웃음 반가움"
+        },
+        {
+          "text": "😄",
+          "name": "눈웃음",
+          "keys": "laugh 웃음 즐거움"
+        },
+        {
+          "text": "😁",
+          "name": "이 드러낸 웃음",
+          "keys": "beam 웃음 신남"
+        },
+        {
+          "text": "😆",
+          "name": "눈 감고 웃음",
+          "keys": "laugh 폭소 즐거움"
+        },
+        {
+          "text": "😅",
+          "name": "땀 웃음",
+          "keys": "sweat 겸연쩍음 안도 다행"
+        },
+        {
+          "text": "🤣",
+          "name": "바닥 웃음",
+          "keys": "rofl 폭소 데굴데굴"
+        },
+        {
+          "text": "😂",
+          "name": "눈물 웃음",
+          "keys": "joy 폭소 눈물"
+        },
+        {
+          "text": "🙂",
+          "name": "살짝 웃음",
+          "keys": "slight 미소 무난"
+        },
+        {
+          "text": "🙃",
+          "name": "거꾸로 얼굴",
+          "keys": "upside 반어 장난 뒤집힘"
+        },
+        {
+          "text": "😉",
+          "name": "윙크",
+          "keys": "wink 눈짓 장난"
+        },
+        {
+          "text": "😊",
+          "name": "볼 웃음",
+          "keys": "blush 흐뭇 수줍음 고마움"
+        },
+        {
+          "text": "😇",
+          "name": "천사",
+          "keys": "angel 착함 순수"
+        },
+        {
+          "text": "🥰",
+          "name": "하트 얼굴",
+          "keys": "love 사랑 좋아함"
+        },
+        {
+          "text": "😍",
+          "name": "하트 눈",
+          "keys": "heart eyes 반함 사랑"
+        },
+        {
+          "text": "😘",
+          "name": "입맞춤",
+          "keys": "kiss 뽀뽀 애정"
+        },
+        {
+          "text": "🤔",
+          "name": "생각",
+          "keys": "thinking 고민 궁리 갸웃"
+        },
+        {
+          "text": "🤨",
+          "name": "치켜뜬 눈썹",
+          "keys": "skeptical 의심 미심쩍음"
+        },
+        {
+          "text": "😐",
+          "name": "무표정",
+          "keys": "neutral 시큰둥 그저그럼"
+        },
+        {
+          "text": "😑",
+          "name": "눈 감은 무표정",
+          "keys": "expressionless 어이없음 참기"
+        },
+        {
+          "text": "😶",
+          "name": "입 없는 얼굴",
+          "keys": "silence 말없음 침묵"
+        },
+        {
+          "text": "🙄",
+          "name": "눈 굴림",
+          "keys": "roll eyes 어이없음 짜증"
+        },
+        {
+          "text": "😏",
+          "name": "비죽 웃음",
+          "keys": "smirk 능글 의미심장"
+        },
+        {
+          "text": "😮",
+          "name": "놀란 입",
+          "keys": "surprise 놀람 헉"
+        },
+        {
+          "text": "😯",
+          "name": "어리둥절",
+          "keys": "hushed 놀람 멍"
+        },
+        {
+          "text": "😴",
+          "name": "잠",
+          "keys": "sleep 자다 졸음"
+        },
+        {
+          "text": "😌",
+          "name": "편안",
+          "keys": "relieved 안도 흐뭇"
+        },
+        {
+          "text": "😔",
+          "name": "시무룩",
+          "keys": "pensive 우울 낙담"
+        },
+        {
+          "text": "😕",
+          "name": "떨떠름",
+          "keys": "confused 난감 애매"
+        },
+        {
+          "text": "🙁",
+          "name": "살짝 찡그림",
+          "keys": "frown 서운 언짢음"
+        },
+        {
+          "text": "😢",
+          "name": "눈물",
+          "keys": "cry 슬픔 울음"
+        },
+        {
+          "text": "😭",
+          "name": "펑펑 울음",
+          "keys": "sob 슬픔 대성통곡"
+        },
+        {
+          "text": "😤",
+          "name": "씩씩거림",
+          "keys": "huff 분함 승부욕"
+        },
+        {
+          "text": "😠",
+          "name": "화남",
+          "keys": "angry 성남 짜증"
+        },
+        {
+          "text": "😡",
+          "name": "몹시 화남",
+          "keys": "rage 분노 격노"
+        },
+        {
+          "text": "😳",
+          "name": "당황",
+          "keys": "flushed 놀람 부끄러움"
+        },
+        {
+          "text": "🥵",
+          "name": "더움",
+          "keys": "hot 더위 땀 힘듦"
+        },
+        {
+          "text": "🥶",
+          "name": "추움",
+          "keys": "cold 추위 얼어붙음"
+        },
+        {
+          "text": "😱",
+          "name": "비명",
+          "keys": "scream 공포 경악"
+        },
+        {
+          "text": "😨",
+          "name": "겁먹음",
+          "keys": "fearful 두려움 놀람"
+        },
+        {
+          "text": "😰",
+          "name": "식은땀",
+          "keys": "anxious 불안 초조"
+        },
+        {
+          "text": "😓",
+          "name": "낙담 땀",
+          "keys": "downcast 지침 힘듦"
+        },
+        {
+          "text": "🤯",
+          "name": "머리 폭발",
+          "keys": "mind blown 충격 놀람"
+        },
+        {
+          "text": "😬",
+          "name": "이 악묾",
+          "keys": "grimace 난처 어색"
+        },
+        {
+          "text": "🤓",
+          "name": "공부벌레",
+          "keys": "nerd 안경 똑똑 덕후"
+        },
+        {
+          "text": "😎",
+          "name": "선글라스",
+          "keys": "cool 멋짐 여유"
+        },
+        {
+          "text": "🥳",
+          "name": "파티 얼굴",
+          "keys": "party 축하 신남"
+        },
+        {
+          "text": "😷",
+          "name": "마스크",
+          "keys": "mask 감기 위생"
+        },
+        {
+          "text": "🤒",
+          "name": "열",
+          "keys": "sick 아픔 발열"
+        },
+        {
+          "text": "🤕",
+          "name": "다침",
+          "keys": "hurt 부상 붕대"
+        },
+        {
+          "text": "🤢",
+          "name": "메스꺼움",
+          "keys": "nauseated 역겨움 구역질"
+        },
+        {
+          "text": "🥴",
+          "name": "어질어질",
+          "keys": "woozy 취함 정신없음"
+        },
+        {
+          "text": "😵",
+          "name": "뻗음",
+          "keys": "dizzy 기절 혼미"
+        },
+        {
+          "text": "🤐",
+          "name": "입 지퍼",
+          "keys": "zipper 비밀 함구"
+        },
+        {
+          "text": "🤫",
+          "name": "쉿",
+          "keys": "shush 조용 비밀"
+        },
+        {
+          "text": "🤥",
+          "name": "거짓말",
+          "keys": "lying 코 거짓"
+        },
+        {
+          "text": "😪",
+          "name": "졸림",
+          "keys": "sleepy 졸음 피곤"
+        },
+        {
+          "text": "🤤",
+          "name": "침 흘림",
+          "keys": "drool 탐남 군침"
+        },
+        {
+          "text": "🫠",
+          "name": "녹음",
+          "keys": "melting 무너짐 지침"
+        },
+        {
+          "text": "😈",
+          "name": "장난 악마",
+          "keys": "devil 짓궂음 개구쟁이"
+        },
+        {
+          "text": "💀",
+          "name": "해골",
+          "keys": "skull 죽음 끝장 망함"
+        },
+        {
+          "text": "👻",
+          "name": "유령",
+          "keys": "ghost 귀신 장난"
+        },
+        {
+          "text": "👽",
+          "name": "외계인",
+          "keys": "alien 우주 낯섦"
+        },
+        {
+          "text": "🎃",
+          "name": "호박 등",
+          "keys": "pumpkin 핼러윈"
+        }
+      ]
+    },
+    {
+      "name": "사람·손짓",
+      "items": [
+        {
+          "text": "👋",
+          "name": "손 흔들기",
+          "keys": "wave 인사 안녕 작별"
+        },
+        {
+          "text": "🤚",
+          "name": "손등",
+          "keys": "hand 멈춤 손"
+        },
+        {
+          "text": "✋",
+          "name": "손바닥",
+          "keys": "hand 멈춤 다섯 정지"
+        },
+        {
+          "text": "👌",
+          "name": "오케이",
+          "keys": "ok 좋음 완벽 동그라미"
+        },
+        {
+          "text": "🤏",
+          "name": "조금",
+          "keys": "pinch 약간 작음"
+        },
+        {
+          "text": "✌️",
+          "name": "브이",
+          "keys": "victory 승리 평화 둘"
+        },
+        {
+          "text": "🤞",
+          "name": "행운 빔",
+          "keys": "crossed fingers 기원 바람"
+        },
+        {
+          "text": "🤟",
+          "name": "사랑해",
+          "keys": "love you 손짓"
+        },
+        {
+          "text": "👈",
+          "name": "왼쪽 가리킴",
+          "keys": "point left 왼쪽 앞"
+        },
+        {
+          "text": "👉",
+          "name": "오른쪽 가리킴",
+          "keys": "point right 오른쪽 다음"
+        },
+        {
+          "text": "👆",
+          "name": "위 가리킴",
+          "keys": "point up 위 앞서"
+        },
+        {
+          "text": "👇",
+          "name": "아래 가리킴",
+          "keys": "point down 아래 여기"
+        },
+        {
+          "text": "☝️",
+          "name": "검지 위",
+          "keys": "index up 하나 주목"
+        },
+        {
+          "text": "👊",
+          "name": "주먹",
+          "keys": "fist 인사 힘"
+        },
+        {
+          "text": "✊",
+          "name": "든 주먹",
+          "keys": "fist 응원 힘 연대"
+        },
+        {
+          "text": "👏",
+          "name": "박수",
+          "keys": "clap 잘함 축하 칭찬"
+        },
+        {
+          "text": "🙌",
+          "name": "만세",
+          "keys": "raised hands 환호 기쁨"
+        },
+        {
+          "text": "👐",
+          "name": "두 손 벌림",
+          "keys": "open hands 환영 포용"
+        },
+        {
+          "text": "🤲",
+          "name": "손 모음",
+          "keys": "palms 부탁 받침"
+        },
+        {
+          "text": "✍️",
+          "name": "글씨 쓰기",
+          "keys": "write 작성 서명 기록"
+        },
+        {
+          "text": "💪",
+          "name": "알통",
+          "keys": "muscle 힘 강함 노력"
+        },
+        {
+          "text": "👀",
+          "name": "두 눈",
+          "keys": "eyes 보기 주목 살핌"
+        },
+        {
+          "text": "👁️",
+          "name": "눈",
+          "keys": "eye 보기 감시"
+        },
+        {
+          "text": "🧑",
+          "name": "사람",
+          "keys": "person 개인 누군가"
+        },
+        {
+          "text": "👨",
+          "name": "남자",
+          "keys": "man 남성"
+        },
+        {
+          "text": "👩",
+          "name": "여자",
+          "keys": "woman 여성"
+        },
+        {
+          "text": "🧒",
+          "name": "아이",
+          "keys": "child 어린이"
+        },
+        {
+          "text": "👶",
+          "name": "아기",
+          "keys": "baby 갓난"
+        },
+        {
+          "text": "🧓",
+          "name": "어르신",
+          "keys": "older 노인"
+        },
+        {
+          "text": "👮",
+          "name": "경찰",
+          "keys": "police 순경 단속"
+        },
+        {
+          "text": "👷",
+          "name": "일꾼",
+          "keys": "worker 공사 안전모 작업"
+        },
+        {
+          "text": "🕵️",
+          "name": "탐정",
+          "keys": "detective 조사 추적 수사"
+        },
+        {
+          "text": "👨‍💻",
+          "name": "일하는 남자",
+          "keys": "developer 개발자 프로그래머 코딩"
+        },
+        {
+          "text": "👩‍💻",
+          "name": "일하는 여자",
+          "keys": "developer 개발자 프로그래머 코딩"
+        },
+        {
+          "text": "🧑‍🏫",
+          "name": "가르치는 사람",
+          "keys": "teacher 선생 강의 교육"
+        },
+        {
+          "text": "🙋",
+          "name": "손 든 사람",
+          "keys": "raising hand 질문 지원 대답"
+        },
+        {
+          "text": "🙆",
+          "name": "동그라미 자세",
+          "keys": "ok gesture 좋음 맞음"
+        },
+        {
+          "text": "🙅",
+          "name": "가위표 자세",
+          "keys": "no gesture 안됨 거절"
+        },
+        {
+          "text": "🤦",
+          "name": "이마 짚기",
+          "keys": "facepalm 답답 한숨"
+        },
+        {
+          "text": "🤷",
+          "name": "어깨 으쓱",
+          "keys": "shrug 모름 어쩔수없음"
+        },
+        {
+          "text": "💁",
+          "name": "안내",
+          "keys": "information 알림 소개 도움"
+        },
+        {
+          "text": "🚶",
+          "name": "걷기",
+          "keys": "walk 이동 산책"
+        },
+        {
+          "text": "🏃",
+          "name": "달리기",
+          "keys": "run 뜀 빠름 서두름"
+        },
+        {
+          "text": "🧘",
+          "name": "명상",
+          "keys": "meditate 요가 차분 집중"
+        }
+      ]
+    },
+    {
+      "name": "자연·날씨",
+      "items": [
+        {
+          "text": "☀️",
+          "name": "해",
+          "keys": "sun 맑음 낮 햇빛"
+        },
+        {
+          "text": "🌤️",
+          "name": "구름 조금",
+          "keys": "sun cloud 대체로맑음"
+        },
+        {
+          "text": "⛅",
+          "name": "구름 낀 해",
+          "keys": "partly cloudy 조금흐림"
+        },
+        {
+          "text": "☁️",
+          "name": "구름",
+          "keys": "cloud 흐림 구름낌"
+        },
+        {
+          "text": "🌧️",
+          "name": "비",
+          "keys": "rain 비옴 우천"
+        },
+        {
+          "text": "⛈️",
+          "name": "번개 비",
+          "keys": "storm 뇌우 폭풍"
+        },
+        {
+          "text": "🌩️",
+          "name": "번개",
+          "keys": "lightning 천둥 벼락"
+        },
+        {
+          "text": "❄️",
+          "name": "눈송이",
+          "keys": "snow 눈 겨울 추위"
+        },
+        {
+          "text": "⛄",
+          "name": "눈사람",
+          "keys": "snowman 겨울 눈"
+        },
+        {
+          "text": "🌈",
+          "name": "무지개",
+          "keys": "rainbow 다양 다채 희망"
+        },
+        {
+          "text": "💧",
+          "name": "물방울",
+          "keys": "drop 물 방울 습기"
+        },
+        {
+          "text": "🌊",
+          "name": "파도",
+          "keys": "wave 바다 물결"
+        },
+        {
+          "text": "🌙",
+          "name": "초승달",
+          "keys": "moon 밤 달 야간"
+        },
+        {
+          "text": "🌟",
+          "name": "빛나는 별",
+          "keys": "glowing star 반짝 특별"
+        },
+        {
+          "text": "💫",
+          "name": "어지러운 별",
+          "keys": "dizzy 회전 아찔"
+        },
+        {
+          "text": "⚡",
+          "name": "번개 표시",
+          "keys": "zap 전기 빠름 충전"
+        },
+        {
+          "text": "🌍",
+          "name": "지구",
+          "keys": "earth 세계 지구촌 환경"
+        },
+        {
+          "text": "🌱",
+          "name": "새싹",
+          "keys": "seedling 시작 성장 새로움"
+        },
+        {
+          "text": "🌲",
+          "name": "나무",
+          "keys": "tree 숲 침엽수"
+        },
+        {
+          "text": "🌳",
+          "name": "잎 나무",
+          "keys": "tree 숲 나무"
+        },
+        {
+          "text": "🌴",
+          "name": "야자수",
+          "keys": "palm 휴양 남국"
+        },
+        {
+          "text": "🌵",
+          "name": "선인장",
+          "keys": "cactus 사막 건조"
+        },
+        {
+          "text": "🍀",
+          "name": "네잎클로버",
+          "keys": "clover 행운 운"
+        },
+        {
+          "text": "🌷",
+          "name": "튤립",
+          "keys": "tulip 봄 꽃"
+        },
+        {
+          "text": "🌸",
+          "name": "벚꽃",
+          "keys": "blossom 봄 꽃 벚나무"
+        },
+        {
+          "text": "🌹",
+          "name": "장미",
+          "keys": "rose 꽃 사랑"
+        },
+        {
+          "text": "🌻",
+          "name": "해바라기",
+          "keys": "sunflower 여름 꽃"
+        },
+        {
+          "text": "🌼",
+          "name": "들꽃",
+          "keys": "flower 꽃 소박"
+        },
+        {
+          "text": "🍁",
+          "name": "단풍",
+          "keys": "maple 가을 잎"
+        },
+        {
+          "text": "🍂",
+          "name": "낙엽",
+          "keys": "leaves 가을 떨어짐"
+        },
+        {
+          "text": "🔆",
+          "name": "밝음",
+          "keys": "bright 밝기 조명 높임"
+        },
+        {
+          "text": "🔅",
+          "name": "어두움",
+          "keys": "dim 밝기 낮춤"
+        }
+      ]
+    },
+    {
+      "name": "동물",
+      "items": [
+        {
+          "text": "🐶",
+          "name": "강아지",
+          "keys": "dog 개 반려"
+        },
+        {
+          "text": "🐱",
+          "name": "고양이",
+          "keys": "cat 냥이 반려"
+        },
+        {
+          "text": "🐭",
+          "name": "생쥐",
+          "keys": "mouse 쥐"
+        },
+        {
+          "text": "🐹",
+          "name": "햄스터",
+          "keys": "hamster 반려 작음"
+        },
+        {
+          "text": "🐰",
+          "name": "토끼",
+          "keys": "rabbit 깡충"
+        },
+        {
+          "text": "🦊",
+          "name": "여우",
+          "keys": "fox 꾀"
+        },
+        {
+          "text": "🐻",
+          "name": "곰",
+          "keys": "bear 힘"
+        },
+        {
+          "text": "🐼",
+          "name": "판다",
+          "keys": "panda 대나무"
+        },
+        {
+          "text": "🐨",
+          "name": "코알라",
+          "keys": "koala"
+        },
+        {
+          "text": "🐯",
+          "name": "호랑이",
+          "keys": "tiger 범 용맹"
+        },
+        {
+          "text": "🦁",
+          "name": "사자",
+          "keys": "lion 왕 용맹"
+        },
+        {
+          "text": "🐮",
+          "name": "소",
+          "keys": "cow 우직"
+        },
+        {
+          "text": "🐷",
+          "name": "돼지",
+          "keys": "pig 복 돈"
+        },
+        {
+          "text": "🐸",
+          "name": "개구리",
+          "keys": "frog 초록"
+        },
+        {
+          "text": "🐵",
+          "name": "원숭이",
+          "keys": "monkey 잔나비"
+        },
+        {
+          "text": "🙈",
+          "name": "눈 가린 원숭이",
+          "keys": "see no evil 못본척"
+        },
+        {
+          "text": "🙉",
+          "name": "귀 막은 원숭이",
+          "keys": "hear no evil 못들은척"
+        },
+        {
+          "text": "🙊",
+          "name": "입 막은 원숭이",
+          "keys": "speak no evil 비밀 함구"
+        },
+        {
+          "text": "🐔",
+          "name": "닭",
+          "keys": "chicken 계"
+        },
+        {
+          "text": "🐧",
+          "name": "펭귄",
+          "keys": "penguin 남극"
+        },
+        {
+          "text": "🐦",
+          "name": "새",
+          "keys": "bird 조류"
+        },
+        {
+          "text": "🦅",
+          "name": "독수리",
+          "keys": "eagle 매 맹금"
+        },
+        {
+          "text": "🦉",
+          "name": "올빼미",
+          "keys": "owl 지혜 야행"
+        },
+        {
+          "text": "🐺",
+          "name": "늑대",
+          "keys": "wolf 무리"
+        },
+        {
+          "text": "🐴",
+          "name": "말",
+          "keys": "horse 마"
+        },
+        {
+          "text": "🦄",
+          "name": "유니콘",
+          "keys": "unicorn 환상 특별"
+        },
+        {
+          "text": "🐝",
+          "name": "꿀벌",
+          "keys": "bee 근면 벌"
+        },
+        {
+          "text": "🦋",
+          "name": "나비",
+          "keys": "butterfly 변화"
+        },
+        {
+          "text": "🐌",
+          "name": "달팽이",
+          "keys": "snail 느림"
+        },
+        {
+          "text": "🐞",
+          "name": "무당벌레",
+          "keys": "ladybug 행운 벌레"
+        },
+        {
+          "text": "🐜",
+          "name": "개미",
+          "keys": "ant 근면 작음"
+        },
+        {
+          "text": "🕷️",
+          "name": "거미",
+          "keys": "spider 거미줄"
+        },
+        {
+          "text": "🐢",
+          "name": "거북",
+          "keys": "turtle 느림 오래"
+        },
+        {
+          "text": "🐍",
+          "name": "뱀",
+          "keys": "snake 파이썬"
+        },
+        {
+          "text": "🐙",
+          "name": "문어",
+          "keys": "octopus 다리 여덟"
+        },
+        {
+          "text": "🐟",
+          "name": "물고기",
+          "keys": "fish 생선"
+        },
+        {
+          "text": "🐬",
+          "name": "돌고래",
+          "keys": "dolphin 영리"
+        },
+        {
+          "text": "🐳",
+          "name": "고래",
+          "keys": "whale 큼"
+        },
+        {
+          "text": "🦈",
+          "name": "상어",
+          "keys": "shark 사나움"
+        },
+        {
+          "text": "🐊",
+          "name": "악어",
+          "keys": "crocodile"
+        }
+      ]
+    },
+    {
+      "name": "음식",
+      "items": [
+        {
+          "text": "🍎",
+          "name": "사과",
+          "keys": "apple 과일 빨강"
+        },
+        {
+          "text": "🍊",
+          "name": "귤",
+          "keys": "tangerine 과일 오렌지"
+        },
+        {
+          "text": "🍋",
+          "name": "레몬",
+          "keys": "lemon 과일 신맛"
+        },
+        {
+          "text": "🍌",
+          "name": "바나나",
+          "keys": "banana 과일"
+        },
+        {
+          "text": "🍉",
+          "name": "수박",
+          "keys": "watermelon 여름 과일"
+        },
+        {
+          "text": "🍇",
+          "name": "포도",
+          "keys": "grapes 과일"
+        },
+        {
+          "text": "🍓",
+          "name": "딸기",
+          "keys": "strawberry 과일"
+        },
+        {
+          "text": "🍒",
+          "name": "체리",
+          "keys": "cherry 과일 앵두"
+        },
+        {
+          "text": "🥝",
+          "name": "키위",
+          "keys": "kiwi 과일"
+        },
+        {
+          "text": "🍅",
+          "name": "토마토",
+          "keys": "tomato 채소"
+        },
+        {
+          "text": "🥑",
+          "name": "아보카도",
+          "keys": "avocado"
+        },
+        {
+          "text": "🥦",
+          "name": "브로콜리",
+          "keys": "broccoli 채소"
+        },
+        {
+          "text": "🥕",
+          "name": "당근",
+          "keys": "carrot 채소"
+        },
+        {
+          "text": "🌽",
+          "name": "옥수수",
+          "keys": "corn 곡식"
+        },
+        {
+          "text": "🍞",
+          "name": "빵",
+          "keys": "bread 식빵"
+        },
+        {
+          "text": "🥐",
+          "name": "크루아상",
+          "keys": "croissant 빵"
+        },
+        {
+          "text": "🧀",
+          "name": "치즈",
+          "keys": "cheese 유제품"
+        },
+        {
+          "text": "🥚",
+          "name": "달걀",
+          "keys": "egg 계란"
+        },
+        {
+          "text": "🍳",
+          "name": "프라이",
+          "keys": "fried egg 요리 아침"
+        },
+        {
+          "text": "🍔",
+          "name": "햄버거",
+          "keys": "burger 패스트푸드"
+        },
+        {
+          "text": "🍟",
+          "name": "감자튀김",
+          "keys": "fries 튀김"
+        },
+        {
+          "text": "🍕",
+          "name": "피자",
+          "keys": "pizza"
+        },
+        {
+          "text": "🌭",
+          "name": "핫도그",
+          "keys": "hotdog"
+        },
+        {
+          "text": "🥪",
+          "name": "샌드위치",
+          "keys": "sandwich"
+        },
+        {
+          "text": "🌮",
+          "name": "타코",
+          "keys": "taco"
+        },
+        {
+          "text": "🍜",
+          "name": "국수",
+          "keys": "noodles 라면 면"
+        },
+        {
+          "text": "🍝",
+          "name": "스파게티",
+          "keys": "pasta 면"
+        },
+        {
+          "text": "🍚",
+          "name": "밥",
+          "keys": "rice 공기밥 식사"
+        },
+        {
+          "text": "🍙",
+          "name": "주먹밥",
+          "keys": "onigiri 밥"
+        },
+        {
+          "text": "🍣",
+          "name": "초밥",
+          "keys": "sushi 회"
+        },
+        {
+          "text": "🍦",
+          "name": "아이스크림",
+          "keys": "ice cream 후식"
+        },
+        {
+          "text": "🍰",
+          "name": "케이크 조각",
+          "keys": "cake 후식 디저트"
+        },
+        {
+          "text": "🎂",
+          "name": "생일 케이크",
+          "keys": "birthday 생일 축하"
+        },
+        {
+          "text": "🍫",
+          "name": "초콜릿",
+          "keys": "chocolate 간식"
+        },
+        {
+          "text": "🍪",
+          "name": "쿠키",
+          "keys": "cookie 과자"
+        },
+        {
+          "text": "☕",
+          "name": "커피",
+          "keys": "coffee 카페 차 한잔"
+        },
+        {
+          "text": "🍵",
+          "name": "녹차",
+          "keys": "tea 차"
+        },
+        {
+          "text": "🍺",
+          "name": "맥주",
+          "keys": "beer 술 한잔"
+        },
+        {
+          "text": "🍷",
+          "name": "와인",
+          "keys": "wine 술"
+        },
+        {
+          "text": "🥂",
+          "name": "건배",
+          "keys": "cheers 축배 축하"
+        },
+        {
+          "text": "🧊",
+          "name": "얼음",
+          "keys": "ice 차가움 냉"
+        }
+      ]
+    },
+    {
+      "name": "물건·활동",
+      "items": [
+        {
+          "text": "⚽",
+          "name": "축구공",
+          "keys": "soccer 공 운동"
+        },
+        {
+          "text": "🏀",
+          "name": "농구공",
+          "keys": "basketball 공 운동"
+        },
+        {
+          "text": "⚾",
+          "name": "야구공",
+          "keys": "baseball 공 운동"
+        },
+        {
+          "text": "🎾",
+          "name": "테니스공",
+          "keys": "tennis 공 운동"
+        },
+        {
+          "text": "🏐",
+          "name": "배구공",
+          "keys": "volleyball 공 운동"
+        },
+        {
+          "text": "🎱",
+          "name": "당구공",
+          "keys": "billiards 팔번"
+        },
+        {
+          "text": "🏓",
+          "name": "탁구",
+          "keys": "ping pong 운동"
+        },
+        {
+          "text": "🏸",
+          "name": "배드민턴",
+          "keys": "badminton 운동"
+        },
+        {
+          "text": "🥇",
+          "name": "금메달",
+          "keys": "gold 일등 우승 상"
+        },
+        {
+          "text": "🥈",
+          "name": "은메달",
+          "keys": "silver 이등 상"
+        },
+        {
+          "text": "🥉",
+          "name": "동메달",
+          "keys": "bronze 삼등 상"
+        },
+        {
+          "text": "🎮",
+          "name": "게임 패드",
+          "keys": "game 오락 조종기"
+        },
+        {
+          "text": "🕹️",
+          "name": "조이스틱",
+          "keys": "joystick 게임 조종"
+        },
+        {
+          "text": "🎲",
+          "name": "주사위",
+          "keys": "dice 우연 놀이 확률"
+        },
+        {
+          "text": "🎨",
+          "name": "팔레트",
+          "keys": "art 미술 그림 색"
+        },
+        {
+          "text": "🎭",
+          "name": "가면",
+          "keys": "theater 연극 예술"
+        },
+        {
+          "text": "🎤",
+          "name": "마이크",
+          "keys": "mic 노래 발표 방송"
+        },
+        {
+          "text": "🎧",
+          "name": "헤드폰",
+          "keys": "headphone 음악 듣기"
+        },
+        {
+          "text": "🎵",
+          "name": "음표",
+          "keys": "music note 음악 소리"
+        },
+        {
+          "text": "🎶",
+          "name": "여러 음표",
+          "keys": "music 음악 노래"
+        },
+        {
+          "text": "🎸",
+          "name": "기타",
+          "keys": "guitar 악기"
+        },
+        {
+          "text": "🎹",
+          "name": "건반",
+          "keys": "piano 악기 키보드"
+        },
+        {
+          "text": "📷",
+          "name": "사진기",
+          "keys": "camera 사진 촬영"
+        },
+        {
+          "text": "📹",
+          "name": "캠코더",
+          "keys": "video 영상 녹화"
+        },
+        {
+          "text": "🎬",
+          "name": "슬레이트",
+          "keys": "movie 영화 촬영 시작"
+        },
+        {
+          "text": "📺",
+          "name": "텔레비전",
+          "keys": "tv 방송 화면"
+        },
+        {
+          "text": "📻",
+          "name": "라디오",
+          "keys": "radio 방송 소리"
+        },
+        {
+          "text": "☎️",
+          "name": "전화기",
+          "keys": "phone 유선 통화"
+        },
+        {
+          "text": "📞",
+          "name": "수화기",
+          "keys": "call 통화 연락"
+        },
+        {
+          "text": "📱",
+          "name": "휴대전화",
+          "keys": "mobile 폰 스마트폰"
+        },
+        {
+          "text": "💰",
+          "name": "돈주머니",
+          "keys": "money 돈 비용 예산"
+        },
+        {
+          "text": "💵",
+          "name": "지폐",
+          "keys": "cash 돈 달러 비용"
+        },
+        {
+          "text": "💳",
+          "name": "카드",
+          "keys": "card 결제 신용"
+        },
+        {
+          "text": "💎",
+          "name": "보석",
+          "keys": "gem 다이아 값짐 귀함"
+        },
+        {
+          "text": "🎁",
+          "name": "선물",
+          "keys": "gift 포장 증정"
+        },
+        {
+          "text": "🎈",
+          "name": "풍선",
+          "keys": "balloon 잔치 축하"
+        },
+        {
+          "text": "🧵",
+          "name": "실",
+          "keys": "thread 실타래 바느질"
+        },
+        {
+          "text": "📚",
+          "name": "책 더미",
+          "keys": "books 공부 자료 문헌"
+        },
+        {
+          "text": "📖",
+          "name": "펼친 책",
+          "keys": "open book 읽기 문서 설명"
+        },
+        {
+          "text": "✏️",
+          "name": "연필",
+          "keys": "pencil 쓰기 작성 초안"
+        },
+        {
+          "text": "🖊️",
+          "name": "볼펜",
+          "keys": "pen 쓰기 서명"
+        },
+        {
+          "text": "🖍️",
+          "name": "크레용",
+          "keys": "crayon 그리기 색칠"
+        },
+        {
+          "text": "📐",
+          "name": "삼각자",
+          "keys": "ruler 각도 설계 재기"
+        },
+        {
+          "text": "📏",
+          "name": "자",
+          "keys": "ruler 길이 재기 치수"
+        },
+        {
+          "text": "✂️",
+          "name": "가위",
+          "keys": "scissors 자르기 잘라내기"
+        },
+        {
+          "text": "🔬",
+          "name": "현미경",
+          "keys": "microscope 관찰 연구 분석"
+        },
+        {
+          "text": "🔭",
+          "name": "망원경",
+          "keys": "telescope 멀리 관측 전망"
+        },
+        {
+          "text": "🧪",
+          "name": "시험관",
+          "keys": "test tube 실험 시험 화학"
+        },
+        {
+          "text": "🧬",
+          "name": "디엔에이",
+          "keys": "dna 유전 생명"
+        },
+        {
+          "text": "💊",
+          "name": "알약",
+          "keys": "pill 약 치료"
+        },
+        {
+          "text": "🩺",
+          "name": "청진기",
+          "keys": "stethoscope 진찰 진단 건강"
+        },
+        {
+          "text": "🛒",
+          "name": "장바구니",
+          "keys": "cart 쇼핑 구매 담기"
+        },
+        {
+          "text": "🧹",
+          "name": "빗자루",
+          "keys": "broom 청소 정리"
+        },
+        {
+          "text": "🧯",
+          "name": "소화기",
+          "keys": "extinguisher 진화 대비"
+        },
+        {
+          "text": "🪝",
+          "name": "갈고리",
+          "keys": "hook 걸기 훅"
+        },
+        {
+          "text": "🔦",
+          "name": "손전등",
+          "keys": "flashlight 조사 비추기"
+        },
+        {
+          "text": "🧱",
+          "name": "벽돌",
+          "keys": "brick 쌓기 기초 벽"
+        },
+        {
+          "text": "⛏️",
+          "name": "곡괭이",
+          "keys": "pick 캐기 채굴"
+        },
+        {
+          "text": "🧲",
+          "name": "자석",
+          "keys": "magnet 끌림 인력"
+        },
+        {
+          "text": "🪟",
+          "name": "창",
+          "keys": "window 창문 창구"
+        },
+        {
+          "text": "🚪",
+          "name": "문",
+          "keys": "door 출입 들어가기"
+        },
+        {
+          "text": "🛏️",
+          "name": "침대",
+          "keys": "bed 잠 휴식"
+        },
+        {
+          "text": "🚿",
+          "name": "샤워",
+          "keys": "shower 씻기"
+        },
+        {
+          "text": "🧺",
+          "name": "바구니",
+          "keys": "basket 빨래 담기"
+        },
+        {
+          "text": "🗝️",
+          "name": "옛 열쇠",
+          "keys": "old key 비밀 해제"
+        },
+        {
+          "text": "🏷️",
+          "name": "꼬리표",
+          "keys": "tag 라벨 이름표 분류"
+        },
+        {
+          "text": "🔖",
+          "name": "서표",
+          "keys": "bookmark 갈피 즐겨찾기"
+        },
+        {
+          "text": "📇",
+          "name": "카드 상자",
+          "keys": "index card 색인 명함"
+        },
+        {
+          "text": "🗄️",
+          "name": "서류함",
+          "keys": "file cabinet 보관 저장소"
+        },
+        {
+          "text": "🗃️",
+          "name": "카드 상자",
+          "keys": "card box 보관 정리"
+        },
+        {
+          "text": "📤",
+          "name": "보낸 편지함",
+          "keys": "outbox 내보내기 발신"
+        },
+        {
+          "text": "📥",
+          "name": "받은 편지함",
+          "keys": "inbox 받기 수신"
+        },
+        {
+          "text": "✉️",
+          "name": "편지",
+          "keys": "mail 메일 편지 보내기"
+        },
+        {
+          "text": "📧",
+          "name": "이메일",
+          "keys": "email 전자우편 메일"
+        },
+        {
+          "text": "🔐",
+          "name": "잠긴 자물쇠와 열쇠",
+          "keys": "secure 보안 암호 인증"
+        },
+        {
+          "text": "🛡️",
+          "name": "방패",
+          "keys": "shield 보호 방어 보안"
+        },
+        {
+          "text": "⚔️",
+          "name": "칼 두 자루",
+          "keys": "swords 싸움 대결 충돌"
+        }
+      ]
+    },
+    {
+      "name": "장소·이동",
+      "items": [
+        {
+          "text": "🏠",
+          "name": "집",
+          "keys": "home 홈 처음 주택"
+        },
+        {
+          "text": "🏢",
+          "name": "건물",
+          "keys": "office 회사 사무실"
+        },
+        {
+          "text": "🏥",
+          "name": "병원",
+          "keys": "hospital 의료"
+        },
+        {
+          "text": "🏦",
+          "name": "은행",
+          "keys": "bank 금융"
+        },
+        {
+          "text": "🏫",
+          "name": "학교",
+          "keys": "school 교육 학원"
+        },
+        {
+          "text": "🏭",
+          "name": "공장",
+          "keys": "factory 생산 제조"
+        },
+        {
+          "text": "🏰",
+          "name": "성",
+          "keys": "castle 옛 궁"
+        },
+        {
+          "text": "🗼",
+          "name": "탑",
+          "keys": "tower 전망대"
+        },
+        {
+          "text": "⛪",
+          "name": "교회",
+          "keys": "church 예배"
+        },
+        {
+          "text": "🏝️",
+          "name": "섬",
+          "keys": "island 휴양 외딴"
+        },
+        {
+          "text": "🏖️",
+          "name": "해변",
+          "keys": "beach 바다 휴가"
+        },
+        {
+          "text": "⛰️",
+          "name": "산",
+          "keys": "mountain 등산 봉우리"
+        },
+        {
+          "text": "🌋",
+          "name": "화산",
+          "keys": "volcano 분출 위험"
+        },
+        {
+          "text": "🌆",
+          "name": "저녁 도시",
+          "keys": "city 도심 노을"
+        },
+        {
+          "text": "🌃",
+          "name": "밤 도시",
+          "keys": "night city 야경"
+        },
+        {
+          "text": "🚗",
+          "name": "자동차",
+          "keys": "car 차 승용"
+        },
+        {
+          "text": "🚕",
+          "name": "택시",
+          "keys": "taxi 차"
+        },
+        {
+          "text": "🚌",
+          "name": "버스",
+          "keys": "bus 대중교통"
+        },
+        {
+          "text": "🚑",
+          "name": "구급차",
+          "keys": "ambulance 응급 병원"
+        },
+        {
+          "text": "🚒",
+          "name": "소방차",
+          "keys": "fire truck 화재 출동"
+        },
+        {
+          "text": "🚓",
+          "name": "순찰차",
+          "keys": "police car 경찰"
+        },
+        {
+          "text": "🚚",
+          "name": "트럭",
+          "keys": "truck 화물 배송"
+        },
+        {
+          "text": "🚲",
+          "name": "자전거",
+          "keys": "bike 이동 운동"
+        },
+        {
+          "text": "🏍️",
+          "name": "오토바이",
+          "keys": "motorcycle 이륜"
+        },
+        {
+          "text": "✈️",
+          "name": "비행기",
+          "keys": "airplane 항공 여행 출발"
+        },
+        {
+          "text": "🛸",
+          "name": "비행접시",
+          "keys": "ufo 미확인 외계"
+        },
+        {
+          "text": "🚁",
+          "name": "헬기",
+          "keys": "helicopter 항공"
+        },
+        {
+          "text": "🚂",
+          "name": "기관차",
+          "keys": "train 기차 철도"
+        },
+        {
+          "text": "🚄",
+          "name": "고속 열차",
+          "keys": "bullet train 기차 빠름"
+        },
+        {
+          "text": "⛵",
+          "name": "돛단배",
+          "keys": "sailboat 배 항해"
+        },
+        {
+          "text": "🚢",
+          "name": "여객선",
+          "keys": "ship 배 해운"
+        },
+        {
+          "text": "⚓",
+          "name": "닻",
+          "keys": "anchor 정박 고정"
+        },
+        {
+          "text": "🛑",
+          "name": "정지 표지",
+          "keys": "stop 멈춤 중단"
+        },
+        {
+          "text": "🚦",
+          "name": "신호등",
+          "keys": "traffic light 신호 대기"
+        },
+        {
+          "text": "🅿️",
+          "name": "주차",
+          "keys": "parking 주차장"
+        }
+      ]
+    },
+    {
+      "name": "기호·도형",
+      "items": [
+        {
+          "text": "❤️",
+          "name": "빨강 하트",
+          "keys": "heart 사랑 좋아요 마음"
+        },
+        {
+          "text": "🧡",
+          "name": "주황 하트",
+          "keys": "orange heart 마음"
+        },
+        {
+          "text": "💛",
+          "name": "노랑 하트",
+          "keys": "yellow heart 마음"
+        },
+        {
+          "text": "💚",
+          "name": "초록 하트",
+          "keys": "green heart 마음"
+        },
+        {
+          "text": "💙",
+          "name": "파랑 하트",
+          "keys": "blue heart 마음"
+        },
+        {
+          "text": "💜",
+          "name": "보라 하트",
+          "keys": "purple heart 마음"
+        },
+        {
+          "text": "🖤",
+          "name": "검정 하트",
+          "keys": "black heart 마음"
+        },
+        {
+          "text": "🤍",
+          "name": "하양 하트",
+          "keys": "white heart 마음"
+        },
+        {
+          "text": "💔",
+          "name": "깨진 하트",
+          "keys": "broken heart 이별 실망"
+        },
+        {
+          "text": "💯",
+          "name": "백점",
+          "keys": "hundred 만점 완벽 최고"
+        },
+        {
+          "text": "➕",
+          "name": "더하기",
+          "keys": "plus 추가 합"
+        },
+        {
+          "text": "➖",
+          "name": "빼기",
+          "keys": "minus 제거 뺌"
+        },
+        {
+          "text": "➗",
+          "name": "나누기",
+          "keys": "divide 나눔"
+        },
+        {
+          "text": "‼️",
+          "name": "겹느낌표",
+          "keys": "double exclamation 매우중요 강조"
+        },
+        {
+          "text": "⁉️",
+          "name": "물음 느낌표",
+          "keys": "interrobang 놀람 의문"
+        },
+        {
+          "text": "🔴",
+          "name": "빨강 동그라미",
+          "keys": "red circle 중지 위험 녹화"
+        },
+        {
+          "text": "🟠",
+          "name": "주황 동그라미",
+          "keys": "orange circle 주의"
+        },
+        {
+          "text": "🟡",
+          "name": "노랑 동그라미",
+          "keys": "yellow circle 보통 주의"
+        },
+        {
+          "text": "🟢",
+          "name": "초록 동그라미",
+          "keys": "green circle 정상 진행 통과"
+        },
+        {
+          "text": "🔵",
+          "name": "파랑 동그라미",
+          "keys": "blue circle 정보"
+        },
+        {
+          "text": "🟣",
+          "name": "보라 동그라미",
+          "keys": "purple circle"
+        },
+        {
+          "text": "⚫",
+          "name": "검정 동그라미",
+          "keys": "black circle 점"
+        },
+        {
+          "text": "⚪",
+          "name": "하양 동그라미",
+          "keys": "white circle 점 빈것"
+        },
+        {
+          "text": "🟥",
+          "name": "빨강 네모",
+          "keys": "red square 위험 칸"
+        },
+        {
+          "text": "🟧",
+          "name": "주황 네모",
+          "keys": "orange square 칸"
+        },
+        {
+          "text": "🟨",
+          "name": "노랑 네모",
+          "keys": "yellow square 칸"
+        },
+        {
+          "text": "🟩",
+          "name": "초록 네모",
+          "keys": "green square 칸 정상"
+        },
+        {
+          "text": "🟦",
+          "name": "파랑 네모",
+          "keys": "blue square 칸"
+        },
+        {
+          "text": "🟪",
+          "name": "보라 네모",
+          "keys": "purple square 칸"
+        },
+        {
+          "text": "⬛",
+          "name": "검정 네모",
+          "keys": "black square 채움"
+        },
+        {
+          "text": "⬜",
+          "name": "하양 네모",
+          "keys": "white square 빈칸"
+        },
+        {
+          "text": "🔺",
+          "name": "빨강 세모",
+          "keys": "red triangle 증가 경고"
+        },
+        {
+          "text": "🔻",
+          "name": "빨강 역세모",
+          "keys": "down triangle 감소"
+        },
+        {
+          "text": "🔶",
+          "name": "주황 마름모",
+          "keys": "diamond 큰 마름모"
+        },
+        {
+          "text": "🔷",
+          "name": "파랑 마름모",
+          "keys": "diamond 큰 마름모"
+        },
+        {
+          "text": "🔸",
+          "name": "작은 주황 마름모",
+          "keys": "small diamond 항목 점"
+        },
+        {
+          "text": "🔹",
+          "name": "작은 파랑 마름모",
+          "keys": "small diamond 항목 점"
+        },
+        {
+          "text": "▶️",
+          "name": "재생",
+          "keys": "play 시작 다음 진행"
+        },
+        {
+          "text": "◀️",
+          "name": "되감기 화살",
+          "keys": "reverse 이전 뒤로"
+        },
+        {
+          "text": "⏸️",
+          "name": "일시정지",
+          "keys": "pause 멈춤 잠시"
+        },
+        {
+          "text": "⏹️",
+          "name": "정지",
+          "keys": "stop 중단 끝"
+        },
+        {
+          "text": "⏺️",
+          "name": "녹화",
+          "keys": "record 기록"
+        },
+        {
+          "text": "⏭️",
+          "name": "다음 트랙",
+          "keys": "next 건너뛰기"
+        },
+        {
+          "text": "⏮️",
+          "name": "이전 트랙",
+          "keys": "previous 앞으로"
+        },
+        {
+          "text": "⏩",
+          "name": "빨리 감기",
+          "keys": "fast forward 빠름"
+        },
+        {
+          "text": "⏪",
+          "name": "되감기",
+          "keys": "rewind 뒤로"
+        },
+        {
+          "text": "🔀",
+          "name": "섞기",
+          "keys": "shuffle 무작위 뒤섞음"
+        },
+        {
+          "text": "🔁",
+          "name": "반복",
+          "keys": "repeat 되풀이 순환"
+        },
+        {
+          "text": "🔂",
+          "name": "한 곡 반복",
+          "keys": "repeat one 한번 되풀이"
+        },
+        {
+          "text": "♾️",
+          "name": "무한",
+          "keys": "infinity 끝없음 영원"
+        },
+        {
+          "text": "✳️",
+          "name": "여덟모 별표",
+          "keys": "asterisk 표시 각주"
+        },
+        {
+          "text": "✴️",
+          "name": "여덟꼭지 별",
+          "keys": "star 표시 강조"
+        },
+        {
+          "text": "❇️",
+          "name": "반짝 표시",
+          "keys": "sparkle 새것 표시"
+        },
+        {
+          "text": "©️",
+          "name": "저작권",
+          "keys": "copyright 판권"
+        },
+        {
+          "text": "®️",
+          "name": "등록상표",
+          "keys": "registered 상표"
+        },
+        {
+          "text": "™️",
+          "name": "상표",
+          "keys": "trademark 트레이드마크"
+        },
+        {
+          "text": "🆕",
+          "name": "새것",
+          "keys": "new 신규 새로움"
+        },
+        {
+          "text": "🆗",
+          "name": "오케이",
+          "keys": "ok 좋음 승인"
+        },
+        {
+          "text": "🆙",
+          "name": "올림",
+          "keys": "up 상승 갱신"
+        },
+        {
+          "text": "🆒",
+          "name": "시원함",
+          "keys": "cool 멋짐"
+        },
+        {
+          "text": "🆓",
+          "name": "무료",
+          "keys": "free 공짜"
+        },
+        {
+          "text": "🔤",
+          "name": "알파벳",
+          "keys": "abc 글자 문자"
+        },
+        {
+          "text": "🔠",
+          "name": "대문자",
+          "keys": "uppercase 대문자"
+        },
+        {
+          "text": "🔡",
+          "name": "소문자",
+          "keys": "lowercase 소문자"
+        },
+        {
+          "text": "🔣",
+          "name": "기호",
+          "keys": "symbols 특수문자"
+        },
+        {
+          "text": "#️⃣",
+          "name": "우물 정 키캡",
+          "keys": "hash 번호 해시 태그 키캡"
+        },
+        {
+          "text": "*️⃣",
+          "name": "별표 키캡",
+          "keys": "asterisk 별표 키캡"
+        },
+        {
+          "text": "0️⃣",
+          "name": "숫자 0",
+          "keys": "zero 영 키캡 번호 0"
+        },
+        {
+          "text": "1️⃣",
+          "name": "숫자 1",
+          "keys": "one 하나 첫째 키캡 번호 1"
+        },
+        {
+          "text": "2️⃣",
+          "name": "숫자 2",
+          "keys": "two 둘 둘째 키캡 번호 2"
+        },
+        {
+          "text": "3️⃣",
+          "name": "숫자 3",
+          "keys": "three 셋 셋째 키캡 번호 3"
+        },
+        {
+          "text": "4️⃣",
+          "name": "숫자 4",
+          "keys": "four 넷 넷째 키캡 번호 4"
+        },
+        {
+          "text": "5️⃣",
+          "name": "숫자 5",
+          "keys": "five 다섯 다섯째 키캡 번호 5"
+        },
+        {
+          "text": "6️⃣",
+          "name": "숫자 6",
+          "keys": "six 여섯 여섯째 키캡 번호 6"
+        },
+        {
+          "text": "7️⃣",
+          "name": "숫자 7",
+          "keys": "seven 일곱 일곱째 키캡 번호 7"
+        },
+        {
+          "text": "8️⃣",
+          "name": "숫자 8",
+          "keys": "eight 여덟 여덟째 키캡 번호 8"
+        },
+        {
+          "text": "9️⃣",
+          "name": "숫자 9",
+          "keys": "nine 아홉 아홉째 키캡 번호 9"
+        },
+        {
+          "text": "🔟",
+          "name": "숫자 10",
+          "keys": "ten keycap 열 십 번호 10"
+        },
+        {
+          "text": "①",
+          "name": "동그라미 1",
+          "keys": "circled 원문자 번호 1"
+        },
+        {
+          "text": "②",
+          "name": "동그라미 2",
+          "keys": "circled 원문자 번호 2"
+        },
+        {
+          "text": "③",
+          "name": "동그라미 3",
+          "keys": "circled 원문자 번호 3"
+        },
+        {
+          "text": "④",
+          "name": "동그라미 4",
+          "keys": "circled 원문자 번호 4"
+        },
+        {
+          "text": "⑤",
+          "name": "동그라미 5",
+          "keys": "circled 원문자 번호 5"
+        },
+        {
+          "text": "⑥",
+          "name": "동그라미 6",
+          "keys": "circled 원문자 번호 6"
+        },
+        {
+          "text": "⑦",
+          "name": "동그라미 7",
+          "keys": "circled 원문자 번호 7"
+        },
+        {
+          "text": "⑧",
+          "name": "동그라미 8",
+          "keys": "circled 원문자 번호 8"
+        },
+        {
+          "text": "⑨",
+          "name": "동그라미 9",
+          "keys": "circled 원문자 번호 9"
+        },
+        {
+          "text": "⑩",
+          "name": "동그라미 10",
+          "keys": "circled 원문자 번호 10"
+        },
+        {
+          "text": "⑪",
+          "name": "동그라미 11",
+          "keys": "circled 원문자 번호 11"
+        },
+        {
+          "text": "⑫",
+          "name": "동그라미 12",
+          "keys": "circled 원문자 번호 12"
+        },
+        {
+          "text": "⑬",
+          "name": "동그라미 13",
+          "keys": "circled 원문자 번호 13"
+        },
+        {
+          "text": "⑭",
+          "name": "동그라미 14",
+          "keys": "circled 원문자 번호 14"
+        },
+        {
+          "text": "⑮",
+          "name": "동그라미 15",
+          "keys": "circled 원문자 번호 15"
+        },
+        {
+          "text": "⑯",
+          "name": "동그라미 16",
+          "keys": "circled 원문자 번호 16"
+        },
+        {
+          "text": "⑰",
+          "name": "동그라미 17",
+          "keys": "circled 원문자 번호 17"
+        },
+        {
+          "text": "⑱",
+          "name": "동그라미 18",
+          "keys": "circled 원문자 번호 18"
+        },
+        {
+          "text": "⑲",
+          "name": "동그라미 19",
+          "keys": "circled 원문자 번호 19"
+        },
+        {
+          "text": "⑳",
+          "name": "동그라미 20",
+          "keys": "circled 원문자 번호 20"
+        }
+      ]
+    },
+    {
+      "name": "화살표",
+      "items": [
+        {
+          "text": "→",
+          "name": "오른쪽 화살표",
+          "keys": "arrow right 다음 그러므로 이동"
+        },
+        {
+          "text": "←",
+          "name": "왼쪽 화살표",
+          "keys": "arrow left 이전 되돌림"
+        },
+        {
+          "text": "↑",
+          "name": "위 화살표",
+          "keys": "arrow up 증가 위로"
+        },
+        {
+          "text": "↓",
+          "name": "아래 화살표",
+          "keys": "arrow down 감소 아래로"
+        },
+        {
+          "text": "↔",
+          "name": "좌우 화살표",
+          "keys": "arrow both 양방향 서로"
+        },
+        {
+          "text": "↕",
+          "name": "위아래 화살표",
+          "keys": "arrow updown 세로 양방향"
+        },
+        {
+          "text": "↖",
+          "name": "왼위 화살표",
+          "keys": "arrow upleft 대각"
+        },
+        {
+          "text": "↗",
+          "name": "오른위 화살표",
+          "keys": "arrow upright 대각 상승"
+        },
+        {
+          "text": "↘",
+          "name": "오른아래 화살표",
+          "keys": "arrow downright 대각 하락"
+        },
+        {
+          "text": "↙",
+          "name": "왼아래 화살표",
+          "keys": "arrow downleft 대각"
+        },
+        {
+          "text": "⇒",
+          "name": "두 줄 오른쪽",
+          "keys": "implies 함의 따라서 그러면"
+        },
+        {
+          "text": "⇐",
+          "name": "두 줄 왼쪽",
+          "keys": "arrow left 역방향"
+        },
+        {
+          "text": "⇑",
+          "name": "두 줄 위",
+          "keys": "arrow up"
+        },
+        {
+          "text": "⇓",
+          "name": "두 줄 아래",
+          "keys": "arrow down"
+        },
+        {
+          "text": "⇔",
+          "name": "두 줄 좌우",
+          "keys": "iff 동치 필요충분"
+        },
+        {
+          "text": "⇕",
+          "name": "두 줄 위아래",
+          "keys": "arrow updown"
+        },
+        {
+          "text": "↩",
+          "name": "되돌아가는 화살표",
+          "keys": "return 회신 되돌림 엔터"
+        },
+        {
+          "text": "↪",
+          "name": "나가는 화살표",
+          "keys": "forward 전달 내보냄"
+        },
+        {
+          "text": "⟵",
+          "name": "긴 왼쪽 화살표",
+          "keys": "long arrow left"
+        },
+        {
+          "text": "⟶",
+          "name": "긴 오른쪽 화살표",
+          "keys": "long arrow right 이어짐"
+        },
+        {
+          "text": "⟷",
+          "name": "긴 좌우 화살표",
+          "keys": "long arrow both"
+        },
+        {
+          "text": "➔",
+          "name": "굵은 오른쪽 화살표",
+          "keys": "arrow right 강조"
+        },
+        {
+          "text": "➜",
+          "name": "통통한 오른쪽 화살표",
+          "keys": "arrow right 다음"
+        },
+        {
+          "text": "➤",
+          "name": "채운 화살촉",
+          "keys": "arrowhead 항목 표시"
+        },
+        {
+          "text": "▲",
+          "name": "채운 세모",
+          "keys": "triangle up 위 정렬 증가"
+        },
+        {
+          "text": "▼",
+          "name": "채운 역세모",
+          "keys": "triangle down 아래 정렬 감소"
+        },
+        {
+          "text": "◀",
+          "name": "채운 왼세모",
+          "keys": "triangle left 이전"
+        },
+        {
+          "text": "▶",
+          "name": "채운 오른세모",
+          "keys": "triangle right 다음 펼침"
+        },
+        {
+          "text": "△",
+          "name": "빈 세모",
+          "keys": "triangle up 빈"
+        },
+        {
+          "text": "▽",
+          "name": "빈 역세모",
+          "keys": "triangle down 빈"
+        },
+        {
+          "text": "↳",
+          "name": "꺾인 화살표",
+          "keys": "corner arrow 하위 들여쓰기"
+        },
+        {
+          "text": "↰",
+          "name": "위로 꺾임",
+          "keys": "arrow corner 되돌림"
+        }
+      ]
+    },
+    {
+      "name": "수학·단위",
+      "items": [
+        {
+          "text": "±",
+          "name": "플러스 마이너스",
+          "keys": "plusminus 오차 범위 가감"
+        },
+        {
+          "text": "×",
+          "name": "곱하기",
+          "keys": "times multiply 곱 엑스"
+        },
+        {
+          "text": "÷",
+          "name": "나누기",
+          "keys": "divide 나눗셈"
+        },
+        {
+          "text": "≠",
+          "name": "같지 않음",
+          "keys": "not equal 다름 부등"
+        },
+        {
+          "text": "≈",
+          "name": "거의 같음",
+          "keys": "approx 근사 대략"
+        },
+        {
+          "text": "≡",
+          "name": "합동",
+          "keys": "identical 항등 완전같음"
+        },
+        {
+          "text": "≤",
+          "name": "작거나 같음",
+          "keys": "less equal 이하"
+        },
+        {
+          "text": "≥",
+          "name": "크거나 같음",
+          "keys": "greater equal 이상"
+        },
+        {
+          "text": "≪",
+          "name": "훨씬 작음",
+          "keys": "much less 매우작음"
+        },
+        {
+          "text": "≫",
+          "name": "훨씬 큼",
+          "keys": "much greater 매우큼"
+        },
+        {
+          "text": "∞",
+          "name": "무한대",
+          "keys": "infinity 끝없음"
+        },
+        {
+          "text": "∑",
+          "name": "시그마",
+          "keys": "sum 합 총합"
+        },
+        {
+          "text": "∏",
+          "name": "파이 곱",
+          "keys": "product 곱 총곱"
+        },
+        {
+          "text": "√",
+          "name": "제곱근",
+          "keys": "sqrt 루트 근"
+        },
+        {
+          "text": "∫",
+          "name": "적분",
+          "keys": "integral 정적분"
+        },
+        {
+          "text": "∂",
+          "name": "편미분",
+          "keys": "partial 미분"
+        },
+        {
+          "text": "∆",
+          "name": "델타",
+          "keys": "delta 변화량 차이"
+        },
+        {
+          "text": "∇",
+          "name": "나블라",
+          "keys": "nabla 기울기 그래디언트"
+        },
+        {
+          "text": "∈",
+          "name": "원소",
+          "keys": "element in 속함 포함됨"
+        },
+        {
+          "text": "∉",
+          "name": "원소 아님",
+          "keys": "not element 속하지않음"
+        },
+        {
+          "text": "⊂",
+          "name": "부분집합",
+          "keys": "subset 포함됨"
+        },
+        {
+          "text": "⊃",
+          "name": "포함",
+          "keys": "superset 상위집합"
+        },
+        {
+          "text": "∪",
+          "name": "합집합",
+          "keys": "union 합침"
+        },
+        {
+          "text": "∩",
+          "name": "교집합",
+          "keys": "intersection 겹침"
+        },
+        {
+          "text": "∀",
+          "name": "모든",
+          "keys": "for all 임의의 전칭"
+        },
+        {
+          "text": "∃",
+          "name": "존재",
+          "keys": "exists 어떤 존재기호"
+        },
+        {
+          "text": "∅",
+          "name": "공집합",
+          "keys": "empty set 빈집합 없음"
+        },
+        {
+          "text": "¬",
+          "name": "부정",
+          "keys": "not 아님 논리부정"
+        },
+        {
+          "text": "∧",
+          "name": "그리고",
+          "keys": "and 논리곱 교차"
+        },
+        {
+          "text": "∨",
+          "name": "또는",
+          "keys": "or 논리합"
+        },
+        {
+          "text": "⊕",
+          "name": "배타적 합",
+          "keys": "xor 직합 배타"
+        },
+        {
+          "text": "°",
+          "name": "도",
+          "keys": "degree 각도 온도"
+        },
+        {
+          "text": "′",
+          "name": "프라임",
+          "keys": "prime 분 피트 미분"
+        },
+        {
+          "text": "″",
+          "name": "더블 프라임",
+          "keys": "double prime 초 인치"
+        },
+        {
+          "text": "‰",
+          "name": "퍼밀",
+          "keys": "permille 천분율"
+        },
+        {
+          "text": "µ",
+          "name": "마이크로",
+          "keys": "micro 백만분의일 뮤"
+        },
+        {
+          "text": "Ω",
+          "name": "옴",
+          "keys": "ohm 저항 오메가"
+        },
+        {
+          "text": "Å",
+          "name": "옹스트롬",
+          "keys": "angstrom 길이"
+        },
+        {
+          "text": "℃",
+          "name": "섭씨",
+          "keys": "celsius 온도 도씨"
+        },
+        {
+          "text": "℉",
+          "name": "화씨",
+          "keys": "fahrenheit 온도"
+        },
+        {
+          "text": "½",
+          "name": "이분의 일",
+          "keys": "half 반 절반"
+        },
+        {
+          "text": "⅓",
+          "name": "삼분의 일",
+          "keys": "third"
+        },
+        {
+          "text": "¼",
+          "name": "사분의 일",
+          "keys": "quarter 사분"
+        },
+        {
+          "text": "¾",
+          "name": "사분의 삼",
+          "keys": "three quarters"
+        },
+        {
+          "text": "∝",
+          "name": "비례",
+          "keys": "proportional 비례함"
+        },
+        {
+          "text": "∴",
+          "name": "그러므로",
+          "keys": "therefore 결론"
+        },
+        {
+          "text": "∵",
+          "name": "왜냐하면",
+          "keys": "because 근거 이유"
+        },
+        {
+          "text": "∠",
+          "name": "각",
+          "keys": "angle 각도"
+        },
+        {
+          "text": "⊥",
+          "name": "수직",
+          "keys": "perpendicular 직교"
+        },
+        {
+          "text": "∥",
+          "name": "평행",
+          "keys": "parallel 나란함"
+        }
+      ]
+    },
+    {
+      "name": "문장부호",
+      "items": [
+        {
+          "text": "—",
+          "name": "줄표",
+          "keys": "em dash 대시 긴줄 설명"
+        },
+        {
+          "text": "–",
+          "name": "반각 줄표",
+          "keys": "en dash 범위 사이"
+        },
+        {
+          "text": "…",
+          "name": "말줄임표",
+          "keys": "ellipsis 생략 여운"
+        },
+        {
+          "text": "·",
+          "name": "가운뎃점",
+          "keys": "middle dot 나열 구분"
+        },
+        {
+          "text": "•",
+          "name": "글머리 점",
+          "keys": "bullet 항목 목록"
+        },
+        {
+          "text": "‣",
+          "name": "세모 글머리",
+          "keys": "triangular bullet 항목"
+        },
+        {
+          "text": "«",
+          "name": "겹화살괄호 열기",
+          "keys": "guillemet 인용 열기"
+        },
+        {
+          "text": "»",
+          "name": "겹화살괄호 닫기",
+          "keys": "guillemet 인용 닫기"
+        },
+        {
+          "text": "‹",
+          "name": "홑화살괄호 열기",
+          "keys": "single guillemet"
+        },
+        {
+          "text": "›",
+          "name": "홑화살괄호 닫기",
+          "keys": "single guillemet"
+        },
+        {
+          "text": "“",
+          "name": "큰따옴표 열기",
+          "keys": "left double quote 인용 열기"
+        },
+        {
+          "text": "”",
+          "name": "큰따옴표 닫기",
+          "keys": "right double quote 인용 닫기"
+        },
+        {
+          "text": "‘",
+          "name": "작은따옴표 열기",
+          "keys": "left single quote 인용 열기"
+        },
+        {
+          "text": "’",
+          "name": "작은따옴표 닫기",
+          "keys": "right single quote 어포스트로피"
+        },
+        {
+          "text": "「",
+          "name": "낫표 열기",
+          "keys": "corner bracket 인용 열기 홑낫표"
+        },
+        {
+          "text": "」",
+          "name": "낫표 닫기",
+          "keys": "corner bracket 인용 닫기 홑낫표"
+        },
+        {
+          "text": "『",
+          "name": "겹낫표 열기",
+          "keys": "white corner bracket 책 제목 열기"
+        },
+        {
+          "text": "』",
+          "name": "겹낫표 닫기",
+          "keys": "white corner bracket 책 제목 닫기"
+        },
+        {
+          "text": "【",
+          "name": "검은 렌즈 괄호 열기",
+          "keys": "lenticular 강조 열기"
+        },
+        {
+          "text": "】",
+          "name": "검은 렌즈 괄호 닫기",
+          "keys": "lenticular 강조 닫기"
+        },
+        {
+          "text": "〔",
+          "name": "거북 등 괄호 열기",
+          "keys": "tortoise 열기"
+        },
+        {
+          "text": "〕",
+          "name": "거북 등 괄호 닫기",
+          "keys": "tortoise 닫기"
+        },
+        {
+          "text": "¶",
+          "name": "문단 표시",
+          "keys": "pilcrow 단락"
+        },
+        {
+          "text": "§",
+          "name": "절 표시",
+          "keys": "section 항 조항"
+        },
+        {
+          "text": "†",
+          "name": "칼표",
+          "keys": "dagger 각주 죽음"
+        },
+        {
+          "text": "‡",
+          "name": "겹칼표",
+          "keys": "double dagger 각주"
+        },
+        {
+          "text": "№",
+          "name": "번호",
+          "keys": "numero 넘버 호"
+        },
+        {
+          "text": "※",
+          "name": "참고표",
+          "keys": "reference 주의 붙임 참고"
+        },
+        {
+          "text": "‽",
+          "name": "물음 느낌표",
+          "keys": "interrobang 놀람 의문"
+        },
+        {
+          "text": "¿",
+          "name": "거꾸로 물음표",
+          "keys": "inverted question 스페인어"
+        },
+        {
+          "text": "¡",
+          "name": "거꾸로 느낌표",
+          "keys": "inverted exclamation 스페인어"
+        },
+        {
+          "text": "⌘",
+          "name": "커맨드",
+          "keys": "command 맥 단축키"
+        },
+        {
+          "text": "⌥",
+          "name": "옵션",
+          "keys": "option alt 맥 단축키"
+        },
+        {
+          "text": "⇧",
+          "name": "시프트",
+          "keys": "shift 단축키 윗글쇠"
+        },
+        {
+          "text": "⌃",
+          "name": "컨트롤",
+          "keys": "control ctrl 단축키"
+        },
+        {
+          "text": "⎋",
+          "name": "이스케이프",
+          "keys": "escape esc 취소 단축키"
+        },
+        {
+          "text": "⌫",
+          "name": "백스페이스",
+          "keys": "backspace 지우기 단축키"
+        },
+        {
+          "text": "⏎",
+          "name": "엔터",
+          "keys": "enter return 줄바꿈 단축키"
+        },
+        {
+          "text": "␣",
+          "name": "공백 표시",
+          "keys": "space 스페이스 빈칸"
+        },
+        {
+          "text": "⇥",
+          "name": "탭",
+          "keys": "tab 단축키 들여쓰기"
+        }
+      ]
+    },
+    {
+      "name": "괘선·블록",
+      "items": [
+        {
+          "text": "─",
+          "name": "가로선",
+          "keys": "box horizontal 괘선 가로"
+        },
+        {
+          "text": "│",
+          "name": "세로선",
+          "keys": "box vertical 괘선 세로"
+        },
+        {
+          "text": "┌",
+          "name": "왼위 모서리",
+          "keys": "box corner 괘선 모서리"
+        },
+        {
+          "text": "┐",
+          "name": "오른위 모서리",
+          "keys": "box corner 괘선 모서리"
+        },
+        {
+          "text": "└",
+          "name": "왼아래 모서리",
+          "keys": "box corner 괘선 모서리"
+        },
+        {
+          "text": "┘",
+          "name": "오른아래 모서리",
+          "keys": "box corner 괘선 모서리"
+        },
+        {
+          "text": "├",
+          "name": "왼쪽 갈림",
+          "keys": "box tee 괘선 티"
+        },
+        {
+          "text": "┤",
+          "name": "오른쪽 갈림",
+          "keys": "box tee 괘선 티"
+        },
+        {
+          "text": "┬",
+          "name": "위 갈림",
+          "keys": "box tee 괘선 티"
+        },
+        {
+          "text": "┴",
+          "name": "아래 갈림",
+          "keys": "box tee 괘선 티"
+        },
+        {
+          "text": "┼",
+          "name": "십자 교차",
+          "keys": "box cross 괘선 교차"
+        },
+        {
+          "text": "━",
+          "name": "굵은 가로선",
+          "keys": "heavy horizontal 굵은 괘선"
+        },
+        {
+          "text": "┃",
+          "name": "굵은 세로선",
+          "keys": "heavy vertical 굵은 괘선"
+        },
+        {
+          "text": "┏",
+          "name": "굵은 왼위 모서리",
+          "keys": "heavy corner"
+        },
+        {
+          "text": "┓",
+          "name": "굵은 오른위 모서리",
+          "keys": "heavy corner"
+        },
+        {
+          "text": "┗",
+          "name": "굵은 왼아래 모서리",
+          "keys": "heavy corner"
+        },
+        {
+          "text": "┛",
+          "name": "굵은 오른아래 모서리",
+          "keys": "heavy corner"
+        },
+        {
+          "text": "═",
+          "name": "두 줄 가로선",
+          "keys": "double horizontal 겹괘선"
+        },
+        {
+          "text": "║",
+          "name": "두 줄 세로선",
+          "keys": "double vertical 겹괘선"
+        },
+        {
+          "text": "╔",
+          "name": "두 줄 왼위 모서리",
+          "keys": "double corner"
+        },
+        {
+          "text": "╗",
+          "name": "두 줄 오른위 모서리",
+          "keys": "double corner"
+        },
+        {
+          "text": "╚",
+          "name": "두 줄 왼아래 모서리",
+          "keys": "double corner"
+        },
+        {
+          "text": "╝",
+          "name": "두 줄 오른아래 모서리",
+          "keys": "double corner"
+        },
+        {
+          "text": "╠",
+          "name": "두 줄 왼쪽 갈림",
+          "keys": "double tee"
+        },
+        {
+          "text": "╣",
+          "name": "두 줄 오른쪽 갈림",
+          "keys": "double tee"
+        },
+        {
+          "text": "╦",
+          "name": "두 줄 위 갈림",
+          "keys": "double tee"
+        },
+        {
+          "text": "╩",
+          "name": "두 줄 아래 갈림",
+          "keys": "double tee"
+        },
+        {
+          "text": "╬",
+          "name": "두 줄 교차",
+          "keys": "double cross"
+        },
+        {
+          "text": "░",
+          "name": "옅은 채움",
+          "keys": "light shade 무늬 25퍼센트"
+        },
+        {
+          "text": "▒",
+          "name": "중간 채움",
+          "keys": "medium shade 무늬 50퍼센트"
+        },
+        {
+          "text": "▓",
+          "name": "짙은 채움",
+          "keys": "dark shade 무늬 75퍼센트"
+        },
+        {
+          "text": "█",
+          "name": "꽉 채움",
+          "keys": "full block 막대 그래프 채움"
+        },
+        {
+          "text": "▀",
+          "name": "위 반 블록",
+          "keys": "upper half block"
+        },
+        {
+          "text": "▄",
+          "name": "아래 반 블록",
+          "keys": "lower half block"
+        },
+        {
+          "text": "■",
+          "name": "채운 네모",
+          "keys": "black square 항목 표시"
+        },
+        {
+          "text": "□",
+          "name": "빈 네모",
+          "keys": "white square 항목 체크칸"
+        },
+        {
+          "text": "▪",
+          "name": "작은 채운 네모",
+          "keys": "small square 글머리"
+        },
+        {
+          "text": "▫",
+          "name": "작은 빈 네모",
+          "keys": "small square 글머리"
+        },
+        {
+          "text": "◆",
+          "name": "채운 마름모",
+          "keys": "diamond 항목 표시"
+        },
+        {
+          "text": "◇",
+          "name": "빈 마름모",
+          "keys": "diamond 항목 표시"
+        },
+        {
+          "text": "○",
+          "name": "빈 동그라미",
+          "keys": "circle 항목 표시"
+        },
+        {
+          "text": "●",
+          "name": "채운 동그라미",
+          "keys": "circle 항목 표시"
+        },
+        {
+          "text": "◎",
+          "name": "겹동그라미",
+          "keys": "bullseye 표시 주목"
+        },
+        {
+          "text": "◦",
+          "name": "작은 빈 동그라미",
+          "keys": "small circle 하위 글머리"
+        }
+      ]
+    }
+  ]
+}

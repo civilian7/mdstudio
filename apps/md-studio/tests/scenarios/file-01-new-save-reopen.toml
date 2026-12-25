@@ -1,0 +1,28 @@
+# 새 문서 → 입력 → 저장(경로 묻기) → 고쳐 닫기(저장 확인) → 다시 열기
+id = "SC-FILE-01"
+title = "새 문서를 저장하고 닫았다가 다시 연다"
+cases = ["MD-FILE-001", "MD-FILE-002", "MD-FILE-005", "MD-FILE-006"]
+
+steps = [
+  { assert_tab_count = 1 },
+  { set_text = "# 제목\n\n본문 한 줄\n" },
+  { assert_dirty = true },
+  { command = "file.save", note = "경로 없는 문서는 저장 창을 띄운다" },
+  { answer_save = "새 문서.md" },
+  { wait_file = "새 문서.md" },
+  { assert_file = { path = "새 문서.md", equals = "# 제목\r\n\r\n본문 한 줄\r\n" }, note = "새 문서는 CRLF·BOM 없음" },
+  { assert_dirty = false },
+  { assert_title = "새 문서.md" },
+  { set_text = "# 제목\n\n둘째\n" },
+  { command = "file.close" },
+  { assert_dialog = true, note = "고친 문서 닫기는 묻는다" },
+  { key = "enter", note = "기본 버튼 = 저장" },
+  { settle = true },
+  { assert_tab_count = 0 },
+  { assert_file = { path = "새 문서.md", contains = ["둘째"] } },
+  { command = "file.open" },
+  { answer_open = "새 문서.md" },
+  { assert_tab_count = 1 },
+  { assert_text = "# 제목\n\n둘째\n" },
+  { assert_dirty = false },
+]

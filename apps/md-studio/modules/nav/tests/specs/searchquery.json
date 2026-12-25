@@ -1,0 +1,114 @@
+[
+ {
+  "case": 1,
+  "section": "연산자 없음",
+  "why": "연산자가 없으면 적은 그대로 찾는다 — 빈칸 여러 칸도 그대로 남아야 「a  b」 를 찾을 수 있다",
+  "fn": "parse",
+  "query": "a  b",
+  "expect": "path= file= line= rest=a b scan=a  b"
+ },
+ {
+  "case": 2,
+  "section": "path:",
+  "why": "경로 조각과 검색어가 갈린다 — 조각은 거르기, 나머지는 엔진이 훑는다",
+  "fn": "parse",
+  "query": "path:회의 예산",
+  "expect": "path=회의 file= line= rest=예산 scan=예산"
+ },
+ {
+  "case": 3,
+  "section": "따옴표 값",
+  "why": "폴더 이름에 빈칸이 있으면 따옴표로 묶는다(옵시디언). 빈칸에서 가르면 「2026」 이 검색어가 된다",
+  "fn": "parse",
+  "query": "path:\"daily notes/2026\" 회고",
+  "expect": "path=daily notes/2026 file= line= rest=회고 scan=회고"
+ },
+ {
+  "case": 4,
+  "section": "line: 괄호",
+  "why": "line:(a b) 는 같은 줄에 둘 다 — 나머지가 비면 첫 낱말로 훑고 둘째는 줄에서 거른다",
+  "fn": "parse",
+  "query": "line:(밀가루 설탕)",
+  "expect": "path= file= line=밀가루,설탕 rest= scan=밀가루"
+ },
+ {
+  "case": 6,
+  "section": "빈 값",
+  "why": "값이 없는 path: 는 연산자가 아니다 — 거르기로 읽으면 모든 파일이 빠지거나 남는다. 낱말로 남긴다",
+  "fn": "parse",
+  "query": "path: 예산",
+  "expect": "path= file= line= rest=path: 예산 scan=path: 예산"
+ },
+ {
+  "case": 7,
+  "section": "모르는 연산자",
+  "why": "http://… 같은 글은 연산자가 아니다 — 주소를 찾는 사람이 결과를 잃으면 안 된다",
+  "fn": "parse",
+  "query": "http://a.com",
+  "expect": "path= file= line= rest=http://a.com scan=http://a.com"
+ },
+ {
+  "case": 8,
+  "section": "경로 맞추기 — 구분자",
+  "why": "사용자는 / 로 적고 윈도우 경로는 \\ 다. 구분자가 달라 안 맞으면 path:a/b 가 늘 비게 나온다",
+  "fn": "path",
+  "query": "path:notes/2026",
+  "input": "Notes\\2026\\a.md",
+  "expect": "True"
+ },
+ {
+  "case": 9,
+  "section": "경로 맞추기 — 여러 조각",
+  "why": "path:(a b) 는 둘 다 들어 있어야 한다",
+  "fn": "path",
+  "query": "path:(notes 2025)",
+  "input": "notes\\2026\\a.md",
+  "expect": "False"
+ },
+ {
+  "case": 10,
+  "section": "file: 은 이름만",
+  "why": "폴더 이름에 걸리면 file: 이 path: 와 다를 것이 없다",
+  "fn": "path",
+  "query": "file:notes",
+  "input": "notes\\a.md",
+  "expect": "False"
+ },
+ {
+  "case": 11,
+  "section": "file: 맞음",
+  "why": "파일 이름의 조각이면 맞는다(대소문자 무시)",
+  "fn": "path",
+  "query": "file:READ",
+  "input": "docs\\readme.md",
+  "expect": "True"
+ },
+ {
+  "case": 12,
+  "section": "줄 맞추기 — 차례 무관",
+  "why": "같은 줄에 있으면 차례는 상관없다(옵시디언)",
+  "fn": "line",
+  "query": "line:(설탕 밀가루)",
+  "input": "밀가루 200g 과 설탕 50g",
+  "expect": "True"
+ },
+ {
+  "case": 13,
+  "section": "줄 맞추기 — 하나 빠짐",
+  "why": "한 낱말이라도 빠지면 그 줄은 아니다",
+  "fn": "line",
+  "query": "line:(설탕 소금)",
+  "input": "밀가루 200g 과 설탕 50g",
+  "expect": "False"
+ },
+ {
+  "case": 14,
+  "section": "줄 맞추기 — 대소문자 구분",
+  "why": "「대/소문자 구분」 이 켜져 있으면 line: 도 따른다 — 엔진만 가리고 거르기가 안 가리면 결과가 엇갈린다",
+  "fn": "line",
+  "query": "line:(Alpha beta)",
+  "input": "alpha beta",
+  "caseSensitive": true,
+  "expect": "False"
+ }
+]

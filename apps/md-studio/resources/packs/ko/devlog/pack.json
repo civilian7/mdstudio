@@ -1,0 +1,7 @@
+{
+  "id": "devlog",
+  "name": "개발 일지 세트",
+  "version": "1.0.0",
+  "author": "MDStudio",
+  "description": "하루 개발 일지·버그 추적 노트·주간 개발 요약 템플릿과 오늘 한 일·실험 기록·TIL·작업 시간 스니펫"
+}

@@ -1,0 +1,13 @@
+# 저장한 문서를 HTML 로 내보내기(대화상자 → Enter → 문서 옆에 .html)
+id = "SC-EXP-01"
+title = "HTML 내보내기"
+cases = ["MD-EXP-001"]
+
+steps = [
+  { open = "fixtures/report.md" },
+  { command = "file.export_html" },
+  { assert_dialog = true },
+  { key = "enter" },
+  { wait_file = "report.html" },
+  { assert_file = { path = "report.html", contains = ["보고서", "<table", "늘었다"] } },
+]

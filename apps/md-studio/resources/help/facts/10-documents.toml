@@ -1,0 +1,155 @@
+# 10-documents.md(문서 열기와 저장) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 메뉴 경로·단축키는 시험 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus / manual_shortcuts_match_the_menu_default_keys 가 인벤토리와 대조한다.
+# 설정 기본값과 파일 크기 상한의 숫자는 본문에 쓰지 않았다(첫 설치 기본값 확정 전).
+
+[[fact]]
+quote = '**파일 > 열기...**(Ctrl+O) … 열기 창에서 파일을 하나 이상 선택합니다.'
+kind = "key"
+source = 'src/main.rs:148 (file.open, key secondary-o, menu FILE 200); src/hwp_import.rs:78-80 pick_and_open (PathPromptOptions multiple: true); resources/i18n/ko/main.ftl:5 action-file-open = 열기...; src/ui_tests/menu_map.txt file 200 file.open'
+
+[[fact]]
+quote = '파일마다 탭이 생깁니다. 이미 열린 문서는 그 탭으로 이동합니다.'
+kind = "behavior"
+source = 'src/area.rs:444-452 pump_opens (tab_of_user_path 가 있으면 select 하고 새 탭을 만들지 않는다); 시험 ui_tests::save_watch::same_file_through_an_alias_path_opens_one_tab'
+
+[[fact]]
+quote = '파일을 창에 끌어다 놓아도 열립니다.'
+kind = "behavior"
+source = 'src/area.rs:1165-1213 drop_external·drop_paths (영역 어디에 놓든 open_paths); resources/i18n/ko/files.ftl:133 welcome-drop = 마크다운 파일을 여기로 끌어다 놓아도 열립니다; 시험 ui_tests::external_drop'
+
+[[fact]]
+quote = '**파일 > 최근 파일**에서 최근에 연 문서를 다시 엽니다. 없는 파일은 알리고 목록에서 뺍니다.'
+kind = "behavior"
+source = 'src/ui_tests/menu_map.txt file/recent 100~109 file.recent_0~9; resources/i18n/ko/files.ftl:64 menu-file-recent = 최근 파일; src/tab_menu.rs:172-190 OpenRecentFile (doc_exists 가 아니면 recent::remove + files.recent.missing 경고); files.ftl:43 files-recent-missing = 파일을 찾을 수 없어 최근 목록에서 뺐습니다'
+
+[[fact]]
+quote = '`.txt`·`.log`·`.csv` 같은 텍스트 파일과 `.js`·`.py`·`.json`·`.jsonl`·`.yaml`·`.toml` 같은 소스·설정 파일도 열어 고칠 수 있습니다. 이런 탭에서는 구문 색·찾기·바꾸기·저장만 쓰고, 미리보기·목차·서식·삽입·표 명령은 마크다운 문서에서만 켜집니다.'
+kind = "behavior"
+source = 'src/doc_kind.rs:1-5 (머리 주석: 구문 색·찾기·바꾸기·저장까지, 미리보기·목차·서식/삽입/표 명령은 마크다운 문서에서만), :46-60 kind_of_ext (txt·log·csv = Text, js·py·json·yaml·toml = Code)'
+
+[[fact]]
+quote = '256MB 가 넘는 파일은 「파일이 너무 커서 열 수 없습니다」라고 알리고 열지 않습니다.'
+kind = "limit"
+source = 'src/area.rs:250-251 (FileTooLarge → files.open.too_large); resources/i18n/ko/files.ftl:179 files-open-too_large = {path}: 파일이 너무 커서 열 수 없습니다({max}MB 초과); 시험 ui_tests::k11::files_over_the_size_cap_are_refused_with_a_notice (탭이 생기지 않고 알림). 상한 숫자는 본문에 쓰지 않았다'
+
+[[fact]]
+quote = '**파일 > 저장**(Ctrl+S) … 새 문서면 저장 창이 열립니다. 폴더와 파일 이름을 정하고 저장합니다. … 탭 이름이 파일 이름으로 바뀝니다.'
+kind = "key"
+source = 'src/main.rs:151-158 (file.save, key secondary-s, menu FILE 300); 시험 ui_tests::flows::save_close_and_reopen_round_trip (경로 없는 문서 저장은 경로를 묻는다); modules/document/src/lib.rs:434-436 display_name; src/tab.rs:437'
+
+[[fact]]
+quote = '**파일 > 다른 이름으로 저장...**(Ctrl+Shift+S)은 다른 이름이나 위치에 저장합니다.'
+kind = "key"
+source = 'src/main.rs:159-165 (file.save_as, key secondary-shift-s, menu FILE 310); resources/i18n/ko/main.ftl:9 action-file-save_as = 다른 이름으로 저장...; src/ui_tests/menu_map.txt file 310'
+
+[[fact]]
+quote = '**파일 > 모두 저장**은 열린 문서를 모두 저장합니다. 이름 없는 새 문서는 건너뜁니다.'
+kind = "behavior"
+source = 'src/ui_tests/menu_map.txt file 320 file.save_all; resources/i18n/ko/files.ftl:62 action-file-save_all = 모두 저장; src/area/files.rs:303-309 (이름 없는 문서는 저장하지 않고 tabs.save_all.untitled 알림); 시험 ui_tests::p15::file_commands_save_all_and_copy_references'
+
+[[fact]]
+quote = '수정한 문서를 닫거나 **파일 > 종료**를 선택하면 저장할지 묻습니다. 「저장」이나 「저장 안 함」을 선택합니다.'
+kind = "behavior"
+source = 'src/area.rs:846-870 close_tab (수정된 문서면 doc.save_prompt 선택창); resources/i18n/ko/main.ftl:32-35 doc-save_prompt-title/one/save/discard; 시험 ui_tests::q16::quit_goes_through_the_guard (app.quit 이 수정한 문서의 저장 확인을 띄운다); crates/ui/shell/locales/ko/shell.ftl:15 action-app-quit = 종료; menu_map.txt file 900 app.quit'
+
+[[fact]]
+quote = '상태 표시줄 오른쪽에 인코딩과 줄 끝(CRLF·LF)이 나옵니다.'
+kind = "screen"
+source = 'src/editing/status.rs:90-98 (인코딩 이름과 "CRLF"/"LF" 계산), :201 (줄 끝 칸), md-status-encoding-<이름> 셀; 시험 ui_tests::save_encoding::status_bar_and_doc_info_show_utf8_after_the_save'
+
+[[fact]]
+quote = '**파일 > 문서 정보**의 「인코딩」에도 같은 정보가 있습니다.'
+kind = "menu"
+source = 'src/menu_layout.rs:49-50 (tools.doc_info → 파일 500); src/ui_tests/menu_map.txt file 500 tools.doc_info; resources/i18n/ko/editing.ftl:30 action-tools-doc_info = 문서 정보..., :146 docinfo-encoding = 인코딩; src/editing/tools.rs:205 doc_info_encoding (인코딩 · 줄 끝); 시험 save_encoding::status_bar_and_doc_info_show_utf8_after_the_save'
+
+[[fact]]
+quote = 'UTF-8이 아닌 문서(CP949, UTF-16)는 변환해 엽니다. 「변환해 열었습니다. 저장하면 UTF-8 로 저장됩니다.」라는 알림이 나옵니다.'
+kind = "behavior"
+source = 'modules/document/src/lib.rs:117-145 decode_bytes (BOM → UTF-8 → CP949, UTF-16 LE/BE); modules/document/src/tests.rs:39 decode_detects_bom_utf8_and_cp949; src/area.rs:526-527 (doc.converted 알림); resources/i18n/ko/main.ftl:26 doc-converted'
+
+[[fact]]
+quote = '저장하면 UTF-8로 씁니다. 첫 저장 뒤에 「UTF-8로 바뀌어 저장되었습니다」라고 한 번 알립니다.'
+kind = "behavior"
+source = 'modules/document/src/tests.rs:121 cp949_file_opens_clean_and_saves_as_utf8; resources/i18n/ko/files.ftl:182 files-save-converted_utf8; 시험 ui_tests::save_encoding::cp949_document_is_announced_once_when_saved_as_utf8 (첫 저장 뒤 한 번, 둘째 저장·다른 이름 저장은 알리지 않음), utf8_documents_are_not_announced_on_save'
+
+[[fact]]
+quote = '**도구 > 설정... > 문서**의 「저장할 때 BOM」과 「저장할 때 줄 끝」 … 「연 파일을 따름」을 선택하면 연 파일의 BOM과 줄 끝을 그대로 씁니다. 기본값은 [설정](50-settings.md)을 참고합니다.'
+kind = "behavior"
+source = 'menu_map.txt tools 990 app.settings (src/menu_layout.rs:19); resources/i18n/ko/ext.ftl:11 mdset-page-document = 문서, :30-32 mdset-doc-bom/eol/keep; src/ext/settings_ui.rs:621-638 (BOM·줄 끝 선택, 줄 끝 CRLF·LF); modules/document/src/lib.rs:454-468 disk_text (Keep = 연 파일 BOM·줄 끝); modules/document/src/tests.rs:258 new_document_keeps_crlf_on_second_save; modules/document/src/plan.rs:129 (BOM·CRLF 를 지킨다)'
+
+[[fact]]
+quote = '줄 끝(CRLF·LF)이 섞인 문서는 열 때 알립니다. 「연 파일을 따름」이면 저장할 때 많은 쪽으로 통일합니다.'
+kind = "behavior"
+source = 'src/area.rs:532-535 (files.open.mixed_eol 알림); resources/i18n/ko/files.ftl:181 files-open-mixed_eol; 시험 ui_tests::save_watch::mixed_line_endings_are_announced_on_open (저장하면 많은 쪽으로 통일, 섞이지 않은 파일은 알리지 않음); modules/document/src/tests.rs:288 mixed_line_endings_follow_the_majority (같으면 CRLF)'
+
+[[fact]]
+quote = '**편집 > 읽기 전용** … 상태 표시줄의 자물쇠 아이콘이 잠금으로 바뀌고, 문서를 고칠 수 없습니다.'
+kind = "menu"
+source = 'src/menu_layout.rs:47 (view.read_only → 편집 900); src/ui_tests/menu_map.txt edit 900 view.read_only; resources/i18n/ko/cmds.ftl:35 action-view-read_only = 읽기 전용; src/editing/status.rs:185-196 (Lock/LockOpen 아이콘, 툴팁 status.readonly_on/off); 시험 ui_tests::b6::read_only_tab_refuses_programmatic_edits'
+
+[[fact]]
+quote = '상태 표시줄의 자물쇠 아이콘을 클릭해도 켜고 끌 수 있습니다.'
+kind = "behavior"
+source = '시험 ui_tests::flows::status_read_only_chip_toggles (누르면 읽기 전용, 다시 누르면 해제); src/editing/status.rs:196 (dispatch view.read_only)'
+
+[[fact]]
+quote = 'UTF-8로 읽을 수 없는 바이트가 있는 문서는 「읽을 수 없는 바이트가 있어 읽기 전용으로 열었습니다」라는 알림과 함께 읽기 전용으로 열립니다. 원본 파일에는 저장할 수 없습니다.'
+kind = "behavior"
+source = 'src/area.rs:529-531 (read_damaged → files.damaged.opened 경고); resources/i18n/ko/files.ftl:171 files-damaged-opened; 시험 ui_tests::save_watch::damaged_document_opens_read_only_and_saves_under_another_name (읽기 전용·편집기 잠금, 저장 거절, 원본 바이트 그대로)'
+
+[[fact]]
+quote = '**파일 > 다른 이름으로 저장...** … 확인 창에서 **[계속]** … 읽을 수 없는 자리는 대체 문자(�)로 바뀐 사본 … 탭이 사본으로 바뀌고 보통 문서처럼 편집·저장할 수 있습니다. 원본은 그대로 남습니다.'
+kind = "behavior"
+source = 'resources/i18n/ko/files.ftl:173-174 files-damaged-save_as_confirm, files-damaged-save_as_go = 계속; 시험 ui_tests::save_watch::damaged_document_opens_read_only_and_saves_under_another_name (확인 → 저장 창 → 대체 문자 사본, 탭 경로가 사본, 읽기 전용 해제, 이후 보통 저장, 원본 바이트 보존)'
+
+[[fact]]
+quote = '원본과 같은 경로로는 저장할 수 없습니다.'
+kind = "behavior"
+source = '시험 ui_tests::save_watch::damaged_document_refuses_save_as_over_the_original (같은 경로 선택 시 거절 알림, 원본 불변); modules/document/src/plan.rs:72 (read_damaged && is_own_path)'
+
+[[fact]]
+quote = '열어 둔 파일을 다른 프로그램이 바꾸면 MDStudio가 알아챕니다. 고치지 않은 문서는 자동으로 다시 불러옵니다. 보고 있는 탭에는 「외부에서 바뀌어 다시 불러왔습니다」라고 알립니다.'
+kind = "behavior"
+source = 'modules/files/src/external.rs:45-50 decide (고치지 않았으면 Reload), :65 시험 decision_table_matches_original; src/area/files.rs:459-460 (active 탭만 files.watch.reloaded 알림); resources/i18n/ko/files.ftl:38 files-watch-reloaded = {name} — 외부에서 바뀌어 다시 불러왔습니다; 시험 ui_tests::save_watch::textpack_changed_outside_is_reloaded_when_clean'
+
+[[fact]]
+quote = '고친 문서는 **도구 > 설정... > 문서**의 「외부에서 수정했을 때」를 따릅니다. 「묻기」「다시 불러오기」「그대로 두기」 중에서 선택합니다.'
+kind = "behavior"
+source = 'modules/files/src/external.rs:52-57 (Ignore = Keep, Reload = ReloadDiscarding, Ask); resources/i18n/ko/ext.ftl:38-41 mdset-doc-external, _ask = 묻기, _reload = 다시 불러오기, _ignore = 그대로 두기; src/ext/settings_ui.rs:641-648'
+
+[[fact]]
+quote = '저장할 때 디스크의 파일이 그새 바뀌었으면 설정과 상관없이 「지금 내용으로 덮어쓸까요?」라고 묻습니다. **[덮어쓰기]**, **[다시 불러오기]**, **[취소]** 중에서 선택합니다.'
+kind = "behavior"
+source = 'src/area.rs:1015-1060 ask_save_conflict (덮어쓰기·다시 불러오기·Choice::cancel); resources/i18n/ko/files.ftl:175-177 files-save_conflict-message/overwrite/reload; crates/core/i18n/locales/ko/common.ftl:4 common-cancel = 취소; 시험 ui_tests::save_watch::save_asks_even_when_policy_is_reload, save_asks_even_when_policy_is_ignore'
+
+[[fact]]
+quote = '「다시 불러오기」를 선택하면 저장하지 않은 변경이 사라집니다.'
+kind = "behavior"
+source = 'resources/i18n/ko/files.ftl:178 files-save_conflict-reload_tip = 저장하지 않은 변경을 버리고 디스크 내용으로 다시 불러옵니다; 시험 save_watch::save_asks_even_when_policy_is_ignore (다시 불러오기 → 디스크 글)'
+
+[[fact]]
+quote = '소스 편집기에서 … 오른쪽 클릭하고 「선택한 텍스트를 새 문서로」를 선택합니다.'
+kind = "screen"
+source = 'resources/i18n/ko/files.ftl:118 action-edit-extract_note = 선택한 텍스트를 새 문서로...; src/ui_tests/menu_map.txt md_editor_at/selection 200 edit.extract_note (메뉴 막대에서는 menu_layout.rs:177 이 뺐다); src/editor_spot_menu.rs:252; 시험 ui_tests::delphi_parity:345'
+
+[[fact]]
+quote = '「새 문서 이름」 창에서 이름을 입력합니다. 선택한 텍스트의 첫 제목이 제안됩니다.'
+kind = "behavior"
+source = 'src/compose_cmd.rs:64-80 (name_dialog::open, 초깃값 compose::extract_title); resources/i18n/ko/files.ftl:119-121 compose-title = 새 문서 이름; modules/files/src/compose.rs:101 시험 heading_wins_and_fenced_hash_is_not_a_heading'
+
+[[fact]]
+quote = '선택한 텍스트가 현재 문서가 있는 폴더의 새 `.md` 파일로 옮겨지고, 그 자리에 `[[이름]]` 링크가 들어갑니다. 같은 이름의 문서가 있으면 덮어쓰지 않고 다시 묻습니다.'
+kind = "behavior"
+source = 'src/compose_cmd.rs:1-9 (규칙), :59-100 (폴더 = 현재 문서 폴더, target.exists() 이면 compose.exists 오류로 다시 묻는다, 선택을 링크로 교체); src/compose_cmd.rs:122 시험 stem_drops_md_extension_and_link_keeps_newline'
+
+[[fact]]
+quote = '`.json`·`.xml` 파일은 소스 편집기를 오른쪽 클릭해'
+kind = "behavior"
+source = 'src/structure/code_format.rs pick_target (확장자가 json·xml 이면 문서 전체, jsonl·ndjson 은 대상 없음); src/editor_menu.rs code_target_applies'
+checked = "e6e4badf"
+
+[[fact]]
+quote = '**도구 > 설정 > 문서**의 「파일 연결」에서 열 형식을 선택합니다.'
+kind = "behavior"
+source = 'src/ext/settings_ui.rs Page::Document (desktop_integration 일 때만 묶음); src/file_assoc.rs apply (켬=등록·수정, 끔=해제); modules/files/src/assoc.rs (기본 앱은 건드리지 않고 연결 프로그램 후보에 올림). 3~4단계는 Windows 동작'
+checked = "e6e4badf"

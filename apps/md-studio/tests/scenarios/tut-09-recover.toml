@@ -1,0 +1,40 @@
+# 「따라하기」 09-tut-recover(실수했을 때 되살리기, docs/100). 설명서 쪽 resources/help/{ko,en}/09-tut-recover.md 의 단계를
+# 같은 순서로 돈다 — 쪽의 굵은 메뉴 경로 차례와 아래 `command` 차례가 같아야 한다(ui_tests::tutorials 짝 검사).
+# 복구 사본·세션 복원은 앱을 비정상 종료하고 다시 띄워야 해서(시나리오 실행기에 없음) 이 편에서 뺐다 — 쪽은 12-recovery 로 링크만 한다.
+id = "SC-TUT-09"
+title = "따라하기: 실수했을 때 되살리기"
+cases = ["MD-TUT-008"]
+
+steps = [
+  # 시작: [연습 파일 열기]
+  { tutorial = "09-tut-recover" },
+  { wait_file = "MDStudio 따라하기/09-tut-recover/주간 보고.md" },
+  { assert_title = "주간 보고.md" },
+  { assert_dirty = false },
+  # 1단계: 「## 이번 주 실적」부터 표 끝 줄까지 선택 → Delete
+  { select = "## 이번 주 실적\n\n| 항목 | 이번 주 | 지난주 |\n| --- | --- | --- |\n| 회의 | 3건 | 2건 |\n| 고객 메일 | 12건 | 9건 |" },
+  { key = "delete" },
+  { assert_not_contains = ["## 이번 주 실적", "| 회의 | 3건 | 2건 |"] },
+  { assert_dirty = true },
+  # 2단계: 편집 > 실행 취소
+  { command = "edit.undo" },
+  { assert_contains = ["## 이번 주 실적\n\n| 항목 | 이번 주 | 지난주 |", "| 고객 메일 | 12건 | 9건 |"] },
+  # 3단계: 편집 > 다시 실행 → 다시 지워짐 → 편집 > 실행 취소
+  { command = "edit.redo" },
+  { assert_not_contains = ["## 이번 주 실적", "| 회의 | 3건 | 2건 |"] },
+  { command = "edit.undo" },
+  { assert_contains = ["## 이번 주 실적", "| 회의 | 3건 | 2건 |"] },
+  # 4단계: 「## 참고」 절 지우기 → 파일 > 저장 → 편집 > 실행 취소 → 파일 > 저장
+  { select = "## 참고\n\n[MDStudio 홈페이지](https://fullbit.co.kr/products/mdstudio)에서 사용 설명서를 볼 수 있습니다." },
+  { key = "delete" },
+  { assert_not_contains = ["## 참고"] },
+  { command = "file.save" },
+  { assert_dirty = false },
+  { assert_file = { path = "MDStudio 따라하기/09-tut-recover/주간 보고.md", contains = ["## 이번 주 실적"], not_contains = ["## 참고"] }, note = "지운 채 저장" },
+  { command = "edit.undo" },
+  { assert_contains = ["## 참고\n\n[MDStudio 홈페이지]"] },
+  { assert_dirty = true },
+  { command = "file.save" },
+  { assert_dirty = false },
+  { assert_file = { path = "MDStudio 따라하기/09-tut-recover/주간 보고.md", contains = ["## 이번 주 실적", "| 회의 | 3건 | 2건 |", "## 참고"] } },
+]

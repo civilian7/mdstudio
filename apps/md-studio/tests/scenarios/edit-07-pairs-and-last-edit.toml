@@ -1,0 +1,21 @@
+# 짝으로 이동, 마지막 편집 위치로, 열 블록 모드 켜고 끄기
+id = "SC-EDIT-07"
+title = "짝 이동·마지막 편집 위치·열 블록 모드"
+cases = ["MD-EDIT-009", "MD-EDIT-013"]
+
+steps = [
+  { set_text = "첫 줄\n(괄호 ‸안)\n끝 줄\n" },
+  { focus_editor = true },
+  { type = "X" },
+  { command = "editor.doc_start" },
+  { assert_line = 1 },
+  { command = "go.last_edit" },
+  { assert_line = 2 },
+  { caret_at = "(괄호" },
+  { command = "editor.matching_pair" },
+  { assert_line = 2 },
+  { command = "editor.column_mode" },
+  { assert_checked = "editor.column_mode" },
+  { command = "editor.column_mode" },
+  { assert_unchecked = "editor.column_mode" },
+]

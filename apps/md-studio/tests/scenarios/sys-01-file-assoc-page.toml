@@ -1,0 +1,17 @@
+# 파일 연결 쪽(설정 「문서」 쪽에 합쳐짐)이 열리고 닫힌다 — 등록은 하지 않는다
+id = "SC-SYS-01"
+title = "파일 연결 쪽 열기"
+# 파일 연결은 패키지 밖(zip) 판에만 있다 — `requires` 로 그 판(실행 때 판단, `package::desktop_integration`)을 켜고 돈다
+requires = "desktop-integration"
+# 파일 연결(HKCU 레지스트리)은 Windows 기능이다 — 다른 OS 는 명령이 없다(UI 시험 `c7::non_windows_has_no_file_association_ui`)
+os = "windows"
+cases = ["MD-SYS-001"]
+
+steps = [
+  { command = "tools.file_assoc" },
+  { settle = true },
+  { assert_dialog = true },
+  { assert_visible = "mdassoc-page" },
+  { close_dialog = true },
+  { assert_dialog = false },
+]

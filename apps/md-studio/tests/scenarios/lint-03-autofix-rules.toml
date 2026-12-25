@@ -1,0 +1,11 @@
+# 문서 전체 자동 수정(F7)이 제목 둘레 빈 줄·제목 끝 문장 부호·맨 URL·파일 끝 줄바꿈까지 한 번에 고친다
+id = "SC-LINT-03"
+title = "자동 수정: 제목·URL·파일 끝"
+cases = ["MD-LINT-002"]
+
+steps = [
+  { set_text = "#소개.\n본문 https://a.com에서 참고\n## 둘:\n끝" },
+  { focus_editor = true },
+  { command = "tools.autofix" },
+  { assert_text = "# 소개\n\n본문 <https://a.com>에서 참고\n\n## 둘\n\n끝\n" },
+]

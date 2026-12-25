@@ -1,0 +1,211 @@
+## MDStudio 묶음 E: 설정·도움말·AI·스크립트·MCP·업데이트. 키 규칙은 crates/core/i18n/README.md.
+
+menu-tools = 도구
+menu-tools-key = T
+menu-ai = AI
+menu-ai-key = A
+
+## 설정 대화상자
+mdset-title = 설정
+mdset-page-general = 일반
+mdset-page-document = 문서
+mdset-doc-section = 저장
+mdset-page-view = 보기
+mdset-page-ai = AI
+mdset-page-mcp = MCP
+mdset-page-update = 업데이트
+mdset-range_invalid = { $field }: { $min }~{ $max } 사이 숫자를 입력하세요.
+mdset-open_file = 설정 파일 열기
+mdset-close = 닫기
+mdset-next_tab = 새로 여는 탭부터 적용됩니다.
+mdset-user-section = 사용자 정보
+mdset-user-name = 이름
+mdset-user-org = 소속
+mdset-user-email = 이메일
+mdset-user-email_invalid = 이메일 형식이 아닙니다.
+mdset-user-hint = 템플릿의 작성자·소속·이메일에 쓰입니다.
+mdset-font-section = 글꼴
+mdset-font-ui_size = UI 글꼴 크기
+mdset-font-editor_size = 편집기 글꼴 크기
+mdset-doc-bom = 저장할 때 BOM
+mdset-doc-eol = 저장할 때 줄 끝
+mdset-doc-keep = 연 파일을 따름
+mdset-doc-bom_never = 넣지 않음
+mdset-doc-bom_always = 늘 넣음
+mdset-doc-tab_width = 탭 폭
+mdset-doc-autosave = 자동 저장 간격(초)
+mdset-doc-autosave_hint = 0 = 끔, 저장한 적 있는 문서만
+mdset-doc-external = 외부에서 수정했을 때
+mdset-doc-external_ask = 묻기
+mdset-doc-external_reload = 다시 불러오기
+mdset-doc-external_ignore = 그대로 두기
+mdset-view-preview = 미리보기 보이기
+mdset-view-soft_wrap = 자동 줄 바꿈
+mdset-ai-provider = 제공자
+mdset-ai-url = 주소
+mdset-ai-url_invalid = 주소는 http:// 또는 https:// 로 시작해야 하고 사용자 이름·비밀번호를 넣을 수 없습니다.
+mdset-ai-model = 모델
+mdset-ai-max_tokens = 최대 출력 토큰
+mdset-ai-key = API 키
+mdset-ai-key_placeholder = 새 키 입력(비우고 저장하면 삭제)
+mdset-ai-key_save = 키 저장
+mdset-ai-key_saved = API 키를 키 저장소에 저장했습니다.
+mdset-ai-key_deleted = API 키를 삭제했습니다.
+mdset-ai-key_error = 키 저장소를 쓸 수 없습니다: { $error }
+mdset-ai-key_checking = 키 확인 중…
+mdset-ai-key_present = 저장된 키가 있습니다.
+mdset-ai-key_absent = 저장된 키가 없습니다. 로컬 서버(127.0.0.1)는 키 없이 씁니다.
+mdset-ai-privacy = 키는 운영체제 키 저장소에만 저장됩니다. 설정 파일·로그에는 남지 않습니다.
+mdset-mcp-enabled = MCP 서버 켜기
+mdset-mcp-port = 포트
+mdset-mcp-allow_write = 쓰기 도구 허용
+mdset-mcp-share_user = AI 앱에 사용자 정보(이름·소속·이메일) 제공
+mdset-mcp-folders = 허용 폴더
+mdset-mcp-folders_hint = AI 앱의 파일 도구(열기·저장·내보내기·그림 삽입·파일 내용 찾기)는 허용 폴더 안에서만 동작합니다. 탐색기에서 연 폴더와 열린 문서가 있는 폴더는 항상 허용됩니다.
+mdset-mcp-folders_empty = 추가한 폴더가 없습니다.
+mdset-mcp-folders_add = 폴더 추가...
+mdset-mcp-folders_remove = 제거
+mdset-mcp-folders_pick = 허용할 폴더 선택
+mdset-update-auto = 시작할 때 업데이트 확인
+mdset-update-repo = 릴리스 저장소
+mdset-update-repo_invalid = owner/repo 형식으로 입력하세요.
+mdset-update-hint = 저장소를 비워 두면 기본 저장소(civilian7/mdstudio)에서 확인합니다. 확인은 읽기만 하며 보내는 정보는 없습니다. 공개 키는 추가 키가 있을 때만 입력합니다.
+
+## 도움말
+action-help-manual = 사용 설명서
+action-help-manual-key = M
+help-title = 사용 설명서
+help-close = 닫기
+help-group-start = 시작하기
+help-group-writing = 문서 쓰기
+help-group-viewing = 보기와 탐색
+help-group-export = 내보내기
+help-group-ai = AI와 확장
+help-group-settings = 설정과 참조
+help-group-help = 도움
+help-group-tutorials = 따라하기
+
+## 따라하기 연습 파일(설명서의 [연습 파일 열기])
+tutorial-folder = MDStudio 따라하기
+tutorial-title = 연습 파일
+tutorial-exists = 이 따라하기의 연습 파일이 이미 있습니다({ $path }). [예]는 처음 상태로 다시 받고(고친 내용은 사라집니다), [아니요]는 지금 있는 것을 그대로 엽니다.
+tutorial-missing = 연습 파일을 찾지 못했습니다. MDStudio 를 다시 설치하세요.
+tutorial-no_documents = 문서 폴더를 찾지 못해 연습 파일을 받을 수 없습니다.
+tutorial-copy_failed = 연습 파일을 복사하지 못했습니다: { $error }
+tutorial-copied = 연습 파일을 { $path } 폴더에 복사했습니다. 파일 > 열기 창에서 이 폴더의 문서를 선택하세요.
+tutorial-try-title = 해 보기
+tutorial-try-done = 「{ $path }」 메뉴를 실행했습니다.
+tutorial-try-disabled = 「{ $path }」 메뉴는 지금 실행할 수 없습니다. 앞 단계를 먼저 따라 하세요.
+tutorial-try-outside = 지금 문서가 연습 폴더({ $folder }) 밖에 있어 「{ $path }」 메뉴를 실행하지 않았습니다. 이 문서에서 하려면 메뉴에서 직접 선택하세요.
+tutorial-try-save = 연습 폴더의 「{ $name }」 문서를 저장합니다.
+tutorial-try-save_template = 내 템플릿 「{ $name }」을(를) 저장합니다.
+tutorial-try-no_practice = 이 따라하기의 연습 파일을 아직 받지 않아 「{ $path }」 메뉴를 실행하지 않았습니다. 페이지 위의 연습 파일 열기 링크를 먼저 클릭하세요.
+
+## 단축키 파일
+action-tools-keymap_file = 단축키 파일 열기
+action-tools-keymap_reload = 단축키 다시 불러오기
+keymap-write_error = 단축키 파일을 만들 수 없습니다: { $error }
+keymap-read_error = 단축키 파일을 읽을 수 없습니다: { $error }
+keymap-reloaded = 단축키 재정의 { $count }개를 적용했습니다.
+keymap-dropped = 뺀 항목: { $items }
+
+## AI
+tool-ai_chat = AI 채팅
+action-view-toggle_ai_chat = AI 채팅
+action-view-toggle_ai_chat-key = C
+action-ai-edit-summarize = 요약
+action-ai-edit-summarize-key = S
+action-ai-edit-translate_en = 영어로 번역
+action-ai-edit-translate_en-key = E
+action-ai-edit-translate_ko = 한국어로 번역
+action-ai-edit-translate_ko-key = K
+action-ai-edit-polish = 문체 다듬기
+action-ai-edit-polish-key = P
+action-ai-edit-simplify = 쉽게 쓰기
+action-ai-edit-simplify-key = Y
+action-ai-edit-title = 제목 추천
+action-ai-edit-title-key = T
+action-ai-edit-structure = 제목·목록으로 정리
+action-ai-edit-structure-key = R
+action-ai-settings = AI 설정...
+action-ai-settings-key = G
+ai-need_selection = 먼저 AI로 다룰 텍스트를 선택하세요.
+ai-no_key = API 키가 없습니다. 도구 > 설정... > AI에서 키를 저장하세요.
+ai-key_store_error = 키 저장소를 읽을 수 없습니다: { $error }
+ai-truncated = 답이 출력 한도에서 잘렸습니다. 설정에서 최대 출력 토큰을 늘리세요.
+ai-cancelled = 멈췄습니다.
+ai-doc_changed = 그 사이 문서가 바뀌어 넣지 않았습니다. 다시 선택하고 실행하세요.
+ai-copy = 복사
+ai-send = 보내기
+ai-stop = 중지
+ai-writing = AI가 쓰는 중…
+ai-preview_hint = [확인]을 클릭해야 문서에 들어갑니다. Ctrl+Z 한 번으로 실행 취소할 수 있습니다.
+ai-chat-placeholder = 질문을 입력하고 Enter
+ai-chat-attached = 첨부: { $name }
+
+## 스크립트
+action-tools-scripts = 플러그인
+action-tools-scripts-key = M
+action-tools-script_stop = 플러그인 중지
+action-tools-script_stop-key = S
+action-plugin-install = 플러그인 설치...
+scripts-open_folder = 폴더 열기
+scripts-no_perms = 없음
+scripts-busy = 다른 플러그인이 실행 중입니다.
+scripts-read_error = 플러그인 파일을 읽을 수 없습니다: { $error }
+scripts-started = 플러그인 '{ $name }' 실행 중… (도구 > 플러그인 중지)
+scripts-failed = 플러그인 '{ $name }' 실패: { $error }
+scripts-result = { $name }: { $summary }
+scripts-done_log = 끝: { $name } ({ $secs }초) — { $summary }
+scripts-fixed_spots = { $count }곳을 수정했습니다
+scripts-fixed_doc = 문서를 수정했습니다
+scripts-fixed_docs = 문서 { $count }개를 수정했습니다
+scripts-found = 문제 { $count }개
+scripts-found_none = 문제가 없습니다
+scripts-opened_one = 결과를 새 탭으로 열었습니다
+scripts-opened_many = 결과를 새 탭 { $count }개로 열었습니다
+scripts-nothing = 바꿀 곳이 없습니다
+scripts-undo = 되돌리기
+scripts-undone = { $name }: 수정한 내용을 되돌렸습니다.
+scripts-undo_stale = { $name }: 그 뒤에 바뀐 문서 { $count }개는 되돌리지 않았습니다(실행 취소 Ctrl+Z를 쓰세요).
+scripts-skipped = 실행 중 편집한 문서 { $count }개에는 결과를 넣지 않았습니다.
+scripts-trust-title = 플러그인 실행 확인
+scripts-trust-new = 처음 실행하는 플러그인 '{ $name }'입니다.
+scripts-trust-changed = 플러그인 '{ $name }'의 파일이 허용한 뒤 바뀌었습니다.
+scripts-trust-folder = 폴더
+scripts-trust-perms = 권한
+scripts-trust-sha = 지문
+scripts-trust-warn = 플러그인은 문서를 읽고 수정할 수 있습니다. 믿을 수 있는 것만 실행하세요.
+scripts-trust-allow = 허용하고 실행
+
+## MCP
+action-tools-mcp_toggle = MCP 서버
+action-tools-mcp_toggle-key = M
+action-tools-mcp_claude_desktop = Claude Desktop 연결 설정 복사
+mcp-token_error = MCP 토큰을 키 저장소에 둘 수 없어 서버를 열지 않았습니다: { $error }
+status-sponsor = 후원
+status-sponsor_tip = 이 프로그램이 도움이 되었다면 후원으로 응원해 주세요 — GitHub Sponsors를 엽니다
+status-mcp_tip_on = MCP 서버 켜짐
+status-mcp_tip_starting = MCP 서버 여는 중
+status-mcp_tip_off = MCP 서버 꺼짐
+mcp-start_error = MCP 서버를 열 수 없습니다: { $error }
+mcp-copied = Claude Desktop 설정 조각을 복사했습니다. claude_desktop_config.json에 붙여 넣고 다시 시작하세요.
+mcp-copied_off = MCP 서버가 꺼져 있습니다. 도구 > MCP 서버로 켜세요.
+mcp-confirm-title = AI 에이전트의 문서 변경
+mcp-confirm-body = AI 에이전트가 문서를 바꾸려고 합니다({ $tool }).
+mcp-confirm-doc = 문서
+mcp-confirm-warn = 허용하면 바로 들어갑니다(Ctrl+Z 한 번으로 실행 취소). 모르는 요청이면 거절하세요.
+mcp-confirm-expired = AI 에이전트가 더 기다리지 않아 요청이 무효가 되었습니다. 아무것도 바꾸지 않았습니다.
+
+## 업데이트
+action-help-check_update = 업데이트 확인...
+action-help-check_update-key = U
+update-title = 새 버전
+update-no_repo = 업데이트를 확인할 릴리스 저장소가 없습니다. 도구 > 설정... > 업데이트에서 지정하세요.
+update-latest = 최신 버전입니다({ $version }).
+update-error = 업데이트를 확인할 수 없습니다: { $error }
+update-available = 새 버전 { $version }이 있습니다(현재 { $current }).
+
+scripts-open_pending = 플러그인이 연 문서가 아직 열리지 않아 바꾼 내용을 넣지 않았습니다: { $path }
+scripts-open_differs = 플러그인이 읽은 내용과 문서의 내용이 달라(인코딩이 다르거나 그 사이 바뀜) 바꾼 내용을 넣지 않았습니다: { $path }
+scripts-id_clash = 같은 id({ $id })를 쓰는 플러그인이 또 있어 실행하지 않았습니다. 한쪽의 @id나 파일 이름을 바꾸세요: { $other }

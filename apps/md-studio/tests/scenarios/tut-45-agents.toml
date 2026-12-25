@@ -1,0 +1,84 @@
+# 「따라하기」 45-tut-agents(AI 에이전트(Claude·Codex·Gemini CLI)로 MDStudio 조작하기, docs/100 11.3·11.4). 설명서 쪽
+# resources/help/{ko,en}/45-tut-agents.md 의 앱 쪽 단계(MCP 켜기·네 에이전트 연결 설정 복사·견적서 내 템플릿)를 같은 순서로 돈다 — 쪽의
+# 굵은 메뉴 경로 차례와 아래 `command` 차례가 같아야 한다(ui_tests::tutorials 짝 검사). 에이전트 쪽 단계(설정 파일에 붙여넣기·터미널
+# 실행)는 앱 밖이라 여기서 돌지 않는다.
+# 쪽의 예제 요청 표는 ui_tests::tutorial_agents 가 실제 MCP 클라이언트처럼 HTTP 로 확인한다.
+# 포트 0: 시험 중 서버가 OS 가 고른 빈 포트에 열린다(떠 있는 다른 MDStudio 의 7710 과 부딪치지 않게). 토큰은 시험용 키 저장소 서비스.
+id = "SC-TUT-45"
+title = "따라하기: AI 에이전트(Claude·Codex·Gemini CLI)로 MDStudio 조작하기(앱 쪽 단계)"
+cases = ["MD-TUT-009"]
+start = { prefs = { mcp = { port = 0 } } }
+
+steps = [
+  # 시작: [연습 파일 열기]
+  { tutorial = "45-tut-agents" },
+  { wait_file = "MDStudio 따라하기/45-tut-agents/주간 보고.md" },
+  { assert_file = { path = "MDStudio 따라하기/45-tut-agents/양식/견적서.md", exists = true } },
+  { assert_title = "주간 보고.md" },
+  { assert_contains = ["## 실적", "##다음 주 계획", "## 참고 메모"] },
+  # 1단계: 도구 > 설정 → MCP → 「MCP 서버 켜기」·「쓰기 도구 허용」
+  { command = "app.settings" },
+  { assert_dialog = true },
+  { click = "lumi-settings-cat-mdset.page.mcp" },
+  { assert_settings_page = "mcp" },
+  { assert_unchecked = "tools.mcp_toggle" },
+  { click = "mdset-mcp-on" },
+  { assert_pref = { key = "mcp.enabled", value = true } },
+  { assert_checked = "tools.mcp_toggle", note = "서버가 켜졌다(상태 표시줄 아이콘·도구 메뉴 체크가 이 값을 본다)" },
+  { click = "mdset-mcp-write" },
+  { assert_pref = { key = "mcp.allow_write", value = true } },
+  # 2단계: 「AI 앱 연결」 [복사] — Claude Desktop 조각(mcpServers.mdstudio, 다리가 키 저장소에서 토큰을 읽는다), Claude Code 명령,
+  # Codex·Gemini CLI 조각(쪽의 에이전트별 절 차례)
+  { click = "mdsys-mcp-copy-desktop" },
+  { assert_clipboard = "\"mcpServers\"" },
+  { assert_clipboard = "\"mdstudio\"" },
+  { assert_clipboard = "--keyring-only" },
+  { click = "mdsys-mcp-copy-0" },
+  { assert_clipboard = "claude mcp add --scope user mdstudio --" },
+  { assert_clipboard = "--verify-server" },
+  # Codex CLI: ~/.codex/config.toml 조각, Gemini CLI: ~/.gemini/settings.json 조각(trust 없음 — md_studio_mcp::connect 시험)
+  { click = "mdsys-mcp-copy-2" },
+  { assert_clipboard = "[mcp_servers.mdstudio]" },
+  { assert_clipboard = "command = " },
+  { assert_clipboard = "\"--keyring-only\", \"--verify-server\"]" },
+  { click = "mdsys-mcp-copy-1" },
+  { assert_clipboard = "\"mcpServers\"" },
+  { assert_clipboard = "\"mdstudio\"" },
+  { assert_clipboard = "\"--verify-server\"" },
+  # [확인]으로 닫는다(설정 창의 Enter = [확인])
+  { key = "enter" },
+  { settle = true },
+  { assert_dialog = false },
+  { assert_pref = { key = "mcp.enabled", value = true } },
+  { assert_pref = { key = "mcp.allow_write", value = true } },
+  # 5단계: 파일 > 열기 → 양식\견적서.md → Ctrl+A·Ctrl+C
+  { command = "file.open" },
+  { answer_open = "MDStudio 따라하기/45-tut-agents/양식/견적서.md" },
+  { wait_text_contains = "{{고객}}" },
+  { assert_title = "견적서.md" },
+  { focus_editor = true },
+  { key = "secondary-a" },
+  { key = "secondary-c" },
+  { assert_clipboard = "{{#each 품목}}\n| {{이름}} | {{수량}} | {{금액}} |\n{{/each}}" },
+  # 파일 > 템플릿으로 새 문서 → 「새 템플릿」 → 이름 → [확인] → 「편집기에서 열어 편집」
+  { command = "file.new_from_template" },
+  { settle = true },
+  { assert_dialog = true },
+  { click = "mdman-tpl-new" },
+  # 이름은 기본 템플릿 「견적서」와 겹치지 않게(ui_tests::tutorial_agents 가 목록에 같은 이름이 하나뿐인지 본다)
+  { input = "우리 견적서" },
+  { click = "md-name-ok" },
+  { settle = true },
+  { click = "mdman-tpl-open" },
+  { wait_text_contains = "{{커서}}", note = "창을 닫은 뒤 템플릿 파일을 탭으로 연다(늦게 열릴 수 있다)" },
+  { assert_dialog = false },
+  { assert_text = "# {{커서}}\n" },
+  # Ctrl+A·Ctrl+V → 파일 > 저장
+  { focus_editor = true },
+  { key = "secondary-a" },
+  { key = "secondary-v" },
+  { assert_contains = ["# 견적서\n", "- 받는 곳: {{고객}} 귀중\n", "{{#each 품목}}\n| {{이름}} | {{수량}} | {{금액}} |\n{{/each}}\n"] },
+  { assert_not_contains = ["{{커서}}"] },
+  { command = "file.save" },
+  { assert_dirty = false },
+]

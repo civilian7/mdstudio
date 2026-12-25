@@ -1,0 +1,19 @@
+# 테마·언어 바꾸기(메뉴 문구가 따라간다), 글꼴 확대·축소·기본값
+id = "SC-WIN-03"
+title = "테마·언어·확대"
+cases = ["MD-WIN-004", "MD-WIN-005"]
+
+steps = [
+  { command = "app.theme.dark" },
+  { assert_pref = { key = "appearance.theme", value = "dark" } },
+  { command = "app.theme.light" },
+  { assert_pref = { key = "appearance.theme", value = "light" } },
+  { command = "app.language.en" },
+  { assert_pref = { key = "appearance.language", value = "en" } },
+  { assert_menu_item = { menu = "File", item = "Save" } },
+  { command = "app.language.ko" },
+  { assert_menu_item = { menu = "파일", item = "저장" } },
+  { command = "view.zoom_in" },
+  { command = "view.zoom_out" },
+  { command = "view.zoom_reset" },
+]

@@ -1,0 +1,211 @@
+# 61-data.md(내 데이터와 보안) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# checked = 작성 기준 커밋. 메뉴 경로는 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus, 「…」 인용은
+# manual_quoted_screen_texts_exist_in_the_catalogs 가 대조한다. 처리방침 초안(docs/95)은 근거로 쓰지 않고 코드와 대조만 했다.
+# 약칭: st = crates/core/settings/src/paths.rs(저장소 루트 기준), dg = crates/core/diag/src(저장소 루트 기준).
+# 경로는 Windows 기준. dirs::config_dir() = %APPDATA%(Roaming), dirs::data_local_dir() = %LOCALAPPDATA%.
+
+# ── 이 PC 에 저장되는 것 ──
+
+[[fact]]
+quote = "설정 폴더 | `%APPDATA%\\MDStudio`"
+kind = "behavior"
+source = "src/main.rs:119 APP_NAME = MDStudio; st:101 platform_config_dir = dirs::config_dir(), st:119-139 resolve (MDSTUDIO_CONFIG_DIR → 포터블 표시 파일 → 플랫폼 폴더/MDStudio); src/media_prefs.rs:162-174 config_location(같은 resolve); src/ext/ext_prefs.rs:166-178 config_dir"
+checked = "e0958f39"
+
+[[fact]]
+quote = "설정 `config.toml`(최근 파일·폴더·URL 목록 포함), 단축키 `keymap.toml`, AI 채팅 기록 `ai-chat-history.db`, 내 템플릿·스니펫, 플러그인"
+kind = "behavior"
+source = "src/media_prefs.rs:153 config.toml; src/prefs.rs:85-111 FilePrefs(recent·recent_urls·recent_folders, Prefs.files :160); src/ext/keymap_file.rs:16,23; src/ext/ai_chat/history.rs:13-15 history_path; modules/scripts/src/pack.rs:395 templates·snippets (src/ext/data_pack.rs:83 Dirs::under(config_dir)), resources/help/ko/18-templates.md:26; src/ext/scripts_ui.rs:87 plugins, :92 plugin-data"
+checked = "e0958f39"
+
+[[fact]]
+quote = "데이터 폴더 | `%LOCALAPPDATA%\\MDStudio` | 세션 `session.json`, 북마크, 파일에서 찾기 기록, 복구 사본 `recovery`, 열어 둔 TextPack 의 작업 폴더 `textpack`"
+kind = "behavior"
+source = "src/main.rs:255-268 data_dir (MDSTUDIO_DATA_DIR 없으면 lumi_settings::paths::data_dir), st:173-175 dirs::data_local_dir()/MDStudio; src/area/files.rs:105 + modules/files/src/session.rs:16 SESSION_FILE = session.json; src/bookmark_store.rs:36; src/find_panel.rs:140 find_files.json(최근 찾기 — :130-137 recent); src/recovery.rs:222-224 recovery; src/tab_files.rs:190-193 textpack 작업 폴더(7일 지난 것은 src/area/files.rs:513 sweep_stale_work(7)). 그 밖에 ai/composer.json(입력란 높이, src/ext/ai_chat.rs:318)·tools·legal·단일 실행 잠금은 본문에 적지 않았다"
+checked = "e0958f39"
+
+[[fact]]
+quote = "로그 폴더 | `%LOCALAPPDATA%\\MDStudio\\data\\logs` | 진단 로그, 비정상 종료 보고서와 미니덤프(`crashes`)"
+kind = "behavior"
+source = "src/main.rs:496-498 lumi_diag::init(log_dir 지정 없음) → dg/logging.rs:35-38 default_log_dir, dg/options.rs:99-107 ProjectDirs::from(\"\",\"\",MDStudio).data_local_dir()/logs; directories 6.0.0 src/win.rs:74 data_local_dir = <LocalAppData>\\<앱>\\data; dg/logging.rs:23-26 crash_dir = logs/crashes; src/system_prefs.rs:164-189 (미니덤프 감시 dump_dir = crash_dir)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "포터블로 바꾸면 설정 폴더가 프로그램 옆 `config` 폴더가 됩니다. 데이터 폴더와 로그 폴더는 그대로입니다."
+kind = "behavior"
+source = "crates/core/settings/src/lib.rs:61-64 MARKERS portable·DIR config; st:132-134 (포터블은 설정 폴더 판정에만); st:173-175 data_dir 과 dg/options.rs:104-107 은 포터블을 보지 않는다; resources/i18n/ko/media.ftl:106 mdmedia-lib-switch_hint"
+checked = "e0958f39"
+
+[[fact]]
+quote = "설정 폴더는 **도구 > 설정 > 문서**의 **[폴더 열기]** 버튼으로 엽니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt tools 990 app.settings; src/ext/settings_ui.rs:95,894-897 (Page::Media 는 문서 쪽에 합쳐 그림, diag_only=false); src/media_prefs.rs:407,426 mdmedia-lib-config_folder·mdmedia-open-config(mdmedia.lib.open_folder); media.ftl:101,104; resources/help/ko/50-settings.md 설정 파일 위치 절과 같은 경로"
+checked = "e0958f39"
+
+[[fact]]
+quote = "로그 폴더는 **도구 > 설정 > 시스템**의 **[로그 폴더 열기]**·**[크래시 폴더 열기]** 버튼으로 엽니다."
+kind = "menu"
+source = "src/ext/settings_ui.rs:130 Page::Network = mdsys.page(시스템), :934-941 (시스템 = 네트워크 + 외부 도구 + 진단 diag_only=true); src/system_prefs.rs:298,317-326 mdsys-open-logs·mdsys-open-crash; resources/i18n/ko/system.ftl:4,30-31"
+checked = "e0958f39"
+
+[[fact]]
+quote = "복구 사본은 암호화해 둡니다."
+kind = "behavior"
+source = "facts/12-recovery.toml 「복구 사본은 암호화해 복구 사본 폴더에 둡니다.」 항목과 같음(src/recovery.rs:25-28, src/recovery/seal.rs Windows DPAPI, 그 밖 OS 는 키 저장소 키 recovery-key :29)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "채팅 기록에는 질문·답과 붙인 자료 이름만 들어갑니다. 문서 본문은 들어가지 않습니다."
+kind = "behavior"
+source = "facts/40-ai.toml 채팅 기록 항목과 같음(src/ext/ai_chat.rs save_conv — SavedTurn = 질문·붙인 자료 이름·답; 시험 ui_tests::g9::chat_history_is_saved_per_document_and_loads_back)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "미니덤프에는 실행 중이던 메모리가 담겨 문서 내용이 들어갈 수 있습니다. 이 PC 에만 남습니다."
+kind = "screen"
+source = "resources/i18n/ko/system.ftl:29 mdsys-crash-hint, :36 mdsys-crash-consent_hint (이 PC 에만 남고 보내지 않습니다. 메모리 내용(문서 내용 등)이 들어갈 수 있습니다); src/system_prefs.rs:7,12 (로컬만, 업로드 서버 없음); dg 에 업로드 코드 없음(grep upload·http 0건)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "**도구 > 설정 > 시스템**에서 「진단 로그 남기기」를 끄면 다음 실행부터 로그를 쓰지 않습니다."
+kind = "behavior"
+source = "resources/i18n/ko/p15.ftl:8 mdp15-diag-log; src/media_prefs.rs:134-146 diag_options·diag_level (log 끔 → off, 줄을 하나도 쓰지 않음, 시작할 때 설정 파일에서 읽음); media.ftl:117 mdmedia-diag-next_run 「진단 설정은 다음 실행부터 적용됩니다.」"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「크래시 증거(미니덤프)」를 「남기지 않기」로 하면 미니덤프를 남기지 않습니다."
+kind = "behavior"
+source = "system.ftl:23,26; src/system_prefs.rs:178-182 start_monitor (MinidumpChoice::Off 면 감시를 켜지 않음). 비정상 종료 보고서(패닉 텍스트, dg/crash.rs:65 write_report)는 이 설정과 관계없이 쓰인다 — 본문은 미니덤프만 말한다"
+checked = "e0958f39"
+
+# ── API 키와 비밀번호 ──
+
+[[fact]]
+quote = "AI API 키, MCP 연결 토큰, 플러그인 비밀값, 프록시 암호는 운영체제 키 저장소(Windows 자격 증명 관리자)에 저장합니다. 설정 파일과 로그에는 쓰지 않습니다."
+kind = "behavior"
+source = "src/ext/secrets.rs:1-3 (keyring, 서비스 MDStudio, 평문 파일·로그에 쓰지 않음); 계정: AI 키 secrets.rs:46-48 ai_key_accounts, MCP src/ext/mcp_ui.rs:34 mcp-token, 플러그인 src/ext/scripts_ui.rs secret_account, 프록시 src/system_prefs.rs:5,39 proxy-password; resources/i18n/ko/ext.ftl:59 mdset-ai-privacy; 시험 serialized_settings_hold_no_secret_fields(facts/40-ai.toml)"
+checked = "e0958f39"
+
+# ── PC 밖으로 나가는 것 ──
+
+[[fact]]
+quote = "MDStudio 는 사용 통계나 오류 보고를 보내지 않습니다."
+kind = "behavior"
+source = "코드 검색: apps/md-studio·crates 에 telemetry·analytics·sentry 크레이트·코드 없음(grep 0건, AccessEntry 오탐 제외); 진단은 로컬만 — src/system_prefs.rs:7,12 (「크래시 보고 서버 전송에 동의」는 없다, 업로드 서버 없음), dg 업로드 코드 없음. 시작 때 자동 통신 전체를 네트워크 감시로 확인하지는 않았다(docs/95 근거 절과 같음)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "AI 작업·AI 채팅 | 설정한 AI 제공자 | 질문과 직접 선택한 자료"
+kind = "behavior"
+source = "facts/40-ai.toml 「보내는 내용과 개인정보」 항목(문서 내용은 직접 선택한 것만 — AI 작업 대상, 채팅 「보낼 자료」, 에이전트 허용 범위); src/ext/ai_providers.rs 프리셋(crates/core/ai/src/preset.rs)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "에이전트 모드 | 설치된 AI CLI(전송은 그 CLI 가 함) | 질문과 허용한 범위의 문서"
+kind = "behavior"
+source = "facts/40-ai.toml 에이전트 모드 항목; resources/i18n/ko/aiprov.ftl:50 aiprov-consent-hint (CLI는 자기 로그인·설정을 그대로 씁니다); crates/core/ai/src/cli"
+checked = "e0958f39"
+
+[[fact]]
+quote = "**파일 > URL에서 열기** | 입력한 주소 | 페이지 요청"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt file 211 file.open_url; resources/i18n/ko/export.ftl:18; src/export/web.rs:1-5 (사용자가 [열기]를 누른 그때만, lumi-rest NetGuard 그 호스트만·사설 주소 차단)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "**도구 > 웹 그림 다운로드** | 문서에 적힌 그림 주소 | 그림 요청"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt tools 210 insert.download_images; resources/i18n/ko/media.ftl:4; src/insert/web_images.rs:1-12 (사용자가 명령을 내렸거나 설정을 켜고 붙였을 때만)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "인터넷 접속 권한이 있는 플러그인 | 플러그인이 밝힌 주소 | 플러그인의 요청"
+kind = "behavior"
+source = "modules/scripts/src/net.rs:1-4 (매니페스트 network 가 정한 곳으로만, NetGuard); modules/scripts/src/lib.rs:81,179-194; src/ext/scripts_ui.rs:302-310 effective_network_text(실행 확인 상자의 접속할 곳); resources/help/ko/42-plugins.md:3,40"
+checked = "e0958f39"
+
+[[fact]]
+quote = "AI 제공자로 처음 보낼 때 받는 곳을 알리는 창이 뜹니다."
+kind = "behavior"
+source = "facts/40-ai.toml 「제공자로 처음 보낼 때 받는 곳을 알리는 창이 뜹니다」 항목과 같음(coverage MD-AI-009)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「붙여넣은 텍스트의 웹 그림을 문서 옆에 다운로드」를 켜면 붙여넣을 때도 그림을 내려받습니다."
+kind = "behavior"
+source = "resources/i18n/ko/media.ftl:90 mdmedia-image-paste_download; src/insert/web_images.rs:4, :231-233 after_paste (설정 paste_download 일 때만)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "미리보기는 웹 그림을 불러오지 않고 깨진 그림 자리표로 보입니다."
+kind = "behavior"
+source = "src/preview/links.rs:19-24 image_path (':' 가 든 주소 = 원격은 None), :49-56 image_source (→ broken_image); 시험 preview::tests::missing_and_blocked_images_show_a_placeholder (src/preview.rs:1050-1057 \"원격\")"
+checked = "e0958f39"
+
+[[fact]]
+quote = "MCP 서버는 켠 경우에만 이 PC(`127.0.0.1`)에서 접속을 받습니다."
+kind = "behavior"
+source = "modules/mcp/src/lib.rs:5 (127.0.0.1 에만 바인딩, Bearer 토큰); src/ext/ext_prefs.rs 시험 toml_sections_and_defaults (mcp.enabled 기본 끔); resources/help/ko/41-mcp.md:64"
+checked = "e0958f39"
+
+# ── 데이터 지우기 ──
+
+[[fact]]
+quote = "**파일 > 최근 파일 > 최근 파일 비우기**"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt file/recent [220] 200 file.clear_recent; resources/i18n/ko/files.ftl:64,66"
+checked = "e0958f39"
+
+[[fact]]
+quote = "**도구 > 설정 > AI**의 **[채팅 기록 지우기]**"
+kind = "menu"
+source = "src/ext/ai_providers.rs:716 aiprov-history-clear 버튼(AI 설정 쪽), :741 clear_history; resources/i18n/ko/aichat.ftl:119"
+checked = "e0958f39"
+
+[[fact]]
+quote = "**도구 > 설정 > AI**의 **[저장된 키·토큰 모두 삭제]**"
+kind = "menu"
+source = "src/ext/ai_providers.rs:733 aiprov-keys-clear, :304-315 app_secret_accounts (AI 키·mcp-token·플러그인 비밀만 — proxy-password·recovery-key 는 빠짐), :320-329 delete_all_keys; resources/i18n/ko/aiprov.ftl keys_clear"
+checked = "e0958f39"
+
+[[fact]]
+quote = "로그·미니덤프 | **[로그 폴더 열기]**·**[크래시 폴더 열기]** 버튼으로 연 폴더의 파일"
+kind = "behavior"
+source = "src/system_prefs.rs:317-326 (폴더를 시스템 파일 탐색기로 열기, open_dir :193-196). 앱 안에 로그를 지우는 명령은 없다. 미니덤프는 동의 창 「남기지 않고 삭제」(system.ftl:38)로도 지워지나 본문에는 적지 않았다"
+checked = "e0958f39"
+
+[[fact]]
+quote = "채팅 기록은 보존 기간이 지나면 지워지고, 로그는 「로그 보관 일수」만큼의 최근 파일만 남습니다."
+kind = "behavior"
+source = "src/ext/ai_chat/history.rs:18-31 open_store → cleanup(retention_days), modules/ai/src/history.rs:7,208-212; dg/logging.rs:41-46 Rotation::DAILY + max_log_files(retention_days) — 날짜별 파일 수 상한이라 앱을 쓰지 않은 날은 세지 않는다; src/media_prefs.rs:137 retention_days(log_days 1~365); media.ftl:116 mdmedia-diag-log_days. 기본값은 50-settings 몫"
+checked = "e0958f39"
+
+[[fact]]
+quote = "설정과 기록을 모두 지우려면 MDStudio 를 끝낸 뒤 설정 폴더와 데이터 폴더를 지웁니다. 다음 실행은 기본값으로 시작합니다."
+kind = "behavior"
+source = "crates/core/settings/src/store.rs:159-167 (config.toml 이 없으면 기본값 — MDStudio 는 옛 설정 가져오기(legacy)를 쓰지 않음, src/main.rs·prefs.rs 에 legacy 없음); modules/files/src/session.rs (세션 파일이 없으면 복원할 탭 없음). 키 저장소 항목은 폴더와 따로 남는다 — 본문은 「설정과 기록」으로 한정. 실행 확인은 안 함"
+checked = "e0958f39"
+
+[[fact]]
+quote = "데이터 폴더를 지우면 복구 사본도 사라집니다."
+kind = "behavior"
+source = "src/recovery.rs:222-224 dir() = data_dir/recovery"
+checked = "e0958f39"
+
+[[fact]]
+quote = '| 파일 연결 | 현재 사용자의 Windows 연결 프로그램 정보 |'
+kind = "behavior"
+source = 'modules/files/src/assoc.rs (현재 사용자 레지스트리만); src/mcp_connect.rs register_* (먼저 묻는다); src/font_install.rs ask·install_now (현재 사용자만)'
+checked = "e6e4badf"
+
+[[fact]]
+quote = '**도움말 > 개인정보 처리방침**은 브라우저로 처리방침을 엽니다.'
+kind = "menu"
+source = 'src/ext/help.rs OpenPrivacy → safe_open::open_url(PRIVACY_URL)'
+checked = "e6e4badf"
+
+[[fact]]
+quote = '예전 버전의 MDStudio 가 등록한 MCP 항목은 시작할 때 묻지 않고 새 형식으로 고칩니다.'
+kind = "behavior"
+source = 'src/mcp_connect.rs 머리말·upgrade_old_registrations (desktop_integration, 옛 판이 쓴 그대로인 항목만)'
+checked = "e6e4badf"

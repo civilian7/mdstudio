@@ -1,0 +1,66 @@
+[package]
+name = "md-studio-export"
+description = "MDStudio 내보내기·가져오기의 순수 규칙: HTML(파일·붙여넣기용 인라인)·CF_HTML·HTML→마크다운·PDF·HWPX·슬라이드·웹 기사·Pandoc(툴킷 독립, Delphi LumiMD.Export*·HtmlToMarkdown·ClipboardHtml·Slides·WebArticle·Pandoc·HwpExport 이식)"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+# 내보내기 수식 굽기(9차 G, RaTeX — 원본 MdBakeHtmlMath)
+# mermaid·graphviz: 내보내기(PDF·HTML)가 다이어그램 코드 블록을 그림으로 굽는다(2026-11-10 — 앱이 이미 링크하는 기능이라 실행 파일은 그대로)
+md-studio-render = { path = "../render", default-features = false, features = ["math", "mermaid", "graphviz"] }
+# 미리보기(포크 TextView)와 같은 마크다운 파서·같은 판(잠금 파일에 있음, MIT)
+markdown = "1.0.0"
+md-studio-preview = { path = "../preview" }
+# 붙여넣기용 HTML → 마크다운: turndown 계열(Apache-2.0). 새 잠금 항목(html5ever 0.38 한 벌 더)
+htmd = "0.5.6"
+# 웹 기사 본문 추출: Mozilla Readability 이식(MIT). htmd 와 같은 html5ever 0.38 을 쓰는 판에 고정
+dom_smoothie = "=0.17.0"
+# PDF: typst 팀의 고수준 PDF 크레이트(MIT OR Apache-2.0) — 글꼴 부분 집합·ToUnicode·CID 처리
+krilla = { version = "0.8.2", default-features = false, features = ["simple-text", "raster-images"] }
+# 글자 폭 재기(잠금 파일에 있는 판)·시스템 글꼴 찾기
+ttf-parser = "0.25"
+fontdb = "0.23"
+# HWPX(zip + XML): 잠금 파일에 있는 판, deflate 만
+zip = { version = "8", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+base64 = "0.22"
+# 내보내는 HTML 의 허용 목록 정화(docs/93 M2, MIT OR Apache-2.0) — html5ever 0.40·cssparser 0.38 은 잠금에 있던 판, 새 잠금 항목은 ammonia·maplit
+ammonia = "4.2"
+# HWPX 들여오기(OWPML XML 읽기): 잠금 파일에 있던 판(MIT)
+quick-xml = "0.41"
+# 문서 들여오기(6차 B, 원본 Kordoc 대신 Node 없이): HWP 5 OLE(cfb, MIT — 새 잠금 항목 1)·본문 풀기(flate2, 잠금에 있던 판)·
+# 엑셀/ODS(calamine, 잠금에 있던 판 — crates/core/export 와 같은 판)
+cfb = "0.14"
+flate2 = "1"
+calamine = "0.36"
+encoding_rs = "0.8"
+# PDF 들여오기(7차 C, 원본 kordoc 의 pdf.js 길 대신): 글자마다 위치·크기를 주는 순수 Rust PDF 해석(MIT) — ToUnicode·CID·Type1/CFF 부호화를 푼다.
+# lopdf 0.42(MIT)를 함께 들인다. 기본 기능만
+pdf-extract = "0.12.1"
+# kordoc 줄 이음 규칙(조사·어미)용 정규식 — 잠금에 있던 판
+regex = "1"
+# PDF 들여오기 그림(8차 F): 압축 없음·Flate 그림을 PNG 로 — 잠금에 있던 판(MIT OR Apache-2.0)
+png = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 암호 문서 풀기(원본 PasswordForm → kordoc 의 암호 갈래, 11차 감사): HWP 5 = SHA-1 열쇠 + AES-128 CFB-1,
+# HWPX = SHA-256 시작 열쇠 + PBKDF2(HMAC-SHA1/256) + AES-256-CBC. 모두 잠금 파일에 있던 판(RustCrypto, MIT OR Apache-2.0) — 새 잠금 항목 없음
+aes = "0.8"
+cbc = "0.1"
+pbkdf2 = { version = "0.12", default-features = false, features = ["hmac"] }
+sha1 = "0.10"
+sha2 = "0.10"
+# HWP 3.0 열기 암호(13차, kordoc `src/hwp3/crypto.ts`): DES-ECB — 잠금 파일에 있던 판(RustCrypto des 0.9, MIT OR Apache-2.0). 새 잠금 항목 없음
+des = "0.9"
+
+[dev-dependencies]
+tempfile = { workspace = true }
+# 코퍼스 견고성 실행(`tests/corpus.rs`)이 문서 열기·린트·자동 수정·목차까지 한 번에 부른다
+md-studio-document = { path = "../document" }
+md-studio-editing = { path = "../editing" }
+md-studio-structure = { path = "../structure" }

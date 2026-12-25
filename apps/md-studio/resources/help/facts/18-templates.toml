@@ -1,0 +1,396 @@
+# 18-templates.md(템플릿과 스니펫) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 메뉴 경로·단축키는 시험 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus / manual_shortcuts_match_the_menu_default_keys 가 인벤토리와 대조한다.
+# 시험 이름은 src/ui_tests/template_window.rs·delphi_parity.rs·p15.rs·mcp_review.rs 와 modules/files·modules/manage 의 #[test] 함수 이름이다. 소스만 근거인 동작은 source 에 「(소스만)」 을 붙였다.
+# 화면 문구는 resources/i18n/ko/*.ftl 의 키로 적었다(manage.ftl 등 파일:줄).
+
+[[fact]]
+quote = "**템플릿**은 새 문서의 틀이고, **스니펫**은 커서 자리에 넣는 블록입니다."
+kind = "behavior"
+source = "modules/files/src/templates.rs:1-2 (새 문서 서식·조각 목록); src/templates_ui.rs:96-106 apply (서식 = 새 문서 탭, 조각 = 커서 자리 삽입)"
+
+[[fact]]
+quote = "**파일 > 템플릿으로 새 문서**"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:22 file.new_from_template (file [100] 아래 102); resources/i18n/ko/files.ftl:106 action-file-new_from_template = 템플릿으로 새 문서..."
+
+[[fact]]
+quote = "(Ctrl+Shift+N)"
+kind = "key"
+source = "src/templates_ui.rs:109 secondary-shift-n; src/ui_tests/delphi_parity.rs:287 restored_original_keys_dispatch_from_the_editor (ctrl-shift-n → file.new_from_template)"
+
+[[fact]]
+quote = "찾기 칸에 입력한 단어가 이름·설명·검색어·그룹에 모두 있는 항목만 남습니다."
+kind = "behavior"
+source = "modules/files/src/templates.rs:42-45 Template::matches (이름·설명·검색어·분류 낱말 모두); src/manage/template_manager.rs:239-255 visible_with (같은 규칙); 시험 modules/files templates::user_overrides_shipped_and_hidden_are_dropped (matches)"
+
+[[fact]]
+quote = "오른쪽 미리보기(앞 200줄)를 확인하고"
+kind = "limit"
+source = "modules/manage/src/templates.rs:19 PREVIEW_LINES = 200; src/manage/template_manager.rs 미리보기(tm::preview, 앞 200줄)"
+
+[[fact]]
+quote = "**[만들기]** 버튼을 클릭합니다."
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:61 mdman-tpl-create = 만들기; 시험 template_window::pick_and_create_opens_a_new_tab (고르고 Enter → 새 탭)"
+
+[[fact]]
+quote = "더블클릭해도 됩니다."
+kind = "behavior"
+source = "src/manage/template_manager.rs:621 (click_count == 2 → 파일이면 go, 폴더면 펼침/접힘) (소스만, 시험 없음)"
+
+[[fact]]
+quote = "창이 닫히고 새 문서 탭이 열립니다."
+kind = "behavior"
+source = "시험 template_window::pick_and_create_opens_a_new_tab (새 탭 +1, 창 닫힘)"
+
+[[fact]]
+quote = "토큰은 값으로 바뀌고, `{{커서}}` 자리에 커서가 놓입니다."
+kind = "behavior"
+source = "modules/files/src/tokens.rs:63-87 expand_with (커서 자리 캐럿); src/templates_ui.rs:96-106 apply (문서 = new_from_text 캐럿); 시험 modules/files tokens::expand_cursor_counts_before_removal"
+
+[[fact]]
+quote = "**서식 > 스니펫**(Ctrl+Shift+A)을 클릭하고"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:46 format [300] 아래 62 edit.insert_snippet_file (400); resources/i18n/ko/files.ftl:168 action-edit-insert_snippet_file-menu = 스니펫..."
+
+[[fact]]
+quote = "(Ctrl+Shift+A)"
+kind = "key"
+source = "src/bands.rs:255 set_keys edit.insert_snippet_file secondary-shift-a; 시험 p15::original_keys_for_snippet_and_settings (키 목록 secondary-shift-a 한 개)"
+
+[[fact]]
+quote = "**[삽입]** 버튼을 클릭합니다."
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:62 mdman-tpl-insert = 삽입; 시험 template_window::snippet_command_opens_same_window_and_kind_switches (스니펫 갈래로 열림)"
+
+[[fact]]
+quote = "스니펫은 커서 자리에 들어갑니다."
+kind = "behavior"
+source = "src/area/files.rs:342-352 insert_at_cursor (caret 없으면 넣은 글 끝) (소스만, 시험 없음)"
+
+[[fact]]
+quote = "선택한 글이 있으면 그 글을 바꿉니다."
+kind = "behavior"
+source = "src/area/files.rs:342-352 insert_at_cursor (선택 범위를 조각으로 교체) (소스만, 시험 없음)"
+
+[[fact]]
+quote = "읽기 전용 문서에는 스니펫을 넣을 수 없습니다."
+kind = "limit"
+source = "src/templates_ui.rs:110 edit.insert_snippet_file enabled_when(crate::menu_ctx::write) (소스만, 시험 없음)"
+
+[[fact]]
+quote = "편집기에서 단어를 입력하고 Ctrl+Space를 누르면 스니펫이 목록에 나옵니다."
+kind = "key"
+source = "src/editing/nav.rs:28 edit.show_completions key ctrl-space; 시험 delphi_parity::completion_offers_snippets_by_name (보통 자리 Ctrl+Space 목록에 조각)"
+
+[[fact]]
+quote = "부를 단어는 검색어의 첫 영문 단어이고, 없으면 스니펫 이름입니다."
+kind = "behavior"
+source = "src/editing/complete.rs:174-180 snippet_keyword (검색어의 첫 ASCII 낱말, 없으면 이름); 단위 시험 editing::complete::tests::named_items_word_and_keyword_rules (회의 meeting notes → meeting, 회의 → 회의록)"
+
+[[fact]]
+quote = "설정의 「자동 완성」에서 「스니펫(이름, Ctrl+Space)」을 끄면 나오지 않습니다."
+kind = "screen"
+source = "resources/i18n/ko/look.ftl:30 mdlook-complete-section = 자동 완성; :36 mdlook-complete-snippets = 스니펫(이름, Ctrl+Space); src/look_prefs.rs:61-66,224 (끄면 조각 항목 없음), src/editing/complete.rs:94 (want.snippets)"
+
+[[fact]]
+quote = "내 템플릿과 스니펫은 설정 폴더의 `templates`·`snippets` 폴더에 있는 `.md` 파일입니다."
+kind = "behavior"
+source = "src/templates_ui.rs:24-29 root_name (templates·snippets), :41-44 user_dir (설정 파일 옆 폴더) (소스만); 시험 data_packs.rs:186 (사용자 templates 폴더의 .md 가 목록에 나옴)"
+
+[[fact]]
+quote = "기본 템플릿은 고칠 수 없으므로 복제해서 고칩니다."
+kind = "behavior"
+source = "resources/i18n/ko/manage.ftl:83 mdman-tpl-shipped_readonly; modules/manage/src/templates.rs:265-272 buttons (배포본 파일: 편집 끔, 복제 켬); 시험 template_window::manage_in_the_same_window (배포본: 만들기·복제만)"
+
+[[fact]]
+quote = "**파일 > 템플릿으로 새 문서**를 클릭하고, 위쪽 칩으로 「템플릿」 또는 「스니펫」을 선택합니다."
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:59-60 mdman-tpl-kind_doc = 템플릿, mdman-tpl-kind_snip = 스니펫; src/manage/template_manager.rs:563-564 kind_chip; 시험 template_window::snippet_command_opens_same_window_and_kind_switches (종류 전환)"
+
+[[fact]]
+quote = "도구 줄의 「새 템플릿」을 클릭해 이름을 입력합니다."
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:71 mdman-tpl-new_template = 새 템플릿; src/manage/template_manager.rs:567 tool(mdman-tpl-new), :403 이름 입력 대화상자 제목; 시험 template_window::manage_in_the_same_window (새 템플릿 → 내 것에 생기고 고른 채)"
+
+[[fact]]
+quote = "폴더가 필요하면 「새 그룹」을 씁니다."
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:70 mdman-tpl-new_group = 새 그룹; src/manage/template_manager.rs:566 tool(mdman-tpl-group)"
+
+[[fact]]
+quote = "새 파일은 `# {{커서}}` 한 줄로 만들어져 선택된 채 남습니다."
+kind = "behavior"
+source = "modules/manage/src/templates.rs:186-197 new_template (내용 `# {{커서}}` 한 줄) (소스만); 시험 template_window::manage_in_the_same_window (생성 뒤 고른 채)"
+
+[[fact]]
+quote = "도구 줄의 「편집기에서 열어 편집」을 클릭해 탭에서 씁니다."
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:69 mdman-tpl-open = 편집기에서 열어 편집; src/manage/template_manager.rs:570 tool(mdman-tpl-open), :351-360 open_in_editor (창 닫고 탭으로 열기) (소스만, 시험 없음)"
+
+[[fact]]
+quote = "끝의 마침표를 쓸 수 없습니다."
+kind = "limit"
+source = "modules/manage/src/templates.rs:164-173 valid_name (빈 이름·경로 글자·끝의 마침표 거절); resources/i18n/ko/manage.ftl:81 mdman-tpl-bad_name; 시험 modules/manage manage::tests::names_are_trimmed_and_paths_rejected"
+
+[[fact]]
+quote = "같은 이름의 파일이 있으면 만들지 않습니다."
+kind = "limit"
+source = "modules/manage/src/templates.rs:186-197 new_template (Exists → 만들지 않음); resources/i18n/ko/manage.ftl:82 mdman-tpl-exists"
+
+[[fact]]
+quote = "분류는 뿌리 바로 아래 폴더 한 겹입니다."
+kind = "behavior"
+source = "modules/files/src/templates.rs:82-115 read_root (뿌리 바로 아래 폴더만 분류), :1-16 모듈 설명; 시험 modules/files templates::user_overrides_shipped_and_hidden_are_dropped (개발/ 분류)"
+
+[[fact]]
+quote = "파일 맨 위의 `<!-- lumi: … -->` 블록은 없어도 됩니다."
+kind = "behavior"
+source = "modules/files/src/templates.rs:56-80 parse_meta; 시험 templates::meta_block_is_parsed_and_stripped, templates::user_overrides_shipped_and_hidden_are_dropped (블록 없으면 파일 이름)"
+
+[[fact]]
+quote = "넣을 때 빠집니다."
+kind = "behavior"
+source = "modules/files/src/templates.rs:56-80 parse_meta (블록을 뗀 본문), :140-143 body; 시험 templates::meta_block_is_parsed_and_stripped (body 가 블록 뒤 글)"
+
+[[fact]]
+quote = "목록의 이름. 없으면 파일 이름"
+kind = "behavior"
+source = "modules/files/src/templates.rs:82-115 read_root (name 없으면 파일 이름); 시험 templates::user_overrides_shipped_and_hidden_are_dropped"
+
+[[fact]]
+quote = "설명. 찾기 대상입니다"
+kind = "behavior"
+source = "modules/files/src/templates.rs:42-45 matches (summary 포함); src/manage/template_manager.rs:251 (summary+keywords 로 거름)"
+
+[[fact]]
+quote = "찾기 검색어. 스니펫을 부를 단어도 여기서 정합니다"
+kind = "behavior"
+source = "modules/files/src/templates.rs:42-45 matches (keywords 포함); src/editing/complete.rs:174-180 snippet_keyword (keywords 의 첫 영문 낱말)"
+
+[[fact]]
+quote = "템플릿으로 만든 문서를 저장할 때 제안할 이름"
+kind = "behavior"
+source = "src/templates_ui.rs:96-106 apply (saveAs 를 새 문서 이름으로); src/area/files.rs:332 set_suggested_name (소스만, 시험 없음)"
+
+[[fact]]
+quote = "목록 순서. 작은 수가 위이고, 없으면 맨 뒤입니다"
+kind = "behavior"
+source = "modules/files/src/templates.rs:117-139 load (order 정렬, 없으면 맨 뒤); 시험 templates::user_overrides_shipped_and_hidden_are_dropped (order 1·2 차례)"
+
+[[fact]]
+quote = "항목을 선택하면 그 항목에 쓸 수 있는 명령만 켜집니다."
+kind = "behavior"
+source = "modules/manage/src/templates.rs:265-272 buttons (항목 규칙별 켜짐); src/manage/template_manager.rs:549-550 b.open 배포본 끔; 시험 template_window::manage_in_the_same_window (배포본 버튼 판정)"
+
+[[fact]]
+quote = "**편집기에서 열어 편집**: 내 템플릿만 됩니다."
+kind = "behavior"
+source = "src/manage/template_manager.rs:351-355 open_in_editor (배포본 제외), :549-550 (배포본 끔); 시험 template_window::manage_in_the_same_window (배포본 편집 꺼짐)"
+
+[[fact]]
+quote = "**내 것으로 복제**: 기본 템플릿만 됩니다."
+kind = "behavior"
+source = "modules/manage/src/templates.rs:265-272 buttons (copy = 파일이고 배포본); resources/i18n/ko/manage.ftl:64 mdman-tpl-copy_short = 내 것으로 복제; 시험 template_window::manage_in_the_same_window (배포본 복제 → 내 것에 생김)"
+
+[[fact]]
+quote = "같은 이름이 있으면 복제하지 않습니다."
+kind = "limit"
+source = "modules/manage/src/templates.rs:199-217 copy_to_mine (Exists 거절); resources/i18n/ko/manage.ftl:82 mdman-tpl-exists (소스만, 시험 없음)"
+
+[[fact]]
+quote = "**이름 바꾸기**(F2): 내 템플릿만 됩니다."
+kind = "key"
+source = "src/manage/template_manager.rs:515-519 on_key_down f2 (rename 판정 내 것만); resources/i18n/ko/manage.ftl:66 mdman-tpl-rename_short = 이름 바꾸기, :73 mdman-tpl-rename = 이름 바꾸기 (F2) — 내 것만"
+
+[[fact]]
+quote = "확인 창에서 **[삭제]** 버튼을 눌러야 지웁니다."
+kind = "screen"
+source = "src/manage/template_manager.rs:441-480 delete (내 것: 확인 창, 버튼 mdman.delete); resources/i18n/ko/manage.ftl:8 mdman-delete = 삭제; 시험 template_window::manage_in_the_same_window (아니요(Esc)면 그대로, 확인 뒤 사라짐)"
+
+[[fact]]
+quote = "되돌릴 수 없고, 그룹을 지우면 안의 템플릿도 지웁니다."
+kind = "behavior"
+source = "resources/i18n/ko/manage.ftl:89 mdman-tpl-delete_confirm (되돌릴 수 없습니다), :90 mdman-tpl-delete_group_confirm (안의 템플릿도 함께 삭제)"
+
+[[fact]]
+quote = "**삭제**(기본 템플릿): 파일은 두고 목록에서 숨깁니다."
+kind = "behavior"
+source = "src/manage/template_manager.rs:444-460 delete (배포본 → 숨기기 확인); resources/i18n/ko/manage.ftl:87 mdman-tpl-hide_confirm (파일은 삭제하지 않으며); resources/i18n/ko/manage.ftl:74 mdman-tpl-delete (기본 템플릿은 목록에서 숨깁니다)"
+
+[[fact]]
+quote = "숨긴 항목은 「숨김」으로 흐리게 보이며"
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:80 mdman-tpl-hidden_mark = 숨김; src/manage/template_manager.rs:613 (숨긴 줄 흐리게 + 표시)"
+
+[[fact]]
+quote = "**다시 보이기**로 되돌립니다."
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:68 mdman-tpl-unhide_short = 다시 보이기; src/manage/template_manager.rs:573 tool(mdman-tpl-unhide), :658 목록 메뉴"
+
+[[fact]]
+quote = "기본 그룹은 숨길 수 없습니다."
+kind = "limit"
+source = "resources/i18n/ko/manage.ftl:84 mdman-tpl-shipped_group; modules/manage/src/templates.rs:265-272 buttons (배포본 그룹은 delete 끔) (소스만, 시험 없음)"
+
+[[fact]]
+quote = "도구 줄의 「내 템플릿 폴더 열기」는 내 폴더를 파일 탐색기로 엽니다."
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:63 mdman-tpl-open_folder = 내 템플릿 폴더 열기; src/manage/template_manager.rs:575 tool(mdman-tpl-folder), :362-370 open_folder (처음 열 때 폴더 생성, 시스템으로 열기) (소스만)"
+
+[[fact]]
+quote = "오늘 날짜(2026-11-16 형식)"
+kind = "behavior"
+source = "modules/files/src/tokens.rs:63-70 expand_with (%Y-%m-%d); 시험 tokens::expand_fills_tokens_and_aliases (날짜 형식 2026-11-03)"
+
+[[fact]]
+quote = "현재 시각(09:05 형식)"
+kind = "behavior"
+source = "modules/files/src/tokens.rs:63-70 expand_with (%H:%M); 시험 tokens::expand_fills_tokens_and_aliases (09:05)"
+
+[[fact]]
+quote = "요일(한국어 화면은 한 글자, 영어 화면은 Tue 형식)"
+kind = "behavior"
+source = "modules/files/src/tokens.rs:47-48 WEEKDAYS_KO·WEEKDAYS_EN, :63-70 (lang en 이면 영문); 시험 tokens::expand_fills_tokens_and_aliases (화, Tue)"
+
+[[fact]]
+quote = "네 자리 연도"
+kind = "behavior"
+source = "modules/files/src/tokens.rs:63-70 expand_with (%Y); 시험 tokens::expand_fills_tokens_and_aliases (2026)"
+
+[[fact]]
+quote = "비었으면 OS 계정 이름"
+kind = "behavior"
+source = "modules/files/src/tokens.rs:19-26 UserInfo::author (USERNAME·USER 환경 변수); 시험 tokens::author_falls_back_to_os_account"
+
+[[fact]]
+quote = "설정의 「이름」"
+kind = "screen"
+source = "resources/i18n/ko/ext.ftl:22 mdset-user-name = 이름; src/ext/settings_ui.rs:564 (사용자 정보 칸)"
+
+[[fact]]
+quote = "설정의 「소속」"
+kind = "screen"
+source = "resources/i18n/ko/ext.ftl:23 mdset-user-org = 소속; src/ext/settings_ui.rs:565"
+
+[[fact]]
+quote = "설정의 「이메일」"
+kind = "screen"
+source = "resources/i18n/ko/ext.ftl:24 mdset-user-email = 이메일; src/ext/settings_ui.rs:566"
+
+[[fact]]
+quote = "넣은 뒤 커서가 놓일 자리"
+kind = "behavior"
+source = "modules/files/src/tokens.rs:63-87 expand_with (커서 토큰 자리를 세고 지움); 시험 tokens::expand_cursor_counts_before_removal"
+
+[[fact]]
+quote = "토큰은 여러 번 써도 됩니다."
+kind = "behavior"
+source = "modules/files/src/tokens.rs:63-87 expand_with (replace 로 모든 자리 채움) (소스만, 시험 없음)"
+
+[[fact]]
+quote = "`{{커서}}` 가 여럿이면 첫 자리에 커서를 놓습니다."
+kind = "behavior"
+source = "modules/files/src/tokens.rs:63-87 expand_with (out.find 첫 자리가 캐럿, 나머지는 지움) (소스만, 시험 없음)"
+
+[[fact]]
+quote = "이름·소속·이메일은 **도구 > 설정**의 「사용자 정보」(「일반」 페이지)에 적습니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:94,102 tools [700] 아래 990 app.settings; src/menu_layout.rs:19 app.settings → TOOLS_MENU; crates/ui/shell/locales/ko/shell.ftl:14 action-app-settings = 설정...; resources/i18n/ko/ext.ftl:10 mdset-page-general = 일반, :21 mdset-user-section = 사용자 정보; src/ext/settings_ui.rs:560-563 general_page"
+
+[[fact]]
+quote = "설정 > MCP 의 「AI 앱에 사용자 정보(이름·소속·이메일) 제공」을 끄면"
+kind = "screen"
+source = "resources/i18n/ko/ext.ftl:63 mdset-mcp-share_user; src/ext/settings_ui.rs:715-740 mcp_page (체크 상자 mdset-mcp-user)"
+
+[[fact]]
+quote = "AI 나 플러그인이 넣는 서식의 작성자·소속·이메일 토큰은 빈 값이 됩니다."
+kind = "behavior"
+source = "modules/files/src/tokens.rs expand_withheld·fill(user None → 빈 값, OS 계정 폴백 없음); src/templates_ui.rs expanded_for_agent(MCP)·plugin_library(플러그인 — 설정이 꺼지면 Library::user = None); 시험 tokens::withheld_blanks_user_tokens_only, mcp_review::agent_snippets_and_templates_withhold_user_info_when_sharing_is_off, md-studio-scripts tests_templates::user_info_follows_the_share_setting (2026-11-20)"
+
+[[fact]]
+quote = "[문서 열기와 저장](10-documents.md)"
+kind = "limit"
+source = "resources/help/ko/10-documents.md 존재 확인(제목 「문서 열기와 저장」)"
+
+[[fact]]
+quote = "[삽입](16-insert.md)"
+kind = "limit"
+source = "resources/help/ko/16-insert.md 존재 확인(제목 「삽입」)"
+
+[[fact]]
+quote = "[설정](50-settings.md)"
+kind = "limit"
+source = "resources/help/ko/50-settings.md 존재 확인(제목 「설정」)"
+
+[[fact]]
+quote = "[AI 에이전트 연결(MCP)](41-mcp.md)"
+kind = "limit"
+source = "resources/help/ko/41-mcp.md 존재 확인(제목 「AI 에이전트 연결(MCP)」)"
+
+# ── 사용자 정의 토큰(2026-11-20) ──
+[[fact]]
+quote = "템플릿에 [사용자 정의 토큰](#사용자-정의-토큰)이 있으면 먼저 값을 묻는 창이 뜹니다."
+kind = "behavior"
+source = "src/templates_ui.rs apply (custom_tokens 가 있으면 template_values::open), src/template_values.rs; 시험 ui_tests::template_window::custom_tokens_ask_for_values_before_inserting"
+checked = "e05a04ba"
+
+[[fact]]
+quote = "위 표에 없는 이름을 `{{고객}}`·`{{담당 부서}}`처럼 쓰면 사용자 정의 토큰이 됩니다. 템플릿이나 스니펫을 넣을 때 「템플릿 값 입력」 창이 뜹니다."
+kind = "behavior"
+source = "modules/files/src/tokens.rs is_custom_name·custom_tokens; resources/i18n/ko/files.ftl templates-values_title; 시험 md-studio-files::tokens::tests::custom_name_rules, ui_tests::template_window::custom_tokens_ask_for_values_before_inserting (템플릿·스니펫 둘 다)"
+checked = "e05a04ba"
+
+[[fact]]
+quote = "1. 토큰마다 있는 입력란에 값을 입력합니다. 같은 토큰이 여러 번 나와도 한 번만 묻습니다."
+kind = "behavior"
+source = "src/template_values.rs open(토큰마다 field_row 하나); tokens.rs custom_tokens(겹치지 않게); 시험 md-studio-files::tokens::tests::custom_tokens_skip_code_and_lookalikes (「제목」 두 번 → 한 번)"
+checked = "e05a04ba"
+
+[[fact]]
+quote = "2. **[확인]** 버튼을 클릭합니다. **[취소]** 버튼을 클릭하면 아무것도 넣지 않습니다."
+kind = "behavior"
+source = "src/template_values.rs button_row ok(common-ok)·cancel_button; 시험 ui_tests::template_window::custom_tokens_ask_for_values_before_inserting (Esc = 취소 → 새 탭 없음)"
+checked = "e05a04ba"
+
+[[fact]]
+quote = "비워 둔 토큰은 `{{고객}}` 그대로 남으므로 나중에 찾아 채웁니다. 사용자 정의 토큰이 없으면 창 없이 바로 넣습니다."
+kind = "behavior"
+source = "src/template_values.rs collect(빈 칸 뺌), tokens.rs fill(값 없는 토큰은 그대로); 시험 ui_tests::template_window::custom_tokens_ask_for_values_before_inserting (「{{장소}}」 남음, 「값없음」 템플릿은 창 없음)"
+checked = "e05a04ba"
+
+[[fact]]
+quote = "- 이름은 한글·영문 글자로 시작하고, 글자·숫자·`_`·`-`·공백을 40자까지 씁니다. 앞뒤에 공백이 있거나(`{{ 이름 }}`) 점·`#` 같은 기호가 들어가면 토큰이 아닙니다."
+kind = "limit"
+source = "modules/files/src/tokens.rs is_custom_name·MAX_NAME_CHARS(40); 시험 md-studio-files::tokens::tests::custom_name_rules"
+checked = "e05a04ba"
+
+[[fact]]
+quote = "- 위 표의 이름은 사용자 정의 토큰으로 쓸 수 없습니다. 영어 이름은 대소문자를 가리지 않습니다(`{{Author}}`)."
+kind = "behavior"
+source = "modules/files/src/tokens.rs BUILTIN·is_builtin(eq_ignore_ascii_case); 시험 md-studio-files::tokens::tests::custom_name_rules·custom_tokens_skip_code_and_lookalikes"
+checked = "e05a04ba"
+
+[[fact]]
+quote = "- 코드 블록과 인라인 코드 안의 `{{…}}`는 토큰으로 보지 않습니다."
+kind = "behavior"
+source = "modules/files/src/tokens.rs scan(울타리·인라인 코드 표시)·custom_hit; 시험 md-studio-files::tokens::tests::custom_tokens_skip_code_and_lookalikes, ui_tests::mcp_review::template_values_fill_custom_tokens_only. 기본 토큰은 예전처럼 코드 안에서도 채운다"
+checked = "e05a04ba"
+
+[[fact]]
+quote = "- 편집기의 자동 완성(Ctrl+Space)으로 넣은 스니펫은 값을 묻지 않고 토큰을 그대로 둡니다."
+kind = "behavior"
+source = "src/editing/complete.rs named_items → templates_ui::expanded(values 없음) (소스만)"
+checked = "e05a04ba"
+
+[[fact]]
+quote = "- AI 앱은 MCP 도구의 `values`로 값을 넘깁니다. 작성자·소속·이메일은 넘길 수 없습니다. 자세한 내용은 [AI 에이전트 연결(MCP)](41-mcp.md)을 참고하세요."
+kind = "behavior"
+source = "modules/mcp/src/catalog.rs values_schema; src/ext/mcp_tools_more.rs parse_values(기본 토큰 이름 거절); 시험 ui_tests::mcp_review::template_values_fill_custom_tokens_only"
+checked = "e05a04ba"
+
+# ── 반복과 조건(2026-11-20, docs/101) ── 상세는 19-template-blocks(근거 facts/19-template-blocks.toml)로 옮김
+[[fact]]
+quote = "`{{#each 품목}}`·`{{#if 비고}}` 같은 태그로 표의 행을 항목 수만큼 만들거나, 값이 있을 때만 절을 넣을 수 있습니다. 「템플릿 값 입력」 창에서 반복 블록은 한 줄에 항목 하나를 넣는 여러 줄 입력란입니다."
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs render·rows_from_lines; src/template_values.rs open(Prompt::Rows → Textarea); 시험 md-studio-files::tokens::tests_blocks::quote_example_from_the_design_doc, ui_tests::template_window::repeat_blocks_ask_for_rows_in_a_multiline_field (2026-11-20 — 절 본문은 19-template-blocks 로 옮김)"

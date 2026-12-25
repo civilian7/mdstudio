@@ -1,0 +1,33 @@
+# 북마크 설정·다음·지우기, 제목 이동, 줄로 이동 대화상자
+id = "SC-EDIT-04"
+title = "북마크와 이동 명령"
+cases = ["MD-EDIT-008", "MD-EDIT-009"]
+
+steps = [
+  { set_text = "# 하나\n본문\n## 둘\n본문\n### 셋\n‸" },
+  { focus_editor = true },
+  { assert_disabled = ["go.bookmark_next", "go.bookmark_clear"] },
+  { caret_at = "## 둘" },
+  { command = "go.bookmark_toggle" },
+  { assert_enabled = ["go.bookmark_next", "go.bookmark_clear"] },
+  { caret_at = "# 하나" },
+  { command = "go.bookmark_next" },
+  { assert_line = 3 },
+  { command = "go.bookmark_clear" },
+  { assert_disabled = "go.bookmark_next" },
+  { caret_at = "# 하나" },
+  { command = "go.heading_next" },
+  { assert_line = 3 },
+  { command = "go.heading_next" },
+  { assert_line = 5 },
+  { command = "go.heading_prev" },
+  { assert_line = 3 },
+  { command = "go.line" },
+  { assert_dialog = true },
+  { key = "secondary-a" },
+  { input = "4" },
+  { key = "enter" },
+  { settle = true },
+  { assert_dialog = false },
+  { assert_line = 4 },
+]

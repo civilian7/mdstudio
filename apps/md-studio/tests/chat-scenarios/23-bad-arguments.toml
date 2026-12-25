@@ -1,0 +1,47 @@
+# 틀린 인자: 도구가 오류 결과를 돌려주고, 모델은 그것을 보고 대화를 끝낸다. 문서는 그대로이고 채팅에는 오류 표시가 없다
+# (도구 오류는 모델에게 가는 자료이지 대화의 실패가 아니다).
+id = "bad-arguments"
+title = "틀린 인자 — 오류 결과가 모델에게 간다"
+category = "failure"
+# 대본 전용: 틀린 인자는 대본이 만든 것이다(실제 모델은 제대로 부른다)
+live = false
+
+[[doc]]
+name = "메모.md"
+text = """
+# 메모
+
+사과 한 개, 사과 두 개.
+"""
+
+[session]
+scope = "current"
+write = true
+review = false
+permission = "allow"
+
+[[turn]]
+user = "사과를 배로 바꿔 줘"
+
+# 필수 인자(query) 없음
+[[turn.model]]
+call = "search_document"
+
+# `old` 가 두 번 나오는데 all 을 주지 않았다 → 거절(확인 창까지 가지 않는다)
+[[turn.model]]
+call = "replace_all"
+args = { old = "사과", new = "배" }
+
+[[turn.model]]
+say = "「사과」가 두 번 나와서 바꾸지 못했습니다. 모두 바꿀까요?"
+
+[turn.expect]
+doc_unchanged = true
+answer_contains = ["두 번"]
+chat_error = false
+
+[[turn.expect.results]]
+ok = false
+
+[[turn.expect.results]]
+ok = false

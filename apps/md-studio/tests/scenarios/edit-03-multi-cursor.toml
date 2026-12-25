@@ -1,0 +1,20 @@
+# 여러 커서: 같은 단어 모두 선택 후 입력, 줄마다 커서, 아래에 커서 추가
+id = "SC-EDIT-03"
+title = "여러 커서로 한 번에 고쳐 쓰기"
+cases = ["MD-EDIT-006"]
+
+steps = [
+  { set_text = "«cat» dog cat\ncat\n" },
+  { focus_editor = true },
+  { command = "editor.select_all_occurrences" },
+  { type = "fox" },
+  { assert_text = "fox dog fox\nfox\n" },
+  { set_text = "«a\nb\nc»\n" },
+  { command = "editor.add_carets_to_line_ends" },
+  { type = ";" },
+  { assert_text = "a;\nb;\nc;\n" },
+  { set_text = "‸x\ny\n" },
+  { command = "editor.add_cursor_below" },
+  { type = "-" },
+  { assert_text = "-x\n-y\n" },
+]

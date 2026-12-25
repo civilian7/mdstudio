@@ -1,0 +1,16 @@
+[package]
+name = "lumi-code-highlight"
+description = "코드 구문 강조 연결: tree-sitter 문법(포크 gpui-component)이 없는 언어를 lumi-highlight 강조 정의로 칠하는 대체 강조기·마크다운 울타리 코드 블록 색·코드 편집기 글자 꾸밈·접기 후보·경로 → 강조 길 해석. 앱 정책(켜짐 여부)은 HighlightHost 로 주입한다"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+# tree-sitter 문법은 앱이 고른다(앱 Cargo.toml 의 gpui-kit features) — 여기서는 기능을 더하지 않고 `LanguageRegistry` 로 묻는다
+gpui-kit = { workspace = true }
+lumi-highlight = { path = "../../core/highlight" }

@@ -1,0 +1,51 @@
+# 쓰기(허락): 오탈자를 고친다. 호출마다 확인 창이 뜨고, 허락하면 문서가 바뀌고 실행 취소 한 번으로 돌아온다.
+id = "fix-typos-allow"
+title = "오탈자 고치기 — 쓰기 허락"
+category = "write"
+
+[[doc]]
+name = "보고서.md"
+text = """
+# 분기 보고
+
+매출이 크게 증가 햇다.
+
+비용은 그대로다.
+"""
+
+[session]
+scope = "current"
+write = true
+review = false
+permission = "allow"
+
+[[turn]]
+user = "이 문서의 오탈자를 고쳐 줘"
+
+[[turn.model]]
+call = "read_document"
+
+[[turn.model]]
+call = "replace_all"
+args = { old = "햇다", new = "했다" }
+confirm = "allow"
+
+[[turn.model]]
+say = "오탈자 1곳(햇다 → 했다)을 고쳤습니다."
+
+[turn.expect]
+doc_contains = ["증가 했다"]
+doc_not_contains = ["햇다"]
+undo_steps = 1
+answer_contains = ["고쳤"]
+chat_error = false
+any_of_tools = [["replace_all", "edit_document"]]
+# 실제 모델은 「증가 했다」 대신 「증가했다」 로 붙여 쓰기도 한다
+live_doc_contains = ["했다"]
+
+[[turn.expect.results]]
+ok = true
+contains = ["햇다"]
+
+[[turn.expect.results]]
+ok = true

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  MDStudio MSIX 패키지 매니페스트 **템플릿** — `tools/package/mdstudio-msix.ps1` 이 `{{…}}` 자리 표시를 채워 스테이징 폴더에 쓴다.
+  (이 파일을 그대로 makeappx 에 주면 안 된다.)
+
+  자리 표시:
+    {{IDENTITY_NAME}} {{PUBLISHER}} {{PUBLISHER_DISPLAY_NAME}}  Partner Center > 제품 > 제품 ID 의 값. `packaging/identity.json` 에서 읽는다.
+    {{VERSION}}                                               `apps/md-studio/Cargo.toml` 의 version 을 4자리(x.y.z.0)로.
+
+  고칠 때 주의:
+    - 요소 차례는 스키마가 정한다(Identity → Properties → Dependencies → Resources → Applications → Capabilities).
+    - 파일 형식 표는 `apps/md-studio/modules/files/src/assoc.rs` 의 `GROUPS`, 프로토콜은 `PROTOCOL`(lumimd)과 맞춘다.
+    - 그림 이름은 `tools/package/mdstudio-store-assets.ps1` 이 만드는 것과 맞춘다(한정자 `.scale-N`·`.targetsize-N` 은 resources.pri 가 푼다).
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 uap5 desktop4 rescap">
+
+  <Identity
+    Name="{{IDENTITY_NAME}}"
+    Publisher="{{PUBLISHER}}"
+    Version="{{VERSION}}"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>MDStudio</DisplayName>
+    <PublisherDisplayName>{{PUBLISHER_DISPLAY_NAME}}</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <!-- 지원 하한 Windows 10 1809(17763) — 포크 GPUI 의 IDXGIFactory6 와 터미널 ConPTY 때문(CLAUDE.md). 26100 = Windows 11 24H2 -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <!-- 첫 줄이 기본 언어. 앱 화면 언어는 앱 설정이 정한다(여기는 패키지 표시 문구·스토어 분류용) -->
+    <!-- 첫 출시는 한국어만 선언한다(2026-11-15 결정: 영어 화면에 한국어 문구가 남아 있다 — docs/94 4.2절). 영어 판을 낼 때 `en-US` 줄을 더한다 -->
+    <Resource Language="ko-KR" />
+  </Resources>
+
+  <Applications>
+    <Application Id="MDStudio" Executable="MDStudio.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements
+        DisplayName="MDStudio"
+        Description="MDStudio: Markdown 편집기"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile
+          Wide310x150Logo="Assets\Wide310x150Logo.png"
+          Square310x310Logo="Assets\Square310x310Logo.png"
+          Square71x71Logo="Assets\Square71x71Logo.png" />
+      </uap:VisualElements>
+
+      <Extensions>
+        <!--
+          파일 형식. MSIX 의 파일 형식 선언은 그 확장자를 열 수 있는 앱으로 **올리기만** 한다: 이미 기본 앱이 있는 확장자(.txt·.json·.xml,
+          다른 편집기를 쓰던 .md)는 기본 앱이 바뀌지 않고 「연결 프로그램」 목록에 MDStudio 가 더해진다(Windows 10 부터 기본 앱은
+          사용자만 바꾼다). 처리기가 하나도 없던 확장자(.textpack·.lumiplugin, 보통 .md 도)는 MDStudio 로 열린다.
+          — 문서로 아는 Windows 동작이고 이 패키지를 설치해 확인하지는 않았다.
+          실행은 `MDStudio.exe "<파일>"`(전체 신뢰 앱의 기본 꼴 — 앱의 `start::parse` 가 받는 꼴).
+        -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="markdown">
+            <uap:DisplayName>Markdown</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.md</uap:FileType>
+              <uap:FileType>.markdown</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="textpack">
+            <uap:DisplayName>TextPack</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.textpack</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="lumiplugin">
+            <uap:DisplayName>MDStudio Plugin</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.lumiplugin</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <!-- 일반 형식: 「연결 프로그램」 목록용(위 주석) -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="text">
+            <uap:DisplayName>Text</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.txt</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="json">
+            <uap:DisplayName>JSON</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.json</uap:FileType>
+              <uap:FileType>.jsonl</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="xml">
+            <uap:DisplayName>XML</uap:DisplayName>
+            <uap:SupportedFileTypes>
+              <uap:FileType>.xml</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+
+        <!--
+          URL 프로토콜 `lumimd:`. `uap:Protocol` 은 주소를 맨 인자로 넘기는데(`MDStudio.exe lumimd://…`) 앱은 `uri` 스위치 다음 인자만
+          주소로 받는다(`modules/files/src/uri.rs` `find_argument` — 맨 인자는 파일 경로로 본다). 그래서 인자 꼴을 정할 수 있는
+          `uap3:Protocol` 의 `Parameters`(Windows 10 1703+)로 HKCU 등록(`assoc.rs` `register_protocol`)과 같은 명령줄을 만든다.
+        -->
+        <uap3:Extension Category="windows.protocol">
+          <uap3:Protocol Name="lumimd" Parameters="--uri &quot;%1&quot;">
+            <uap:DisplayName>LumiMD</uap:DisplayName>
+          </uap3:Protocol>
+        </uap3:Extension>
+
+        <!-- 명령줄 별칭: `mdstudio` / `mdstudio.exe` (%LOCALAPPDATA%\Microsoft\WindowsApps — 사용자 PATH 에 있다) -->
+        <uap5:Extension Category="windows.appExecutionAlias" Executable="MDStudio.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap5:AppExecutionAlias>
+            <uap5:ExecutionAlias Alias="mdstudio.exe" />
+          </uap5:AppExecutionAlias>
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+
+    <!--
+      MCP stdio 다리(`MDStudio.MCP.exe` — cargo 결과 `lumi-mcp-bridge.exe` 를 tools\build\mdstudio-dist.ps1 이 이름 바꿈, 콘솔 프로그램). 시작 목록에는 올리지 않고(AppListEntry="none") 실행 별칭만 낸다:
+      패키지 설치 경로(`C:\Program Files\WindowsApps\<이름>_<판>_x64__<게시자 ID>\`)는 판마다 바뀌고 다른 프로그램이 기대면 안 되므로,
+      바깥 AI 클라이언트(Claude Desktop 등)는 `%LOCALAPPDATA%\Microsoft\WindowsApps\MDStudio.MCP.exe`(판이 바뀌어도 같은 경로)를 부른다.
+      `desktop4:Subsystem="console"` = 부른 쪽의 표준 입출력을 그대로 쓰는 콘솔 별칭. 콘솔 별칭은 Application 에
+      `desktop4:SupportsMultipleInstances="true"` 가 있어야 한다(makeappx 검사) — 다리는 클라이언트마다 따로 뜨므로 뜻도 맞다.
+      앱은 패키지로 실행되면 이 별칭 경로를 설정 조각에 적는다(`src/package.rs` `bridge_path` — 이름을 바꾸면 거기도 함께).
+    -->
+    <Application Id="McpBridge" Executable="MDStudio.MCP.exe" EntryPoint="Windows.FullTrustApplication"
+      desktop4:SupportsMultipleInstances="true">
+      <uap:VisualElements
+        DisplayName="MDStudio MCP Bridge"
+        Description="MDStudio MCP stdio bridge"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png"
+        AppListEntry="none" />
+      <Extensions>
+        <uap5:Extension Category="windows.appExecutionAlias" Executable="MDStudio.MCP.exe" EntryPoint="Windows.FullTrustApplication">
+          <uap5:AppExecutionAlias desktop4:Subsystem="console">
+            <uap5:ExecutionAlias Alias="MDStudio.MCP.exe" />
+          </uap5:AppExecutionAlias>
+        </uap5:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <!-- 전체 신뢰 Win32 앱에는 기능 제약이 걸리지 않지만(127.0.0.1 MCP 서버 포함), 네트워크를 쓴다는 선언으로 둔다(AI·웹 그림·링크 검사) -->
+    <Capability Name="internetClient" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

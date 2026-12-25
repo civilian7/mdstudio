@@ -1,0 +1,52 @@
+# 01-start.md(시작하기) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+
+[[fact]]
+quote = "왼쪽 **소스 편집기**에서 원문을 입력하고 고칩니다. 오른쪽 **미리보기**는 …"
+kind = "screen"
+source = "apps/md-studio/README.md:5 (「소개」 절: 왼쪽 소스 편집기·오른쪽 미리보기); 편집기 + 미리보기 = resources/i18n/ko/main.ftl:17 action-view-mode_split"
+
+[[fact]]
+quote = "미리보기는 웹 페이지가 아니라 앱이 직접 그립니다."
+kind = "behavior"
+source = "apps/md-studio/README.md:5-6 (웹뷰가 아니라 앱이 직접 그린다, 네이티브 TextView)"
+
+[[fact]]
+quote = "문서는 내 PC 에 `.md` 파일로 저장됩니다."
+kind = "behavior"
+source = "apps/md-studio/README.md:6-7 (문서는 사용자 PC 에만); docs/95-mdstudio-privacy-draft.md:17; 저장 창 기본 이름에 .md 를 붙임 src/area.rs:779-784; 시험 ui_tests::flows::save_close_and_reopen_round_trip"
+
+[[fact]]
+quote = "**도움말 > 사용 설명서**(F1)"
+kind = "key"
+source = "src/ext/help.rs:131 (help.manual key f1, menus::HELP); resources/i18n/ko 공용 셸 action-help-manual = 사용 설명서; 시험 ui_tests::flows::f1_opens_help_and_about_opens"
+
+[[fact]]
+quote = "대화상자 안에서 F1 을 누르면 그 대화상자를 설명하는 페이지가 열립니다."
+kind = "behavior"
+source = "src/ext/help.rs DIALOG_PAGES; 시험 ui_tests::dialogs::every_dialog_has_an_f1_context_with_a_help_page, ext::help::tests::context_tables_point_to_pages_and_cover_dialogs"
+
+[[fact]]
+quote = "명령 팔레트(Ctrl+K)"
+kind = "key"
+source = "시험 ui_tests::p15 (src/ui_tests/p15.rs:291: app.command_palette = secondary-shift-p, secondary-k)"
+
+[[fact]]
+quote = "설명서 창 위 검색란은 모든 페이지에서 단어를 찾습니다."
+kind = "screen"
+source = "crates/ui/shell/src/help_window.rs:99 (search: 모든 쪽), :139 검색란; crates/ui/shell/locales/ko/shell.ftl:212 shell-help-search = 모든 페이지에서 찾기"
+
+[[fact]]
+quote = "「부록: 단축키」 페이지에 현재 키맵 그대로"
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:112 help-shortcuts-title; src/ext/help.rs book() 의 shortcuts_page(cx) (지금 키맵으로 생성, 쪽 목록 맨 끝)"
+
+[[fact]]
+quote = "부별 길잡이(시작하기·문서 쓰기·보기와 탐색·내보내기·AI와 확장·설정과 참조)"
+kind = "screen"
+source = "resources/i18n/ko/ext.ftl:80-85 help-group-*; src/ext/help.rs group_of; 링크는 시험 ext::help::tests::pages_have_titles_and_links_resolve_in_both_languages 가 해석"
+
+[[fact]]
+quote = '**도움말 > 마크다운 문법 안내**는 이 설명서의'
+kind = "menu"
+source = 'src/cmd_gaps.rs MarkdownGuide (52-markdown.md 쪽을 연다); menu_map.txt help.markdown_guide'
+checked = "e6e4badf"

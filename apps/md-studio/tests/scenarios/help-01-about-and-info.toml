@@ -1,0 +1,14 @@
+# 프로그램 정보·문서 정보 대화상자
+id = "SC-HELP-01"
+title = "프로그램 정보와 문서 정보"
+cases = ["MD-HELP-001", "MD-FILE-010"]
+
+steps = [
+  { command = "app.about" },
+  { assert_dialog = true },
+  { close_dialog = true },
+  { set_text = "# 제목\n\n본문 두 낱말\n" },
+  { command = "tools.doc_info" },
+  { assert_dialog = true },
+  { close_dialog = true },
+]

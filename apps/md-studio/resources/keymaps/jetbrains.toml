@@ -1,0 +1,46 @@
+# 원본 단축키 배치 `COMPONENT\TextEditor\Keymaps\JetBrains.json`(jetbrains) 를 MDStudio 명령 ID 로 옮긴 것(7차 C).
+# 원본 설명: IntelliJ IDEA·Rider·WebStorm 의 Windows 단축키 배치입니다. 다시 실행은 Ctrl+Shift+Z 입니다.
+# 기본 배치와 다른 것만 적는다(원본과 같은 원칙). 옮기지 못한 것은 아래 주석에 까닭을 남긴다.
+#
+# 맥(macOS) 키(2026-11-26, docs/104 3.1절): `[bindings]` 는 Windows·Linux 표다. 맥에서는 아래 규칙으로 맥 표를 만든다(src/manage/keymap_presets.rs `parse_preset`).
+#   [preset] mac_ctrl = "secondary"  한 타짜리 `ctrl-` 키를 `cmd-`(⌘)로 옮긴다. 두 타 이상 조합은 첫 타 ⌘K 가 명령 찾기와 겹쳐 Ctrl 그대로.
+#            mac_ctrl = "ctrl"       전부 그대로(안 적으면 이것 — 내 배치 파일은 예전과 같다).
+#   [preset] mac_skip = ["명령 ID"]   맥에서는 그 명령을 배치에서 뺀다(기본 키 그대로 — 맥 예약 키이거나 맥 IDE 에 대응이 없을 때).
+#   [macos] "명령 ID" = [키…]          그 명령은 번역하지 않고 이 목록을 쓴다(`[]` = 키 없음). 맥 IDE 의 실제 배치를 따를 때.
+# 맥 예약 키(⌘Q·W·H·M·Tab·Space·, ⌥⌘Esc ⇧⌘3/4/5)를 쓰면 시험이 막는다.
+
+[preset]
+id = "jetbrains"
+title = "JetBrains (IntelliJ)"
+mac_ctrl = "secondary"
+mac_skip = ["go.bookmark_toggle", "go.bookmark_next", "go.bookmark_prev"]
+
+[bindings]
+"edit.redo" = ["ctrl-shift-z"]
+"editor.line_delete" = ["ctrl-y"]
+"editor.line_comment" = ["ctrl-/"]
+"editor.line_move_up" = ["alt-shift-up"]
+"editor.line_move_down" = ["alt-shift-down"]
+"editor.select_word" = ["ctrl-w"]
+"editor.delete_word_right" = []
+"editor.toggle_case" = ["ctrl-shift-u"]
+"go.bookmark_toggle" = ["f11"]
+"go.bookmark_next" = ["ctrl-alt-down"]
+"go.bookmark_prev" = ["ctrl-alt-up"]
+"editor.matching_pair" = ["ctrl-shift-m"]
+"editor.line_insert_above" = ["ctrl-alt-enter"]
+"go.bookmark_set_1" = ["ctrl-shift-1"]
+"go.bookmark_goto_1" = ["ctrl-1"]
+
+# 맥(IntelliJ IDEA macOS 배치). 나머지는 mac_ctrl 로 ⌘ 옮김(다시 실행 ⇧⌘Z, 주석 ⌘/, 대소문자 ⇧⌘U, 위에 줄 넣기 ⌥⌘↩, 책갈피 1 ⇧⌘1·⌘1).
+# mac_skip: 책갈피 켜기(F11 = 맥 바탕 화면 보기, 맥 IntelliJ 는 F3 인데 다음 찾기와 겹침)·다음/이전 책갈피(⌘⌥↑↓ 는 커서 추가와 겹침)는 앱 기본 키 그대로.
+[macos]
+"editor.line_delete" = ["cmd-backspace"]          # ⌘⌫ (Windows Ctrl+Y)
+"editor.select_word" = ["alt-up"]                  # ⌥↑ (Windows Ctrl+W — 맥 ⌘W 는 창 닫기)
+"editor.delete_word_right" = ["alt-delete"]        # ⌥⌦ (Windows 는 Ctrl+Delete 를 비우지만 맥 ⌥⌦ 는 IntelliJ 도 그대로 둔다)
+"editor.matching_pair" = ["ctrl-m"]                # ⌃M (Windows Ctrl+Shift+M)
+
+# 옮기지 않음: FoldingCollapseLine Ctrl+Num- — 숫자판 글쇠는 GPUI 키 표기가 없다
+# 옮기지 않음: FoldingExpandLine Ctrl+Num+ — 숫자판 글쇠는 GPUI 키 표기가 없다
+# 옮기지 않음: FoldingGoToNext — 접기 사이 이동 명령이 없다
+# 옮기지 않음: FoldingGoToPrevious — 접기 사이 이동 명령이 없다

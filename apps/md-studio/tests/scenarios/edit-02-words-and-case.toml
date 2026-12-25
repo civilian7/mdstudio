@@ -1,0 +1,42 @@
+# 단어 이동·선택·지우기, 문서 처음·끝, 대소문자 바꾸기
+id = "SC-EDIT-02"
+title = "단어 단위 명령과 대소문자"
+cases = ["MD-EDIT-004", "MD-EDIT-005"]
+
+steps = [
+  { set_text = "‸alpha beta gamma\n" },
+  { focus_editor = true },
+  { command = "editor.select_word_right" },
+  { assert_selection = "alpha" },
+  { command = "editor.upper_case" },
+  { assert_text = "ALPHA beta gamma\n" },
+  { select = "ALPHA" },
+  { command = "editor.lower_case" },
+  { assert_text = "alpha beta gamma\n" },
+  { select = "beta" },
+  { command = "editor.toggle_case" },
+  { assert_text = "alpha BETA gamma\n" },
+  { caret_at = " gamma" },
+  { command = "editor.delete_word_left" },
+  { assert_text = "alpha  gamma\n" },
+  { caret_at = "gamma" },
+  { command = "editor.delete_word_right" },
+  { assert_text = "alpha  \n" },
+  { set_text = "abc def‸ ghi\n" },
+  { command = "editor.select_word_left" },
+  { assert_selection = "def" },
+  { set_text = "a\nb‸\nc\n" },
+  { command = "editor.doc_end" },
+  { assert_line = 4 },
+  { command = "editor.doc_start" },
+  { assert_line = 1 },
+  { command = "editor.select_doc_end" },
+  { assert_selection = "a\nb\nc\n" },
+  { caret_at = "b" },
+  { command = "editor.word_right" },
+  { command = "editor.line_start" },
+  { command = "editor.line_end" },
+  { command = "editor.word_left" },
+  { command = "editor.select_doc_start" },
+  { assert_selection = "a\n" },
+]

@@ -1,0 +1,15 @@
+# 목차 도구 창: 열고, 모두 접기·펼치기(글은 그대로), 다시 누르면 닫힌다
+id = "SC-OUTL-01"
+title = "목차 도구 창"
+cases = ["MD-OUTL-001", "MD-OUTL-002"]
+
+steps = [
+  { set_text = "# 하나\n\n## 둘\n\n### 셋\n\n# 넷\n" },
+  { command = "view.toggle_outline" },
+  { assert_panel = "outline" },
+  { command = "outline.fold_all" },
+  { command = "outline.unfold_all" },
+  { assert_text = "# 하나\n\n## 둘\n\n### 셋\n\n# 넷\n" },
+  { command = "view.toggle_outline" },
+  { assert_panel = { id = "outline", shown = false } },
+]

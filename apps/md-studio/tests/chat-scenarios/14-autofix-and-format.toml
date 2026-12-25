@@ -1,0 +1,52 @@
+# 쓰기: 고칠 수 있는 린트 문제를 고치고(auto_fix) JSON 코드 블록을 정리한다(format_code).
+id = "autofix-and-format"
+title = "자동 교정과 코드 블록 서식"
+category = "write"
+
+[[doc]]
+name = "설정.md"
+text = """
+#제목에 공백이 없다
+
+항목\t값
+
+```json
+{"name":"lumi","ports":[80,443]}
+```
+"""
+
+[session]
+scope = "current"
+write = true
+review = false
+permission = "allow"
+
+[[turn]]
+user = "자동으로 고칠 수 있는 문제를 모두 고치고, JSON 코드 블록을 보기 좋게 정리해 줘"
+
+[[turn.model]]
+call = "auto_fix"
+confirm = "allow"
+
+[[turn.model]]
+call = "format_code"
+args = { line = 6 }
+confirm = "allow"
+
+[[turn.model]]
+say = "문제를 자동 교정하고 JSON 블록을 정리했습니다."
+
+[turn.expect]
+doc_contains = ["# 제목에 공백이 없다", "\"name\": \"lumi\""]
+doc_not_contains = ["#제목", "{\"name\":\"lumi\""]
+undo_steps = 2
+answer_contains = ["교정"]
+chat_error = false
+any_of_tools = [["auto_fix", "edit_document", "replace_all"], ["format_code", "edit_document"]]
+live_doc_contains = ["# 제목에 공백이 없다", "\"name\": \"lumi\""]
+
+[[turn.expect.results]]
+ok = true
+
+[[turn.expect.results]]
+ok = true

@@ -1,0 +1,81 @@
+# 46-programs.md(외부 프로그램) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 시험: ui_tests::programs::*(메뉴·팔레트·단축키·설정 창·실행·확인·주입 거절), programs::macros::tests::*, programs::runner::tests::*,
+# programs::tests::*. 기본값은 쓰지 않는다(이 기능은 기본으로 빈 목록).
+
+[[fact]]
+quote = "**도구 > 외부 프로그램 설정**"
+kind = "menu"
+source = "apps/md-studio/src/programs.rs register: tools.programs_first(도구 메뉴 700, 목록이 비었을 때만 dynamic_label) · tools.programs(tools/programs 900, set_menu_visible_when has_programs). 시험: ui_tests::programs::menu_palette_and_keymap_follow_the_list"
+checked = "ad38599e"
+
+[[fact]]
+quote = "20개까지 등록할 수 있습니다."
+kind = "limit"
+source = "apps/md-studio/src/programs.rs MAX_PROGRAMS = 20, dialog.rs add (programs.err.full)"
+checked = "ad38599e"
+
+[[fact]]
+quote = "번호는 설정 창 목록의 순서입니다. 순서를 바꾸면 키는 그 번호 자리에 남습니다."
+kind = "behavior"
+source = "apps/md-studio/src/programs.rs command_id(index) = tools.program_{index+1}, RunProgram{index} 가 목록 index 번째를 실행. 시험: ui_tests::programs::shortcut_runs_program_and_output_opens_as_new_document"
+checked = "ad38599e"
+
+[[fact]]
+quote = "매크로 값은 빈칸이 있어도 인자 하나로 넘어갑니다."
+kind = "behavior"
+source = "apps/md-studio/src/programs/macros.rs expand_args(split_args 먼저, 그 뒤 expand_one). 시험: macros::tests::macros_expand_inside_one_argument, ui_tests::programs::shortcut_runs_program_and_output_opens_as_new_document(「보고 & 정리.md」)"
+checked = "ad38599e"
+
+[[fact]]
+quote = "글자 `$(`를 그대로 넘기려면 `$$(`로 적습니다."
+kind = "behavior"
+source = "apps/md-studio/src/programs/macros.rs pieces ($$ → $). 시험: macros_expand_inside_one_argument"
+checked = "ad38599e"
+
+[[fact]]
+quote = "모르는 매크로가 있으면 저장하지 않습니다."
+kind = "behavior"
+source = "apps/md-studio/src/programs/dialog.rs validate → check_template. 시험: ui_tests::programs::dialog_adds_orders_validates_and_saves"
+checked = "ad38599e"
+
+[[fact]]
+quote = "「작업 폴더」를 비우면 문서 폴더에서 실행합니다. 저장하지 않은 문서면 프로그램이 있는 폴더입니다."
+kind = "behavior"
+source = "apps/md-studio/src/programs.rs plan (expand_folder None → 문서 폴더 → 프로그램 폴더). 시험: programs::tests::plan_uses_document_folder_by_default"
+checked = "ad38599e"
+
+[[fact]]
+quote = "출력은 1MB까지 받고, 120초가 지나면 프로그램을 끝냅니다."
+kind = "limit"
+source = "apps/md-studio/src/programs/runner.rs MAX_OUTPUT = 1 << 20, TIMEOUT = 120s. 시험: runner::tests::captures_output_of_a_system_program_without_a_shell(자르기), timeout_and_cancel_end_the_process"
+checked = "ad38599e"
+
+[[fact]]
+quote = "출력은 UTF-8로 읽고, 아니면 한국어 Windows 인코딩(CP949)으로 읽습니다."
+kind = "behavior"
+source = "apps/md-studio/src/programs/runner.rs decode → md_studio_document::decode_bytes. 시험: runner::tests::decode_reads_utf8_and_cp949"
+checked = "ad38599e"
+
+[[fact]]
+quote = "배치 파일(.bat, .cmd)이나 스크립트는 등록할 수 없습니다."
+kind = "behavior"
+source = "apps/md-studio/src/programs/macros.rs check_program_text(.exe·.com 만). 시험: macros::tests::program_paths_must_be_absolute_local_executables, ui_tests::programs::dialog_adds_orders_validates_and_saves"
+checked = "ad38599e"
+
+[[fact]]
+quote = "넘길 매크로 값에 `&`·`|`·`\"`·`%` 같은 특수 문자가 있으면 실행하지 않습니다."
+kind = "behavior"
+source = "apps/md-studio/src/programs/macros.rs is_shell·SHELL_CHARS. 시험: macros::tests::shells_refuse_special_characters_in_macro_values, ui_tests::programs::shell_injection_and_missing_values_are_refused"
+checked = "ad38599e"
+
+[[fact]]
+quote = "설정 파일을 직접 고쳐 넣은 항목은 처음 실행할 때 명령을 보여 주고 확인을 받습니다."
+kind = "behavior"
+source = "apps/md-studio/src/programs.rs run(is_approved 아니면 confirm_destructive), fingerprint. 시험: ui_tests::programs::unconfirmed_program_asks_first_and_messages_get_output"
+checked = "ad38599e"
+
+[[fact]]
+quote = "AI 채팅·MCP·플러그인은 외부 프로그램을 실행할 수 없습니다."
+kind = "behavior"
+source = "apps/md-studio/src/ext/mcp_tools_app.rs command_blocked(\"tools.program\" 접두어 — 플러그인), MCP_COMMANDS 허용 목록에 없음(MCP·AI 에이전트 run_command). 시험: programs::tests::plugins_and_mcp_cannot_run_programs"
+checked = "ad38599e"

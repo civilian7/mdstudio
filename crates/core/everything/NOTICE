@@ -1,0 +1,30 @@
+lumi-everything 고지 (NOTICE)
+
+이 크레이트의 두 파일 src/ipc.rs, src/win.rs 는 delphilite/EverythingSDK 의 EverythingIPC.pas·EverythingImpl.pas
+(voidtools Everything 의 Everything_IPC.h 를 파스칼로 옮긴 것)를 Rust 로 옮긴 파생물이다.
+
+  원저작물   EverythingSDK (EverythingIPC.pas, EverythingImpl.pas)
+  출처       https://github.com/delphilite/EverythingSDK  커밋 69171649 (2024-09-04)
+  저작권     Copyright (c) 1998-2024 Super Studio, Author: Lsuper
+  라이선스   Mozilla Public License, Version 2.0 (MPL-2.0)
+
+MPL-2.0 은 파일 단위 카피레프트다.
+  - 위 두 파일(과 그 파일을 고친 판)은 MPL-2.0 이다. 각 파일 머리에 원저작자와 MPL 고지가 있다.
+  - 같은 크레이트의 다른 파일(src/lib.rs, src/fake.rs)과 이 크레이트를 쓰는 앱(SQLStudio·MDStudio)의 나머지 코드는 MPL 이 아니다(MIT OR Apache-2.0).
+  - 실행 파일을 배포할 때 위 두 파일의 소스를 받는 사람이 구할 수 있어야 한다. SQLStudio 설치본과
+    MDStudio 패키지(MSIX)는 LICENSES\MPL-2.0-source\lumi-everything\ 에 두 파일의 소스를 그대로 넣는다.
+  - SDK DLL(Everything64.dll)은 쓰지 않는다. 사용자 PC 에서 실행 중인 Everything 에 IPC(WM_COPYDATA)로 묻는다.
+
+"Everything" 은 voidtools 의 제품 이름이다. SQLStudio·MDStudio 는 voidtools 와 관계가 없다.
+
+MPL-2.0 전문: https://mozilla.org/MPL/2.0/ (앱 '오픈소스 라이선스' 화면의 라이선스 전문에도 있다)
+
+---
+
+lumi-everything notice
+
+src/ipc.rs and src/win.rs are a Rust port of EverythingIPC.pas / EverythingImpl.pas from
+delphilite/EverythingSDK (https://github.com/delphilite/EverythingSDK, commit 69171649),
+Copyright (c) 1998-2024 Super Studio (Lsuper), licensed under the Mozilla Public License 2.0.
+These two files remain under MPL-2.0 (file-level copyleft); the rest of this crate and of the apps using it (SQLStudio, MDStudio) is not.
+The SQLStudio installer and the MDStudio package ship their source in LICENSES\MPL-2.0-source\lumi-everything\.

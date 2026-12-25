@@ -1,0 +1,7 @@
+{
+  "id": "devlog",
+  "name": "Dev Log Set",
+  "version": "1.0.0",
+  "author": "MDStudio",
+  "description": "Daily dev log, bug hunt and weekly dev summary templates; standup, experiment, TIL and time log snippets"
+}

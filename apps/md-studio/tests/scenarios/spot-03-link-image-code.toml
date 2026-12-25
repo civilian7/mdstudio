@@ -1,0 +1,32 @@
+# 링크·그림·코드 자리: 주소 복사·링크 편집·그림 경로 복사·그림 편집·코드 언어 바꾸기
+id = "SC-SPOT-03"
+title = "링크·그림·코드 자리 명령"
+cases = ["MD-SPOT-005"]
+
+steps = [
+  { open = "fixtures/a.md", note = "그림 경로는 문서 폴더 기준" },
+  { command = "view.mode_editor" },
+  { set_text = "[링크](https://example.com/x)\n\n![그림](img.png)\n\n```js\nlet code = 1;\n```\n" },
+  { focus_editor = true },
+  { right_click_text = "링크" },
+  { command = "spot.link_copy_url" },
+  { assert_clipboard = "https://example.com/x" },
+  { right_click_text = "링크" },
+  { command = "spot.link_edit" },
+  { settle = true },
+  { assert_dialog = true },
+  { close_dialog = true },
+  { right_click_text = "img.png" },
+  { command = "spot.image_copy_path" },
+  { assert_clipboard = "img.png" },
+  { right_click_text = "img.png" },
+  { command = "spot.image_edit" },
+  { settle = true },
+  { assert_dialog = true },
+  { close_dialog = true },
+  { right_click_text = "let code" },
+  { command = "spot.code_language" },
+  { settle = true },
+  { assert_dialog = true },
+  { close_dialog = true },
+]

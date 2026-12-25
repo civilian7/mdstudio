@@ -1,0 +1,211 @@
+# 22-problems.md(문제와 자동 수정) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# checked = 작성 기준 커밋. 메뉴 경로는 시험 ui_tests::manual_text 가 인벤토리와 대조한다.
+# outline_problems::* = src/ui_tests/outline_problems.rs, quick_fix::* = src/ui_tests/quick_fix.rs.
+
+# ── 문제 창 열기 ──
+
+[[fact]]
+quote = "**보기 > 도구 창 > 문제**(Ctrl+Alt+P)"
+kind = "key"
+source = "src/ui_tests/menu_map.txt view/tool_windows 305 view.toggle_problems; src/problems_panel.rs:656 register_tool_panel(.., Some(\"secondary-alt-p\"), 305); crates/ui/shell/locales/ko/shell.ftl menu-view-tool_windows = 도구 창; resources/i18n/ko/problems.ftl:4 action-view-toggle_problems = 문제; 시험 outline_problems::problems_tool_window_lists_filters_and_jumps"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "아래 도구 창에 현재 문서의 문제 목록이 나타납니다. 탭 이름 옆 숫자가 문제 수입니다."
+kind = "screen"
+source = "src/problems_panel.rs:1-15 (지금 문서만, 탭이 바뀌면 따라 바뀜); 시험 outline_problems::problems_tool_window_lists_filters_and_jumps (md-problems-badge 배지)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "편집기에서는 문제 자리에 물결 밑줄이 그어지고, 글을 고치면 잠시 뒤 다시 검사합니다."
+kind = "behavior"
+source = "src/lint_marks.rs:1-12 (물결 밑줄, 쉼 150ms 뒤 배경 재검사); 시험 outline_problems::lint_reaches_the_editor_and_follows_edits (고치면 진단 사라짐). 밑줄 모양 자체는 시험 없음 — 코드로 확인"
+checked = "e14d8caf"
+
+# ── 목록 읽고 이동하기 ──
+
+[[fact]]
+quote = "목록의 열은 심각도·메시지·수정·규칙·위치입니다. 심각도는 오류·경고·정보 세 가지입니다. 수정 열에 렌치 아이콘이 있으면 고칠 수 있는 문제입니다."
+kind = "screen"
+source = "src/problems_panel.rs columns() (sev·message·fix·rule·pos), cell() 의 fix 열 렌치(fixable 일 때); resources/i18n/ko/problems.ftl:35-39 problems-col-*; Level enum; 시험 outline_problems::problems_tool_window_lists_filters_and_jumps (고칠 수 있는 규칙 표시)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "줄을 클릭하면 편집기의 커서가 그 자리로 가고 초점은 목록에 남습니다."
+kind = "behavior"
+source = "src/problems_panel.rs on_list_event Clicked → open_selected(false) (캐럿 이동, self.focus.focus); 시험 outline_problems::problems_tool_window_lists_filters_and_jumps (누르면 그 줄로 caret_line). 초점이 목록에 남는 것은 시험 없음 — 코드로 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "줄을 더블클릭하거나 Enter를 누르면 편집기로 가서 그 문제의 설명 카드가 열립니다."
+kind = "behavior"
+source = "src/problems_panel.rs on_list_event Activated → open_selected(true) (reveal_diagnostic + 편집기 초점). 시험 없음 — 코드로 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "도구 줄의 오류·경고·정보 아이콘을 클릭하면 그 심각도를 숨기거나 다시 보입니다."
+kind = "behavior"
+source = "src/problems_panel.rs toggle_level, render 의 filter 칩; resources/i18n/ko/problems.ftl:21-23; 시험 outline_problems::problems_tool_window_lists_filters_and_jumps (정보 거르기 → 정보 문제가 빠짐 → 다시 누르면 복원)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "검색란(「문제 찾기」)에 단어를 입력하면 메시지·규칙·줄 번호에 그 단어가 모두 든 문제만 남습니다."
+kind = "behavior"
+source = "src/problems_panel.rs build_rows (message·rule·line+1 을 합쳐 소문자로 모든 단어 포함 검사); resources/i18n/ko/problems.ftl:25 problems-search = 문제 찾기; 시험 outline_problems::problems_search_filters_rows"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "줄을 오른쪽 클릭하면 이동·미리보기·이 문제 수정·빠른 수정·메시지 복사 메뉴가 나옵니다."
+kind = "menu"
+source = "src/problems_panel.rs ReportList::context_menu (problems.menu-go·menu-preview·menu-fix-one·menu-quick-fix·menu-copy); resources/i18n/ko/problems.ftl (이동·미리보기·메시지 복사·빠른 수정...·이 문제 수정); 시험 quick_fix::problems_panel_quick_fix_opens_the_menu (빠른 수정). 메뉴 항목 전체 시험 없음 — 코드로 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "문서 안에서 다음 문제와 이전 문제로 옮기려면 Ctrl+F8, Ctrl+Shift+F8을 누릅니다."
+kind = "key"
+source = "src/cmd_gaps.rs:187-188 (secondary-f8 / secondary-shift-f8, go.problem_next·prev); src/problems_panel.rs step_diagnostic (진단 자리로 가며 카드, 끝에서 처음으로); 시험 outline_problems::problems_tool_window_lists_filters_and_jumps (run_command go.problem_next → 카드 고정). 키 입력 자체는 시험 없음"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "메뉴에는 없으므로 명령 팔레트(Ctrl+K)에서 「다음 문제」·「이전 문제」로도 찾습니다."
+kind = "menu"
+source = "src/menu_layout.rs:200-201 (go.problem_next·prev 를 메뉴에서 뺌); resources/i18n/ko/cmds.ftl:11-13 (다음 문제·이전 문제); 명령 팔레트 Ctrl+K 는 resources/help/ko/01-start.md 와 같다"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "한 문서에 문제가 5,000건을 넘으면 심한 것부터 5,000건만 표시합니다. 고치면 나머지가 이어서 나타납니다."
+kind = "limit"
+source = "src/lint_marks.rs MAX_ISSUES = 5_000 (오류→경고→정보, 같으면 앞에서부터); resources/i18n/ko/problems.ftl:40 problems-capped; 시험 outline_problems::problems_are_capped_and_the_panel_says_so"
+checked = "e14d8caf"
+
+# ── 문제 고치기 ──
+
+[[fact]]
+quote = "목록의 렌치 아이콘을 클릭하거나, 줄을 선택하고 **[선택 수정]** 버튼을 클릭합니다."
+kind = "screen"
+source = "src/problems_panel.rs fix_row·chip md-problems-fix-one; resources/i18n/ko/problems.ftl:41 problems-fix-one = 선택 수정; 시험 outline_problems::problems_panel_fixes_one_problem (고른 문제 하나만 교정, 고른 것이 없으면 그대로)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "편집기에서 밑줄 친 줄을 오른쪽 클릭하거나 줄 번호를 오른쪽 클릭해 나오는 「이 문제 수정」도 같습니다."
+kind = "menu"
+source = "src/editor_spot_menu.rs spot.fix_problem, src/editor_region_menu.rs editor.gutter_fix_problem; resources/i18n/ko/spotmenu.ftl:41, regionmenu.ftl:18 (이 문제 수정); 시험 ui_tests::spot_menu::problem_lines_offer_a_fix_in_body_and_gutter (본문·줄 번호 모두 그 줄만 교정, 문제 없는 줄에는 없음)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "그 문제만 고쳐지고, 실행 취소(Ctrl+Z) 한 번으로 돌아옵니다."
+kind = "behavior"
+source = "시험 outline_problems::problems_panel_fixes_one_problem (edit.undo 한 번에 원문, 다른 줄은 그대로); Ctrl+Z 는 기본 실행 취소 키"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "**도구 > 문제 자동 수정**(F7)"
+kind = "key"
+source = "src/ui_tests/menu_map.txt tools 200 tools.autofix; src/editing/tools.rs:40 .key(\"f7\").menu(TOOLS_MENU, 200); resources/i18n/ko/editing.ftl:28 action-tools-autofix = 문제 자동 수정"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "문제 창의 **[자동 수정]** 버튼을 클릭합니다."
+kind = "screen"
+source = "src/problems_panel.rs chrome::command_button(\"tools.autofix\").label(problems.fix-all); resources/i18n/ko/problems.ftl:14 problems-fix-all = 자동 수정. 버튼 클릭 시험 없음 — F7 과 같은 명령 코드로 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "고친 건수와 두고 간 건수, 직접 수정해야 하는 건수가 알림으로 나옵니다. 고칠 문제가 없으면 「수정할 문제가 없습니다」가 나옵니다."
+kind = "behavior"
+source = "src/editing/tools.rs fix_summary·run_autofix (fixed·uncertain·unfixable 건수 알림); resources/i18n/ko/editing.ftl:133-139 (수정할 문제가 없습니다. / N건을 수정했습니다 / N건은 확실하지 않아 두었습니다 / N건은 직접 수정해야 합니다). 알림 시험 없음 — 수정 동작은 md-studio-editing::autofix::tests::*"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "줄을 선택하고 **[선택 수정]** 버튼을 클릭하면 빠른 수정 목록이 열립니다. 링크 해제(텍스트만 남김)나 그림 제거를 선택합니다."
+kind = "behavior"
+source = "src/problems_panel.rs fix_one (fixable 이 아닌 MD057 은 quick_fix 로); src/lint_fixes.rs 머리 (MD057: 링크 → 글, 그림 → 지움); resources/i18n/ko/problems.ftl:26-27 (링크 해제(텍스트만 남김)·그림 제거); 시험 quick_fix::broken_link_quick_fix_unlinks_and_undoes_once, quick_fix::problems_panel_quick_fix_opens_the_menu"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "읽기 전용 문서에서는 문서 전체 수정을 쓸 수 없습니다."
+kind = "behavior"
+source = "src/editing/tools.rs:40 enabled_when(crate::menu_ctx::write); src/menu_ctx.rs:266 write = 편집기가 보이고 읽기 전용이 아님. 시험 없음 — 코드로 확인"
+checked = "e14d8caf"
+
+# ── 검사하는 규칙 ──
+
+[[fact]]
+quote = "MD001 · MD024 · MD025 · MD042 · MD045 · MD057 (구조 검사 6종, 표의 「문제 하나만」·「직접」·「빠른 수정」)"
+kind = "behavior"
+source = "modules/structure/src/lint.rs RULES(6종)·머리의 규칙 표; resources/i18n/ko/structure.ftl:58-75 lint-MDxxx (표의 설명); 시험 md-studio-structure::lint::tests (rules_do_not_overlap_autofix: F7 규칙과 겹치지 않음). 2026-11-25 MD022·MD026·MD034·MD047 은 F7 로 옮김"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "MD009 · MD010 · MD011 · MD012 · MD018 · MD019 · MD022 · MD023 · MD026 · MD034 · MD040 · MD047 (자동 수정 12종, 표의 「자동」)"
+kind = "behavior"
+source = "modules/editing/src/autofix.rs RULES·detect; src/lint_marks.rs is_fixable(= autofix::RULES); MCP auto_fix·스크립트 lumimd.autofix.run 도 같은 RULES; 시험 md-studio-editing::autofix::tests::* (bare_urls_are_wrapped, bare_urls_leave_code_links_html_and_front_matter_alone, heading_punctuation_is_removed, headings_get_blank_lines_around, final_newline_follows_the_document, mixed_document_converges_in_one_pass)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "MD001 · MD025 · MD042 · MD045 (문제 하나만: 제목 수준을 앞 제목 + 1 로 / 두 번째 H1 을 H2 로 / 빈 링크 해제 / 파일 이름을 대체 텍스트로)"
+kind = "behavior"
+source = "src/lint_fixes.rs structure_fixes; src/lint_marks.rs LINE_ONLY·is_line_fixable; modules/structure/src/lint.rs set_atx_level·md001_target_level·empty_links·missing_alts; resources/i18n/ko/problems.ftl problems-fix-heading-level·problems-fix-unlink-empty·problems-fix-alt-from-file; 시험 lint_fixes::tests::structure_rules_get_single_fixes, ui_tests::quick_fix::structure_quick_fixes_change_one_problem"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "줄 끝 공백(두 칸은 줄바꿈이라 제외)"
+kind = "behavior"
+source = "modules/editing/src/autofix.rs detect·fix_trailing_space (공백이 정확히 둘이면 문제로 세지 않고 지우지도 않음); 시험 autofix::tests::trailing_spaces_keep_two_space_break_and_tabs_expand_to_stops"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "빈 줄이 3줄 이상 연속"
+kind = "limit"
+source = "modules/editing/src/autofix.rs BLANK_MAX = 2 (blank_run == BLANK_MAX + 1 에서 한 건); 시험 autofix::tests::blank_runs_shrink_from_the_back_and_code_is_untouched (여러 줄을 둘로 줄임)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "심각도 열: MD011·MD057 오류, MD001·MD018·MD024·MD025·MD040·MD042·MD045 경고, 나머지 정보"
+kind = "behavior"
+source = "src/lint_marks.rs severity_of. 값을 직접 확인하는 시험 없음 — 코드로 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "MD022 | 제목 위아래에 빈 줄 없음 | 정보 | 자동"
+kind = "behavior"
+source = "modules/editing/src/autofix.rs heading_blank_sides (F7·한 줄 수정 공용, 밑줄식 제목은 아래만); src/lint_fixes.rs heading_blank_lines_fix; 시험 lint_fixes::tests::heading_blank_lines_are_inserted, autofix::tests::headings_get_blank_lines_around (2026-11-25 까지는 「문제 하나만」)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "코드 블록 안의 공백과 탭은 건드리지 않습니다."
+kind = "behavior"
+source = "modules/editing/src/autofix.rs 머리 설명·detect (울타리 안은 MD040 말고 보지 않음); 시험 autofix::tests::blank_runs_shrink_from_the_back_and_code_is_untouched (울타리 안 줄 끝 공백·빈 줄 그대로)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "MD057은 저장한 적 있는 문서에서만 검사합니다."
+kind = "behavior"
+source = "modules/structure/src/lint.rs report_with_files (문서 폴더가 없으면 MD057 을 걸지 않음); 시험 md-studio-structure::lint::tests (MD057 단정)"
+checked = "e14d8caf"
+
+# ── 문제 검사 켜고 끄기 ──
+
+[[fact]]
+quote = "**도구 > 설정 > 편집기**를 엽니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt tools 990 app.settings; resources/i18n/ko/manage.ftl:93 mdset-page-editor = 편집기; src/ext/settings_ui.rs Page::Editor"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "「기능」 묶음에서 「마크다운 린트(편집기 밑줄·문제 창)」를 선택하거나 해제합니다."
+kind = "screen"
+source = "resources/i18n/ko/look.ftl:4 mdlook-editor-features = 기능, :10 mdlook-editor-lint = 마크다운 린트(편집기 밑줄·문제 창); src/look_prefs.rs (편집기 쪽 기능 묶음의 echeck); src/ext/settings_ui.rs (Page::Editor = look 편집기 몫); 시험 outline_problems::lint_reaches_the_editor_and_follows_edits (lint=false → 진단 지움)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "**[확인]** 버튼을 클릭합니다."
+kind = "screen"
+source = "crates/ui/shell/src/settings_dialog.rs save_cancel_row; crates/core/i18n/locales/ko/common.ftl:3 common-ok = 확인 (12-recovery.toml 과 같은 근거)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "끄면 편집기의 밑줄과 문제 목록이 모두 사라지고, 문제 창에 「마크다운 린트가 꺼져 있습니다」가 나옵니다."
+kind = "behavior"
+source = "src/problems_panel.rs render (lint_on 이 아니면 EmptyState problems.lint-off); resources/i18n/ko/problems.ftl:12 problems-lint-off; 시험 outline_problems::lint_reaches_the_editor_and_follows_edits (끄면 진단 모두 지움). 빈 상태 문구 화면 시험 없음"
+checked = "e14d8caf"

@@ -1,0 +1,5 @@
+# gridcraft 원본의 clippy.toml 과 같다: 시험 코드에서는 unwrap/expect 허용
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true

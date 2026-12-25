@@ -1,0 +1,25 @@
+# 줄 명령(복제·지우기·옮기기·위에 새 줄)과 실행 취소·다시 실행
+id = "SC-EDIT-01"
+title = "줄 복제·지우기·옮기기와 실행 취소"
+cases = ["MD-EDIT-001", "MD-EDIT-003"]
+
+steps = [
+  { set_text = "하나‸\n둘\n셋\n" },
+  { focus_editor = true },
+  { command = "editor.line_duplicate" },
+  { assert_text = "하나\n하나\n둘\n셋\n" },
+  { command = "edit.undo" },
+  { assert_text = "하나\n둘\n셋\n" },
+  { command = "edit.redo" },
+  { assert_text = "하나\n하나\n둘\n셋\n" },
+  { set_text = "하나‸\n둘\n셋\n" },
+  { command = "editor.line_move_down" },
+  { assert_text = "둘\n하나\n셋\n" },
+  { command = "editor.line_move_up" },
+  { assert_text = "하나\n둘\n셋\n" },
+  { command = "editor.line_delete" },
+  { assert_text = "둘\n셋\n" },
+  { set_text = "둘\n셋‸\n" },
+  { command = "editor.line_insert_above" },
+  { assert_text = "둘\n\n셋\n" },
+]

@@ -1,0 +1,218 @@
+# 20-preview.md(미리보기와 보기 형태) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# checked = 작성 기준 커밋. 앱 실행 확인은 안 함. 메뉴 경로·단축키는 시험 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus /
+# manual_shortcuts_match_the_menu_default_keys 가 인벤토리와 대조한다(쪽이 ext/help.rs PAGES 에 배선된 뒤).
+# 단축키 `Ctrl+Shift+\`·`Ctrl+Alt+\` 는 마크다운의 `\)` 이스케이프를 피하려고 백틱으로 감쌌다(key_after 가 백틱을 벗긴다).
+
+# ── 언제 무엇을 쓰나(세 보기 형태) ──
+
+[[fact]]
+quote = "편집기만 | 소스 편집기. 실시간 미리보기·편집기 나누기를 쓸 수 있습니다"
+kind = "screen"
+source = "resources/i18n/ko/main.ftl:15 action-view-mode_editor; src/view_mode.rs:1-4·31-34 editor_only, src/editor_split.rs:97-99 has_doc(편집기만일 때만 나누기), src/live_preview.rs:551 (편집기만 보기에서만); 시험 ui_tests::view_modes::three_view_modes_and_split_only_in_editor_mode, ui_tests::live_widgets::live_preview_only_in_editor_view_mode"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "편집기 + 미리보기 | 왼쪽 소스 편집기, 오른쪽 미리보기"
+kind = "screen"
+source = "resources/i18n/ko/main.ftl:17 action-view-mode_split; src/tab.rs:688-692 h_resizable(source 다음 preview). 좌우 배치는 시험 없음 — 코드로만"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "미리보기만 | 미리보기. 편집 명령은 흐려집니다"
+kind = "behavior"
+source = "resources/i18n/ko/main.ftl:19 action-view-mode_preview; 시험 ui_tests::menu_enabled::preview_only_dims_editor_commands (format.bold·edit.paste·edit.undo … 흐림); coverage MD-PREV-002"
+checked = "e14d8caf"
+
+# ── 보기 형태 바꾸기 ──
+
+[[fact]]
+quote = "보기 > 보기 형태 > 편집기만 / 편집기 + 미리보기 / 미리보기만"
+kind = "menu"
+source = "src/view_mode.rs:83-93 (메뉴 view/mode), src/menu_layout.rs:100-102; resources/i18n/ko/main.ftl:114 menu-view-mode, :15-20; src/ui_tests/menu_map.txt view/mode; 시험 ui_tests::view_modes::three_view_modes_and_split_only_in_editor_mode; coverage MD-PREV-001"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "편집기 도구 모음 맨 앞의 보기 형태 버튼도 같습니다."
+kind = "screen"
+source = "src/editor_toolbar.rs:21 VIEW_GROUP(맨 앞 묶음), :178 (마크다운 문서 도구 모음 앞에 늘 붙음). 시험은 버튼 존재를 직접 보지 않음 — 코드로만"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "보기 > 보기 형태 > 보기 형태 전환(F9)은 편집기만 → 편집기 + 미리보기 → 미리보기만 차례로 넘깁니다."
+kind = "key"
+source = "src/main.rs:174 view.preview key f9, src/menu_layout.rs:103 (view/mode 100), resources/i18n/ko/main.ftl:13 action-view-preview; src/view_mode.rs:75-82 cycle; 시험 ui_tests::view_modes::three_view_modes_and_split_only_in_editor_mode (미리보기만 → 편집기만만 시험, 나머지 차례는 코드로)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "텍스트·소스 코드 문서에는 미리보기가 없어 이 명령들이 흐려집니다."
+kind = "behavior"
+source = "src/doc_kind.rs:118-135 MD_ONLY(view.mode_*·view.preview·view.live_preview); 시험 ui_tests::doc_kinds::text_and_code_tabs_edit_but_markdown_commands_are_off (view.mode_split·view.preview 흐림)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "도구 > 설정 > 일반에서 「문서를 미리보기로 열기」"
+kind = "menu"
+source = "src/ext/settings_ui.rs:588-600 general_page 체크 상자; resources/i18n/ko/p15.ftl:6 mdp15-start-in_preview, ext.ftl:10 mdset-page-general; src/area.rs:543-546; 시험 ui_tests::p15::start_in_preview_opens_files_preview_only"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "미리보기는 입력을 멈추고 잠시 뒤 다시 그려집니다."
+kind = "behavior"
+source = "src/preview.rs:1·31 DEBOUNCE(250ms), :648 timer. 숫자는 본문에 쓰지 않았다. 시험 ui_tests::big_doc::big_document_outline_waits_and_hidden_preview_catches_up (미리보기가 따라옴)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "미리보기의 할 일 상자를 클릭하면 원문의 `[ ]`·`[x]`가 바뀝니다."
+kind = "behavior"
+source = "src/preview.rs:802-811 toggle_task; 시험 ui_tests::preview_window::preview_window_shows_only_the_segment_around_the_editor (끝 할 일 상자 → 원문 - [x])"
+checked = "e14d8caf"
+
+# ── 미리보기만 보기에서 읽기 ──
+
+[[fact]]
+quote = "미리보기를 클릭한 뒤 ↑·↓·Page Up·Page Down·Space·Home·End 키로 스크롤합니다."
+kind = "key"
+source = "src/preview.rs:108-119 (MdPreview 문맥 키: up·down·pageup·pagedown·space·shift-space·home·end), :971 (누르면 초점); src/view_mode.rs:58-67 (미리보기만이면 초점을 미리보기에); 시험 ui_tests::bookmark_gutter::preview_only_scrolls_with_the_keyboard (PageDown·Home)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "편집기 도구 모음에는 복사·모두 선택·찾기 칸·내보내기만 남고, 찾기는 미리보기 안에서 찾습니다."
+kind = "screen"
+source = "src/editor_toolbar.rs:25-28 PREVIEW_GROUPS, :106-114; 시험 ui_tests::editor_toolbar_custom::preview_only_toolbar_offers_preview_features, ui_tests::editor_toolbar_custom::preview_only_find_opens_in_the_preview; coverage MD-FIND-004"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "미리보기를 오른쪽 클릭하면 복사·모두 선택·찾기·다음 찾기·이전 찾기·내보내기가 나옵니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:364-370 md_preview(edit.copy·select_all·find·find_next·find_previous·file.export); 시험 ui_tests::menu_enabled::preview_popup_dims_copy_and_find_steps_without_selection_or_matches; ko 카탈로그 action-edit-*·action-file-export"
+checked = "e14d8caf"
+
+# ── 실시간 미리보기 ──
+
+[[fact]]
+quote = "편집기만 보기에서 소스 편집기 안에 서식을 그대로 그립니다. 커서가 닿은 표기만 원문으로 보입니다."
+kind = "behavior"
+source = "시험 ui_tests::view5b::live_preview_hide_conceals_markup_off_the_caret_line, ui_tests::view5b::live_preview_reveals_only_the_touched_construct; coverage MD-LIVE-002"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "상태 표시줄의 눈 아이콘 「실시간 미리보기」를 클릭합니다. 보기 > 편집기 표시 > 실시간 미리보기도 같습니다."
+kind = "menu"
+source = "src/live_preview.rs:553-558 (view/display 125), :569-595 status_chip(눈·눈 감은 아이콘, 툴팁 mdlive-status-tip); resources/i18n/ko/editorview.ftl:3 action-view-live_preview, :5 mdlive-status-tip, cmds.ftl:21 menu-view-display; 시험 ui_tests::live_widgets::status_bar_chip_toggles_live_preview; coverage MD-LIVE-001"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "굵게·링크·제목은 그 모양으로, 목록 기호·할 일 상자·인용·표·수식·다이어그램은 그림으로 보입니다."
+kind = "behavior"
+source = "시험 ui_tests::view5b::live_preview_draws_bullets_and_toggles_task_boxes, ui_tests::view5b::live_preview_draws_quotes_alerts_and_rules, ui_tests::live_parity::live_preview_draws_tables_like_the_original, ui_tests::live_widgets::live_preview_only_in_editor_view_mode(표 위젯); 수식·다이어그램은 03-layout 근거(facts/03-layout.toml)와 16-insert:78; coverage MD-LIVE-002~004"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "다른 보기 형태에서는 그리지 않고 상태 표시줄 칸도 숨습니다. 편집기만으로 돌아오면 다시 그립니다."
+kind = "behavior"
+source = "src/live_preview.rs:570-575 status_chip(편집기만이 아니면 None); 시험 ui_tests::live_widgets::live_preview_only_in_editor_view_mode (나란히·미리보기만에서 걷고 설정 유지, 돌아오면 다시 건다), ui_tests::live_widgets::status_bar_chip_toggles_live_preview (칸 숨김)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "도구 > 설정 > 편집기의 「실시간 미리보기(편집기만 보기)」도 같은 설정입니다."
+kind = "menu"
+source = "src/look_prefs.rs:205 echeck mdlook-live(editor_prefs.live_preview — 상태 표시줄 칩과 같은 값, live_preview.rs:600); resources/i18n/ko/look.ftl:11, manage.ftl:93 mdset-page-editor; 시험 ui_tests::live_widgets::status_bar_chip_toggles_live_preview (칩이 editor_prefs.live_preview 를 바꿈)"
+checked = "e14d8caf"
+
+# ── 스크롤 맞추기 ──
+
+[[fact]]
+quote = "편집기를 스크롤하면 미리보기가 편집기 맨 윗줄의 내용으로 따라갑니다."
+kind = "behavior"
+source = "src/preview/scroll.rs:43-120 sync_scroll(편집기 맨 윗줄 → 블록), src/preview.rs:254; 시험 ui_tests::preview_window::preview_window_shows_only_the_segment_around_the_editor (편집기를 멀리 굴리면 그 줄이 미리보기 맨 위 — 큰 문서), coverage MD-PREV-003. 작은 문서의 맞추기는 같은 코드 경로, 별도 시험 없음"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "도구 > 설정 > 미리보기의 「미리보기를 스크롤하면 편집기도 따라 스크롤」"
+kind = "menu"
+source = "src/look_prefs.rs:24·42 sync_from_preview, :215 체크 상자; src/preview/scroll.rs:203-225 sync_from_preview(설정이 꺼지면 따라가지 않음); resources/i18n/ko/look.ftl:3 mdlook-page, :29 mdlook-preview-sync. 미리보기 → 편집기 방향 시험 없음 — 코드로만. 기본값은 본문에 쓰지 않았다"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "미리보기를 더블클릭하면 편집기 커서가 그 자리의 원문 줄로 갑니다."
+kind = "behavior"
+source = "src/preview.rs:973-980 (click_count == 2 → reveal_in_editor), :791-800 reveal_in_editor(go_to_line·focus). 시험 없음 — 코드로만"
+checked = "e14d8caf"
+
+# ── 편집기 나누기 ──
+
+[[fact]]
+quote = "같은 문서를 한 탭에서 두 칸으로 봅니다. 편집기만 보기에서만 됩니다."
+kind = "behavior"
+source = "src/editor_split.rs:1-12, :42-46 can_split, :96-99; 시험 ui_tests::view_modes::three_view_modes_and_split_only_in_editor_mode (편집기 + 미리보기에서는 안 나뉨); coverage MD-PREV-005"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "보기 > 편집기 나누기 > 위아래로 나누기(Ctrl+Shift+\\) / 좌우로 나누기(Ctrl+Alt+\\) / 나누기 해제"
+kind = "key"
+source = "src/editor_split.rs:101-103 (secondary-shift-\\, secondary-alt-\\, view/split); resources/i18n/ko/structure.ftl:124-131; src/ui_tests/menu_map.txt view/split; 시험 ui_tests::flows::editor_split_mirrors_text, ui_tests::p15::split_commands_run, ui_tests::a6::split_has_no_drag_handle_and_commands_split"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "두 칸은 내용과 실행 취소가 같고, 커서·선택·스크롤은 칸마다 따로입니다."
+kind = "behavior"
+source = "src/editor_split.rs:4-7 (글·실행 취소 하나, 칸마다 캐럿·선택·스크롤·접힘); 시험 ui_tests::flows::editor_split_mirrors_text (둘째 칸 입력이 주 칸에). 실행 취소 공유·칸마다 따로인 스크롤은 코드로만"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "같은 방향으로 다시 나누거나 구분선을 더블클릭하면 합쳐집니다. 다른 보기 형태로 바꿔도 합쳐집니다."
+kind = "behavior"
+source = "crates/ui/shell/src/editor_split.rs:242-258 toggle(같은 방향 → unsplit), :394 on_double_click; src/editor_split.rs:10 원본 규칙; src/view_mode.rs:46-53 (편집기만이 아니면 unsplit_if_split); 시험 ui_tests::view_modes::three_view_modes_and_split_only_in_editor_mode (미리보기만으로 가면 합침). 같은 방향·더블클릭은 시험 없음 — 코드로만"
+checked = "e14d8caf"
+
+# ── 큰 문서와 그리지 않는 것 ──
+
+[[fact]]
+quote = "큰 문서는 미리보기가 편집기에서 보는 부분 둘레만 그립니다. 멀리 스크롤하면 잠시 뒤 그 둘레가 그려집니다."
+kind = "limit"
+source = "modules/preview/src/view_window.rs:24 MIN_BYTES(256KB — 본문에 숫자 안 씀); src/preview/scroll.rs:96-104 rebuild_window; 시험 ui_tests::preview_window::preview_window_shows_only_the_segment_around_the_editor, ui_tests::preview_window::dragging_preview_into_the_spacer_rebuilds_the_segment, ui_tests::preview_window::preview_only_keyboard_end_rebuilds_the_window_at_the_end; coverage MD-PREV-003"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "그림은 문서 폴더 안의 파일만 보입니다. 웹 주소, 폴더 밖, 저장하지 않은 문서의 그림은 깨진 그림 표시로 나옵니다."
+kind = "limit"
+source = "src/preview.rs:4, src/preview/links.rs:18-40 image_path; 시험 preview::tests::missing_and_blocked_images_show_a_placeholder, preview::tests::images_stay_inside_the_document_folder; coverage MD-PREV-008"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "중첩이 지나치게 깊은 문서는 서식 없이 원문 그대로 보입니다."
+kind = "limit"
+source = "시험 ui_tests::preview_window::deeply_nested_text_falls_back_to_plain_view (> 1만 개·들여쓴 목록 2천 단계 → 원문 보기 블록 하나); md-studio-preview::depth::tests; coverage MD-PREV-008"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "다른 문서 임베드(`![[문서]]`)는 4단계, 한 문서에 64개까지 펼칩니다."
+kind = "limit"
+source = "modules/preview/src/embed.rs:16 MAX_DEPTH=4, :18 MAX_EMBEDS=64; resources/i18n/ko/look.ftl:43 prv-embed-too_deep, :44 prv-embed-too_many, :28 mdlook-preview-embeds; 시험 md-studio-preview::embed::tests::*; coverage MD-PREV-006"
+checked = "e14d8caf"
+
+# ── 확대·축소하기 ──
+
+[[fact]]
+quote = "보기 > 글꼴 크게(Ctrl+=), 보기 > 글꼴 작게(Ctrl+-), 보기 > 글꼴 크기 기본값으로(Ctrl+0)"
+kind = "key"
+source = "crates/ui/shell/src/actions.rs:157-174 (secondary-= · secondary-+, secondary--, secondary-0, VIEW 400~420); crates/ui/shell/locales/ko/shell.ftl:22-24; src/ui_tests/menu_map.txt view 400·410·420; 시험 ui_tests::a6::zoom_limit_caps_zoom_in; coverage MD-WIN-005"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "상태 표시줄의 −·+ 버튼과 슬라이더도 같습니다. 배율을 클릭하면 기본 크기로 돌아갑니다."
+kind = "screen"
+source = "src/editing/status.rs:204-230 (zoom_out·슬라이더·zoom_in, 배율 글 = view.zoom_reset 명령 칩); 시험 ui_tests::editor_toolbar_custom::zoom_changes_only_the_editor_font (md-status-zoom-in 두 번, md-status-zoom-pct → 100%). 슬라이더 조작은 시험 없음 — 코드로만"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "편집기와 미리보기 본문 글자만 바뀌고 메뉴 같은 화면 글꼴은 그대로입니다."
+kind = "behavior"
+source = "시험 ui_tests::editor_toolbar_custom::zoom_changes_only_the_editor_font (UI 글꼴 그대로, 편집기 글꼴만), ui_tests::preview_font::preview_body_size_follows_the_editor_font_size (미리보기 본문은 편집기 글자 크기를 따른다); crates/ui/shell/src/prefs.rs:159 zoom_scoped(editor_only)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "한도와 배율 유지는 도구 > 설정 > 일반의 「확대 상한」·「확대 비율 기억」으로 정합니다."
+kind = "menu"
+source = "src/system_prefs.rs:332-358 zoom_rows, src/ext/settings_ui.rs:574 (general_page 글꼴 묶음); resources/i18n/ko/system.ftl:40 mdsys-zoom-max, :42 mdsys-zoom-remember; crates/ui/shell/src/prefs.rs:82-84 remember_zoom(끄면 다음 시작 때 확대 전 크기), :205-220 restore_zoom_on_start; 시험 ui_tests::a6::zoom_limit_caps_zoom_in (상한). 기억 끔 동작은 시험 확인 안 함. 기본값은 본문에 쓰지 않았다"
+checked = "e14d8caf"

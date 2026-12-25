@@ -1,0 +1,22 @@
+[package]
+name = "md-studio-insert"
+description = "MDStudio 표·그림·링크·기호·수식의 순수 규칙(툴킷 독립, Delphi LumiMD.Table*·ImagePaste·Link*·InsertSymbol·Math* 이식)"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 그림 자르기·크기 바꾸기·다시 굽기(MIT OR Apache-2.0, 잠금에 있던 판)
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "tiff"] }
+
+[dev-dependencies]
+serde_json = "1"
+tempfile = { workspace = true }

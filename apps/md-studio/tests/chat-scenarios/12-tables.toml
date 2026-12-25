@@ -1,0 +1,55 @@
+# 쓰기: 있는 표를 보기 좋게 맞추고(table format) 빈 표를 하나 넣는다(insert_table).
+id = "tables"
+title = "표 정렬과 빈 표 넣기"
+category = "write"
+
+[[doc]]
+name = "가격.md"
+text = """
+# 가격표
+
+| 품목 | 가격 |
+|---|---|
+| 사과 | 1000 |
+| 아주 긴 이름의 품목 | 25000 |
+
+끝.
+"""
+
+[session]
+scope = "current"
+write = true
+review = false
+permission = "allow"
+
+[[turn]]
+user = "가격표의 칸을 보기 좋게 맞춰 주고, 3행 2열짜리 빈 표도 하나 넣어 줘"
+
+[[turn.model]]
+call = "table"
+args = { line = 4, action = "format" }
+confirm = "allow"
+
+[[turn.model]]
+call = "insert_table"
+args = { rows = 3, cols = 2 }
+confirm = "allow"
+
+[[turn.model]]
+say = "가격표를 정렬하고 3행 2열 빈 표를 넣었습니다."
+
+[turn.expect]
+doc_changed = true
+doc_contains = ["| 아주 긴 이름의 품목 |", "| 사과 "]
+undo_steps = 2
+answer_contains = ["표"]
+chat_error = false
+# 실제 모델은 빈 표를 insert_table(캐럿 자리에만 넣는다) 대신 edit_document 로 원하는 자리에 넣기도 한다
+any_of_tools = [["table"], ["insert_table", "edit_document", "insert_text"]]
+live_doc_contains = ["| 아주 긴 이름의 품목 |"]
+
+[[turn.expect.results]]
+ok = true
+
+[[turn.expect.results]]
+ok = true

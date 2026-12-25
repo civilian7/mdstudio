@@ -1,0 +1,195 @@
+# 12-recovery.md(세션 복원·자동 저장·복구 사본) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# checked = 작성 기준 커밋. 메뉴 경로는 시험 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus 가 인벤토리와 대조한다
+# (`도구 > 설정 > 문서` = 메뉴 tools 990 app.settings + 설정 창 페이지 이름 mdset-page-document).
+
+# ── 무엇이 언제 남는가 ──
+
+[[fact]]
+quote = "세션 | 열린 탭·커서 위치·탭 고정·탭 그룹 나누기·탐색기 폴더"
+kind = "behavior"
+source = "modules/files/src/session.rs:21-52 TabState(path·caret·pinned·active)·Snapshot(explorer_folders·expanded·layout); src/area/files.rs:159-180 snapshot (탭 그룹 = layout_json, src/area/groups.rs:348); 시험 ui_tests::flows::session_save_and_restore, ui_tests::k11::late_opens_during_session_restore_keep_tab_state (고정·캐럿·고른 탭), ui_tests::outline_fold::outline_folds_survive_session_restore; coverage MD-FILE-009"
+checked = "586d0973"
+
+[[fact]]
+quote = "탭 상태가 바뀔 때와 끝낼 때"
+kind = "behavior"
+source = "src/area/files.rs:580-597 (감시 틱마다 snapshot 을 만들어 바뀐 때만 세션 파일을 쓴다), :604-614 save_session_now; src/area.rs:1121-1126 quit_guard (정상 종료 때 save_session_now)"
+checked = "586d0973"
+
+[[fact]]
+quote = "자동 저장 | 한 번 저장한 문서의 내용을 그 파일에 | 설정한 간격마다"
+kind = "behavior"
+source = "src/area/files.rs:366-405 autosave (경로 있는 수정된 탭만), :573-578 (autosave_secs 간격); resources/i18n/ko/ext.ftl:37 mdset-doc-autosave_hint (저장한 적 있는 문서만); 시험 ui_tests::save_watch::autosave_goes_through_background_save_for_small_documents; coverage MD-FILE-014"
+checked = "586d0973"
+
+[[fact]]
+quote = "복구 사본 | 저장하지 않은 문서의 내용(이름 없는 새 문서 포함) | 문서를 고치는 동안 짧은 간격으로"
+kind = "behavior"
+source = "src/recovery.rs:227-243 tick (수정된 탭 모두, path 는 이름 없는 문서면 None — :123-124), :91 WRITE_EVERY(같은 탭 최소 10초), src/area/files.rs:88 TICK(1.5초)·:539 tick 호출; 시험 ui_tests::review_fixes::unsaved_text_is_written_for_recovery_and_restored (이름 없는 새 문서의 글이 사본으로 적힘); coverage MD-FILE-011. 숫자는 본문에 쓰지 않았다"
+checked = "586d0973"
+
+# ── 지난 탭 다시 열기 ──
+
+[[fact]]
+quote = "세션 복원은 늘 켜져 있습니다."
+kind = "behavior"
+source = "src/main.rs:362-367 (세션 복원은 늘 켠다, --clean 만 건너뜀); 시험 ui_tests::open_import::session_restores_without_any_setting, ui_tests::open_import::old_restore_session_setting_is_read_and_ignored"
+checked = "586d0973"
+
+[[fact]]
+quote = "지난번 탭이 같은 차례로 다시 열리고, 커서와 고정 상태도 돌아옵니다."
+kind = "behavior"
+source = "시험 ui_tests::flows::session_save_and_restore (같은 탭 차례·고른 탭), ui_tests::k11::late_opens_during_session_restore_keep_tab_state (고정·캐럿), ui_tests::delphi_parity::saved_caret_place_is_restored_on_reopen; src/area/files.rs:201-233 restore_tab_states"
+checked = "586d0973"
+
+[[fact]]
+quote = "디스크에서 사라진 파일의 탭은 다시 열지 않습니다."
+kind = "behavior"
+source = "modules/files/src/session.rs:63-72 retain_existing; 시험 md-studio-files::session::tests::session_round_trip_drops_missing_files; src/area/files.rs:628 (복원 전에 retain_existing)"
+checked = "586d0973"
+
+[[fact]]
+quote = "이름 없는 새 문서는 세션에 들어가지 않습니다. 내용을 입력했으면 끝낼 때 저장할지 묻습니다."
+kind = "behavior"
+source = "src/area/files.rs:167 (user_path 가 없는 탭은 snapshot 에서 빠짐); src/area.rs:1121-1141 quit_guard (수정된 탭이 있으면 첫 수정 탭의 닫기 확인을 띄움 — dirty_names :995); 시험 ui_tests::review_fixes::recovery_copy_is_written_while_a_dialog_is_open (수정된 새 문서 닫기 → 저장 확인 상자)"
+checked = "586d0973"
+
+[[fact]]
+quote = "파일을 지정해 실행하면 그 파일만 열고 지난 탭은 다시 열지 않습니다."
+kind = "behavior"
+source = "src/main.rs:350-388 (파일 인수가 없을 때만 restore_session_then, 있으면 open_paths 뒤 recover 만). 시험 없음 — 코드로만 확인"
+checked = "586d0973"
+
+# ── 자동 저장 켜기 ──
+
+[[fact]]
+quote = "**도구 > 설정 > 문서**를 엽니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt tools 990 app.settings; crates/ui/shell/locales/ko/shell.ftl:14 action-app-settings = 설정...; resources/i18n/ko/ext.ftl:3 menu-tools = 도구, :11 mdset-page-document = 문서; src/ext/settings_ui.rs:121 Page::Document"
+checked = "586d0973"
+
+[[fact]]
+quote = "「자동 저장 간격(초)」에 초 단위 간격을 입력합니다. 0 이면 자동 저장을 하지 않습니다."
+kind = "screen"
+source = "resources/i18n/ko/ext.ftl:36 mdset-doc-autosave = 자동 저장 간격(초), :37 mdset-doc-autosave_hint = 0 = 끔, 저장한 적 있는 문서만; src/ext/settings_ui.rs:660 (문서 페이지의 저장 묶음), :162 AUTOSAVE_RANGE 0..=3600, :448; src/area/files.rs:574 (secs > 0 일 때만)"
+checked = "586d0973"
+
+[[fact]]
+quote = "**[확인]** 버튼을 클릭합니다."
+kind = "screen"
+source = "crates/ui/shell/src/settings_dialog.rs:128-133 save_cancel_row (common.ok = 확인 단추가 저장); crates/core/i18n/locales/ko/common.ftl:3 common-ok = 확인; src/ext/settings_ui.rs:21-23 ([취소]·Esc 는 열 때 값으로)"
+checked = "586d0973"
+
+[[fact]]
+quote = "자동 저장은 한 번 저장해 파일이 있는 문서만 저장합니다. 외부에서 바뀐 파일은 덮어쓰지 않습니다."
+kind = "behavior"
+source = "src/area/files.rs:374 (path 가 없으면 건너뜀), :375-388 (바깥에서 바뀐 파일은 건너뜀); resources/i18n/ko/ext.ftl:37"
+checked = "586d0973"
+
+[[fact]]
+quote = "자동 저장이 실패하면 그 문서마다 한 번 알립니다."
+kind = "behavior"
+source = "src/area/files.rs:411-423 autosave_result; 시험 ui_tests::save_watch::autosave_failure_is_reported_once_per_tab; coverage MD-FILE-014"
+checked = "586d0973"
+
+# ── 비정상 종료 뒤 복구하기 ──
+
+[[fact]]
+quote = "MDStudio 를 다시 실행합니다. 복구 사본이 있으면 저절로 되살아납니다."
+kind = "behavior"
+source = "src/main.rs:339-348 recover (시작할 때 recovery::restore, 대화상자 없음), :352·:383 (세션 복원 뒤·파일 인수로 연 뒤 모두); src/recovery.rs:389-448 restore; 시험 ui_tests::review_fixes::unsaved_text_is_written_for_recovery_and_restored, ui_tests::review_fixes::restored_copy_is_kept_until_rewritten_and_pid_reuse_is_restored"
+checked = "586d0973"
+
+[[fact]]
+quote = "「내용을 확인하고 저장하세요」 알림"
+kind = "screen"
+source = "resources/i18n/ko/files.ftl:167 files-recovered = 지난번에 저장하지 못하고 끝난 문서 { $count }개를 복구했습니다. 내용을 확인하고 저장하세요.; src/main.rs:341-346 (되살린 문서가 있으면 경고 알림)"
+checked = "586d0973"
+
+[[fact]]
+quote = "**파일 > 저장**(Ctrl+S)"
+kind = "key"
+source = "src/ui_tests/menu_map.txt file 300 file.save; resources/i18n/ko/main.ftl:7 action-file-save = 저장"
+checked = "586d0973"
+
+[[fact]]
+quote = "같은 파일의 탭이 열려 있으면 그 탭에 되살린 내용이 들어가고 수정됨으로 표시됩니다. 디스크의 파일은 저장하기 전까지 그대로입니다."
+kind = "behavior"
+source = "src/recovery.rs:13-14 (같은 경로의 탭이 열려 있으면 그 탭의 글을 갈아 끼움 — 수정됨, 디스크는 건드리지 않음), :423-436 (editor.replace_all). 같은 경로 탭 쪽은 시험 없음 — 코드로 확인"
+checked = "586d0973"
+
+[[fact]]
+quote = "그 밖의 문서는 이름 없는 문서도 포함해 새 문서 탭으로 열립니다."
+kind = "behavior"
+source = "src/recovery.rs:425-431 (열린 탭이 없으면 area.add_new); 시험 ui_tests::review_fixes::unsaved_text_is_written_for_recovery_and_restored (\"이름 없는 문서는 새 문서로\", 탭 수 +1)"
+checked = "586d0973"
+
+[[fact]]
+quote = "복구 사본은 문서를 저장하거나 탭을 닫으면 지워집니다. 정상적으로 끝내도 지워집니다."
+kind = "behavior"
+source = "src/recovery.rs:11-12, :262-272 (저장돼 수정 표시가 없거나 닫힌 탭의 사본을 지움), :341-357 clear (정상 종료 = 이 실행이 적은 것만); src/area.rs:1129-1130 quit_guard → recovery::clear; 시험 ui_tests::review_fixes::unsaved_text_is_written_for_recovery_and_restored (clear 뒤 이 실행 사본 없음), recovery::tests::written_is_recorded_only_after_a_successful_write (저장·닫힘 뒤 늦게 끝난 쓰기도 지움)"
+checked = "586d0973"
+
+[[fact]]
+quote = "복구 사본은 암호화해 복구 사본 폴더에 둡니다."
+kind = "behavior"
+source = "src/recovery.rs:25-28 (봉인: Windows DPAPI, macOS·Linux 키 저장소 키 + ChaCha20-Poly1305, 평문 폴백 없음), :222-224 dir() = 데이터 폴더/recovery; 시험 recovery::tests::write_read_round_trip_is_sealed, recovery::tests::no_key_writes_nothing, ui_tests::review_fixes::unsaved_text_is_written_for_recovery_and_restored (디스크에는 암호문만). 구체 경로는 61-data 몫"
+checked = "586d0973"
+
+[[fact]]
+quote = "「복구 사본을 암호화할 수 없어 만들지 못했습니다」 알림이 나오면 그 실행 동안은 복구 사본이 없습니다."
+kind = "screen"
+source = "resources/i18n/ko/files.ftl:183 files-recovery-unsealed; src/recovery.rs:287-289 (봉인 수단을 실행 처음 한 번 정하고 끝까지 둔다), :326-337 warn_unsealed_once (실행 중 한 번 알림)"
+checked = "586d0973"
+
+# ── 외부에서 바뀐 파일 처리하기 ──
+
+[[fact]]
+quote = "앱에서 고친 것이 없으면 묻지 않고 다시 불러옵니다."
+kind = "behavior"
+source = "modules/files/src/external.rs:49-51 decide (dirty 아니면 Reload); 시험 md-studio-files::external::tests::decision_table_matches_original, ui_tests::save_watch::textpack_changed_outside_is_reloaded_when_clean; coverage MD-FILE-013"
+checked = "586d0973"
+
+[[fact]]
+quote = "「외부에서 수정했을 때」 설정 … 「묻기」 … 「다시 불러오기」 … 「그대로 두기」"
+kind = "screen"
+source = "resources/i18n/ko/ext.ftl:38-41 mdset-doc-external·_ask·_reload·_ignore; src/ext/settings_ui.rs:642-653, :661; modules/files/src/external.rs:17-25 ExternalPolicy, :52-57"
+checked = "586d0973"
+
+[[fact]]
+quote = "「파일이 바뀌었습니다」 창에서 **[예]** 버튼은 다시 불러오기, **[아니요]** 버튼은 지금 내용을 그대로 둡니다. 다른 탭의 문서는 그 탭을 선택할 때 묻습니다."
+kind = "behavior"
+source = "src/area/files.rs:470-505 Decision::Ask (files.watch.changed_title, common.yes → reload_from_disk, common.no → restamp_outside + files.watch.kept); resources/i18n/ko/files.ftl:40-42; crates/core/i18n/locales/ko/common.ftl:5-6 (예·아니요); Defer = 배경 탭은 깃발만 — external.rs:8, :56, 시험 decision_table_matches_original; resources/i18n/ko/files.ftl:166 (그 탭을 선택하면 어떻게 할지 묻습니다)"
+checked = "586d0973"
+
+[[fact]]
+quote = "「다시 불러오기」: 저장하지 않은 변경을 버리고 디스크 내용으로 바꿉니다. 「그대로 두기」: 지금 내용을 그대로 둡니다."
+kind = "behavior"
+source = "modules/files/src/external.rs:21-24, :53-54 (Reload → ReloadDiscarding, Ignore → Keep); src/area/files.rs:456-468; resources/i18n/ko/files.ftl:39 files-watch-reloaded_discarded"
+checked = "586d0973"
+
+[[fact]]
+quote = "파일이 삭제돼도 탭의 내용은 그대로 남습니다. 저장하면 파일이 다시 만들어집니다."
+kind = "behavior"
+source = "modules/files/src/external.rs:5, :46-47 (사라진 파일은 다시 읽지 않음 → Missing); src/area/files.rs:447-455; resources/i18n/ko/files.ftl:37 files-watch-missing (저장하면 다시 만들어집니다); 시험 decision_table_matches_original"
+checked = "586d0973"
+
+[[fact]]
+quote = "외부에서 바뀐 파일을 저장하면 설정과 관계없이 묻습니다. **[덮어쓰기]** 버튼이나 **[다시 불러오기]** 버튼을 선택합니다."
+kind = "behavior"
+source = "src/area.rs:731, :1015-1057 ask_save_conflict; resources/i18n/ko/files.ftl:175-177; 시험 ui_tests::save_watch::save_asks_even_when_policy_is_reload, ui_tests::save_watch::save_asks_even_when_policy_is_ignore, ui_tests::save_watch::close_prompt_save_asks_about_outside_change_then_closes; coverage MD-FILE-013"
+checked = "586d0973"
+
+# ── 지난 탭 없이 시작하기 ──
+
+[[fact]]
+quote = "실행할 때 `--clean` 을 붙이면 지난 탭과 복구 사본을 다시 열지 않고 시작합니다."
+kind = "behavior"
+source = "src/main.rs:247-248 clean_start, :340 (clean_start 면 recovery::restore 를 부르지 않음), :364-365 (세션 복원 건너뜀); modules/files/src/start.rs:19, :80 (--clean·-clean·/clean); 시험 start_mode::tests::*, md-studio-files::start::tests::* (coverage MD-SYS-002)"
+checked = "586d0973"
+
+[[fact]]
+quote = "복구 사본은 지워지지 않으므로 다음에 `--clean` 없이 실행하면 되살아납니다."
+kind = "behavior"
+source = "src/recovery.rs:341-357 clear (정상 종료는 이 실행 이름 머리의 사본만 지움 — 끝난 실행의 사본은 남김), :262-272 (틱은 이 실행이 기록한 탭의 사본만 지움); 시험 ui_tests::review_fixes::restored_copy_is_kept_until_rewritten_and_pid_reuse_is_restored (clear 가 다른 실행의 사본을 남김). --clean 실행 전체 흐름은 시험 없음 — 코드로 확인"
+checked = "586d0973"

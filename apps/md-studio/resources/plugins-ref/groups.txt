@@ -1,0 +1,11 @@
+# 기본 플러그인 그룹을 매니저에 보일 차례(plugin_manager::group_rank). 한 줄에 그룹 하나, 머리 주석 @group 과 같은 글.
+# 마지막 줄의 그룹(예제)은 모르는 그룹보다도 뒤, 맨 끝에 둔다. 이 목록 = 시험 bundled_headers_follow_the_template 의 허용 그룹.
+# 「|」 뒤 = 영어 화면에 보일 이름(표시만 바뀐다 — 그룹 열쇠·저장값·머리 주석 @group 은 늘 앞의 한국어 글).
+정리·서식 | Tidy and Format
+구조 | Structure
+변환 | Convert
+점검 | Check
+만들기 | Create
+통계·모으기 | Statistics
+일괄 | Batch
+예제 | Examples

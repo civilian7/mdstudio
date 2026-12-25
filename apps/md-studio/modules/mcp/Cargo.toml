@@ -1,0 +1,35 @@
+[package]
+name = "md-studio-mcp"
+description = "MDStudio MCP 서버: 열린 문서 읽기·찾기·목차·링크 검사·쓰기(문장마다 확인) 도구(툴킷 독립, LumiMD.McpTools 이식). rmcp Streamable HTTP, 127.0.0.1·베어러 토큰"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+md-studio-ai = { path = "../ai" }
+md-studio-scripts = { path = "../scripts" }
+# 문서 고치기 도구(원본 McpToolsEdit): 이미 옮긴 규칙 그대로
+md-studio-editing = { path = "../editing" }
+md-studio-insert = { path = "../insert" }
+md-studio-structure = { path = "../structure" }
+md-studio-export = { path = "../export" }
+# lumi-mcp 와 같은 판·기능(공식 Rust SDK, Apache-2.0)
+rmcp = { version = "3.6", default-features = false, features = ["server", "transport-streamable-http-server"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "tokio"] }
+tokio = { workspace = true, features = ["net", "time"] }
+tokio-util = "0.7"
+serde_json = "1"
+getrandom = "0.3"
+subtle = "2.6"
+# 서버 정체 증명(HMAC-SHA256(토큰, 다리의 무작위 값), docs/93 M9). 잠금 파일에 있던 판(rustls·lumi-update 와 같은 ring 0.17)
+ring = "0.17"
+log = "0.4"
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["net", "time", "macros", "rt-multi-thread"] }
+reqwest = { version = "0.13", default-features = false }

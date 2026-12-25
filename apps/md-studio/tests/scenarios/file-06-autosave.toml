@@ -1,0 +1,13 @@
+# 자동 저장: `[workspace] autosave_secs` 가 켜져 있으면 고친 파일이 주기마다 저장된다
+id = "SC-FILE-06"
+title = "자동 저장"
+cases = ["MD-FILE-014"]
+start = { prefs = { workspace = { autosave_secs = 1 } } }
+
+steps = [
+  { open = "fixtures/a.md" },
+  { set_text = "# 자동 저장된 글\n" },
+  { assert_dirty = true },
+  { wait_file_contains = { path = "a.md", text = "# 자동 저장된 글" } },
+  { assert_dirty = false },
+]

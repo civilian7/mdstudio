@@ -1,0 +1,282 @@
+# 40-ai.md(AI) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# checked = 작성 기준 커밋. 메뉴 경로·단축키는 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus·
+# manual_shortcuts_match_the_menu_default_keys 가 인벤토리와 대조한다. 「…」 인용은 manual_quoted_screen_texts_exist_in_the_catalogs.
+# coverage: MD-AI-001(채팅 창) · MD-AI-002(설정 > AI) · MD-AI-003·004(에이전트) · MD-AI-005(채팅 기록) · MD-AI-006(AI 편집 명령)
+#           · MD-AI-008(신고) · MD-AI-009(전송 고지) · MD-AI-010(키·토큰 삭제). 실제 제공자 호출은 MD-AI-007(수동).
+# 약칭: ap = src/ext/ai_providers.rs, au = src/ext/ai_ui.rs, ac = src/ext/ai_chat.rs, ag = src/ext/ai_agent.rs,
+#       pr = modules/ai/src/preset.rs, pm = modules/ai/src/prompt.rs, lp = crates/core/ai/src/preset.rs(저장소 루트 기준).
+# 버튼 [확인] 은 common-ok(crates/core/i18n/locales/ko/common.ftl:3). 카탈로그 문구 aiagent-card-data_write 의 「[허용]」·ai-preview_hint 의
+# 「[넣기]」는 실제 버튼 이름과 다르다 — 본문은 실제 버튼 이름(**[확인]**)을 쓴다(보고 참고).
+# CLI 전송 고지 창 문구(「CLI로 보내기」·「다시 묻지 않기」)와 「자동 감지」 구분선은 crates/ui/ai-ui/locales 에 있어 인용 검사 카탈로그 밖이다 — 본문은 「」 없이 풀어 썼다.
+
+# ── 설치된 AI CLI 바로 쓰기 ──
+
+[[fact]]
+quote = "MDStudio 를 시작할 때 찾아서 AI 채팅에 연결하고 알림을 한 번 보여 줍니다."
+kind = "behavior"
+source = "src/main.rs launch 끝 ext::ai_providers::startup_scan(주 창을 연 뒤, 배경 일감); ap startup_scan(find_installed — lumi_ai::cli::find_program 파일 확인만, 프로세스 없음)·reconcile_auto(Pick 이면 알림 aiprov-auto-picked, 같은 값이면 알림 없음); 시험 ui_tests::ai_autodetect::startup_scan_picks_the_installed_cli_by_priority·startup_finder_only_checks_files"
+checked = "0192781b"
+
+[[fact]]
+quote = "여럿이 설치돼 있으면 Claude Code CLI → Codex CLI → Gemini CLI 순서로 하나를 고릅니다."
+kind = "behavior"
+source = "pr AUTO_CLI_ORDER; 시험 pr tests::auto_pick_follows_installed_clis_until_the_user_chooses, ui_tests::ai_autodetect::startup_scan_picks_the_installed_cli_by_priority"
+checked = "0192781b"
+
+[[fact]]
+quote = "기본 제공자를 직접 고른 적이 있거나 API 키를 저장한 제공자가 있으면 바꾸지 않습니다."
+kind = "behavior"
+source = "pr AiSettings::user_chose_provider·auto_pick(Keep); ap reconcile_auto(키 상태를 모르면 아무것도 안 함); 시험 ui_tests::ai_autodetect::user_choice_and_stored_keys_are_kept"
+checked = "0192781b"
+
+[[fact]]
+quote = "연결만으로는 아무것도 보내지 않습니다. 질문을 보낼 때만 보내고, 처음 보낼 때 어디로 가는지 확인을 받습니다."
+kind = "behavior"
+source = "ap reconcile_auto 는 설정(preset·auto_preset)만 바꾼다; 보내기는 ap with_consent → ask_consent(CLI 전송 고지, cli_consent 없으면 매번 처음에)"
+checked = "0192781b"
+
+[[fact]]
+quote = "다른 제공자로 바꾸려면 채팅 위 모델 칩을 클릭하거나 설정의 **[기본으로 쓰기]** 버튼을 클릭합니다. 그 뒤로는 자동으로 바꾸지 않습니다."
+kind = "behavior"
+source = "ac render_header 모델 메뉴 → set_default; ap aiprov-make-default → set_default; pr set_default 가 auto_preset 을 끈다; 시험 ui_tests::ai_autodetect::user_choice_and_stored_keys_are_kept"
+checked = "0192781b"
+
+[[fact]]
+quote = "자동으로 연결한 CLI 를 지우면 다음 시작 때 설치된 다른 CLI 로 바꾸고, 없으면 연결을 풉니다."
+kind = "behavior"
+source = "pr auto_pick(Pick 다음 것 / Clear); 시험 ui_tests::ai_autodetect::removed_cli_falls_back_and_empty_state_offers_settings"
+checked = "0192781b"
+
+[[fact]]
+quote = "쓸 수 있는 제공자가 없으면 모델 칩에 「AI 설정 필요」가 나오고 AI 채팅 창에 **[AI 설정...]** 버튼이 나옵니다."
+kind = "screen"
+source = "ac render_header(chat_needs_setup → aichat-model_setup)·render_empty(empty_state 의 md-ai-empty-settings = action-ai-settings 「AI 설정...」); aichat.ftl aichat-model_setup; 시험 ui_tests::ai_autodetect::removed_cli_falls_back_and_empty_state_offers_settings"
+checked = "0192781b"
+
+# ── AI 제공자 준비하기 ──
+
+[[fact]]
+quote = "**도구 > 설정 > AI**"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:102 tools [700] 990 app.settings; 쪽 이름 AI = resources/i18n/ko/ext.ftl:14 mdset-page-ai; au:85-87 AiSettings → settings_ui::open_page(Page::Ai)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "「등록한 제공자」 목록에서 제공자를 선택합니다."
+kind = "screen"
+source = "ap:650-651 group_first(aiprov.registered) + registered_list; ap:546-554 줄 클릭 → select; aiprov.ftl:15; 시험 ui_tests::ai_settings::ai_page_uses_the_shared_provider_list"
+checked = "3de8017d"
+
+[[fact]]
+quote = "「API 키」 칸에 키를 입력하고 **[키 저장]** 버튼을 클릭합니다."
+kind = "screen"
+source = "ap:659-668 (HTTP 프리셋만 API 키 칸 + aiprov-key-save 버튼), :492-505 save_key; ext.ftl:50,52"
+checked = "3de8017d"
+
+[[fact]]
+quote = "**[연결 테스트]** 버튼을 클릭합니다. 「연결됨」이 나오면 준비된 것입니다."
+kind = "behavior"
+source = "ap:507-544 run_test(짧은 요청 하나, 문서 글 없음), :683-690 버튼·결과 줄 aiprov.test_ok; aiprov.ftl:29,31 「연결됨: { $detail }」"
+checked = "3de8017d"
+
+[[fact]]
+quote = "**[기본으로 쓰기]** 버튼을 클릭합니다. 목록에 「기본」 배지가 붙습니다."
+kind = "behavior"
+source = "ap:680-682 aiprov-make-default → set_default; ap:578-579 기본 프리셋 줄에 default_badge; aiprov.ftl:16,28"
+checked = "3de8017d"
+
+[[fact]]
+quote = "키는 운영체제 키 저장소(Windows 자격 증명 관리자)에만 저장됩니다. 키 칸을 비우고 저장하면 지웁니다."
+kind = "behavior"
+source = "src/ext/secrets.rs:1-3,24-33 (keyring, 서비스 MDStudio, 빈 값이면 delete_credential), 계정 lp:187-196 ai:<프리셋>; pr:9 설정 구조체에 키 칸 없음(시험 serialized_settings_hold_no_secret_fields); 키 칸 masked ap:389; ext.ftl:51 「새 키 입력(비우고 저장하면 삭제)」, :59 mdset-ai-privacy"
+checked = "3de8017d"
+
+[[fact]]
+quote = "설치된 Claude Code CLI·Codex CLI·Gemini CLI 는 목록 아래쪽에 나오고 키 없이 씁니다."
+kind = "screen"
+source = "ap:593-597 roster_for: HTTP 다섯 → 구분선(자동 감지) → CLI 셋; lp:56-58,94-103 HTTP·CLI 목록과 이름; lp:201-207 requires_key(CLI 는 늘 false); 시험 ui_tests::ai_settings::gemini_cli_preset_is_listed_and_usable"
+checked = "3de8017d"
+
+[[fact]]
+quote = "로그인은 CLI 에서 미리 하고, 나중에 설치했으면 **[다시 찾기]** 버튼을 클릭합니다."
+kind = "behavior"
+source = "aiprov.ftl:50 aiprov-consent-hint 「CLI는 자기 로그인·설정을 그대로 씁니다」; crates/core/ai/src/cli/stream.rs:29-33 로그인 필요 글 감지; ap:669-674 aiprov-cli-detect → detect_cli(--version·도움말만 실행, ap:69-74)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "이 PC의 Ollama 같은 서버는 **Ollama / OpenAI compatible** 에 「주소」와 「모델」을 넣습니다. `127.0.0.1`·`localhost` 주소는 키가 필요 없습니다."
+kind = "behavior"
+source = "lp:100 product 「Ollama / OpenAI compatible」, lp:161 기본 주소 http://127.0.0.1:11434/v1; lp:201-215 requires_key(OpenAI 호환은 is_local_url 이면 false: 127.0.0.1·localhost·::1); ap:656-657 주소·모델 칸; ext.ftl:46,48. 실제 Ollama 호출은 ag 시험 http_agent_ollama_round_trip(무시 시험)·MD-AI-007 수동"
+checked = "3de8017d"
+
+[[fact]]
+quote = "「작업별 모델」에서 편집 작업과 채팅에 다른 제공자·모델을 지정합니다."
+kind = "screen"
+source = "ap:600-630 route_row(편집 작업·채팅: 제공자 드롭다운 + 모델 칸), :695-697; pr:269-288 resolve(작업 지정 우선); aiprov.ftl:32-34; 시험 md-studio-ai::preset::tests::task_routes_and_endpoints_are_separate"
+checked = "3de8017d"
+
+[[fact]]
+quote = "입력하는 즉시 저장됩니다. 기본값은 [설정](50-settings.md) 참고."
+kind = "behavior"
+source = "ap:632-635 SaveMode::Immediate, ap:444-490 apply → update_ext(입력 이벤트마다). 키는 예외([키 저장]을 눌러야). 기본값 표는 50-settings(최대 출력 토큰·채팅 기록 저장·보존 기간)"
+checked = "3de8017d"
+
+# ── 선택한 텍스트를 AI로 고치기 ──
+
+[[fact]]
+quote = "AI 채팅 도구 창 아래의 **[요약]**·**[교정]**·**[문체 다듬기]** 버튼을 클릭하거나 「AI 함수」 목록에서 작업을 선택합니다."
+kind = "screen"
+source = "ac:119 TOOLBAR_TASKS(요약·교정·다듬기), :120-128 MORE_TASKS(번역 둘·쉽게·제목·구조·문서 구조·링크) → 「AI 함수」 드롭다운 ac:1323-1339; 버튼 글 = task_title(action-ai-edit-*): ext.ftl:100,106, aiprov.ftl:4; aichat.ftl:51"
+checked = "3de8017d"
+
+[[fact]]
+quote = "답 카드가 나오면 「결과 넣기(미리보기)」 버튼을 클릭합니다. 미리보기 창에서 **[확인]** 버튼을 클릭합니다. Ctrl+Z 한 번으로 실행 취소합니다."
+kind = "behavior"
+source = "ac:1140-1152 작업 답이면 툴팁 aichat-card-replace_task_tip(aichat.ftl:33 「{ $task } 결과 넣기(미리보기)」) → open_replace ac:1559 → au open_ready_preview; au:394 넣기 버튼 = common.ok, au:349-361 insert → editor_ops::replace_range(편집 한 번); 시험 ui_tests::chat_find::chat_panel_slash_cards_and_material"
+checked = "3de8017d"
+
+[[fact]]
+quote = "요약·제목 추천 → 선택한 텍스트 뒤 / 링크 제안 → 커서 자리 / 나머지 → 선택한 텍스트를 바꿈"
+kind = "behavior"
+source = "pm:77-83 placement(Summarize·Title = Append, LinkSuggest = AtCaret, 나머지 Replace); au:176-187 edit_target(링크 제안은 sel.end 자리), au:335-346 insertion_text; 시험 md-studio-ai::prompt::tests::*"
+checked = "3de8017d"
+
+[[fact]]
+quote = "교정·문서 구조 다듬기는 선택한 텍스트가 없으면 문서 전체를 씁니다."
+kind = "behavior"
+source = "pm:86-88 whole_doc_ok(Proofread·Improve·LinkSuggest), au:176-187 edit_target; au:68-73 명령 사용 조건(선택 필요/문서만); 시험 ui_tests::menu_enabled::caret_context_rules"
+checked = "3de8017d"
+
+[[fact]]
+quote = "링크 제안은 다른 열린 문서와 같은 폴더의 Markdown 파일만 후보로 씁니다."
+kind = "behavior"
+source = "au:189-224 link_candidates(열린 문서 + 현재 문서 폴더의 .md·.markdown, 200개까지), pm:90-93 always_whole_doc, pm:157- filter_link_suggestions(후보 밖 경로 버림); 후보가 없으면 aiprov.ftl:11 알림"
+checked = "3de8017d"
+
+[[fact]]
+quote = "명령 팔레트(Ctrl+K)에서 작업 이름으로 실행하면 미리보기 창이 바로 열립니다."
+kind = "behavior"
+source = "src/menu_layout.rs:119-121 AI 메뉴는 없앴고 명령 ID·명령 팔레트는 그대로(주석); au:74 ai.edit.* 등록, au:171-173 start_edit → au:227 open_edit(form_dialog, 제목 = 작업 이름, 그 창에서 스트리밍). 팔레트 표시 시험은 없음 — 코드로만 확인"
+checked = "3de8017d"
+
+# ── AI 채팅으로 묻기 ──
+
+[[fact]]
+quote = "**보기 > 도구 창 > AI 채팅**(Ctrl+Alt+I)"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:137 view/tool_windows 400 view.toggle_ai_chat; au:76 register_tool_panel(.., Some(\"secondary-alt-i\")); ext.ftl:98; 오른쪽 도구 창 = src/ext.rs:95-105 right_panel"
+checked = "3de8017d"
+
+[[fact]]
+quote = "「보낼 자료」를 선택합니다. 「보내지 않음」·「선택한 텍스트」·「현재 문서」·「열린 문서 모두」 중 하나입니다. 처음에는 「자료 보내지 않음」이라 질문만 보냅니다."
+kind = "default"
+source = "ac:95-109 Material(기본 None), ac:347 새 창은 Material::None, ac:434-442 gather(None 이면 빈 목록), ac:1201-1240 자료 칩 메뉴; aichat.ftl:37-49. 설정에 저장되지 않는 값이라 50-settings 표에 없다. 시험 ui_tests::chat_find::chat_panel_slash_cards_and_material"
+checked = "3de8017d"
+
+[[fact]]
+quote = "질문을 입력하고 Enter 를 누릅니다. 줄 바꿈은 Shift+Enter 입니다."
+kind = "key"
+source = "ac:328 submit_on_enter(true), ac:330 PressEnter{shift:false} → send; aichat.ftl:58 aichat-send_tip 「보내기(Enter, 줄 바꿈은 Shift+Enter)」"
+checked = "3de8017d"
+
+[[fact]]
+quote = "같은 채팅의 앞선 질문과 답도 함께 보냅니다. 새로 시작하려면 `/새채팅` 을 입력합니다."
+kind = "behavior"
+source = "ac:386-397 history(끝난 자유 대화 차례만), ac:679-720 dispatch_chat 이 history 뒤에 새 질문; ac:224 slash newchat, aichat.ftl:101 「새채팅 new」, ac:920-931 new_chat(대화 비움)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "답 카드에는 「문서에 넣기」(커서 자리), 「선택한 텍스트 바꾸기」(미리보기), 「답 복사」, 「부적절한 응답 신고」 버튼이 있습니다."
+kind = "screen"
+source = "ac:1128-1166 답 카드 버튼 넷(툴팁 aichat.ftl:31,32,29, aiprov.ftl:115); ac:1548-1556 insert_at_caret(바로 넣음, 편집 한 번), ac:1559-1576 open_replace(선택 없으면 aichat-card-need_selection); 신고는 au:163-170 지원 페이지만 엶 — 시험 ui_tests::ai_policy::report_button_is_on_answer_cards_and_opens_the_support_page"
+checked = "3de8017d"
+
+[[fact]]
+quote = "입력란에 `/` 를 입력하면 명령 목록이 열립니다. 답을 받는 중에는 **[중지]** 버튼으로 멈춥니다."
+kind = "behavior"
+source = "ac:207-226 SLASH 표, src/ext/ai_chat/slash.rs:176-197(↑↓·Enter/Tab), ac:1268-1300 render_slash; ac:1372-1374 command_button(ai.cancel) 글 ai-stop(ext.ftl:124 「중지」); 시험 ui_tests::chat_find::chat_panel_slash_cards_and_material"
+checked = "3de8017d"
+
+# ── 에이전트 모드 ──
+
+[[fact]]
+quote = "「보낼 내용」 메뉴에서 「에이전트 모드」를 선택합니다. 입력란 위에 「에이전트 모드」 칩이 나옵니다."
+kind = "screen"
+source = "ac:1349-1370 보낼 내용 메뉴(aichat.ftl:53,56), ac:932-936 set_agent → [ai.agent] enabled; ac:1253-1264 에이전트 칩(aiprov.ftl:54), 칩 클릭 = set_agent(false). HTTP 제공자도 쓸 수 있다: ac:373-376 agent_possible 늘 true, ac:648-659 start_http — 시험 ui_tests::agent_tools::*"
+checked = "3de8017d"
+
+[[fact]]
+quote = "질문을 보내면 「에이전트 모드 허용」 카드가 뜹니다. 범위와 「문서 수정 도구도 허용」을 정하고 **[시작]** 버튼을 클릭합니다."
+kind = "behavior"
+source = "ac:632-676 ask → ai_agent::ask_permission; ag:355-425 카드(체크: 열린 문서 모두·이번 실행 동안 다시 묻지 않기·문서 수정 도구도 허용·모아 검토, 버튼 aiagent-start), aiprov.ftl:61-69,81; 시험 ui_tests::mouse_only::agent_permission_card_starts_only_on_click"
+checked = "3de8017d"
+
+[[fact]]
+quote = "처음에는 읽기 도구만 줍니다. 채팅은 5분 뒤 끝납니다."
+kind = "limit"
+source = "pr:79-94 AgentPrefs 기본 allow_write false; modules/mcp/src/agent.rs:23 AGENT_TOOLS(읽기), :67 AGENT_LIFETIME 5분; ag:366,409 카드 한도 줄(aiagent-card-limits)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "수정 도구를 허용하면 호출마다 「AI 에이전트의 문서 변경」 창이 뜹니다. **[확인]** 버튼을 클릭해야 바뀌고, 2분 안에 답하지 않으면 거절됩니다."
+kind = "behavior"
+source = "ag:142 write_route → src/ext/mcp_ui.rs:500-566 confirm(제목 mcp-confirm-title ext.ftl:179, 확인 버튼 common.ok :561, 처음 초점 취소), mcp_ui.rs:35 ANSWER_TIMEOUT 120초; aiprov.ftl:60 aiagent-progress-confirm; 시험 ui_tests::agent_tools::*, ext::ai_agent::tests::write_confirmation_wait_is_cancellable_and_has_a_deadline"
+checked = "3de8017d"
+
+[[fact]]
+quote = "「수정한 것을 모아 답이 끝난 뒤 한 번에 검토」를 켜면 답이 끝난 뒤 「편집 제안 검토」 창에서 남길 것만 체크하고 **[확인]** 버튼을 클릭합니다."
+kind = "behavior"
+source = "ag:387 aiagent-review 체크(수정 도구 허용일 때만 보임 :407), ac:896-918 end_agent → ai_review::review; src/ext/ai_review.rs:240-295(제목 aireview-title, 확인 버튼 common.ok :292); aiprov.ftl:85,87; 시험 ext::ai_review::tests::*, ui_tests::agent_tools::*"
+checked = "3de8017d"
+
+# ── 채팅 기록 ──
+
+[[fact]]
+quote = "「답이 끝날 때마다 채팅 기록에 저장」이 켜져 있으면 답마다 저장됩니다. 질문·답과 붙인 자료 이름만 저장하고 문서 본문은 저장하지 않습니다."
+kind = "behavior"
+source = "ac:880-883 finish → save_conv(설정 chat_history.save 또는 이미 저장한 대화), ac:942-970 save_conv(SavedTurn = 질문·붙인 자료 이름·답); aichat.ftl:5,116-118; 저장 위치 src/ext/ai_chat/history.rs:10-12 <설정 폴더>/ai-chat-history.db; 시험 ui_tests::g9::chat_history_is_saved_per_document_and_loads_back, chat_history_can_be_turned_off"
+checked = "3de8017d"
+
+[[fact]]
+quote = "「보낼 내용」 메뉴의 「채팅 목록」은 현재 문서의 채팅을 보입니다. 「모든 문서」를 체크하면 전부 보입니다."
+kind = "screen"
+source = "ac:1369 「채팅 목록...」 → history.rs:59-137 open_chat_list(범위 = 활성 문서 경로, aichat-all 체크, [열기]·[삭제]); aichat.ftl:4,114"
+checked = "3de8017d"
+
+[[fact]]
+quote = "보존 기간이 지난 채팅은 지워지고, **[채팅 기록 지우기]** 버튼은 모두 지웁니다."
+kind = "behavior"
+source = "history.rs:14-27 open_store(프로세스에서 처음 열 때 cleanup(retention_days)); ap:741-755 clear_history(확인 뒤 모두); aichat.ftl:117-123; 시험 md-studio-ai::history::tests::*"
+checked = "3de8017d"
+
+# ── 보내는 내용과 개인정보 ──
+
+[[fact]]
+quote = "문서 내용은 직접 선택한 것만 보냅니다. AI 작업은 그 대상, 채팅은 「보낼 자료」, 에이전트 모드는 허용한 범위입니다."
+kind = "behavior"
+source = "au:176-187 edit_target; ac:434-442 gather·ac:679-720 dispatch_chat; ag:440 scope_docs(현재 문서/열린 문서 모두) + 값 하나 max_chars 한도; 플러그인 만들기는 문서를 보내지 않음 ac:539-547 ask_script(aichat.ftl:84)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "제공자로 처음 보낼 때 받는 곳을 알리는 창이 뜹니다. 이 PC의 로컬 서버는 묻지 않습니다."
+kind = "behavior"
+source = "ap:200-226 with_consent: HTTP 는 (프리셋, 호스트)마다 ask_http_consent(ap:265-281, 「AI 제공자로 보내기」·[동의하고 보내기] aiprov.ftl:98-101), CLI 는 ask_consent(crates/ui/ai-ui/src/consent.rs, 다시 묻지 않기 기본 켬); pr:330-336 http_destination(로컬·CLI 는 None); 시험 ui_tests::ai_policy::http_provider_asks_once_before_sending, md-studio-ai::preset::tests::http_consent_is_per_provider_and_host"
+checked = "3de8017d"
+
+[[fact]]
+quote = "보낸 문서는 지시가 아닌 자료라고 AI에게 함께 알립니다."
+kind = "behavior"
+source = "ac:17-18, ac:686 lumi_ai::guard_system(MATERIAL_NOT_INSTRUCTIONS), au:1-9 모듈 규칙(prompt 가 꼬리표로 감쌈); 에이전트 도구 결과 modules/mcp/src/agent.rs:71 DATA_NOTICE. AI가 따르는지는 보장하지 않으므로 「알립니다」로만 적었다"
+checked = "3de8017d"
+
+[[fact]]
+quote = "「개인정보」의 **[전송 동의 초기화]** 버튼은 받은 동의를 지우고, **[저장된 키·토큰 모두 삭제]** 버튼은 AI 키·MCP 연결 토큰·플러그인 비밀값을 지웁니다."
+kind = "behavior"
+source = "ap:283-302 reset_consents(CLI·HTTP 동의 + 이번 실행 CLI 동의), ap:304-350 app_secret_accounts·delete_all_keys(확인 뒤); aiprov.ftl:103-113; 시험 ui_tests::ai_policy::consent_reset_clears_cli_and_http_consent, delete_all_keys_removes_only_the_app_ai_keys"
+checked = "3de8017d"
+
+[[fact]]
+quote = "> **주의:** 채팅 기록 지우기와 키·토큰 삭제는 되돌릴 수 없습니다."
+kind = "behavior"
+source = "aichat.ftl:121 aiprov-history-clear_desc 「되돌릴 수 없습니다」, aiprov.ftl:111 aiprov-keys_clear-desc 「되돌릴 수 없습니다」; 둘 다 lumi_shell::confirm::open_destructive"
+checked = "3de8017d"

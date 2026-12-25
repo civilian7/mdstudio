@@ -1,0 +1,216 @@
+{
+  "Highlighter": {
+    "Sample": [
+      "# Hello, World! in nginx\r\n",
+      "server {\r\n",
+      "  listen 80;\r\n",
+      "  location / { return 200 \"Hello, World!\"; }\r\n",
+      "}"
+    ],
+    "MainRules": {
+      "Attributes": {
+        "Element": "Editor"
+      },
+      "SubRules": {
+        "Range": [
+          {
+            "Type": "LineComment",
+            "Attributes": {
+              "Element": "Comment"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "#"
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "\"",
+              "Close": "\""
+            }
+          },
+          {
+            "Type": "String",
+            "Attributes": {
+              "Element": "String"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true
+            },
+            "TokenRange": {
+              "Open": "'",
+              "Close": "'"
+            }
+          },
+          {
+            "Type": "MethodName",
+            "Attributes": {
+              "Element": "MethodName"
+            },
+            "Properties": {
+              "CloseOnEndOfLine": true,
+              "CloseOnTerm": true
+            },
+            "TokenRange": {
+              "Open": "$"
+            }
+          }
+        ],
+        "KeyList": [
+          {
+            "Name": "Directives",
+            "Type": "ReservedWord",
+            "Words": [
+              "access_log",
+              "add_header",
+              "alias",
+              "allow",
+              "auth_basic",
+              "auth_basic_user_file",
+              "autoindex",
+              "charset",
+              "client_body_timeout",
+              "client_max_body_size",
+              "default_type",
+              "deny",
+              "error_log",
+              "error_page",
+              "etag",
+              "events",
+              "expires",
+              "fastcgi_param",
+              "fastcgi_pass",
+              "gzip",
+              "gzip_comp_level",
+              "gzip_types",
+              "http",
+              "if",
+              "include",
+              "index",
+              "internal",
+              "keepalive_timeout",
+              "limit_conn",
+              "limit_req",
+              "limit_req_zone",
+              "listen",
+              "location",
+              "log_format",
+              "map",
+              "pid",
+              "proxy_buffering",
+              "proxy_cache",
+              "proxy_connect_timeout",
+              "proxy_http_version",
+              "proxy_pass",
+              "proxy_read_timeout",
+              "proxy_redirect",
+              "proxy_set_header",
+              "resolver",
+              "return",
+              "rewrite",
+              "root",
+              "sendfile",
+              "server",
+              "server_name",
+              "server_tokens",
+              "set",
+              "ssl_certificate",
+              "ssl_certificate_key",
+              "ssl_ciphers",
+              "ssl_prefer_server_ciphers",
+              "ssl_protocols",
+              "ssl_session_cache",
+              "ssl_session_timeout",
+              "stream",
+              "tcp_nodelay",
+              "tcp_nopush",
+              "try_files",
+              "types",
+              "upstream",
+              "user",
+              "worker_connections",
+              "worker_processes"
+            ],
+            "Attributes": {
+              "Element": "ReservedWord"
+            }
+          },
+          {
+            "Name": "Values",
+            "Type": "Value",
+            "Words": [
+              "break",
+              "default_server",
+              "http2",
+              "last",
+              "off",
+              "on",
+              "permanent",
+              "redirect",
+              "ssl"
+            ],
+            "Attributes": {
+              "Element": "Value"
+            }
+          },
+          {
+            "Type": "Symbol",
+            "Words": [
+              "{",
+              "}",
+              ";",
+              "=",
+              "~",
+              "~*",
+              "^~",
+              "!",
+              "(",
+              ")"
+            ],
+            "Attributes": {
+              "Element": "Symbol"
+            }
+          }
+        ],
+        "Set": [
+          {
+            "Type": "Numbers",
+            "Symbols": ".0123456789",
+            "Attributes": {
+              "Element": "Number"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "MatchingPair": {
+    "Pairs": [
+      {
+        "OpenToken": "{",
+        "CloseToken": "}"
+      },
+      {
+        "OpenToken": "(",
+        "CloseToken": ")"
+      },
+      {
+        "OpenToken": "\"",
+        "CloseToken": "\""
+      },
+      {
+        "OpenToken": "'",
+        "CloseToken": "'"
+      }
+    ]
+  }
+}

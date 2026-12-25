@@ -1,0 +1,28 @@
+# 두 문서를 고쳐 「모두 저장」, 탭 닫기 메뉴(저장한 탭 닫기·다른 탭 닫기·모두 닫기)
+id = "SC-FILE-03"
+title = "모두 저장과 탭 닫기 묶음"
+cases = ["MD-FILE-007", "MD-WIN-006"]
+
+steps = [
+  { open = ["fixtures/a.md", "fixtures/b.md"] },
+  { assert_tab_count = 3 },
+  { assert_title = "b.md" },
+  { set_text = "# 문서 B\n\n고친 B\n" },
+  { select_tab = 1 },
+  { assert_title = "a.md" },
+  { set_text = "# 문서 A\n\n고친 A\n" },
+  { command = "file.save_all" },
+  { assert_file = { path = "a.md", contains = ["고친 A"] } },
+  { assert_file = { path = "b.md", contains = ["고친 B"] } },
+  { assert_dirty = false },
+  { command = "tabs.close_saved", note = "고친 것이 없는 탭(빈 새 문서 포함)을 모두 닫는다" },
+  { assert_tab_count = 0 },
+  { open = ["fixtures/a.md", "fixtures/b.md"] },
+  { assert_tab_count = 2 },
+  { command = "tabs.close_others" },
+  { assert_tab_count = 1 },
+  { assert_title = "b.md" },
+  { command = "tabs.close_all" },
+  { assert_tab_count = 0 },
+  { assert_home = true, note = "모든 탭을 닫으면 홈" },
+]

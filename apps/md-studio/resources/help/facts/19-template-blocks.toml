@@ -1,0 +1,177 @@
+# 19-template-blocks.md(템플릿 반복과 조건) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 2026-11-20 18-templates 의 「반복과 조건 쓰기」 절을 이 쪽으로 옮기며 넓혔다(태그 표·규칙 목록 항목은 18 의 근거를 그대로 옮김).
+# 메뉴 경로·단축키는 시험 ui_tests::manual_text 가 인벤토리와 대조한다. 소스만 근거인 동작은 source 에 「(소스만)」.
+# 배포 예제(템플릿 4·스니펫 2, ko·en)는 시험 md-studio-scripts::tests_templates::shipped_block_examples_fill_and_lint_clean 이 값 입력 창 칸
+# 차례·빈 값·채운 값(사람 길 rows_from_lines)·문제 0 을 보고, md-studio-files::tokens::tests_blocks::shipped_templates_expand_as_before 가 목록을 묶는다.
+# 작성 기준 커밋 a78cf2b9(+ 이 변경).
+
+[[fact]]
+quote = "템플릿에 반복 태그를 쓰면 표의 행이나 목록 줄을 항목 수만큼 만듭니다. 조건 태그를 쓰면 값이 있을 때만 절을 넣습니다."
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs render; 시험 md-studio-files::tokens::tests_blocks::quote_example_from_the_design_doc"
+
+[[fact]]
+quote = "| 견적서 | 템플릿·회의·보고 | 품목 표의 행, 비고가 있을 때만 비고 절 |"
+kind = "behavior"
+source = "resources/templates/ko/회의·보고/견적서.md(en Meetings & Reports/Quotation.md); 시험 md-studio-files::tokens::tests_blocks::shipped_quote_template_repeats_rows, md-studio-scripts::tests_templates::shipped_block_examples_fill_and_lint_clean"
+
+[[fact]]
+quote = "| 회의 결과 요약 | 템플릿·회의·보고 | 참석자를 쉼표로 잇기, 안건 표의 행, 할 일 체크 상자, 다음 회의 절 |"
+kind = "behavior"
+source = "resources/templates/ko/회의·보고/회의 결과 요약.md(en Meeting Summary.md); 시험 md-studio-scripts::tests_templates::shipped_block_examples_fill_and_lint_clean (참석: 김하늘, 박바다 / 안건 행 / 할 일 체크 상자 / 다음 회의 절)"
+
+[[fact]]
+quote = "| 출장 신청서 | 템플릿·회의·보고 | 일정 표의 행, 동행자 목록, 비고 절 |"
+kind = "behavior"
+source = "resources/templates/ko/회의·보고/출장 신청서.md(en Travel Request.md — 시간 칸 필드는 `{{Hour}}`: `{{Time}}` 은 기본 토큰 이름이라 필드가 되지 않는다); 시험 md-studio-scripts::tests_templates::shipped_block_examples_fill_and_lint_clean"
+
+[[fact]]
+quote = "| 체크리스트 | 템플릿·개인 | 항목마다 체크 상자 한 줄, 마감 줄 |"
+kind = "behavior"
+source = "resources/templates/ko/개인/체크리스트.md(en Personal/Checklist.md); 시험 md-studio-scripts::tests_templates::shipped_block_examples_fill_and_lint_clean·help_page_example_runs_with_shipped_templates"
+
+[[fact]]
+quote = "| 할 일 목록 (담당·기한) | 스니펫·회의·보고 | 할 일마다 체크 상자 한 줄 |"
+kind = "behavior"
+source = "resources/snippets/ko/회의·보고/할 일 목록 (담당·기한).md(en Meetings & Reports/Action Item List.md); 시험 md-studio-scripts::tests_templates::shipped_block_examples_fill_and_lint_clean"
+
+[[fact]]
+quote = "| 붙여 넣은 행으로 표 | 스니펫·표 | 붙여 넣은 행마다 표의 행 |"
+kind = "behavior"
+source = "resources/snippets/ko/표/붙여 넣은 행으로 표.md(en Tables/Table from Pasted Rows.md); 시험 md-studio-scripts::tests_templates::shipped_block_examples_fill_and_lint_clean (탭 나눔, 모자란 칸은 빈 값)"
+
+[[fact]]
+quote = "1~5단계: **파일 > 템플릿으로 새 문서**(Ctrl+Shift+N) → `견적서` 찾기 → **[만들기]** → 품목 두 줄 → **[확인]**"
+kind = "behavior"
+source = "18-templates 근거(창·찾기 칸·[만들기]); src/template_values.rs open(Prompt::Rows → 여러 줄 Textarea, enter_submits(false)); 품목 칸 필드 차례 이름 | 수량 | 단가 | 금액 = 시험 md-studio-files::tokens::tests_blocks::shipped_quote_template_repeats_rows(prompts)·md-studio-scripts::tests_templates::shipped_block_examples_fill_and_lint_clean(`|`·탭 두 줄 → 번호 1·2 행). 화면 캡처 2026-11-20(격리 실행)"
+
+[[fact]]
+quote = "새 문서의 품목 표에 두 행이 생기고 번호가 1, 2 로 매겨집니다. 비고 입력란을 비웠으면 비고 절은 빠집니다."
+kind = "behavior"
+source = "시험 md-studio-files::tokens::tests_blocks::shipped_quote_template_repeats_rows(| 1 | 키보드 … | 2 | 마우스 …, 비고 조건), ui_tests::template_window::repeat_blocks_ask_for_rows_in_a_multiline_field (비운 비고 → 절 빠짐)"
+
+[[fact]]
+quote = "반복 블록의 입력란은 여러 줄입니다. 입력란 위에 필드 차례(견적서는 `이름 | 수량 | 단가 | 금액`)가 보입니다."
+kind = "behavior"
+source = "src/template_values.rs open(Prompt::Rows → Textarea + rows_guide), resources/i18n/ko/files.ftl templates-values_rows_hint; 시험 ui_tests::template_window::repeat_blocks_ask_for_rows_in_a_multiline_field"
+
+[[fact]]
+quote = "- 한 줄에 항목 하나를 입력합니다. Enter 는 줄바꿈입니다."
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs rows_from_lines; src/template_values.rs form_dialog.enter_submits(!has_rows) (Enter 줄바꿈은 소스만 — Textarea 기본 동작)"
+
+[[fact]]
+quote = "- 필드는 탭이나 `|`로 나눕니다. 엑셀에서 같은 차례의 셀을 복사해 붙여 넣어도 됩니다."
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs rows_from_lines(탭 우선, 없으면 |); 시험 md-studio-files::tokens::tests_blocks::rows_from_lines_splits_tabs_and_pipes. 엑셀 복사 = 탭 구분 글(소스만)"
+
+[[fact]]
+quote = "- 필드가 모자란 줄은 남은 필드가 빈 값입니다. 남는 칸은 마지막 필드에 붙습니다."
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs rows_from_lines; 시험 md-studio-files::tokens::tests_blocks::rows_from_lines_splits_tabs_and_pipes, md-studio-scripts::tests_templates::shipped_block_examples_fill_and_lint_clean(붙여 넣은 행으로 표 — 두 칸 줄)"
+
+[[fact]]
+quote = "- `| 마우스 | 1 |`처럼 앞뒤의 `|`는 무시합니다. 빈 줄은 건너뜁니다."
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs rows_from_lines; 시험 md-studio-files::tokens::tests_blocks::rows_from_lines_splits_tabs_and_pipes(앞뒤 |, 빈 줄)"
+
+[[fact]]
+quote = "- 필드가 없는 반복(참석자처럼 이름만)은 「한 줄에 한 항목」이라고 보입니다."
+kind = "behavior"
+source = "src/template_values.rs rows_guide(필드가 없으면 templates-values_list_hint), resources/i18n/ko/files.ftl templates-values_list_hint (소스만)"
+
+[[fact]]
+quote = "- 조건 블록의 입력란은 비우면 거짓이고, 무엇이든 입력하면 참입니다."
+kind = "behavior"
+source = "src/template_values.rs collect(빈 칸 뺌) + tokens::prompts(조건 이름 = 한 줄 칸); 시험 ui_tests::template_window::repeat_blocks_ask_for_rows_in_a_multiline_field (비운 비고 → 절 빠짐)"
+
+[[fact]]
+quote = "`{{#each 이름}}` 과 `{{/each}}` 사이를 항목마다 되풀이합니다. 태그만 있는 줄은 줄째 빠지므로 표 행 사이에 빈 줄이 생기지 않습니다."
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs standalone; 시험 md-studio-files::tokens::tests_blocks::standalone_lines_are_removed·quote_example_from_the_design_doc"
+
+[[fact]]
+quote = "- 안쪽의 `{{이름}}` 같은 토큰이 그 항목의 필드입니다. 입력란에서는 처음 나온 차례대로 필드를 나눕니다."
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs Analysis::field(처음 나온 차례)·prompts(Rows.fields); 시험 md-studio-scripts::tests_templates::shipped_block_examples_fill_and_lint_clean(칸 차례·여러 칸 행)"
+
+[[fact]]
+quote = "- 항목이 없으면 행이 없는 표가 됩니다. 대신 넣을 글이 있으면 `{{else}}` 뒤에 씁니다."
+kind = "behavior"
+source = "시험 md-studio-files::tokens::tests_blocks::quote_example_from_the_design_doc(품목 [] → 머리 행만), if_else_unless_and_first_last(each 의 else)"
+
+[[fact]]
+quote = "첫 블록은 항목마다 체크 상자 한 줄을 만듭니다. 둘째 줄은 참석자를 쉼표로 잇고 마지막 사람 뒤에는 쉼표를 넣지 않습니다. 참석자가 없으면 `(적지 않음)`이 들어갑니다."
+kind = "behavior"
+source = "시험 md-studio-scripts::tests_templates::shipped_block_examples_fill_and_lint_clean(체크리스트 — 체크 상자 줄, 회의 결과 요약 — 「참석: 김하늘, 박바다」), md-studio-files::tokens::tests_blocks::string_list_this_and_numbers·if_else_unless_and_first_last(@last·each else)"
+
+[[fact]]
+quote = "`{{#if 이메일}}`처럼 기본 토큰도 조건에 쓸 수 있습니다."
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs tag_of(each 가 아니면 is_builtin 허용)·Renderer::truth(builtin 먼저); 시험 md-studio-files::tokens::tests_blocks::shipped_quote_template_repeats_rows((h@x) 이메일 조건)"
+
+[[fact]]
+quote = "- 「짝이 맞지 않는 블록 태그는 그대로 두었습니다」 알림이 뜨면 알림의 줄 번호에서 `{{#each}}`·`{{#if}}` 마다 닫는 태그가 있는지 봅니다. 닫는 태그는 여는 태그와 종류가 같아야 합니다."
+kind = "behavior"
+source = "resources/i18n/ko/files.ftl templates-block_issues·block_unclosed 등; src/templates_ui.rs apply_values(경고 알림); 시험 md-studio-files::tokens::tests_blocks::nesting_limits_and_unbalanced_tags_stay_as_text(엇갈린 닫기). 알림 모양은 소스만"
+
+[[fact]]
+quote = "- 필드 이름으로 `날짜`·`작성자` 같은 기본 토큰 이름은 쓰지 않습니다. 반복 안에서도 오늘 날짜·작성자가 들어갑니다."
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs Renderer::var(builtin 먼저)·Analysis(is_builtin 은 필드 아님); 시험 md-studio-files::tokens::tests_blocks::builtin_names_inside_a_repeat_are_not_fields"
+
+[[fact]]
+quote = "- 편집기의 자동 완성(Ctrl+Space)으로 넣은 스니펫은 값을 묻지 않으므로 태그가 그대로 남습니다. **서식 > 스니펫**(Ctrl+Shift+A)으로 넣습니다."
+kind = "behavior"
+source = "modules/files/src/tokens.rs expand(블록 태그 글 그대로); 18-templates 근거(자동 완성은 값을 묻지 않음); 시험 md-studio-files::tokens::tests_blocks::shipped_templates_expand_as_before(묻지 않는 길 = 예전 결과)"
+
+# ── 태그 표·규칙(18-templates 근거에서 옮김, 문장 그대로) ──
+[[fact]]
+quote = "| `{{#each 이름}}` … `{{/each}}` | 항목마다 안쪽을 되풀이합니다. 항목이 없으면 `{{else}}` 뒤를 넣습니다 |"
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs Renderer::nodes(Each — source 가 없으면 alt); 시험 md-studio-files::tokens::tests_blocks::if_else_unless_and_first_last (each 의 else)"
+
+[[fact]]
+quote = "| `{{#if 이름}}` … `{{else}}` … `{{/if}}` | 값이 있으면 앞쪽, 없으면 `{{else}}` 뒤를 넣습니다. `{{else}}`는 없어도 됩니다 |"
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs Renderer::truth; 시험 md-studio-files::tokens::tests_blocks::if_else_unless_and_first_last"
+
+[[fact]]
+quote = "| `{{#unless 이름}}` … `{{/unless}}` | 값이 없을 때만 넣습니다 |"
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs Renderer::nodes(Unless = truth 반대); 시험 md-studio-files::tokens::tests_blocks::if_else_unless_and_first_last"
+
+[[fact]]
+quote = "| `{{필드}}` | 반복 안에서 그 항목의 필드 값. 항목에 없으면 바깥 값이고, 둘 다 없으면 빈 값입니다 |"
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs Renderer::lookup·var; 시험 md-studio-files::tokens::tests_blocks::lookup_order_and_missing_fields"
+
+[[fact]]
+quote = "| `{{@번호}}` `{{@number}}` | 1부터 세는 항목 번호. `{{@index}}`는 0부터입니다 |"
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs Renderer::var; 시험 md-studio-files::tokens::tests_blocks::string_list_this_and_numbers"
+
+[[fact]]
+quote = "- 공백만 있는 값, 빈 목록, 넣지 않은 값은 거짓입니다. 반복은 0번 됩니다."
+kind = "behavior"
+source = "modules/files/src/tokens.rs Value::truthy, blocks.rs Renderer::source; 시험 md-studio-files::tokens::tests_blocks::string_list_this_and_numbers·if_else_unless_and_first_last"
+
+[[fact]]
+quote = "- 태그만 있는 줄은 줄째 빠집니다. 표 행 사이에 빈 줄이 생기지 않습니다."
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs standalone; 시험 md-studio-files::tokens::tests_blocks::standalone_lines_are_removed·quote_example_from_the_design_doc"
+
+[[fact]]
+quote = "- 반복은 두 겹, 블록은 네 겹까지 겹칠 수 있습니다. 항목은 500개까지입니다."
+kind = "limit"
+source = "modules/files/src/tokens/blocks.rs MAX_EACH_DEPTH(2)·MAX_BLOCK_DEPTH(4), tokens.rs MAX_ITEMS(500); 시험 md-studio-files::tokens::tests_blocks::nesting_limits_and_unbalanced_tags_stay_as_text·size_limits, ui_tests::template_window::repeat_blocks_ask_for_rows_in_a_multiline_field (501줄이면 창을 닫지 않음)"
+
+[[fact]]
+quote = "- 짝이 맞지 않는 태그는 그대로 두고 줄 번호를 알립니다. 코드 블록 안의 태그는 바꾸지 않습니다."
+kind = "behavior"
+source = "modules/files/src/tokens/blocks.rs parse(flatten·BlockIssue); src/templates_ui.rs apply_values(경고 알림 templates-block_issues); 시험 md-studio-files::tokens::tests_blocks::nesting_limits_and_unbalanced_tags_stay_as_text·code_is_left_alone. 사람 길의 알림 모양은 소스만"
+
+[[fact]]
+quote = "- 계산은 하지 않습니다. 합계 같은 값은 따로 입력합니다."
+kind = "limit"
+source = "modules/files/src/tokens/blocks.rs tag_of(each·if·unless 만, 식 없음) (소스만)"

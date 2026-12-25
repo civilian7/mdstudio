@@ -1,0 +1,68 @@
+# 원본 단축키 배치 `COMPONENT\TextEditor\Keymaps\Borland.json`(borland) 를 MDStudio 명령 ID 로 옮긴 것(7차 C).
+# 원본 설명: Delphi IDE 의 단축키 배치입니다. 줄 처음·끝, 블록, 책갈피는 Ctrl+Q·Ctrl+K 로 시작하는 2단계 조합을 사용합니다. 저장·복사·붙여넣기 같은 Windows 표준 단축키는 그대로 유지합니다.
+# 기본 배치와 다른 것만 적는다(원본과 같은 원칙). 옮기지 못한 것은 아래 주석에 까닭을 남긴다.
+#
+# 맥(macOS) 키(2026-11-26, docs/104 3.1절): `[bindings]` 는 Windows·Linux 표다. 맥에서는 아래 규칙으로 맥 표를 만든다(src/manage/keymap_presets.rs `parse_preset`).
+#   [preset] mac_ctrl = "secondary"  한 타짜리 `ctrl-` 키를 `cmd-`(⌘)로 옮긴다. 두 타 이상 조합은 첫 타 ⌘K 가 명령 찾기와 겹쳐 Ctrl 그대로.
+#            mac_ctrl = "ctrl"       전부 그대로(안 적으면 이것 — 내 배치 파일은 예전과 같다).
+#   [preset] mac_skip = ["명령 ID"]   맥에서는 그 명령을 배치에서 뺀다(기본 키 그대로 — 맥 예약 키이거나 맥 IDE 에 대응이 없을 때).
+#   [macos] "명령 ID" = [키…]          그 명령은 번역하지 않고 이 목록을 쓴다(`[]` = 키 없음). 맥 IDE 의 실제 배치를 따를 때.
+# 맥 예약 키(⌘Q·W·H·M·Tab·Space·, ⌥⌘Esc ⇧⌘3/4/5)를 쓰면 시험이 막는다.
+
+[preset]
+id = "borland"
+title = "Borland (Delphi IDE)"
+mac_ctrl = "ctrl"
+
+[bindings]
+"editor.line_start" = ["home", "ctrl-q ctrl-s"]
+"editor.line_end" = ["end", "ctrl-q ctrl-d"]
+"editor.doc_start" = ["ctrl-home", "ctrl-q ctrl-r"]
+"editor.doc_end" = ["ctrl-end", "ctrl-q ctrl-c"]
+"editor.line_delete" = ["ctrl-y"]
+"editor.delete_word_right" = ["ctrl-t"]
+"editor.delete_to_line_end" = ["ctrl-q ctrl-y"]
+"editor.line_insert_above" = ["ctrl-n"]
+"edit.find_next" = ["f3", "ctrl-l"]
+"editor.indent" = ["ctrl-shift-i", "ctrl-k ctrl-i"]
+"editor.outdent" = ["ctrl-shift-u", "ctrl-k ctrl-u"]
+"edit.copy" = ["ctrl-c", "ctrl-insert", "ctrl-k ctrl-c"]
+"edit.cut" = ["ctrl-x", "shift-delete", "ctrl-k ctrl-v"]
+"edit.paste" = ["ctrl-v", "shift-insert"]
+"edit.select_all" = ["ctrl-a", "ctrl-k ctrl-a"]
+"edit.delete" = ["ctrl-k ctrl-y"]
+"editor.matching_pair" = ["ctrl-q ctrl-["]
+"go.bookmark_set_1" = ["ctrl-k 1"]
+"go.bookmark_set_2" = ["ctrl-k 2"]
+"go.bookmark_set_3" = ["ctrl-k 3"]
+"go.bookmark_set_4" = ["ctrl-k 4"]
+"go.bookmark_set_5" = ["ctrl-k 5"]
+"go.bookmark_set_6" = ["ctrl-k 6"]
+"go.bookmark_set_7" = ["ctrl-k 7"]
+"go.bookmark_set_8" = ["ctrl-k 8"]
+"go.bookmark_set_9" = ["ctrl-k 9"]
+"go.bookmark_goto_1" = ["ctrl-q 1"]
+"go.bookmark_goto_2" = ["ctrl-q 2"]
+"go.bookmark_goto_3" = ["ctrl-q 3"]
+"go.bookmark_goto_4" = ["ctrl-q 4"]
+"go.bookmark_goto_5" = ["ctrl-q 5"]
+"go.bookmark_goto_6" = ["ctrl-q 6"]
+"go.bookmark_goto_7" = ["ctrl-q 7"]
+"go.bookmark_goto_8" = ["ctrl-q 8"]
+"go.bookmark_goto_9" = ["ctrl-q 9"]
+
+# 맥: 볼랜드 배치는 Ctrl 글쇠 조합(WordStar 식)이라 맥 IDE 대응이 없고 ⌘K 가 명령 찾기와 겹친다 — 단축키를 그대로 Control 로 둔다(mac_ctrl = "ctrl").
+# 아래는 Control 로 두면 맥 기본 키가 사라지는 것만 맥 키를 함께 적는다: 복사·잘라내기·붙여넣기·전체 선택은 ⌘ 도, 줄·문서 처음/끝은 맥 기본 키도 유지.
+[macos]
+"editor.line_start" = ["home", "ctrl-a", "cmd-left", "ctrl-q ctrl-s"]
+"editor.line_end" = ["end", "ctrl-e", "cmd-right", "ctrl-q ctrl-d"]
+"editor.doc_start" = ["cmd-up", "ctrl-q ctrl-r"]
+"editor.doc_end" = ["cmd-down", "ctrl-q ctrl-c"]
+"editor.delete_word_right" = ["alt-delete", "ctrl-t"]
+"edit.copy" = ["cmd-c", "ctrl-k ctrl-c"]
+"edit.cut" = ["cmd-x", "ctrl-k ctrl-v"]
+"edit.paste" = ["cmd-v"]
+"edit.select_all" = ["cmd-a", "ctrl-k ctrl-a"]
+
+# 옮기지 않음: PageTop — 이 편집기에 「보이는 쪽 맨 위」 이동이 없다
+# 옮기지 않음: PageBottom — 이 편집기에 「보이는 쪽 맨 아래」 이동이 없다

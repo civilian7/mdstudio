@@ -1,0 +1,6 @@
+{
+  "_comment": "이 파일을 identity.json 으로 복사해 Partner Center(제품 > 제품 관리 > 제품 ID)의 값으로 바꾼다. identity.json 은 저장소에 넣지 않는다(.gitignore). 아래 값은 시험용이라 이 값으로 만든 패키지는 스토어에 올릴 수 없다.",
+  "identityName": "00000Sample.MDStudio",
+  "publisher": "CN=00000000-0000-0000-0000-000000000000",
+  "publisherDisplayName": "Sample Publisher"
+}

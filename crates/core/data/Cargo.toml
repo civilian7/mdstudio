@@ -1,0 +1,15 @@
+[package]
+name = "lumi-data"
+version = "0.1.0"
+description = "lumiStudio 데이터 모델: Value, ColumnType, Dataset(열 지향). DB와 UI에 의존하지 않는다."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+rust_decimal.workspace = true
+chrono.workspace = true
+
+[lints]
+workspace = true

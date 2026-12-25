@@ -1,0 +1,15 @@
+# 서식 > 표... 대화상자 → Enter 로 표를 넣는다
+id = "SC-INS-01"
+title = "표 삽입 대화상자"
+cases = ["MD-INS-001"]
+
+steps = [
+  { set_text = "‸" },
+  { focus_editor = true },
+  { command = "insert.table" },
+  { assert_dialog = true },
+  { key = "enter" },
+  { settle = true },
+  { assert_dialog = false },
+  { assert_contains = ["|", "---"] },
+]

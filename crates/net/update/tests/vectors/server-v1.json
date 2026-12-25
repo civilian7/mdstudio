@@ -1,0 +1,47 @@
+{
+  "canonical": "{\"app\":\"sqlstudio\",\"channel\":\"stable\",\"download_url\":\"https://update.example.com/sqlstudio/files/9.9.9/SQLStudio-9.9.9-win-x64.zip\",\"downloads\":[{\"platform\":\"win-x64\",\"sha256\":\"aa11\",\"size\":83000000,\"url\":\"https://update.example.com/sqlstudio/files/9.9.9/SQLStudio-9.9.9-win-x64.zip\"},{\"platform\":\"mac-arm64\",\"sha256\":\"bb22\",\"size\":90000000,\"url\":\"https://update.example.com/sqlstudio/files/9.9.9/SQLStudio-9.9.9-mac-arm64.zip\"}],\"future\":{\"text\":\"한글 \\\"quote\\\" \\\\ \\n tab\\t\",\"z\":[1,2,{\"a\":null,\"b\":true}]},\"min_os\":\"Windows 10 é\",\"notes_url\":\"https://update.example.com/sqlstudio/notes/9.9.9.html\",\"platform\":\"win-x64\",\"released\":\"2026-11-02T09:00:00Z\",\"schema\":1,\"sha256\":\"aa11\",\"version\":\"9.9.9\"}",
+  "key_id": "dbc298251c51321b",
+  "manifest": {
+    "app": "sqlstudio",
+    "channel": "stable",
+    "download_url": "https://update.example.com/sqlstudio/files/9.9.9/SQLStudio-9.9.9-win-x64.zip",
+    "downloads": [
+      {
+        "platform": "win-x64",
+        "sha256": "aa11",
+        "size": 83000000,
+        "url": "https://update.example.com/sqlstudio/files/9.9.9/SQLStudio-9.9.9-win-x64.zip"
+      },
+      {
+        "platform": "mac-arm64",
+        "sha256": "bb22",
+        "size": 90000000,
+        "url": "https://update.example.com/sqlstudio/files/9.9.9/SQLStudio-9.9.9-mac-arm64.zip"
+      }
+    ],
+    "future": {
+      "text": "한글 \"quote\" \\ \n tab\t",
+      "z": [
+        1,
+        2,
+        {
+          "a": null,
+          "b": true
+        }
+      ]
+    },
+    "min_os": "Windows 10 é",
+    "notes_url": "https://update.example.com/sqlstudio/notes/9.9.9.html",
+    "platform": "win-x64",
+    "released": "2026-11-02T09:00:00Z",
+    "schema": 1,
+    "sha256": "aa11",
+    "signature": {
+      "alg": "ed25519",
+      "key_id": "dbc298251c51321b",
+      "value": "tz610f3Yt7Dq468033nzpNZqdgWJfDzZfw59vtrB3ifcC7yyohjP3GULP8I+Z0a7gfS7h8g/1lTtVBl81nI4Dw=="
+    },
+    "version": "9.9.9"
+  },
+  "public_key": "/RckOFqgx1tk+3jNYC+h2ZH96/drE8WO1wLqyDXp9hg="
+}

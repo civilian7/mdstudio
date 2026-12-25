@@ -1,0 +1,37 @@
+# 「따라하기」 04-tut-first(새 문서를 만들어 저장하기, docs/100). 설명서 쪽 resources/help/{ko,en}/04-tut-first.md 의 단계를
+# 같은 순서로 돈다 — 쪽의 굵은 메뉴 경로 차례와 아래 `command` 차례가 같아야 한다(ui_tests::tutorials 짝 검사).
+id = "SC-TUT-04"
+title = "따라하기: 새 문서를 만들어 저장하기"
+cases = ["MD-TUT-002"]
+
+steps = [
+  # 1단계: 파일 > 새 문서 → 보기 > 보기 형태 > 편집기 + 미리보기(문서가 있어야 보기 형태를 바꿀 수 있다 — 2026-11-20 사용자가
+  # 실제 앱에서 「준비」 단계의 [해 보기]가 「지금 실행할 수 없습니다」로 막힌 것을 찾음)
+  { command = "file.new" },
+  { assert_tab_count = 2 },
+  { assert_title = "새 문서" },
+  { command = "view.mode_split" },
+  { assert_checked = "view.mode_split" },
+  # 2단계: 제목 입력 → 서식 > 제목 > 제목 1
+  { type = "주간 보고" },
+  { command = "format.h1" },
+  { assert_text = "# 주간 보고" },
+  # 3단계: 줄을 바꿔 세 줄 입력 → 세 줄 선택 → 서식 > 글머리 기호 목록
+  { key = "end" },
+  { key = "enter" },
+  { type = "회의 자료 정리" },
+  { key = "enter" },
+  { type = "고객 메일 회신" },
+  { key = "enter" },
+  { type = "다음 주 일정 확인" },
+  { select = "회의 자료 정리\n고객 메일 회신\n다음 주 일정 확인" },
+  { command = "format.bullet" },
+  { assert_text = "# 주간 보고\n- 회의 자료 정리\n- 고객 메일 회신\n- 다음 주 일정 확인" },
+  # 4단계: 파일 > 저장 → 저장 창에 `주간 보고.md`
+  { command = "file.save" },
+  { answer_save = "주간 보고.md" },
+  { wait_file = "주간 보고.md" },
+  { assert_title = "주간 보고.md" },
+  { assert_dirty = false },
+  { assert_file = { path = "주간 보고.md", contains = ["# 주간 보고", "- 회의 자료 정리", "- 다음 주 일정 확인"] } },
+]

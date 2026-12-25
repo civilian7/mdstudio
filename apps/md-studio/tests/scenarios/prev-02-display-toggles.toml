@@ -1,0 +1,29 @@
+# 보기 > 표시: 자동 줄 바꿈(설정에 남는다)·줄 번호·미니맵·실시간 미리보기·제목 경로·구문 강조·미니 도구 모음·접기 여백
+id = "SC-PREV-02"
+title = "표시 켜고 끄기"
+cases = ["MD-PREV-004", "MD-SET-003"]
+
+steps = [
+  { set_text = "# 제목\n\n본문\n" },
+  { assert_pref = { key = "view.soft_wrap", value = true } },
+  { command = "view.word_wrap" },
+  { assert_pref = { key = "view.soft_wrap", value = false } },
+  { command = "view.word_wrap" },
+  { assert_pref = { key = "view.soft_wrap", value = true } },
+  { command = "view.line_numbers" },
+  { command = "view.line_numbers" },
+  { command = "view.minimap" },
+  { command = "view.minimap" },
+  { command = "view.mode_editor" },
+  { command = "view.live_preview" },
+  { command = "view.live_preview" },
+  { command = "view.heading_path" },
+  { command = "view.heading_path" },
+  { command = "view.syntax_highlight" },
+  { command = "view.syntax_highlight" },
+  { command = "view.context_bar" },
+  { command = "view.context_bar" },
+  { command = "view.folding" },
+  { command = "view.folding" },
+  { assert_text = "# 제목\n\n본문\n" },
+]

@@ -1,0 +1,32 @@
+# 누른 자리 명령(본문 문맥 메뉴의 「자리」 묶음): 그 자리를 오른쪽으로 누른 뒤 실행 — 제목·문단·인용·할 일·목록·링크
+id = "SC-SPOT-01"
+title = "자리별 편집 명령"
+cases = ["MD-SPOT-001", "MD-SPOT-002"]
+
+steps = [
+  { command = "view.mode_editor" },
+  { set_text = "## 제목\n문단 하나\n\n> 인용 줄\n\n- [ ] 할 일\n\n- 항목\n\n보기 [링크](https://example.com) 끝\n" },
+  { focus_editor = true },
+  { right_click_text = "제목" },
+  { command = "spot.heading_promote" },
+  { assert_not_contains = "## 제목" },
+  { assert_contains = "# 제목\n" },
+  { right_click_text = "제목" },
+  { command = "spot.heading_demote" },
+  { assert_contains = "## 제목\n" },
+  { right_click_text = "문단 하나" },
+  { command = "spot.heading_3" },
+  { assert_contains = "### 문단 하나" },
+  { right_click_text = "인용 줄" },
+  { command = "spot.unquote" },
+  { assert_not_contains = "> 인용 줄" },
+  { right_click_text = "할 일" },
+  { command = "spot.task_check" },
+  { assert_contains = "- [x] 할 일" },
+  { right_click_text = "항목" },
+  { command = "spot.list_numbered" },
+  { assert_contains = "2. 항목", note = "빈 줄로 떨어진 위 할 일 항목과 한 목록 — 목록째 번호 목록이 된다" },
+  { right_click_text = "링크" },
+  { command = "spot.link_unwrap" },
+  { assert_contains = "보기 링크 끝" },
+]

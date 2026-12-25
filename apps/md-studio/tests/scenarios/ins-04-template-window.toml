@@ -1,0 +1,15 @@
+# 템플릿으로 새 문서 창(고르기·관리 한 창), 옛 명령 ID 도 같은 창
+id = "SC-INS-04"
+title = "템플릿 창 열기"
+cases = ["MD-INS-008"]
+
+steps = [
+  { command = "file.new_from_template" },
+  { settle = true },
+  { assert_dialog = true },
+  { close_dialog = true },
+  { command = "file.manage_templates" },
+  { settle = true },
+  { assert_dialog = true },
+  { close_dialog = true },
+]

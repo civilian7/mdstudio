@@ -1,0 +1,34 @@
+[package]
+name = "lumi-shell"
+description = "주 창, 도구 창 배치(Islands), 액션 레지스트리, 명령 팔레트, 셸 설정"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+gpui-kit = { workspace = true }
+lumi-theme = { workspace = true }
+lumi-i18n = { workspace = true }
+lumi-settings = { workspace = true }
+# 배치 파일(layout.json) 원자적 쓰기
+lumi-atomic = { workspace = true }
+# 한영 자동 교정의 편집기 쪽 공통부(word_fix) — 판정 크레이트(툴킷 독립)
+lumi-hangul-fix = { path = "../../core/hangulfix" }
+serde = { version = "1", features = ["derive"] }
+# 도킹 배치 파일 layout.json(포크 DockAreaState 가 JSON null 을 담아 TOML 로 못 쓴다, docs/34 4.4)
+serde_json = "1"
+# 인자를 가진 앱 명령의 정의(툴킷 독립, docs/90 2절) — 실행 장부는 `commands`
+lumi-command = { path = "../../core/command" }
+# 명령 팔레트 퍼지 검색 (skim v2 알고리즘, MIT)
+fuzzy-matcher = "0.3.7"
+log = "0.4"
+
+[dev-dependencies]
+# 도킹 UI 시험(TestAppContext): sql-studio 와 같은 이유로 gpui-kit 의 test-support 대신 같은 GPUI(포크 gpui-pre)에 기능만 켠다.
+gpui = { package = "gpui-pre", path = "../../../forks/gpui/gpui-pre", features = ["test-support"] }
+toml_edit = { version = "0.25", features = ["serde"] }

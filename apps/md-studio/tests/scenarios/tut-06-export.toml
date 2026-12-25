@@ -1,0 +1,36 @@
+# 「따라하기」 06-tut-export(PDF·Word 로 내보내기, docs/100). 설명서 쪽 resources/help/{ko,en}/06-tut-export.md 의 단계를
+# 같은 순서로 돈다 — 쪽의 굵은 메뉴 경로 차례와 아래 `command` 차례가 같아야 한다(ui_tests::tutorials 짝 검사).
+# 아래한글(.hwpx) 내보내기는 숨겼다(`export::HANCOM_EXPORT`) — 되살리면 이 편에 단계를 더한다.
+id = "SC-TUT-06"
+title = "따라하기: PDF·Word 로 내보내기"
+cases = ["MD-TUT-004"]
+
+steps = [
+  # 시작: [연습 파일 열기]
+  { tutorial = "06-tut-export" },
+  { wait_file = "MDStudio 따라하기/06-tut-export/주간 보고.md" },
+  { assert_title = "주간 보고.md" },
+  # 1단계: 보기 > 보기 형태 > 미리보기만 으로 확인하고 편집기 + 미리보기 로 돌아온다
+  { command = "view.mode_preview" },
+  { assert_checked = "view.mode_preview" },
+  { command = "view.mode_split" },
+  { assert_checked = "view.mode_split" },
+  # 2단계: 파일 > 내보내기... → 「PDF 파일」 → [확인]
+  { command = "file.export" },
+  { assert_dialog = true },
+  { click = "lumi-settings-cat-pdf" },
+  { click = "md-export-ok" },
+  { wait_file = "MDStudio 따라하기/06-tut-export/주간 보고.pdf" },
+  { assert_file = { path = "MDStudio 따라하기/06-tut-export/주간 보고.pdf", starts_with_bytes = [37, 80, 68, 70] } },
+  { settle = true },
+  { assert_dialog = false },
+  # 3단계: 파일 > 내보내기... → 「Word 문서(.docx)」 → [확인]
+  { command = "file.export" },
+  { assert_dialog = true },
+  { click = "lumi-settings-cat-docx" },
+  { click = "md-export-ok" },
+  { wait_file = "MDStudio 따라하기/06-tut-export/주간 보고.docx" },
+  { assert_file = { path = "MDStudio 따라하기/06-tut-export/주간 보고.docx", starts_with_bytes = [80, 75, 3, 4] } },
+  { settle = true },
+  { assert_dialog = false },
+]

@@ -1,0 +1,131 @@
+[package]
+name = "md-studio"
+description = "MDStudio: Markdown 편집기"
+version = "1.0.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "MDStudio"
+path = "src/main.rs"
+
+[features]
+# 앱 안 업데이트·데스크톱 통합(파일 연결, D2Coding 시스템 글꼴 설치, AI 앱 [등록])은 Cargo 기능이 아니다(2026-11-22 사용자 결정):
+# 실행할 때 MSIX 패키지 신원이 있으면 끄고 없으면 켠다(`src/package.rs` `desktop_integration`·`updater_enabled`) — exe 하나로
+# zip 판과 Microsoft Store 판을 모두 만든다(docs/94 4.1절).
+default = []
+# 릴리스 빌드에서 측정·화면 확인용 자동 조작(`MDSTUDIO_TRACE_EDITOR`·`_PREVIEW`·`_COMMANDS`)을 켠다. 디버그 빌드는 늘 켜짐, 배포 판은 끔
+# (`startup_trace::drive_allowed`, docs/93 「시험용 환경 변수」).
+trace-drive = []
+
+[dependencies]
+# 묶음 N: 미리보기·편집기 코드 블록 구문 색 언어. 워크스페이스 공통 Markdown·JavaScript(+ 포크 기본 JSON)에 더해 MDStudio 가 쓰는 18종
+# (xml 에 dtd 포함)을 정적으로 링크한다(docs/94 12.13). C++·C# 은 문법 표가 커서 뺐다.
+gpui-kit = { workspace = true, features = ["tree-sitter-rust", "tree-sitter-python", "tree-sitter-bash", "tree-sitter-typescript", "tree-sitter-tsx", "tree-sitter-css", "tree-sitter-html", "tree-sitter-yaml", "tree-sitter-toml", "tree-sitter-go", "tree-sitter-java", "tree-sitter-diff", "tree-sitter-lua", "tree-sitter-zig", "tree-sitter-sql", "tree-sitter-xml", "tree-sitter-c"] }
+lumi-hangul-fix = { path = "../../crates/core/hangulfix" }
+# 미리보기 코드 블록: tree-sitter 문법이 없는 언어는 델파이 TextEditor 강조 정의 125종(docs/59)
+lumi-highlight = { path = "../../crates/core/highlight" }
+# 위 둘을 잇는 접착(대체 강조기·울타리 블록 색·코드 탭 꾸밈·접기·경로 → 강조 길, docs/59 11절) — 다른 개발도구와 공용
+lumi-code-highlight = { path = "../../crates/ui/code-highlight" }
+# 편집기 매크로 모델(macros.toml 형식·허용 목록 검사, SQLStudio 와 공용)
+lumi-shell = { workspace = true }
+lumi-theme = { workspace = true }
+lumi-i18n = { workspace = true }
+lumi-settings = { workspace = true }
+lumi-diag = { workspace = true }
+md-studio-document = { path = "modules/document" }
+md-studio-editing = { path = "modules/editing" }
+anyhow = "1"
+lsp-types = "0.97"
+lumi-filetree = { workspace = true }
+lumi-file-explorer = { workspace = true }
+# 아래 도구 창 문제·찾기 결과 목록(Windows ListView 같은 공용 목록)
+lumi-report-list = { workspace = true }
+# 표 편집 창의 칸 격자(SQLStudio 결과 그리드와 같은 그리드, 2026-11-08 사용자 "표편집은 그리드를 사용할 것")
+lumi-grid = { workspace = true }
+lumi-data = { workspace = true }
+# 파일·작업 영역(묶음 C): 순수 규칙·내용 찾기·감시·휴지통
+md-studio-files = { path = "modules/files" }
+md-studio-insert = { path = "modules/insert" }
+# 미리보기 엔진(묶음 F): 블록 지도·할 일·알림·각주 규칙, 수식·mermaid·graphviz 그림
+md-studio-preview = { path = "modules/preview" }
+md-studio-render = { path = "modules/render" }
+# MCP `render_picture`: 구운 PNG 를 base64 로 돌려준다(md-studio-export 와 같은 판)
+base64 = "0.22"
+# 문서 구조(묶음 G): 목차 종류·앞맺음 속성·문제·문서로 이동·JSON/XML 서식 정리
+md-studio-structure = { path = "modules/structure" }
+# 명령 공백(묶음 L): lumimd:// 주소·문제 이동·개체 판별·묶음 풀기
+md-studio-commands = { path = "modules/commands" }
+# 창·편집 그룹·링크·찾기(묶음 J): 그룹 배치 나무·링크 해석·검색 연산자·결과 바꾸기
+md-studio-nav = { path = "modules/nav" }
+lumi-filesearch = { workspace = true }
+# MCP find_files(묶음 L): Everything 색인 직접 질의
+lumi-everything = { path = "../../crates/core/everything" }
+# 아래 도크 터미널(SQLStudio 와 공용 화면 + 엔진, docs/39)
+lumi-terminal = { workspace = true }
+lumi-terminal-view = { workspace = true }
+notify = "8.2"
+trash = "5.2"
+futures = "0.3"
+serde_json = "1"
+serde = { version = "1", features = ["derive"] }
+log = "0.4"
+
+# 설정·AI·스크립트·MCP·업데이트(묶음 E)
+# 관리 화면(묶음 I): 서식 관리 규칙
+md-studio-manage = { path = "modules/manage" }
+md-studio-ai = { path = "modules/ai" }
+md-studio-scripts = { path = "modules/scripts" }
+lumi-script = { workspace = true }
+md-studio-mcp = { path = "modules/mcp" }
+tokio = { workspace = true }
+lumi-ai = { workspace = true }
+lumi-ai-ui = { workspace = true }
+# HTTP 에이전트 도구 실행기(`lumi_ai::AsyncToolHandler`)와 시험의 가짜 제공자 — lumi-ai 와 같은 판
+async-trait = { workspace = true }
+lumi-update = { path = "../../crates/net/update" }
+keyring = "4.2"
+# 복구 사본 봉인(`recovery/seal.rs`, macOS·Linux ChaCha20-Poly1305) — lumi-update·mcp 모듈과 같은 판
+ring = "0.17"
+chrono = { workspace = true }
+toml_edit = { version = "0.25", features = ["serde"] }
+# 「따라하기」 연습 파일을 둘 사용자 문서 폴더(`ext::tutorials`) — lumi-settings 와 같은 판
+dirs = "7"
+
+# 내보내기·가져오기·인쇄·발표(묶음 D): HTML·PDF·HWPX·HTML→마크다운·웹 기사·Pandoc, 웹 받기, 클립보드 HTML
+md-studio-export = { path = "modules/export" }
+lumi-rest = { path = "../../crates/net/rest" }
+lumi-atomic = { workspace = true }
+# 단일 실행(SQLStudio 와 함께 쓴다)
+lumi-single-instance = { workspace = true }
+# 플러그인 편집기의 JS 자동 완성·마우스 설명·구문 오류(SQLStudio DB 스크립트 편집과 같은 엔진)
+lumi-jsassist = { workspace = true }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_DataExchange", "Win32_System_Memory", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging", "Win32_Storage_FileSystem", "Win32_Security", "Win32_Security_Cryptography", "Win32_Storage_Packaging_Appx", "Win32_Globalization", "Win32_System_Diagnostics_Debug", "Win32_System_Threading", "Win32_System_Kernel"] }
+
+[build-dependencies]
+# Windows exe 아이콘·버전 정보(rc.exe) — SQLStudio 와 같은 크레이트·판
+embed-resource = "3"
+
+[dev-dependencies]
+tempfile = { workspace = true }
+# 10차: Pandoc 이어받기 시험의 가짜 배포 zip(잠금 파일에 있던 판 — md-studio-export·lumi-update 와 같은 지정)
+zip = { version = "8", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+# 10차: 암호 PDF 들여오기 UI 시험의 견본(잠금에 있던 판 — md-studio-export 와 같은 지정)
+pdf-extract = "0.12.1"
+# 따라하기 45-tut-agents 시험: 실제 MCP 클라이언트처럼 Streamable HTTP 로 앱 MCP 서버에 붙는다(잠금에 있던 판 — md-studio-mcp 시험과 같은 지정)
+reqwest = { version = "0.13", default-features = false }
+# UI 시험(`src/ui_tests.rs`): GPUI 시험 문맥(TestAppContext·머리 없는 창). SQLStudio 와 같은 이유로 gpui-kit 의
+# `test-support` 대신 같은 포크 GPUI(gpui-pre)에 기능만 켠다.
+gpui = { package = "gpui-pre", path = "../../forks/gpui/gpui-pre", features = ["test-support"] }
+
+# 맥 시험: SSH 처럼 로그인 키체인이 잠긴 세션에서는 키체인이 「User interaction is not allowed」로 거절한다 — 그 오류일 때만
+# 시험 프로세스의 키 저장소를 keyring-core 메모리 저장소로 바꾼다(`ext::secrets::test_store`, 잠금에 있던 판 — keyring 4.2 와 같은 것)
+[target.'cfg(target_os = "macos")'.dev-dependencies]
+keyring-core = "1"

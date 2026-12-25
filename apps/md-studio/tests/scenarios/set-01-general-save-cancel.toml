@@ -1,0 +1,22 @@
+# 설정 창: 일반 쪽 체크 상자 → Esc(취소)는 되돌리고, Enter(저장)는 반영
+id = "SC-SET-01"
+title = "설정 저장과 취소"
+cases = ["MD-SET-001", "MD-SET-002"]
+
+steps = [
+  { command = "app.settings" },
+  { assert_dialog = true },
+  { assert_settings_page = "general" },
+  { click = "mdset-open-home" },
+  { assert_pref = { key = "home.open_at_start", value = true } },
+  { key = "escape" },
+  { settle = true },
+  { assert_dialog = false },
+  { assert_pref = { key = "home.open_at_start", value = false }, note = "취소하면 열 때 값" },
+  { command = "app.settings" },
+  { click = "mdset-open-home" },
+  { key = "enter" },
+  { settle = true },
+  { assert_dialog = false },
+  { assert_pref = { key = "home.open_at_start", value = true } },
+]

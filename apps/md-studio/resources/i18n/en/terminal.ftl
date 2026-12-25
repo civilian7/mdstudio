@@ -1,0 +1,42 @@
+# Terminal tool window — the same built-in terminal as SQLStudio (src/terminal.rs, shared lumi-terminal-view)
+tool-terminal = Terminal
+action-view-terminal = Terminal
+action-view-terminal-key = L
+action-terminal-new = New Terminal
+action-terminal-new-key = N
+terminal-new = New Terminal
+terminal-shells = Choose Shell
+terminal-close = Close
+terminal-copy = Copy
+terminal-paste = Paste
+terminal-select_all = Select All
+terminal-clear = Clear Scrollback
+terminal-restart = Restart
+terminal-exited = Exited · code { $code }
+terminal-exited-unknown = Exited
+terminal-exited-short = Exited
+terminal-empty-title = No terminal is open
+terminal-empty-hint = Open a shell to run commands.
+terminal-error-title = Could not start the terminal
+terminal-paste-title = Paste multiple lines?
+terminal-paste-message = { $lines } lines will be typed into the shell and may run line by line.
+terminal-paste-ok = Paste
+terminal-find-placeholder = Find in terminal
+terminal-find-none = No results
+terminal-find-prev = Previous Match
+terminal-find-next = Next Match
+terminal-find-case = Match Case
+terminal-find-close = Close Find
+mdterm-page = Terminal
+mdterm-settings-shell = Shell
+mdterm-settings-shell_auto = Automatic
+mdterm-settings-shell_not_found = Shell not found: { $name }
+mdterm-settings-scrollback = Scrollback lines
+mdterm-settings-font_size = Font size
+mdterm-settings-font_size_hint = 0 = editor font size
+mdterm-settings-blink = Blinking cursor
+mdterm-settings-confirm_paste = Confirm multi-line paste
+mdterm-settings-start_doc_dir = Start in the current document's folder
+mdterm-settings-document_env = Pass the current document path as an environment variable
+mdterm-settings-document_env_tip = LUMI_DOC = path of the current document (saved documents only)
+mdterm-settings-next_terminal = Applies to new terminals.

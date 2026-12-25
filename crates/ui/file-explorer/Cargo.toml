@@ -1,0 +1,29 @@
+[package]
+name = "lumi-file-explorer"
+description = "VS Code 탐색기 같은 파일 탐색기 패널(가상 트리·다중 선택·복사/잘라내기/붙여넣기·끌어 옮기기·휴지통·변경 감시). 앱 차이는 ExplorerHost 로 뺀다. SQLStudio·MDStudio 공용"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+gpui-kit = { workspace = true }
+lumi-filetree = { workspace = true }
+lumi-shell = { workspace = true }
+lumi-theme = { workspace = true }
+lumi-i18n = { workspace = true }
+log = "0.4"
+# 펼친 폴더 변경 감시(비재귀)
+notify = "8.2"
+# 휴지통(영구 삭제 없음)
+trash = "5.2"
+futures = "0.3"
+
+[dev-dependencies]
+tempfile = { workspace = true }
+# 패널 시험(TestAppContext): sql-studio 와 같은 이유로 gpui-kit 의 test-support 대신 같은 GPUI(포크 gpui-pre)에 기능만 켠다.
+gpui = { package = "gpui-pre", path = "../../../forks/gpui/gpui-pre", features = ["test-support"] }

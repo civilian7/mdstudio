@@ -1,0 +1,270 @@
+# 13-format.md(서식) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# checked = 작성 기준 커밋. 앱 실행 확인은 하지 않았다(소스·시험으로만 확인).
+# 메뉴 경로·단축키는 시험 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus / manual_shortcuts_match_the_menu_default_keys 가 인벤토리와 대조한다.
+# 메뉴 구조: src/ui_tests/menu_map.txt `format [300]`·`format/heading [200]`·`edit [200]`, src/menu_layout.rs:44-60, src/format_cmds.rs:50-67(ID·키).
+
+# ── 서식 명령이 켜지는 조건 ──
+
+[[fact]]
+quote = "서식 명령은 편집기가 보이는 마크다운 문서에서만 켜집니다. 미리보기만 보기, 읽기 전용 문서, 소스 코드·일반 텍스트 문서에서는 메뉴가 흐려집니다."
+kind = "behavior"
+source = "src/format_cmds.rs:71-73 has_doc = menu_ctx::write; src/menu_ctx.rs:266-268 write = source(cx) && !read_only(cx); 시험 ui_tests::menu_enabled::preview_only_dims_editor_commands (미리보기만에서 format.bold 꺼짐), ui_tests::menu_enabled (읽기 전용에서 format.h1·tools.number_headings 꺼짐, 실제 메뉴 막대 서식 > 굵게 흐림), ui_tests::doc_kinds::text_and_code_tabs_edit_but_markdown_commands_are_off (코드·텍스트 탭에서 format.bold 꺼짐)"
+checked = "f9d8e927"
+
+# ── 글자 서식 넣기 ──
+
+[[fact]]
+quote = "**서식 > 굵게**(Ctrl+B)"
+kind = "key"
+source = "src/ui_tests/menu_map.txt format 100 format.bold; src/format_cmds.rs:50 key secondary-b; resources/i18n/ko/main.ftl:41 action-format-bold = 굵게, :37 menu-format = 서식"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "선택한 텍스트 앞뒤에 `**` 가 붙고, 커서는 닫는 기호 뒤에 놓입니다."
+kind = "behavior"
+source = "modules/document/src/format.rs:135-165 wrap (선택이 있으면 mark 로 감싸고 선택을 끝으로 접음); 시험 md-studio-document::format::tests::bold_wraps_toggles_and_inserts_pair_for_empty_selection (\"ab cd\" 0..2 → \"**ab** cd\", 캐럿 5..5); ui_tests::flows::format_commands_apply_to_the_editor"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "굵게 | Ctrl+B | `**텍스트**` … 기울임 | Ctrl+I | `*텍스트*`"
+kind = "key"
+source = "src/format_cmds.rs:50-51 (secondary-b·secondary-i), modules/document/src/format.rs:186-187 (표식 ** · *); resources/i18n/ko/main.ftl:41-44; 시험 ui_tests::flows::format_commands_apply_to_the_editor, md-studio-document::format::tests::bold_wraps_toggles_and_inserts_pair_for_empty_selection"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "취소선 | Alt+D | `~~텍스트~~` … 인라인 코드 | Alt+C | `` `텍스트` `` … 링크 | Alt+L | `[텍스트]()`"
+kind = "key"
+source = "src/format_cmds.rs:52-54 (alt-d·alt-c·alt-l), modules/document/src/format.rs:188-190 (~~ · ` · link); resources/i18n/ko/main.ftl:45-50 (취소선·인라인 코드·링크); 시험 ui_tests::flows::format_commands_apply_to_the_editor, ui_tests::flows::code_format_command_wraps_with_backticks, md-studio-document::format::tests::link_places_caret_for_address"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "굵게·기울임·취소선·인라인 코드는 **서식** 메뉴에 있습니다. 링크 명령은 메뉴에 없고 단축키나 미니 도구 모음의 링크 버튼으로 씁니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt format 100~130 (format.bold·italic·strike·code, format.link 없음); src/menu_layout.rs:50-51, :72 (reg.unplace(\"format.link\") — 링크는 링크 창 하나만 메뉴에, Alt+L 은 단축키·도구 모음·팔레트에 남음); src/context_bar.rs:215-221 (Bar::Selection 의 링크 버튼 format.link)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "주소와 제목을 입력 창에서 정하려면 **서식 > 링크**를 쓰고"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt format 300 insert.link; resources/i18n/ko/insert.ftl:128 action-insert-link-menu = 링크..."
+checked = "f9d8e927"
+
+[[fact]]
+quote = "텍스트를 선택하지 않고 단어 안이나 단어 끝에 커서를 두면 그 단어에 적용합니다. 단어가 없는 자리에서는 기호 한 쌍만 넣고 그 사이에 커서를 놓습니다."
+kind = "behavior"
+source = "modules/document/src/format.rs:128-133 word_around (글자·숫자·_ 연속, 한글 포함), :135-157 wrap; 시험 md-studio-document::format::tests::bold_wraps_toggles_and_inserts_pair_for_empty_selection (\"x\" 1..1 → \"**x**\", \"a 한글단어 b\" 5..5 → 단어에 `, \"a  b\" 2..2 → \"a **** b\" 캐럿 4..4), ui_tests::flows::code_format_command_wraps_with_backticks"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "기호까지 포함해 선택하거나 기호로 감싼 단어 안에 커서를 두고 같은 명령을 한 번 더 실행하면 기호를 뗍니다."
+kind = "behavior"
+source = "modules/document/src/format.rs:138-146 (캐럿 단어가 이미 감싸이면 벗김), :158-163 (선택이 표식으로 시작하고 끝나면 벗김); 시험 md-studio-document::format::tests::bold_wraps_toggles_and_inserts_pair_for_empty_selection (\"**ab** cd\" 0..6 → \"ab cd\", \"**x**\" 3..3 → \"x\"). 표식 안쪽 텍스트만 선택하면 벗기지 않고 한 번 더 감싼다(코드 읽기) — 본문에 쓰지 않았다"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "링크 명령은 선택한 텍스트를 `[텍스트]()` 로 바꾸고 커서를 주소 자리에 놓습니다. 같은 명령으로 떼지는 않습니다."
+kind = "behavior"
+source = "modules/document/src/format.rs:166-179 link (한 줄 선택이면 `](` 다음에 캐럿, 토글 없음 — 모듈 머리 주석 :6 \"토글로 벗기지 않는다\"); 시험 md-studio-document::format::tests::link_places_caret_for_address (\"abc\" → \"[abc]()\" 캐럿 6..6), ui_tests::flows::format_commands_apply_to_the_editor (format.link → \"[abc](\")"
+checked = "f9d8e927"
+
+# ── 제목 만들기 ──
+
+[[fact]]
+quote = "**서식 > 제목 > 제목 2**(Alt+2)"
+kind = "key"
+source = "src/ui_tests/menu_map.txt format/heading 220 format.h2; src/format_cmds.rs:57 key alt-2, :84-85 (200~299 순서는 format/heading 하위 메뉴); resources/i18n/ko/main.ftl:39 menu-format-heading = 제목, :55 action-format-h2 = 제목 2"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "줄 앞에 `## ` 이 붙습니다."
+kind = "behavior"
+source = "modules/document/src/format.rs:222-231 (제목 서식: \"#\".repeat(수준) + 공백 + 줄 알맹이); 시험 md-studio-document::format::tests::headings_replace_not_stack_and_toggle_off (\"제목\" → \"## 제목\"), ui_tests::flows::format_commands_apply_to_the_editor (h1~h6)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "여러 줄이면 모두 선택합니다."
+kind = "behavior"
+source = "modules/document/src/format.rs:214-238 (고른 줄 전부에 적용); 시험 md-studio-document::format::tests::list_formats_apply_to_every_selected_line_and_toggle (제목 서식은 같은 반복문 — 목록 시험으로 여러 줄 적용 확인, 제목 여러 줄은 코드 읽기)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "제목 1~6 은 Alt+1~Alt+6 입니다. **서식 > 제목 > 본문**(Alt+0)은 제목 기호를 뗍니다."
+kind = "key"
+source = "src/format_cmds.rs:55-61 (alt-0 본문, alt-1~alt-6); src/ui_tests/menu_map.txt format/heading 200~260; resources/i18n/ko/main.ftl:51-64; 시험 ui_tests::flows::format_commands_apply_to_the_editor (\"## abc\" + format.paragraph → \"abc\"), md-studio-document::format::tests::headings_replace_not_stack_and_toggle_off; tests/scenarios/fmt-02-blocks.toml"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "이미 제목인 줄에 다른 수준을 주면 기호가 바뀝니다. `# 제목` 에 제목 3 을 주면 `### 제목` 이 됩니다. 같은 수준을 한 번 더 주면 본문이 됩니다."
+kind = "behavior"
+source = "modules/document/src/format.rs:224-231 (기존 표식을 걷고 새 수준, 같은 수준이면 0 = 본문); 시험 md-studio-document::format::tests::headings_replace_not_stack_and_toggle_off (\"# 제목\" + H3 → \"### 제목\", \"## 제목\" + H2 → \"제목\")"
+checked = "f9d8e927"
+
+# ── 목록과 인용 만들기 ──
+
+[[fact]]
+quote = "**서식 > 글머리 기호 목록**(Alt+7)"
+kind = "key"
+source = "src/ui_tests/menu_map.txt format 210 format.bullet; src/format_cmds.rs:62 key alt-7; resources/i18n/ko/main.ftl:65 action-format-bullet = 글머리 기호 목록; 04-tut-first.md 3단계와 같은 경로"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "줄마다 `- ` 가 붙습니다."
+kind = "behavior"
+source = "modules/document/src/format.rs:233 (Bullet → \"- \" + 알맹이), :216-244 (줄마다); 시험 md-studio-document::format::tests::list_formats_apply_to_every_selected_line_and_toggle (\"a\\nb\\nc\" → \"- a\\n- b\\n- c\")"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "글머리 기호 목록 | Alt+7 | `- ` … 번호 목록 | Alt+8 | `1. ` `2. ` … 할 일 목록 | Alt+9 | `- [ ] ` … 인용 | Alt+Q | `> `"
+kind = "key"
+source = "src/format_cmds.rs:62-65 (alt-7·alt-8·alt-9·alt-q); src/ui_tests/menu_map.txt format 210~240; resources/i18n/ko/main.ftl:65-72; modules/document/src/format.rs:232-238; 시험 md-studio-document::format::tests::list_formats_apply_to_every_selected_line_and_toggle (1. a\\n2. b, - [ ] a, > a), tests/scenarios/fmt-02-blocks.toml"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "네 명령 모두 **서식** 메뉴에 있습니다. 같은 명령을 한 번 더 실행하면 기호를 뗍니다. 다른 목록·인용·제목 명령을 주면 기호가 쌓이지 않고 바뀝니다."
+kind = "behavior"
+source = "src/menu_layout.rs:52-55 (format.bullet·ordered·task·quote 를 서식 메뉴 210~240 에); modules/document/src/format.rs:11-12 (표식을 바꾸는 것이지 덧붙이지 않는다), :232-238 (같은 종류면 알맹이만); 시험 md-studio-document::format::tests::list_formats_apply_to_every_selected_line_and_toggle (\"- a\\n- b\" 다시 Bullet → \"a\\nb\", \"- a\" + Ordered → \"1. a\", \"- a\" + Task → \"- [ ] a\", \"> a\" + Quote → \"a\")"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "줄을 오른쪽 클릭해도 서식을 바꿉니다. 제목 줄에는 「제목 수준 올리기」, 「제목 수준 내리기」, 「본문으로 바꾸기」가, 보통 문단에는 「제목 1로」, 「글머리 기호 목록으로」, 「인용으로」, 「코드 블록으로」 같은 명령이, 인용 줄에는 「인용 풀기」가 나옵니다. 할 일 줄에서는 「완료로 표시」와 「미완료로 표시」를 선택합니다."
+kind = "screen"
+source = "src/editor_spot_menu.rs:272-312 (HEADING_POPUP·PARAGRAPH_POPUP·QUOTE_POPUP·LIST_POPUP 묶음); resources/i18n/ko/spotmenu.ftl:17-20·44-63 (제목 수준 올리기·내리기, 본문으로 바꾸기, 완료로 표시·미완료로 표시, 인용 풀기, 제목 1로, 글머리 기호 목록으로, 인용으로, 코드 블록으로); 시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (제목 1 줄 = 올리기 없음, 문단 묶음 이름 목록), ui_tests::spot_menu::paragraph_quote_task_and_word_groups_edit_that_place (제목 2로·본문으로·인용 풀기·완료로/미완료로 표시), coverage MD-SPOT-001·002"
+checked = "f9d8e927"
+
+# ── 코드 블록과 가로줄 ──
+
+[[fact]]
+quote = "**서식 > 코드 블록**(Alt+K)"
+kind = "key"
+source = "src/ui_tests/menu_map.txt format 330 format.code_block; src/format_cmds.rs:66 key alt-k; resources/i18n/ko/main.ftl:73 action-format-code_block = 코드 블록"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "선택한 텍스트를 ```` ``` ```` 울타리로 감쌉니다. 언어 이름은 적지 않으므로"
+kind = "behavior"
+source = "modules/document/src/format.rs:199-212 (```{fence_lang}\\n선택\\n```, fence_lang 은 호출자 값); src/tab.rs:463 apply_format 이 fence_lang 에 \"\" 를 넘김; 시험 md-studio-document::format::tests::hr_and_code_block_insert_between_lines (빈 언어 시험은 \"rust\" 로 형식 확인), ui_tests::flows::format_commands_apply_to_the_editor (format.code_block → ```). 빈 언어로 ``` 만 적힘은 코드 읽기"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "울타리 안을 오른쪽 클릭하고 「언어 바꾸기」를 선택해 정합니다."
+kind = "screen"
+source = "src/editor_spot_menu.rs:233 (spot.code_language, 울타리 안에서만 켜짐), :270 (CODE_BLOCK_POPUP 110); resources/i18n/ko/spotmenu.ftl action-spot-code_language = 언어 바꾸기...; 시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (코드 블록 안 = CODE_BLOCK_POPUP)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "**서식 > 가로줄**(Alt+R): 커서 자리에 `---` 줄을 넣습니다. 텍스트를 선택했으면 선택한 텍스트가 가로줄로 바뀝니다."
+kind = "key"
+source = "src/ui_tests/menu_map.txt format 350 format.rule; src/format_cmds.rs:67 key alt-r; resources/i18n/ko/main.ftl:75 action-format-rule = 가로줄; modules/document/src/format.rs:191-198 (edits = (sel, \"\\n---\\n\") — 선택 범위를 갈아 끼움, 줄 머리가 아니면 앞에 빈 줄); 시험 md-studio-document::format::tests::hr_and_code_block_insert_between_lines (캐럿만 시험). 선택 대체는 시험 없음 — 코드로만 확인"
+checked = "f9d8e927"
+
+# ── 제목에 번호 매기기 ──
+
+[[fact]]
+quote = "**서식 > 제목 > 제목 번호**를 클릭합니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt format/heading 900 tools.number_headings; src/menu_layout.rs:44; resources/i18n/ko/editing.ftl:26 action-tools-number_headings = 제목 번호...; 키 없음(src/editing/tools.rs:39)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "제목 줄을 오른쪽 클릭해 「제목 번호 매기기...」를 선택해도 같은 창이 열립니다."
+kind = "screen"
+source = "src/editor_spot_menu.rs:209 spot.number_headings, :669 (tools.number_headings 로 전달); resources/i18n/ko/spotmenu.ftl:46 action-spot-number_headings = 제목 번호 매기기...; 시험 tests/scenarios/spot-02-section-commands.toml (spot.number_headings → 대화상자 열림, 본문 그대로), ui_tests::spot_menu::body_groups_follow_the_clicked_place (제목 묶음 항목)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "「제목 번호」 창 왼쪽 목록에서 서식을 선택합니다. 오른쪽에 결과 미리보기가 나옵니다."
+kind = "screen"
+source = "src/editing/picker.rs:1-2·:90-125 (왼쪽 서식 목록, 오른쪽 미리보기 줄), src/editing/tools.rs:76-78 (제목 numbering.title); resources/i18n/ko/editing.ftl:118 numbering-title = 제목 번호; 시험 md-studio-editing::numbering::tests::labels_and_numerals (미리보기 라벨), ui_tests::dialogs (tools.number_headings 가 대화상자를 연다)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "**[확인]** 버튼을 클릭합니다."
+kind = "screen"
+source = "src/editing/picker.rs:127 (button_row ok = common.ok); crates/core/i18n/locales/ko/common.ftl:3 common-ok = 확인; src/editing/tools.rs:79-108 (확인 때 번호 적용·알림)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "제목 앞에 번호가 붙고, 몇 개에 번호를 매겼는지 알림이 나옵니다. 제목이 없는 문서에서는 이 메뉴가 흐립니다."
+kind = "behavior"
+source = "src/editing/tools.rs:94-108 (numbering.applied/stripped {count} 알림, 제목 있으면 편집 적용); resources/i18n/ko/editing.ftl:129-130 (제목 { $count }개에 번호를 매겼습니다 …); 시험 ui_tests::menu_enabled::commands_wait_for_something_to_do (제목 없음 → tools.number_headings 꺼짐, 제목 줄이 생기면 켜짐), md-studio-editing::numbering::tests::decimal_skips_h1_and_restarts_deeper_levels (report.headings = 5). 알림이 실제 화면에 뜨는 것은 시험 없음 — 코드로 확인"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "서식은 「번호 제거」, 「십진」, 「십진(꼬리 점 없음)」, 「공문서」, 「장·절」, 「영문 개요」, 「보고서」, 「Word 목록」 여덟 가지입니다."
+kind = "screen"
+source = "resources/i18n/ko/editing.ftl:119-126 numbering-style-*; modules/editing/src/numbering.rs:46-55 NumberStyle::ALL (8개); src/editing/tools.rs:49-55 style_label (목록 줄 = 이름 + 견본)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "번호는 제목 텍스트 앞에 실제 글자로 들어갑니다. 십진은 제목 1 을 문서 제목으로 보고 제목 2 부터 매겨 `## 1. 개요`, `### 1.1. 배경` 이 됩니다. 장·절은 제목 1 부터 매겨 `# 제1장 서론`, `## 제1절 배경` 이 됩니다."
+kind = "behavior"
+source = "modules/editing/src/numbering.rs:3 (번호를 원문에 쓴다), :300-338 number_headings, :419-440; 시험 md-studio-editing::numbering::tests::decimal_skips_h1_and_restarts_deeper_levels (\"## 1. 개요\", \"### 1.1. 배경\"), md-studio-editing::numbering::tests::chapter_counts_from_h1 (\"# 제1장 서론\", \"## 제1절 배경\"); coverage MD-FMT-004"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "이미 번호가 있는 제목에 다시 매기면 번호가 쌓이지 않고 바뀝니다. 「번호 제거」는 번호만 뗍니다. 코드 블록 안의 `#` 줄은 건드리지 않습니다."
+kind = "behavior"
+source = "시험 md-studio-editing::numbering::tests::restyling_replaces_rather_than_stacks_and_none_strips (\"1. 개요\" → \"Ⅰ. 개요\", None → 번호 제거), md-studio-editing::numbering::tests::code_blocks_are_not_headings_and_links_follow (울타리 안 ## 는 그대로); modules/editing/src/numbering.rs:315 (fence 줄 건너뜀)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "문서 안의 제목 링크(`](#…)`)는 바뀐 제목에 맞게 함께 고치고, 고친 개수를 알림에 덧붙입니다."
+kind = "behavior"
+source = "modules/editing/src/numbering.rs:8·:340-360 (슬러그가 바뀐 제목의 `](#슬러그)` 를 고치고 report.links 로 센다); src/editing/tools.rs:101-103 (numbering.with_links = … 문서 안 링크 { $count }개도 함께 수정했습니다.); 시험 md-studio-editing::numbering::tests::code_blocks_are_not_headings_and_links_follow (NumberReport { headings: 1, links: 1 })"
+checked = "f9d8e927"
+
+# ── 붙여넣기 ──
+
+[[fact]]
+quote = "**편집 > 코드 블록으로 붙여넣기**(Ctrl+Shift+V)"
+kind = "key"
+source = "src/ui_tests/menu_map.txt edit 125 edit.paste_as_code; src/editing/nav.rs:32 key secondary-shift-v; resources/i18n/ko/editing.ftl:16 action-edit-paste_as_code = 코드 블록으로 붙여넣기"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "클립보드 텍스트를 코드 블록으로 넣습니다. 언어는 확실할 때만 적고 아니면 `text` 로 적습니다."
+kind = "behavior"
+source = "src/editing/nav.rs:62-79 (클립보드 텍스트 → paste::code_block); modules/editing/src/paste.rs:12-26 (언어는 확실할 때만, 아니면 FENCE_PLAIN); 시험 md-studio-editing::paste::tests::fenced_with_guessed_language (sql 추정, 모르면 text, 빈 클립보드 None)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "엑셀처럼 탭으로 나뉜 텍스트를 Ctrl+V 로 붙이면 첫 줄이 머리글인 표로 바뀝니다."
+kind = "behavior"
+source = "src/insert.rs:415-431 install_paste (Ctrl+V 를 가로채 smart_paste), :482-498 (탭 글이면 insert_block(표)); modules/insert/src/tabletext.rs:112-122 tabbed_text_to_table, modules/insert/src/table.rs:418-450 to_markdown (i == 0 줄 뒤에 구분줄 = 첫 줄 머리글); 시험 ui_tests::c7::large_tabbed_paste_asks_first (작은 탭 글 \"a\\tb\\n1\\t2\\n\" → 묻지 않고 \"| a\" 표)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "두 줄 이상이고 모든 줄의 칸 수가 같을 때만 바뀌며, 코드 블록 안에서는 바뀌지 않습니다."
+kind = "behavior"
+source = "modules/insert/src/tabletext.rs:68-71 uniform_cols (모든 행 칸 수 같음), :112-120 (행 2 이상·칸 2 이상·첫 칸이 전부 비면 표 아님); src/insert.rs:482 (tabbed = 탭 있음 && !caret_in_fence). 코드 블록 안 건너뜀·칸 수 다른 글은 시험 없음 — 코드로만 확인"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "300줄이나 100KB 를 넘으면 「큰 표 붙여넣기」 창이 먼저 묻습니다. **[확인]** 버튼은 표로 바꿔 붙이고 **[취소]** 버튼은 아무것도 붙이지 않습니다."
+kind = "limit"
+source = "src/insert.rs:434-442 (LARGE_TABLE_ROWS 300, LARGE_TABLE_BYTES 100*1024, 줄바꿈 수 > 300 또는 바이트 > 100KB), :444-460 confirm_large_table_paste (msgbox::confirm = [확인][취소], crates/ui/shell/src/msgbox.rs:859-875); resources/i18n/ko/insert.ftl:141 ins-table-paste_large_title = 큰 표 붙여넣기; 시험 ui_tests::c7::large_tabbed_paste_asks_first (400줄 → 창, 닫으면 붙지 않음, Enter 로 확인하면 표)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "클립보드에 그림만 있으면 그림 파일로 저장해 문서에 넣습니다."
+kind = "behavior"
+source = "src/insert.rs:462-501 smart_paste (글이 없으면 image_ui::paste_clipboard), src/insert/image_ui.rs:37-60 (그림만 있을 때 파일로 저장해 ![](…) 삽입); 시험 ui_tests::flows::paste_image_saves_asset_and_inserts_markdown (같은 paste_clipboard 를 insert.paste_image 명령으로 호출 — Ctrl+V 경로 자체는 시험 없음)"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "저장하지 않은 문서는 「문서를 먼저 저장해야 그림을 넣을 폴더가 정해집니다」 알림이 나옵니다."
+kind = "screen"
+source = "resources/i18n/ko/insert.ftl:99 ins-image-save_first; modules/insert/src/image.rs:161 (doc 없으면 DropError::SaveFirst), src/insert/image_ui.rs:17·:59·:93. 저장 안 한 문서에서 붙여넣기 알림은 시험 없음 — 코드로만 확인"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "그 밖의 붙여넣기는 텍스트만 들어옵니다. 다른 프로그램의 굵게·색 같은 서식은 붙지 않으므로"
+kind = "behavior"
+source = "src/insert.rs:462-499 (탭 글·그림이 아니면 smart_paste 가 false 를 돌려 편집기의 보통 붙여넣기), forks/gpui-component/crates/base/src/input/base/state.rs:2987-3040 paste → insert_clipboard (클립보드의 텍스트만 넣음; 그림만 있으면 아무것도 바꾸지 않음). HTML 서식을 마크다운으로 바꾸는 붙여넣기 코드는 찾지 못했다. 시험 없음 — 코드로만 확인"
+checked = "f9d8e927"
+
+[[fact]]
+quote = "단축키나 미니 도구 모음의 링크 버튼으로 씁니다."
+kind = "screen"
+source = "src/context_bar.rs:215-221 (Bar::Selection 버튼 5개), :33 SETTLE 300ms, modules/nav/src/context.rs:48-70 bar_at (선택이 있고 빈칸만이 아니면 Selection); resources/i18n/ko/nav.ftl:57 action-view-context_bar = 미니 도구 모음. 본문은 링크 버튼만 언급한다. 선택 위 도구 모음 표시 자체의 UI 시험은 없음 — 코드로만 확인"
+checked = "f9d8e927"

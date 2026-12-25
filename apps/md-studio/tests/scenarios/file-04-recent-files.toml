@@ -1,0 +1,18 @@
+# 최근 파일: 연 파일이 파일 > 최근 파일 1 에 오고 다시 열린다. 비우면 흐려진다
+id = "SC-FILE-04"
+title = "최근 파일 다시 열기와 비우기"
+cases = ["MD-FILE-008"]
+
+steps = [
+  { open = "fixtures/a.md" },
+  { command = "file.close" },
+  { assert_tab_count = 1 },
+  { assert_enabled = "file.recent_0" },
+  { command = "file.recent_0" },
+  { assert_tab_count = 2 },
+  { assert_title = "a.md" },
+  { assert_enabled = "file.clear_recent" },
+  { command = "file.clear_recent" },
+  { assert_pref = { key = "files.recent", value = [] } },
+  { assert_disabled = "file.clear_recent" },
+]

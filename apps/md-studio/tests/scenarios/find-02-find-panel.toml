@@ -1,0 +1,13 @@
+# 아래 도크 「찾기」 도구 창 켜고 끄기, 파일에서 찾기 명령
+id = "SC-FIND-02"
+title = "찾기 도구 창 켜고 끄기"
+cases = ["MD-FIND-003"]
+
+steps = [
+  { command = "edit.find_in_files" },
+  { assert_panel = "find" },
+  { command = "view.toggle_find" },
+  { assert_panel = { id = "find", shown = false } },
+  { command = "view.toggle_find" },
+  { assert_panel = "find" },
+]

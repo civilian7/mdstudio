@@ -1,0 +1,14 @@
+# 문제 자동 수정, 한영 변환
+id = "SC-LINT-01"
+title = "자동 수정과 한영 변환"
+cases = ["MD-LINT-002", "MD-LINT-004"]
+
+steps = [
+  { set_text = "#제목\n본문\n" },
+  { focus_editor = true },
+  { command = "tools.autofix" },
+  { assert_contains = "# 제목" },
+  { set_text = "dkssud‸\n" },
+  { command = "tools.hangul_fix" },
+  { assert_text = "안녕\n" },
+]

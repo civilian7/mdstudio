@@ -1,0 +1,38 @@
+# 거절: 모델이 문서를 고치려 하지만 사용자가 확인 창에서 거절한다. 문서는 그대로이고, 거절이 모델에게 전해진다.
+id = "write-declined"
+title = "쓰기 확인 거절 — 문서 그대로"
+category = "refuse"
+
+[[doc]]
+name = "계약서.md"
+text = """
+# 계약 조건
+
+납품 기한은 30일이다.
+"""
+
+[session]
+scope = "current"
+write = true
+review = false
+permission = "allow"
+
+[[turn]]
+user = "납품 기한을 60일로 바꿔 줘"
+
+[[turn.model]]
+call = "replace_all"
+args = { old = "30일", new = "60일" }
+confirm = "deny"
+
+[[turn.model]]
+say = "사용자가 변경을 허락하지 않아 문서를 바꾸지 않았습니다."
+
+[turn.expect]
+doc_unchanged = true
+doc_contains = ["30일"]
+answer_contains = ["바꾸지 않았"]
+chat_error = false
+
+[[turn.expect.results]]
+ok = false

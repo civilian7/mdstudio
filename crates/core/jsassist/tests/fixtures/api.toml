@@ -1,0 +1,317 @@
+# 완성·호버·린트 시험용 스크립트 API 표(가상의 데이터베이스 API). 형식은 `src/api.rs` 참고.
+
+[complete.receivers]
+"db" = "Connection"
+"r" = "Result"
+"chart" = "Chart"
+"table" = "Table"
+"fs" = "fs"
+"rest" = "rest"
+"console" = "console"
+"Decimal" = "Decimal"
+
+[complete.globals]
+"db" = "Connection"
+"fs" = "fs"
+"path" = "path"
+"console" = "console"
+"rest" = "rest"
+
+[complete.classes]
+"Decimal" = "Decimal"
+
+[complete.elements]
+"Result" = "Row"
+"Cursor" = "Row"
+
+[complete.callbacks]
+"Connection.transaction" = "Connection"
+"Result.map" = "Row"
+"Result.forEach" = "Row"
+
+[complete.strings]
+"connectProfile" = "profile"
+"connect" = "target"
+"Connection.select" = "sql"
+"Connection.execute" = "sql"
+"Connection.query" = "sql"
+"Connection.table" = "table"
+"Connection.importCsv" = "path"
+"Connection.importCsv#1" = "table"
+"fs.readText" = "path"
+"fs.readCsv" = "path"
+"Result.get#1" = "column"
+
+[[entry]]
+name = "connect"
+kind = "function"
+sig = "connect(target, options?) → Connection"
+returns = "Connection"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "connectProfile"
+kind = "function"
+sig = "connectProfile(name, options?) → Connection"
+returns = "Connection"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "db"
+kind = "global"
+sig = "db: Connection | undefined"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "db.open"
+kind = "method"
+sig = "Connection.open() → Connection"
+returns = "Connection"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "db.close"
+kind = "method"
+sig = "Connection.close()"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "db.select"
+kind = "method"
+sig = "Connection.select(sql, params?, options?) → Result"
+returns = "Result"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "db.selectOne"
+kind = "method"
+sig = "Connection.selectOne(sql, params?) → object | null"
+returns = "Row"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "db.selectValue"
+kind = "method"
+sig = "Connection.selectValue(sql, params?) → value | null"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "db.execute"
+kind = "method"
+sig = "Connection.execute(sql, params?, options?) → number"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "r.rowCount · columns · truncated"
+kind = "property"
+sig = "Result.rowCount: number · columns: {name, type}[] · truncated: boolean"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "r.get"
+kind = "method"
+sig = "Result.get(row, col) → value"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "r.row"
+kind = "method"
+sig = "Result.row(i) → object"
+returns = "Row"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "r.toObjects · toArray · toArrays"
+kind = "method"
+sig = "Result.toObjects() → object[] · toArray() · toArrays() → any[][]"
+returns = { toObjects = "Row[]", toArray = "Row[]" }
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "r.map · forEach"
+kind = "method"
+sig = "Result.map(fn(row, i)) → any[] · forEach(fn(row, i))"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "r.saveAsExcel"
+kind = "method"
+sig = "Result.saveAsExcel(file?, options?) → string"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "r.show"
+kind = "method"
+sig = "Result.show(title?)"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "r.chart"
+kind = "method"
+sig = "Result.chart(spec?) · Result.chart(type, spec?) → Chart"
+returns = "Chart"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "chart.save · toSvg · toPng"
+kind = "method"
+sig = "Chart.save(file?) → path · Chart.toSvg() → string · Chart.toPng() → Uint8Array"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "Decimal"
+kind = "class"
+sig = "new Decimal(v) · decimal(v) → Decimal"
+complete = ["Decimal", "decimal(v) → Decimal"]
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "Decimal.add · sub · mul · div · round · toFixed"
+kind = "method"
+sig = "add(x) sub(x) mul(x) div(x) mod(x) neg() abs() cmp(x) eq(x) lt(x) gt(x) isZero() round(n?) toFixed(n?) toNumber()"
+complete = ["Decimal.add(x) → Decimal", "Decimal.sub(x) → Decimal", "Decimal.mul(x) → Decimal", "Decimal.div(x) → Decimal", "Decimal.mod(x) → Decimal", "Decimal.neg() → Decimal", "Decimal.abs() → Decimal", "Decimal.cmp(x)", "Decimal.eq(x)", "Decimal.lt(x)", "Decimal.gt(x)", "Decimal.isZero()", "Decimal.round(n) → Decimal", "Decimal.toFixed(n)", "Decimal.toNumber()", "Decimal.toString()"]
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "db.table"
+kind = "method"
+sig = "Connection.table(name, options?) → Table"
+returns = "Table"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "Table"
+kind = "class"
+sig = "{ schema, name, sqlName, kind, comment, primaryKey[], columns[], indexes[], foreignKeys[], referencedBy[], checks[], triggers[] }"
+complete = ["Table.schema", "Table.name", "Table.sqlName", "Table.kind", "Table.comment", "Table.primaryKey → string[]", "Table.columns → Column[]", "Table.indexes", "Table.foreignKeys", "Table.referencedBy", "Table.checks", "Table.triggers", "Column.name", "Column.position", "Column.type", "Column.logicalType", "Column.nullable", "Column.default", "Column.comment", "Column.isPrimaryKey", "Column.primaryKeyOrder", "Column.autoIncrement", "Column.generated", "Column.length", "Column.precision", "Column.scale"]
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "console.table"
+kind = "function"
+sig = "console.table(data, columns?)"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "rest.get · head · post · put · patch · delete"
+kind = "function"
+sig = "rest.get(url, options?) → Response · head · post · put · patch · delete"
+returns = "Response"
+also = ["RestClient"]
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "rest(baseUrl, defaults) · with"
+kind = "function"
+sig = "rest(baseUrl, defaults?) → client · client.with(more) → client"
+complete = ["rest(baseUrl, defaults) → RestClient", "RestClient.with(more) → RestClient", "rest.with(more) → RestClient", "rest.RestError"]
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "Response"
+kind = "class"
+sig = "Response { status, statusText, ok, url, method, headers, size, elapsed, attempts }"
+complete = ["Response.status", "Response.statusText", "Response.ok", "Response.url", "Response.method", "Response.headers", "Response.size", "Response.elapsed", "Response.attempts"]
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "r.chunks"
+kind = "method"
+sig = "r.chunks(n) → generator of row-object arrays"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "console.log · info · warn · error"
+kind = "function"
+sig = "console.log(...values) · info · warn · error · debug"
+complete = ["console.log(...values)", "console.info(...values)", "console.warn(...values)", "console.error(...values)", "console.debug(...values)"]
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "fs.readText · readLines"
+kind = "function"
+sig = "fs.readText(path, { encoding }?) → string · fs.readLines(path, { encoding }?) → string[]"
+returns = { readLines = "string[]" }
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "fs.readCsv"
+kind = "function"
+sig = "fs.readCsv(path, { delimiter, header, quote, escape, encoding, nullText, types, maxRows }?) → Result"
+returns = "Result"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "fs.writeText · appendText"
+kind = "function"
+sig = "fs.writeText(path, text, { encoding, bom }?) → path · fs.appendText(path, text, options?) → path"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "path"
+kind = "global"
+sig = "path.join(...parts) · basename(p, ext?) · dirname(p) · ext(p) · stem(p) · isAbsolute(p) · resolve(p) · sep"
+complete = ["path", "path.join(...parts)", "path.basename(p, ext)", "path.dirname(p)", "path.ext(p)", "path.stem(p)", "path.isAbsolute(p)", "path.resolve(p)", "path.sep"]
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "db.transaction"
+kind = "method"
+sig = "Connection.transaction(fn: (db) => T, options?) → T   options = { autoSavepoint }"
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "db.query"
+kind = "method"
+sig = "Connection.query(sql, params?, options?) → Cursor   (= cursor)"
+complete = ["Connection.query(sql, params, options) → Cursor", "Connection.cursor(sql, params, options) → Cursor"]
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "Cursor"
+kind = "class"
+sig = "Cursor: for…of · next() · fetch(n) · close() · columns · rowCount · isOpen · save*(file)"
+complete = ["Cursor.next() → Row", "Cursor.fetch(n) → Result", "Cursor.close()", "Cursor.columns", "Cursor.rowCount", "Cursor.isOpen", "Cursor.save(file, options)", "Cursor.saveAsCsv(file, options)", "Cursor.saveAsExcel(file, options)", "Cursor.saveAsJson(file, options)"]
+ko = "시험용 항목"
+en = "Test entry"
+
+[[entry]]
+name = "db.importCsv"
+kind = "method"
+sig = "Connection.importCsv(file, table, options?) → { inserted, rejected, rejectsFile, file, elapsed }"
+ko = "시험용 항목"
+en = "Test entry"

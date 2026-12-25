@@ -1,0 +1,20 @@
+# 보기 형태 세 가지(편집기만·분할·미리보기만), F9 로 차례 넘기기
+id = "SC-PREV-01"
+title = "보기 형태 바꾸기"
+cases = ["MD-PREV-001", "MD-PREV-002"]
+
+steps = [
+  { set_text = "# 제목\n\n본문\n" },
+  { command = "view.mode_editor" },
+  { assert_checked = "view.mode_editor" },
+  { command = "view.mode_split" },
+  { assert_checked = "view.mode_split" },
+  { assert_unchecked = "view.mode_editor" },
+  { command = "view.mode_preview" },
+  { assert_checked = "view.mode_preview" },
+  { assert_disabled = "format.bold", note = "미리보기만이면 편집 명령은 흐림" },
+  { command = "view.mode_editor" },
+  { focus_editor = true },
+  { key = "f9" },
+  { assert_checked = "view.mode_split" },
+]

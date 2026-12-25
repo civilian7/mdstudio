@@ -1,0 +1,275 @@
+# 17-find.md(찾기와 바꾸기) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# checked = 작성 기준 커밋. 메뉴 경로·단축키는 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus·
+# manual_shortcuts_match_the_menu_default_keys 가 인벤토리와 대조한다(`검색` = menu-go, editing.ftl:3).
+# coverage: MD-FIND-001(편집기 찾기 줄) · MD-FIND-002(이 문서) · MD-FIND-003(찾기 도구 창·찾은 내용 바꾸기) · MD-FIND-004(미리보기 찾기).
+# 편집기 찾기 줄의 버튼 이름 [바꾸기]·[모두 바꾸기] 는 ftl 이 아니라 포크 로캘(forks/gpui-component/crates/component/locales/ko.yml:111-114 Input.Replace·Input.Replace All)이라 「」 대신 **[ ]** 로 적었다.
+
+# ── 문서 안에서 찾기 ──
+
+[[fact]]
+quote = "**검색 > 찾기**(Ctrl+F)"
+kind = "menu"
+source = "src/menu_layout.rs:32 (edit.find → GO_MENU 10); src/edit_cmds.rs:42 key secondary-f; resources/i18n/ko/main.ftl:83 action-edit-find; src/ui_tests/menu_map.txt:73"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "찾기 줄이 열리고 선택한 텍스트가 검색어로 들어갑니다."
+kind = "behavior"
+source = "src/edit_cmds.rs:53-58 → src/tab.rs:475-477 open_search; forks/gpui-component/crates/base/src/input/editor/search.rs:108-120 (선택한 글이 있으면 검색어). 시험 ui_tests::flows::find_and_go_to_line (Ctrl+F 명령이 찾기 줄을 연다). 선택 → 검색어는 시험 없음 — 코드로만 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "찾은 곳이 강조되고 `2/5` 처럼 위치와 개수가 나옵니다."
+kind = "screen"
+source = "forks/gpui-component/crates/base/src/input/editor/search.rs:454-458 label (\"{n}/{len}\"), forks/gpui-component/crates/component/src/input/search.rs:447-454 (라벨 표시); 시험 ui_tests::p15::find_current_color_is_stronger_than_other_matches (강조)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "Enter 는 다음, Shift+Enter 는 이전 일치로 갑니다. 끝에서는 처음으로 돕니다."
+kind = "key"
+source = "forks/gpui-component/crates/component/src/input/search.rs:204-210 on_action_enter; 시험 forks/gpui-component/crates/kit/tests/integration/input/editor.rs search_keyboard_navigation_wraps_and_escape_returns_editor_focus"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "Esc 를 누르면 찾기 줄이 닫히고 편집기로 돌아갑니다."
+kind = "key"
+source = "forks/gpui-component/crates/component/src/input/search.rs:212-214 on_action_escape; 시험 (위와 같은) search_keyboard_navigation_wraps_and_escape_returns_editor_focus (닫힘·편집기 초점)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "검색 칸 오른쪽 버튼은 대소문자 구분입니다. 검색어는 글자 그대로 찾습니다."
+kind = "behavior"
+source = "forks/gpui-component/crates/component/src/input/search.rs:372-386 (검색 칸 suffix 의 CaseSensitive 버튼); 시험 forks/.../kit/tests/integration/input/editor.rs search_case_toggle_recomputes_matches_and_buttons_wrap, search_treats_regex_metacharacters_literally_and_handles_no_matches"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "**검색 > 다음 찾기**(F3)·**검색 > 이전 찾기**(Shift+F3)는 마지막 검색어로 찾습니다."
+kind = "key"
+source = "src/menu_layout.rs:36-37; src/edit_cmds.rs:44-46 (f3·shift-f3), :60-61 → src/tab.rs:480-500 find_step (검색 세션의 검색어로 커서부터 찾음, 검색어가 없으면 찾기 줄을 엶); 시험 ui_tests::flows::find_and_go_to_line (다음 찾기가 일치를 고른다)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "단어를 오른쪽 클릭해 **이 단어 찾기**를 선택해도 됩니다."
+kind = "menu"
+source = "src/editor_spot_menu.rs:230 등록, :316 WORD_POPUP, :692-705 (그 단어로 검색어를 넣고 찾기 줄을 엶); resources/i18n/ko/spotmenu.ftl:64 action-spot-find_word; src/ui_tests/menu_map.txt:246-247 md_editor_at/word; 시험 ui_tests::spot_menu::paragraph_quote_task_and_word_groups_edit_that_place"
+checked = "e14d8caf"
+
+# ── 문서 안에서 바꾸기 ──
+
+[[fact]]
+quote = "**검색 > 바꾸기**(Ctrl+H)"
+kind = "menu"
+source = "src/menu_layout.rs:35; src/edit_cmds.rs:43 key secondary-h (enabled_when menu_ctx::write), :59 open_search(true); resources/i18n/ko/main.ftl:85"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "검색어를 입력하고 Tab 을 눌러 바꿀 텍스트를 입력합니다."
+kind = "key"
+source = "forks/gpui-component/crates/component/src/input/search.rs:216-245 cycle_focus; 시험 forks/.../kit/tests/integration/input/editor.rs replace_overlay_tabs_to_replacement_and_replace_all_is_one_undo"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "**[바꾸기]** 버튼은 현재 일치 하나를, **[모두 바꾸기]** 버튼은 모든 일치를 바꿉니다. 모두 바꾸기도 Ctrl+Z 한 번으로 실행 취소합니다."
+kind = "behavior"
+source = "forks/gpui-component/crates/component/src/input/search.rs:283-309 replace_next·replace_all, :408-426 버튼; locales/ko.yml:111-114; 시험 forks/.../editor.rs replace_overlay_tabs_to_replacement_and_replace_all_is_one_undo, replace_one_updates_unicode_match_offsets_and_undoes_atomically"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "읽기 전용 문서에서는 바꾸기 칸이 나오지 않습니다."
+kind = "behavior"
+source = "forks/gpui-component/crates/base/src/input/editor/search.rs:64 (replace_mode && replaceable), forks/gpui-component/crates/component/src/input/search.rs:323-326; 시험 forks/.../editor.rs open_replace_panel_tracks_live_readonly_changes, readonly_editor_rejects_native_mutations_and_keeps_search_available"
+checked = "e14d8caf"
+
+# ── 파일에서 찾기 ──
+
+[[fact]]
+quote = "**검색 > 파일에서 찾기**(Ctrl+Shift+F)를 클릭합니다. 아래 도구 창에 찾기 탭이 열립니다."
+kind = "menu"
+source = "src/menu_layout.rs:34; src/find_panel.rs:49 KEY ctrl-shift-f, :767 등록, :784-794 (도구 창을 열고 선택한 글로 채움); 시험 ui_tests::chat_find::find_key_is_ctrl_shift_f_like_sql_studio"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "「내용」, 「파일 이름」, 「이 문서」 중 찾을 대상을 선택합니다."
+kind = "screen"
+source = "src/find_panel.rs:576-578 kind 칩; resources/i18n/ko/files.ftl:90-92 find-scope-content·names·document; 시험 ui_tests::chat_find::find_panel_searches_with_filesearch_and_remembers_queries (내용·이름), ui_tests::k11::document_find_modes_plain_wildcard_and_regex (이 문서)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "범위 드롭다운에서 「탐색기 폴더」, 「현재 문서 폴더」, 「폴더 선택...」"
+kind = "screen"
+source = "src/find_panel.rs:605-630 범위 칩·메뉴, :254-265 scope_roots; resources/i18n/ko/findx.ftl:12-14. 시험은 폴더 범위(run_for_test)만 — 드롭다운 항목은 코드로만 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "결과는 파일마다 묶이고 상태 줄에 일치 수가 나옵니다."
+kind = "screen"
+source = "src/find_panel/memo.rs:218-241 (파일마다 FileGroup), :390-411 status_text; resources/i18n/ko/findx.ftl findx-status-files; 시험 ui_tests::chat_find::find_panel_searches_with_filesearch_and_remembers_queries (파일 머리 3 + 줄 3, 상태 줄에 수)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "「대소문자 구분」·「단어 단위」·「정규식」 | 검색어를 읽는 방법"
+kind = "behavior"
+source = "src/find_panel.rs:580-597 토글, src/find_panel/memo.rs:93-110 options; resources/i18n/ko/files.ftl:93-95; 시험 crates/core/filesearch/tests/search.rs content_search_korean_literal_and_ranges (대소문자·정규식·낱말), name_search_substring_mask_regex_word"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "「여러 줄」 | 내용 찾기에서 정규식이 줄을 넘어 맞습니다"
+kind = "behavior"
+source = "src/find_panel.rs:598-601 (정규식·내용일 때만 켬), src/find_panel/memo.rs:98; resources/i18n/ko/findx.ftl:4; 시험 crates/core/filesearch/tests/search.rs multiline_regex_spans_lines"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "「와일드카드」 | 「이 문서」에서만. `*` 는 아무 글자, `?` 는 한 글자 이하. 정규식과 함께 켜지지 않습니다"
+kind = "behavior"
+source = "src/find_panel.rs:581-596 (와일드카드는 Document 에서만, 정규식과 서로 배타); resources/i18n/ko/files.ftl:96; 시험 ui_tests::k11::document_find_modes_plain_wildcard_and_regex"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "포함·「제외」 칸 | `*.md;*.txt` 처럼 `;` 로 나눈 파일 마스크"
+kind = "behavior"
+source = "crates/core/filesearch/src/lib.rs:72-75 include·exclude (`;`·`,` 로 나눔); src/find_panel.rs:634-635; resources/i18n/ko/files.ftl:88 find-include, findx.ftl:3 findx-exclude; 시험 crates/core/filesearch/tests/search.rs hidden_and_gitignore_options (포함·제외)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "처음에는 숨김 파일을 찾지 않고 `.gitignore` 를 따릅니다"
+kind = "default"
+source = "src/find_panel.rs:120-136 FindMemo::default (hidden false, gitignore true); 시험 find_panel::tests::memo_round_trip_and_broken_file (빠진 칸은 기본값, gitignore 참), crates/core/filesearch/tests/search.rs hidden_and_gitignore_options. 설정 창 항목이 아니라 찾기 도구 창의 첫 상태"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "`path:회의`(경로), `file:보고`(파일 이름), `line:(설탕 밀가루)`(같은 줄에 모두), `-초안`(그 줄 빼기)"
+kind = "behavior"
+source = "modules/nav/src/query.rs:1-12, :122-137; src/find_panel/memo.rs:132-133, :223-229; 시험 md-studio-nav::searchquery_cases (modules/nav/tests/specs/searchquery.json), md-studio-nav::query::tests::exclusions"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "검색 칸의 ↑·↓ 는 최근 검색어 10개를 불러옵니다."
+kind = "limit"
+source = "src/find_panel.rs:770-771 (up·down, MdFindQuery 문맥), src/find_panel/memo.rs:25-31 step_recent; crates/core/filesearch/src/shown.rs:10 MAX_RECENT = 10; 시험 ui_tests::chat_find::find_panel_searches_with_filesearch_and_remembers_queries (↑↓ 차례)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "옵션과 범위는 다음 실행 때도 남습니다."
+kind = "behavior"
+source = "src/find_panel/memo.rs:10-22 remember → 데이터 폴더 find_files.json, src/find_panel.rs:290-292 load; 시험 find_panel::tests::memo_round_trip_and_broken_file"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "명령 팔레트(Ctrl+K)의 「문서에서 모두 찾기」(Ctrl+Alt+F)는 「이 문서」 쪽으로 엽니다."
+kind = "key"
+source = "src/find_panel.rs:768 (edit.find_in_document, secondary-alt-f), :793 (Kind::Document 로 엶); src/menu_layout.rs:202-203 (메뉴에서 뺌, 키는 그대로); resources/i18n/ko/files.ftl:85. 키 입력 시험 없음 — 코드로만 확인"
+checked = "e14d8caf"
+
+# ── 결과 다루기 ──
+
+[[fact]]
+quote = "결과 줄을 클릭하면 그 문서가 열리고 일치한 곳이 선택됩니다."
+kind = "behavior"
+source = "src/find_panel.rs:361-362 (Clicked·Activated·Preview → open_row), src/find_panel/memo.rs:450-462 (open_at 줄·범위). 시험 없음 — 코드로만 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "오른쪽 클릭 메뉴에는 「경로 복사」, 「파일 탐색기에서 보기」, 「모두 접기」 등이 있습니다."
+kind = "screen"
+source = "src/find_panel.rs:326-358 문맥 메뉴(열기·경로 복사·파일 탐색기에서 보기, 파일 묶음이 있으면 모두 접기·모두 펼치기); resources/i18n/ko/findx.ftl:17-19, nav.ftl:54-55. 시험 없음 — 코드로만 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "상태 줄의 정렬 버튼은 「찾은 순서」, 「경로순」, 「일치 많은 순」을 차례로 바꿉니다."
+kind = "behavior"
+source = "src/find_panel.rs:661-665, :696-698; src/find_panel/memo.rs:432-440 cycle_sort; resources/i18n/ko/nav.ftl:50-52. 시험 없음 — 코드로만 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "찾는 중에는 Esc 나 「중지」로 멈춥니다."
+kind = "key"
+source = "src/find_panel.rs:501-505 중지 아이콘, :684-695 상태 줄 중지 칩, :751-756 Esc; src/find_panel/memo.rs:359-366 stop; resources/i18n/ko/findx.ftl:6, :50 (findx-stop_tip 「찾기 중지 (Esc)」); 시험 ui_tests::chat_find::find_panel_searches_with_filesearch_and_remembers_queries (stop_for_test — Esc 키 자체는 시험 없음)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "결과 파일 5,000개나 일치 20,000개에 닿으면 멈추고 「상한 도달」이 나옵니다."
+kind = "limit"
+source = "crates/core/filesearch/src/lib.rs:37-40 DEFAULT_MAX_FILES·DEFAULT_MAX_MATCHES, src/find_panel.rs:387 Limits::default(); src/find_panel/memo.rs:401 (Stop::Limit → findx-status-limit); 시험 crates/core/filesearch/tests/search.rs limits_stop_while_walking (한도에서 Stop::Limit — 숫자는 시험에서 줄여 씀)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "16MB 를 넘는 파일과 이진 파일은 건너뛰고 「건너뜀」 수로 알립니다."
+kind = "limit"
+source = "crates/core/filesearch/src/lib.rs:42 DEFAULT_MAX_FILE_BYTES = 16 MiB (memo.rs:108 ..Options::default()), :198-199 skipped; src/find_panel/memo.rs:405-407 findx-status-skipped; 시험 crates/core/filesearch/tests/search.rs encodings_binary_and_size (이진·너무 큰 파일 건너뜀)"
+checked = "e14d8caf"
+
+# ── 찾은 내용 바꾸기 ──
+
+[[fact]]
+quote = "「내용」이나 「이 문서」로 먼저 찾습니다."
+kind = "behavior"
+source = "src/find_panel.rs:521-531 (이름 찾기에는 바꾸기 버튼 없음); src/find_panel/memo.rs:477-481 (찾은 결과가 없으면 nav-find-replace_first 알림)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "찾기 도구 창의 바꾸기 버튼을 클릭하고 「바꿀 내용」을 입력합니다."
+kind = "screen"
+source = "src/find_panel.rs:521-531 (툴팁 nav-find-replace_toggle), :554-575 (바꿀 내용 칸·미리보기… 칩); src/find_replace.rs:375 창 제목; resources/i18n/ko/nav.ftl:35-37, :41"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "「미리보기」를 클릭합니다. 「찾은 내용 바꾸기」 창에 파일마다 바뀌는 줄의 전후가 나옵니다."
+kind = "screen"
+source = "src/find_panel.rs:569-574 (미리보기… 칩 → preview_replace); src/find_replace.rs:375 창 제목 nav-find-replace_title, :429-487 render_rows (파일 머리·줄마다 - 전 / + 후); resources/i18n/ko/nav.ftl:37, :41; 시험 ui_tests::k11::replace_in_files_writes_closed_files_to_disk_and_edits_open_tabs (파일 넷 + 바뀌는 줄 × 전·후 = 14줄)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "바꾸지 않을 줄은 체크를 끄고 **[확인]** 버튼을 클릭합니다."
+kind = "behavior"
+source = "src/find_replace.rs:459-468 줄 체크, :392 확인 버튼(common-ok, crates/core/i18n/locales/ko/common.ftl:3); 시험 ui_tests::k11::replace_in_files_writes_closed_files_to_disk_and_edits_open_tabs (끈 줄은 그대로), find_replace::tests::disk_apply_only_touches_checked_lines"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "열린 탭은 편집기에서 바꾸고 저장하지 않습니다. 탭마다 Ctrl+Z 한 번으로 실행 취소합니다."
+kind = "behavior"
+source = "src/find_replace.rs:9-11; resources/i18n/ko/nav.ftl:66 nav-find-replace_tab_note; 시험 ui_tests::k11::replace_in_files_writes_closed_files_to_disk_and_edits_open_tabs (탭만 바뀌고 디스크 그대로). 탭의 실행 취소 한 번은 「이 문서」 하나 바꾸기에서만 시험(document_replace_one_steps_and_wraps) — 파일 바꾸기의 Ctrl+Z 는 코드·화면 문구로만 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "결과 파일이 300개를 넘으면 바꾸지 않습니다."
+kind = "limit"
+source = "src/find_replace.rs:42 MAX_FILES = 300, :330-333 (넘으면 nav-find-too_many 알림 후 그만둠). 시험 없음 — 코드로만 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "읽기 전용 탭, 손상된 문서, UTF-8 이 아닌 문서, 미리 본 뒤 바뀐 파일은 건너뛰고 그 수를 알립니다."
+kind = "behavior"
+source = "src/find_replace.rs:17-19; resources/i18n/ko/nav.ftl:68 replace_left_out, :70 replace_skipped; 시험 ui_tests::k11::replace_in_files_writes_closed_files_to_disk_and_edits_open_tabs (읽기 전용 탭 건너뜀 1), ui_tests::k11::replace_skips_tabs_edited_after_the_preview, find_replace::tests::files_changed_since_the_preview_are_skipped_and_counted, find_replace::tests::unreadable_damaged_and_legacy_files_are_left_out"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "「이 문서」에서는 「하나 바꾸기」로 커서 뒤 일치를 하나씩 바꿉니다. 끝이면 처음부터 찾습니다."
+kind = "behavior"
+source = "src/find_panel.rs:557-567, src/find_panel/memo.rs:316-356 replace_one; resources/i18n/ko/nav.ftl:38-39; 시험 ui_tests::k11::document_replace_one_steps_and_wraps"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "열려 있지 않은 파일은 디스크에 바로 저장되고 실행 취소할 수 없습니다."
+kind = "behavior"
+source = "src/find_replace.rs:12-16; resources/i18n/ko/nav.ftl:67 nav-find-replace_disk_note; 시험 ui_tests::k11::replace_in_files_writes_closed_files_to_disk_and_edits_open_tabs (탭을 열지 않고 디스크에 씀, 알림 md-replace-disk-note 보임)"
+checked = "e14d8caf"
+
+# ── 미리보기 안에서 찾기 ──
+
+[[fact]]
+quote = "**보기 > 보기 형태 > 미리보기만**이면 편집기 도구 모음에 「미리보기에서 찾기」 칸이 있습니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:121-124 view/mode 30 view.mode_preview; src/editor_toolbar.rs:216-221 find_field; resources/i18n/ko/preview.ftl:23 pfind-placeholder; 시험 ui_tests::editor_toolbar_custom::preview_only_find_opens_in_the_preview (도구 모음에 찾기 칸)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "입력하는 대로 찾은 곳을 강조하고 개수를 보입니다. 대소문자는 구분하지 않습니다."
+kind = "behavior"
+source = "src/preview/find.rs:36-39 (Change → run_find), :55-87 (소문자로 비교), :89-107 paint_find; 시험 ui_tests::editor_toolbar_custom::preview_only_find_opens_in_the_preview (3곳 셈). 대소문자 무시는 시험 없음 — 코드로만 확인"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "Enter·Shift+Enter, 칸 옆 화살표, F3·Shift+F3 으로 다음·이전 일치로 갑니다. Ctrl+F 는 이 칸으로 갑니다."
+kind = "key"
+source = "src/preview/find.rs:38 (PressEnter shift → 이전), :46-52 open_find(초점); src/editor_toolbar.rs:223-235 이전·다음 버튼; src/edit_cmds.rs:53-57, :71-76 (미리보기만이면 미리보기에서); 시험 ui_tests::editor_toolbar_custom::preview_only_find_opens_in_the_preview (edit.find_next·find_previous·md-pfind-next, 끝에서 돎). Enter 키 자체는 시험 없음"
+checked = "e14d8caf"

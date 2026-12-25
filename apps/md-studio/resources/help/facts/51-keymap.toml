@@ -1,0 +1,240 @@
+# 51-keymap.md(단축키 바꾸기) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 메뉴 경로·단축키는 시험 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus / manual_shortcuts_match_the_menu_default_keys 가 인벤토리와 대조한다.
+# 시험 이름은 src/ui_tests/keymap_page.rs · keymap.rs, crates/ui/shell/src/keymap/tests.rs, src/manage/mod.rs 의 함수 이름이다.
+# 소스만 근거인 동작은 source 에 「(소스만)」 을 붙였다. 화면 문구 「…」 는 resources/i18n/ko/manage.ftl·ext.ftl·cmds.ftl 또는 crates/core/i18n 의 값과 같다.
+
+# ── 단축키 쪽 열기 ──
+
+[[fact]]
+quote = "**도구 > 설정**(Ctrl+,)을 선택합니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:94-102 tools [700] 990 app.settings; resources/i18n/ko/ext.ftl:3 menu-tools = 도구; crates/ui/shell/locales/ko/shell.ftl:14 action-app-settings = 설정...; 키 src/bands.rs:256 set_keys(app.settings, [secondary-,, ctrl-alt-s]) (secondary = Windows Ctrl)"
+checked = "ab427306"
+
+[[fact]]
+quote = "「단축키」 범주를 클릭합니다."
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:11 mdkm-page = 단축키; src/manual_inventory.rs:124 Page::Keymap => mdkm.page; 시험 ui_tests::keymap_page::keymap_page_opens_from_the_menu_and_virtualizes_the_list (lumi-settings-cat-mdkm.page 범주)"
+checked = "ab427306"
+
+[[fact]]
+quote = "명령 팔레트(Ctrl+K)에서 「단축키 설정...」을 실행해도 같은 쪽이 열립니다."
+kind = "behavior"
+source = "src/menu_layout.rs:213-216 tools.keymap 메뉴에서 뺌(팔레트에는 남음); src/manage/mod.rs:20 등록, 시험 manage::tests registers_into_full_registry (menu_placement none); resources/i18n/ko/manage.ftl:3 action-tools-keymap = 단축키 설정...; crates/ui/shell/src/actions.rs:148-153 app.command_palette 키 secondary-k(Ctrl+K); 시험 ui_tests::keymap_page::keymap_page_opens_from_the_menu_and_virtualizes_the_list (run_command tools.keymap)"
+checked = "ab427306"
+
+[[fact]]
+quote = "바꾼 단축키는 바로 적용되고 바로 저장됩니다. 설정 창의 **[취소]** 버튼을 눌러도 남습니다."
+kind = "behavior"
+source = "resources/i18n/ko/manage.ftl:55 mdkm-saved_now = 단축키는 바꾸는 즉시 적용·저장됩니다([취소]로 되돌리지 않음); src/manage/keymap_ui.rs save() → save_and_apply; 시험 ui_tests::keymap_page::keymap_page_assigns_keys_and_writes_the_file (줄 218 [취소]로 닫아도 저장은 남는다)"
+checked = "ab427306"
+
+# ── 바꾸기 ──
+
+[[fact]]
+quote = "「명령 이름·ID·메뉴·키로 찾기」"
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:12 mdkm-search = 명령 이름·ID·메뉴·키로 찾기; 시험 ui_tests::keymap_page::keymap_page_search_filters_and_sorts"
+checked = "ab427306"
+
+[[fact]]
+quote = "**[키 지정]** 버튼을 클릭합니다."
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:17 mdkm-record = 키 지정; src/manage/keymap_ui.rs render (Button mdkm-record); 시험 ui_tests::keymap_page::keymap_page_assigns_keys_and_writes_the_file"
+checked = "ab427306"
+
+[[fact]]
+quote = "Enter를 누르거나 명령을 두 번 클릭해도 됩니다."
+kind = "key"
+source = "src/manage/keymap_ui.rs list_actions lk::Activate → start_recording; render_rows MouseDown click_count == 2 → start_recording (두 번 클릭은 소스만); 시험 keymap_page_assigns_keys_and_writes_the_file (Enter = 키 지정)"
+checked = "ab427306"
+
+[[fact]]
+quote = "「키를 누르세요…」 칸이 나오면"
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:18 mdkm-recording = 키를 누르세요…; 시험 keymap_page_assigns_keys_and_writes_the_file (녹화 중)"
+checked = "ab427306"
+
+[[fact]]
+quote = "Esc를 누르면 지정을 멈춥니다."
+kind = "key"
+source = "src/manage/keymap_ui.rs capture() (bare escape → stop_recording); 시험 keymap_page_assigns_keys_and_writes_the_file (press escape → 녹화만 푼다)"
+checked = "ab427306"
+
+[[fact]]
+quote = "**[바꾸기]** 버튼은 이 명령의 키를 누른 키 하나로 바꿉니다. **[추가]** 버튼은 누른 키를 현재 키에 더합니다."
+kind = "behavior"
+source = "resources/i18n/ko/manage.ftl:19-20 mdkm-replace = 바꾸기, mdkm-add = 추가; src/manage/keymap_ui.rs render (apply_captured Assign::Replace / Assign::Add); crates/ui/shell/src/keymap.rs:280-285 Assign; 시험 keymap_page_assigns_keys_and_writes_the_file (바꾸기 경로; 추가는 소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "**[확인]** 버튼을 누르면 그 명령에서 키를 빼고 지정합니다."
+kind = "behavior"
+source = "resources/i18n/ko/manage.ftl:32 mdkm-confirm-title = 단축키 겹침; src/manage/keymap_ui.rs apply_captured (alert on_ok → assign, take_from_others = true); crates/ui/shell/src/keymap.rs:330-334 take_from_others; 시험 keymap_page_assigns_keys_and_writes_the_file (확인 전에는 바꾸지 않는다, 교체하면 앞 명령에서 뺀다); keymap/tests.rs assign_replaces_takes_from_others_and_resets_to_default"
+checked = "ab427306"
+
+# ── 지우기와 기본값 ──
+
+[[fact]]
+quote = "**[지우기]** 버튼은 고른 명령의 키를 모두 없앱니다. 확인 창은 뜨지 않습니다."
+kind = "behavior"
+source = "resources/i18n/ko/manage.ftl:21 mdkm-clear = 지우기; src/manage/keymap_ui.rs render (Button mdkm-clear → clear_keys, 확인 없음) (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "목록에서 Delete를 누르면 「단축키 지우기」 창이 뜹니다. **[확인]** 버튼을 눌러야 지워집니다."
+kind = "behavior"
+source = "resources/i18n/ko/manage.ftl:50-51 mdkm-clear_confirm-title = 단축키 지우기; src/manage/keymap_ui.rs ask_clear_keys; 시험 keymap_page_assigns_keys_and_writes_the_file (Delete → 확인 → 지우기)"
+checked = "ab427306"
+
+[[fact]]
+quote = "**[기본값]** 버튼은 고른 명령 하나를 기본 키로 되돌립니다. 바꾼 명령에서만 누를 수 있습니다."
+kind = "behavior"
+source = "resources/i18n/ko/manage.ftl:22 mdkm-reset = 기본값; src/manage/keymap_ui.rs render (Button mdkm-reset disabled when !r.modified) (소스만); crates/ui/shell/src/keymap.rs reset_to_default; 시험 keymap/tests.rs assign_replaces_takes_from_others_and_resets_to_default"
+checked = "ab427306"
+
+[[fact]]
+quote = "**[모두 기본값으로]** 버튼은 바꾼 단축키 전부를 되돌립니다. 「모든 단축키를 기본값으로」 창에서 **[확인]** 버튼을 누릅니다."
+kind = "behavior"
+source = "resources/i18n/ko/manage.ftl:37-38 mdkm-reset_all-button = 모두 기본값으로, mdkm-reset_all-title = 모든 단축키를 기본값으로; src/manage/keymap_ui.rs reset_all; 시험 keymap_page_assigns_keys_and_writes_the_file (모두 기본값 → 확인 → 재정의 비움)"
+checked = "ab427306"
+
+[[fact]]
+quote = "바꾼 명령의 키 앞에는 ● 표시가 붙습니다."
+kind = "screen"
+source = "src/manage/keymap_ui.rs render_rows (r.modified → accent ●) (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "경고 아이콘은 같은 문맥에서 키가 겹친다는 뜻입니다."
+kind = "behavior"
+source = "src/manage/keymap_ui.rs build_rows (conflicts = find_conflicts), render_rows TriangleAlert + tooltip mdkm-conflict_tip (resources/i18n/ko/manage.ftl:49 「같은 문맥에서 겹침」) (소스만; 시험 없음)"
+checked = "ab427306"
+
+# ── 쓸 수 없는 키 ──
+
+[[fact]]
+quote = "누르면 이유가 나오고 지정되지 않습니다."
+kind = "limit"
+source = "resources/i18n/ko/manage.ftl:25 mdkm-refused = { $key } 키는 지정할 수 없습니다: { $reason }; src/manage/keymap_ui.rs capture() (Reserved → message, captured 비움); 시험 keymap/tests.rs assign_replaces_takes_from_others_and_resets_to_default (ctrl- Invalid, tab Reserved)"
+checked = "ab427306"
+
+[[fact]]
+quote = "Ctrl·Alt 없이 누른 글자, Enter, Tab, Esc, 방향 키"
+kind = "limit"
+source = "crates/ui/shell/src/keymap.rs:77-95 reserved() → Reserved::Editing; resources/i18n/ko/manage.ftl:27 mdkm-reserved-editing; 시험 crates/ui/shell/src/keymap/tests.rs reserved_keys"
+checked = "ab427306"
+
+[[fact]]
+quote = "F1~F24는 혼자 써도 됩니다"
+kind = "limit"
+source = "crates/ui/shell/src/keymap.rs:49 주석과 is_function_key (1..=24); 시험 keymap/tests.rs reserved_keys"
+checked = "ab427306"
+
+[[fact]]
+quote = "Ctrl+C, V, X, Z, Y, A"
+kind = "limit"
+source = "crates/ui/shell/src/keymap.rs:101-106 Reserved::Clipboard (secondary a c v x y z, Ctrl+Shift+Z); resources/i18n/ko/manage.ftl:28 mdkm-reserved-clipboard; 시험 keymap/tests.rs reserved_keys"
+checked = "ab427306"
+
+[[fact]]
+quote = "Alt+Tab, Alt+F4 등"
+kind = "limit"
+source = "crates/ui/shell/src/keymap.rs:93-98 Reserved::System (alt tab/f4/space, ctrl-alt-delete, ctrl-esc); resources/i18n/ko/manage.ftl:29 mdkm-reserved-system; 시험 keymap/tests.rs reserved_keys"
+checked = "ab427306"
+
+[[fact]]
+quote = "Alt와 메뉴 막대 글자"
+kind = "limit"
+source = "crates/ui/shell/src/keymap.rs:108-112 Reserved::MenuAccess; resources/i18n/ko/manage.ftl:31 mdkm-reserved-menu = 메뉴 막대 접근 키(Alt+{ $key })입니다."
+checked = "ab427306"
+
+[[fact]]
+quote = "한 번에 누르는 키 4개 이상"
+kind = "limit"
+source = "crates/ui/shell/src/keymap.rs:46-70 MAX_KEYS_PER_STROKE = 3, key_count; resources/i18n/ko/manage.ftl:30 mdkm-reserved-toomany = 한 번에 누르는 키는 3개까지입니다.; 시험 keymap/tests.rs four_key_strokes_are_rejected"
+checked = "ab427306"
+
+# ── 파일로 고치기 ──
+
+[[fact]]
+quote = "명령 팔레트(Ctrl+K)에서 「단축키 파일 열기」를 실행합니다. 파일이 없으면 만들어서 편집기 탭으로 엽니다."
+kind = "menu"
+source = "resources/i18n/ko/ext.ftl:89 action-tools-keymap_file = 단축키 파일 열기; src/menu_layout.rs:213-216 (메뉴에서 뺌, 팔레트에는 남음); src/ext/keymap_file.rs register_handlers OpenKeymapFile (없으면 만들고 area.open_paths) (소스만; 시험 없음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "`\"format.bold\" = [\"ctrl-shift-b\"]`"
+kind = "behavior"
+source = "src/ext/keymap_file.rs HEADER 예시 (\"format.bold\" = [\"ctrl-shift-b\"]); src/manage/keymap_ui.rs HEADER (명령 ID = [키, ...]) (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "빈 목록 `[]`은 키 없음입니다."
+kind = "behavior"
+source = "src/ext/keymap_file.rs HEADER (빈 목록 = 키 없음); src/manage/keymap_ui.rs HEADER (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "명령 팔레트에서 「단축키 다시 불러오기」를 실행합니다."
+kind = "menu"
+source = "resources/i18n/ko/ext.ftl:90 action-tools-keymap_reload = 단축키 다시 불러오기; src/menu_layout.rs:213-216 (메뉴에서 뺌); src/ext/keymap_file.rs ReloadKeymap → load_and_apply (소스만; 시험 없음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "모르는 명령이나 쓸 수 없는 키는 빼고 적용합니다."
+kind = "behavior"
+source = "src/ext/keymap_file.rs load_and_apply → km::sanitize; crates/ui/shell/src/keymap.rs:351-370 sanitize (unknown_id·bad_key·reserved 뺌); 시험 keymap/tests.rs sanitize_drops_unknown_invalid_and_reserved"
+checked = "ab427306"
+
+[[fact]]
+quote = "설정 창에서 단축키를 바꾸면 앱이 `keymap.toml`을 새로 씁니다. 직접 적은 주석은 그때 사라집니다."
+kind = "behavior"
+source = "src/manage/keymap_ui.rs file_text (머리 주석 + toml_edit 직렬화로 전체 다시 씀), save_and_apply (lumi_atomic::atomic_write) (소스만; 시험 없음)"
+checked = "ab427306"
+
+# ── 편집기 키 배치 ──
+
+[[fact]]
+quote = "**[편집기 프리셋...]**(단축키 쪽 아래)을 클릭하면"
+kind = "screen"
+source = "resources/i18n/ko/manage.ftl:134 mdkm-presets-button = 편집기 프리셋...; src/manage/keymap_ui.rs render (Button mdkm-presets, 설정 위에 겹쳐 연다)"
+checked = "ab427306"
+
+[[fact]]
+quote = "Visual Studio, Borland, JetBrains, VS Code 배치를 고를 수 있습니다."
+kind = "screen"
+source = "src/manage/keymap_presets.rs:32-38 PRESET_FILES (default, visualstudio, borland, jetbrains, vscode); resources/keymaps/*.toml title = 기본·Visual Studio·Borland (Delphi IDE)·JetBrains (IntelliJ)·VS Code; resources/i18n/ko/manage.ftl:140 mdkm-preset-title = 편집기 단축키 프리셋"
+checked = "ab427306"
+
+[[fact]]
+quote = "바뀌는 명령 수를 보고 **[확인]** 버튼을 누릅니다."
+kind = "behavior"
+source = "resources/i18n/ko/manage.ftl:145 mdkm-preset-summary = 바뀌는 명령 { $changes }개 · 거부 { $rejected }개; src/manage/keymap_presets.rs:262-273 (summary hint, ok = common.ok 「확인」, apply) (소스만; 시험 없음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "명령 팔레트에는 없습니다."
+kind = "behavior"
+source = "src/menu_layout.rs:325 hide_in_palette(tools.keymap_presets) (소스만)"
+checked = "ab427306"
+
+# ── 부록 ──
+
+[[fact]]
+quote = "F1을 누르고 목차 맨 끝의 「부록: 단축키」를 봅니다."
+kind = "key"
+source = "resources/i18n/ko/ext.ftl:76 action-help-manual = 사용 설명서 (키 f1, src/ext/help.rs register help.manual); src/ext/help.rs:254 pages.push(SHORTCUTS_PAGE) (목차 맨 끝); resources/i18n/ko/manage.ftl:112 help-shortcuts-title = 부록: 단축키; 시험 ext::help::pages_have_titles_and_links_resolve_in_both_languages"
+checked = "ab427306"
+
+[[fact]]
+quote = "명령 팔레트의 「단축키 목록」도 같습니다."
+kind = "menu"
+source = "resources/i18n/ko/cmds.ftl:41 action-help-shortcuts = 단축키 목록; src/menu_layout.rs:196 help.shortcuts 메뉴에서 뺌(팔레트에는 남음); src/cmd_gaps.rs:208 등록, :300-304 ShortcutsPage → help::open(pages().len()) (소스만; 시험 없음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "키가 있는 명령만 메뉴별로 나오며, 표는 창을 열 때 만들어집니다."
+kind = "behavior"
+source = "src/ext/help.rs:105-135 shortcuts_page (keys.is_empty() → continue, 메뉴 제목별 묶음, km::effective_keystrokes); src/ext/help.rs:235-241 book(cx) 를 open() 에서 호출 (소스만; 시험 없음)"
+checked = "ab427306"

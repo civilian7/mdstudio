@@ -1,0 +1,405 @@
+# 메뉴 막대: 메뉴 경로 [부모 안 순서] / 순서 명령
+edit [200]
+  10 edit.undo
+  20 edit.redo
+  100 edit.cut
+  110 edit.copy
+  120 edit.paste
+  125 edit.paste_as_code
+  128 edit.delete
+  130 edit.select_all
+  300 editor.line_duplicate
+  310 editor.line_delete
+  320 editor.line_move_up
+  330 editor.line_move_down
+  400 editor.indent
+  410 editor.outdent
+  420 editor.line_comment
+  500 editor.column_mode
+  900 view.read_only
+file [100]
+  100 file.new
+  102 file.new_from_template
+  200 file.open
+  205 file.open_folder
+  211 file.open_url
+  300 file.save
+  310 file.save_as
+  320 file.save_all
+  330 file.export
+  400 file.close
+  410 tabs.close_all
+  500 tools.doc_info
+  900 app.quit
+file/recent [220]
+  100 file.recent_0
+  101 file.recent_1
+  102 file.recent_2
+  103 file.recent_3
+  104 file.recent_4
+  105 file.recent_5
+  106 file.recent_6
+  107 file.recent_7
+  108 file.recent_8
+  109 file.recent_9
+  200 file.clear_recent
+format [300]
+  100 format.bold
+  110 format.italic
+  120 format.strike
+  130 format.code
+  210 format.bullet
+  220 format.ordered
+  230 format.task
+  240 format.quote
+  300 insert.link
+  310 insert.image
+  320 insert.table
+  330 format.code_block
+  340 insert.diagram
+  350 format.rule
+  360 insert.symbol
+  400 edit.insert_snippet_file
+format/heading [200]
+  200 format.paragraph
+  210 format.h1
+  220 format.h2
+  230 format.h3
+  240 format.h4
+  250 format.h5
+  260 format.h6
+  900 tools.number_headings
+go [250]
+  10 edit.find
+  20 edit.find_in_files
+  30 edit.replace
+  100 edit.find_next
+  110 edit.find_previous
+  200 go.line
+  210 go.last_edit
+  220 editor.matching_pair
+  300 go.heading_next
+  310 go.heading_prev
+  500 go.bookmark_toggle
+  510 go.bookmark_next
+  520 go.bookmark_prev
+  530 go.bookmark_clear
+help [900]
+  100 help.manual
+  110 help.markdown_guide
+  800 help.homepage
+  805 help.privacy
+  810 help.store_update
+  910 app.about
+tools [700]
+  200 tools.autofix
+  210 insert.download_images
+  300 table.align_box
+  310 tools.box_tree
+  320 tools.box_draw
+  600 tools.hangul_fix
+  610 tools.mcp_toggle
+  700 tools.programs_first
+  990 app.settings
+tools/programs [700]
+  10 tools.program_1
+  11 tools.program_2
+  12 tools.program_3
+  13 tools.program_4
+  14 tools.program_5
+  15 tools.program_6
+  16 tools.program_7
+  17 tools.program_8
+  18 tools.program_9
+  19 tools.program_10
+  20 tools.program_11
+  21 tools.program_12
+  22 tools.program_13
+  23 tools.program_14
+  24 tools.program_15
+  25 tools.program_16
+  26 tools.program_17
+  27 tools.program_18
+  28 tools.program_19
+  29 tools.program_20
+  800 tools.program_stop
+  900 tools.programs
+view [500]
+  245 view.home
+  250 view.activity_bar
+  255 view.statusbar
+  260 editor_toolbar.customize
+  400 view.zoom_in
+  410 view.zoom_out
+  420 view.zoom_reset
+view/display [160]
+  100 view.syntax_highlight
+  110 view.line_numbers
+  120 view.word_wrap
+  125 view.live_preview
+  130 view.folding
+  140 view.heading_path
+  150 view.minimap
+  190 view.context_bar
+view/fold [400]
+view/mode [99]
+  10 view.mode_editor
+  20 view.mode_split
+  30 view.mode_preview
+  100 view.preview
+view/split [150]
+  10 view.split_down
+  20 view.split_right
+  30 view.unsplit
+view/tool_windows [100]
+  90 view.toggle_explorer
+  100 view.toggle_outline
+  300 view.toggle_find
+  305 view.toggle_problems
+  315 view.terminal
+  316 terminal.new
+  400 view.toggle_ai_chat
+view/toolbars [115]
+  102 view.band_find
+  103 view.band_format
+  104 view.band_heading
+  105 view.band_list
+  106 view.band_insert
+  107 view.band_table
+  109 view.band_tools
+  111 view.band_bookmark
+window [800]
+  100 window.split_right
+  110 window.split_down
+  900 window.doc_0
+  901 window.doc_1
+  902 window.doc_2
+  903 window.doc_3
+  904 window.doc_4
+  905 window.doc_5
+  906 window.doc_6
+  907 window.doc_7
+  908 window.doc_8
+  909 window.doc_9
+# 문맥 메뉴: 묶음 경로 / 순서 명령
+dock/tab
+  100 view.dock.hide
+  200 view.dock.move_left
+  210 view.dock.move_right
+  220 view.dock.move_bottom
+  230 view.dock.move_top
+  300 view.dock.zoom
+md_editor
+  100 edit.undo
+  110 edit.redo
+  200 edit.cut
+  210 edit.copy
+  300 edit.paste
+  310 edit.paste_as_code
+  500 edit.delete
+  600 edit.select_all
+  700 edit.find
+  800 editor.line_duplicate
+  810 editor.line_delete
+md_editor/code
+  100 edit.code_format
+  110 edit.code_minify
+md_editor_at/blank
+  100 spot.insert_table
+  110 spot.insert_image
+  120 spot.insert_link
+  130 spot.insert_diagram
+md_editor_at/code_block
+  100 spot.code_copy
+  110 spot.code_language
+md_editor_at/heading
+  100 spot.heading_promote
+  110 spot.heading_demote
+  120 spot.heading_to_body
+  200 spot.section_select
+  210 spot.section_fold
+  220 spot.section_copy
+  300 spot.number_headings
+md_editor_at/image
+  100 spot.image_edit
+  200 spot.image_open
+  210 spot.image_copy_path
+  220 spot.image_reveal
+md_editor_at/link
+  100 go.follow_link
+  110 spot.link_edit
+  200 spot.link_copy_url
+  210 spot.link_unwrap
+md_editor_at/list
+  50 spot.task_check
+  60 spot.task_uncheck
+  100 spot.list_indent
+  110 spot.list_outdent
+  200 spot.list_bullet
+  210 spot.list_numbered
+  220 spot.list_task
+md_editor_at/paragraph
+  100 spot.heading_1
+  110 spot.heading_2
+  120 spot.heading_3
+  200 spot.list_bullet
+  210 spot.list_numbered
+  220 spot.list_task
+  300 spot.quote
+  310 spot.code_block
+md_editor_at/problem
+  100 spot.fix_problem
+md_editor_at/quote
+  100 spot.unquote
+md_editor_at/selection
+  100 format.bold
+  110 format.italic
+  120 format.code
+  130 format.link
+  200 edit.extract_note
+  300 editor.select_all_occurrences
+  310 editor.add_carets_to_line_ends
+md_editor_at/table
+  100 table.edit
+  200 table.fit
+  210 table.compact
+  300 table.row_below
+  310 table.col_right
+  400 table.copy_tsv
+  410 table.to_html
+md_editor_at/word
+  100 spot.find_word
+  110 spot.select_word_all
+md_editor_fold
+  100 editor.gutter_fold
+  110 editor.gutter_unfold
+  200 view.fold_all
+  210 view.unfold_all
+  300 view.folding
+md_editor_fold/level
+  101 view.fold_level_1
+  102 view.fold_level_2
+  103 view.fold_level_3
+  104 view.fold_level_4
+  105 view.fold_level_5
+  106 view.fold_level_6
+md_editor_gutter
+  100 editor.gutter_bookmark
+  110 go.bookmark_next
+  120 go.bookmark_prev
+  130 go.bookmark_clear
+  200 editor.gutter_goto
+  210 editor.gutter_select
+  220 editor.gutter_copy
+  223 editor.gutter_duplicate_line
+  226 editor.gutter_delete_line
+  240 editor.gutter_fix_problem
+  300 view.line_numbers
+md_editor_hscroll
+  100 editor.scroll_here
+  200 editor.scroll_left
+  210 editor.scroll_right
+md_editor_minimap
+  100 editor.minimap_here
+  200 editor.scroll_top
+  210 editor.scroll_bottom
+  300 view.minimap
+md_editor_vscroll
+  100 editor.scroll_here
+  200 editor.scroll_top
+  210 editor.scroll_bottom
+  300 editor.scroll_page_up
+  310 editor.scroll_page_down
+md_explorer/file
+  100 explorer.open
+  110 explorer.link_document
+  200 explorer.cut
+  210 explorer.copy
+  220 explorer.paste
+  300 explorer.copy_path
+  310 explorer.copy_relative_path
+  320 explorer.reveal
+  420 explorer.collapse_all
+  430 explorer.expand_all
+  500 explorer.rename
+  900 explorer.delete
+md_explorer/folder
+  100 explorer.new_file
+  110 explorer.new_folder
+  200 explorer.cut
+  210 explorer.copy
+  220 explorer.paste
+  300 explorer.copy_path
+  310 explorer.copy_relative_path
+  320 explorer.reveal
+  330 explorer.pin_folder
+  400 explorer.refresh
+  420 explorer.collapse_all
+  430 explorer.expand_all
+  500 explorer.rename
+  900 explorer.delete
+md_explorer/root
+  100 explorer.new_file
+  110 explorer.new_folder
+  150 file.open_folder
+  200 explorer.paste
+  300 explorer.copy_path
+  320 explorer.reveal
+  400 explorer.refresh
+  410 explorer.toggle_hidden
+  420 explorer.collapse_all
+  430 explorer.expand_all
+  500 explorer.remove_root
+  510 explorer.move_root_up
+  520 explorer.move_root_down
+  880 explorer.go_up
+  890 explorer.pick_root
+md_outline_figure
+  100 outline.go
+  200 outline.open_image
+  210 outline.copy_image_url
+  300 outline.fold_all
+  310 outline.unfold_all
+md_outline_group
+  100 outline.fold
+  110 outline.unfold
+  200 outline.fold_children
+  210 outline.unfold_children
+  220 outline.fold_all
+  230 outline.unfold_all
+md_outline_heading
+  100 outline.go
+  110 outline.select_section
+  200 outline.fold
+  210 outline.unfold
+  220 outline.fold_children
+  230 outline.unfold_children
+  240 outline.fold_all
+  250 outline.unfold_all
+  300 outline.promote
+  310 outline.demote
+  400 outline.copy_section
+  900 outline.delete_section
+md_outline_table
+  100 outline.go
+  110 outline.edit_table
+  300 outline.fold_all
+  310 outline.unfold_all
+md_preview
+  100 edit.copy
+  110 edit.select_all
+  200 edit.find
+  210 edit.find_next
+  220 edit.find_previous
+  410 file.export
+md_tabs
+  100 file.close
+  110 tabs.close_others
+  120 tabs.close_right
+  130 tabs.close_saved
+  140 tabs.close_all
+  200 tabs.pin
+  300 tabs.copy_path
+  310 tabs.reveal
+  400 window.split_right
+  410 window.split_down

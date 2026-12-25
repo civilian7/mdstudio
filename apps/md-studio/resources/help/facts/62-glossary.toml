@@ -1,0 +1,170 @@
+# 62-glossary.md(용어집) 근거. docs/96 5절 형식. 실행 파일에 묻지 않는다.
+# 화면 문구 근거는 resources/i18n/ko/·en/ 의 키 값과 같다. 용어 뜻은 이미 완성된 쪽(10~53)의 서술을 따랐다.
+# 「…」 인용은 쓰지 않았다(권장 표기는 평문). 메뉴 경로는 본문에 쓰지 않았다.
+# checked = 작성 기준 커밋.
+
+# ── 화면 용어 ──
+
+[[fact]]
+quote = "버튼"
+kind = "term"
+source = "resources/help/ko/03-layout.md 표·04-tut-first.md 등 여러 쪽에서 쓰는 컨트롤 이름"
+checked = "e0958f39"
+
+[[fact]]
+quote = "문서"
+kind = "term"
+source = "resources/help/ko/10-documents.md 머리 줄(문서 열기와 저장)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "탭"
+kind = "term"
+source = "resources/help/ko/24-tabs-windows.md 3절(문서 탭을 다루고)·03-layout.md 표 「문서 탭 줄」"
+checked = "e0958f39"
+
+[[fact]]
+quote = "탭 그룹"
+kind = "screen"
+source = "resources/i18n/ko/nav.ftl:5,7,11 (action-window-split_right·split_down·join_groups)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "도구 창"
+kind = "term"
+source = "resources/help/ko/03-layout.md 표(왼쪽·오른쪽·아래 도구 창), 24-tabs-windows.md 「도구 창 열고 닫기」"
+checked = "e0958f39"
+
+[[fact]]
+quote = "활동 바"
+kind = "term"
+source = "resources/help/ko/03-layout.md 표·본문(활동 바 버튼, 보기 > 활동 바). 화면 문구 키는 찾지 못함"
+checked = "e0958f39"
+
+[[fact]]
+quote = "상태 표시줄"
+kind = "screen"
+source = "resources/i18n/ko/selection.ftl:60 (mdsel-g-status = 상태 표시줄)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "편집기 도구 모음"
+kind = "screen"
+source = "resources/i18n/ko/p15.ftl:18 (menu-view-toolbars = 편집기 도구 모음)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "소스 편집기"
+kind = "term"
+source = "resources/help/ko/20-preview.md:3 (원문을 고치는 소스 편집기)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "미리보기"
+kind = "screen"
+source = "resources/i18n/ko/cmds.ftl:23 (action-view-preview_only = 미리보기만), main.ftl:19"
+checked = "e0958f39"
+
+[[fact]]
+quote = "보기 형태"
+kind = "screen"
+source = "resources/i18n/ko/main.ftl:114 (menu-view-mode), main.ftl:15·17·19 (편집기만·편집기 + 미리보기·미리보기만)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "실시간 미리보기"
+kind = "screen"
+source = "resources/i18n/ko/editorview.ftl:3 (action-view-live_preview = 실시간 미리보기)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "홈 탭"
+kind = "screen"
+source = "resources/i18n/ko/home.ftl:2,4 (action-view-home = 홈, home-tab = 홈), 03-layout.md 표 「홈 탭」"
+checked = "e0958f39"
+
+[[fact]]
+quote = "탐색기"
+kind = "screen"
+source = "resources/i18n/ko/main.ftl:93 (tool-explorer = 탐색기)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "작업 폴더"
+kind = "screen"
+source = "resources/i18n/ko/files.ftl:21 (action-explorer-remove_root = 작업 폴더에서 닫기), files.ftl:153"
+checked = "e0958f39"
+
+[[fact]]
+quote = "문제"
+kind = "screen"
+source = "resources/i18n/ko/cmds.ftl:11 (action-go-problem_next = 다음 문제), cmds.ftl:45 (cmds-no_problems), problems.ftl:1 (문제 도구 창)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "명령 팔레트"
+kind = "screen"
+source = "resources/i18n/ko/home.ftl:26 (명령 팔레트를 열면 · Ctrl+K), resources/help/ko/01-start.md 13행"
+checked = "e0958f39"
+
+[[fact]]
+quote = "문서 속성(프런트매터)"
+kind = "term"
+source = "resources/help/ko/21-outline.md:75 (문서 맨 앞의 문서 속성(프런트매터))"
+checked = "e0958f39"
+
+# ── 기능 용어 ──
+
+[[fact]]
+quote = "선택하다"
+kind = "term"
+source = "resources/help/ko/18-templates.md:16 (스니펫을 선택해), 04-tut-first.md 등 본문 동사 쓰임"
+checked = "e0958f39"
+
+[[fact]]
+quote = "실행 취소 / 다시 실행"
+kind = "screen"
+source = "resources/i18n/ko/main.ftl:101 (action-edit-undo = 실행 취소), main.ftl:103 (action-edit-redo = 다시 실행); 실행 취소 Ctrl+Z는 resources/help/ko/16-insert.md 본문"
+checked = "e0958f39"
+
+[[fact]]
+quote = "템플릿 / 스니펫"
+kind = "screen"
+source = "resources/i18n/ko/files.ftl:106 (템플릿으로 새 문서...), files.ftl:109 (스니펫 삽입...); resources/help/ko/18-templates.md 머리 줄"
+checked = "e0958f39"
+
+[[fact]]
+quote = "플러그인"
+kind = "term"
+source = "resources/help/ko/42-plugins.md:3 (플러그인은 문서를 읽고 고치는 작은 자바스크립트 확장)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "TextBundle / TextPack"
+kind = "screen"
+source = "resources/i18n/ko/bundle.ftl:2 (action-file-save_as_textbundle = TextBundle로 저장...); resources/help/ko/31-textbundle.md:3 (통칭 번들 쓰임은 31절 본문)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "복구 사본"
+kind = "screen"
+source = "resources/i18n/ko/files.ftl:183 (복구 사본을 암호화할 수 없어); resources/help/ko/12-recovery.md:11 (복구 사본 표 행)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "AI 에이전트 연결(MCP)"
+kind = "term"
+source = "resources/help/ko/41-mcp.md:1,3 (표준 MCP 연결 설명)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "에이전트 모드"
+kind = "screen"
+source = "resources/i18n/ko/aichat.ftl:56 (aichat-options-agent = 에이전트 모드), aichat.ftl:50 (에이전트 모드가 켜져 있습니다); resources/help/ko/40-ai.md:47"
+checked = "e0958f39"
+
+[[fact]]
+quote = "페이지"
+kind = "term"
+source = "resources/help/ko/50-settings.md:8·11 (설정 창 왼쪽 목록에서 페이지를 선택)"
+checked = "e0958f39"

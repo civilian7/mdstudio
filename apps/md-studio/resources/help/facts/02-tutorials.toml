@@ -1,0 +1,27 @@
+# 02-tutorials.md(따라하기 안내) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+
+[[fact]]
+quote = "**연습 파일 열기** 링크를 클릭하면 시작 파일을 복사하고 첫 문서를 엽니다."
+kind = "behavior"
+source = "src/ext/tutorials.rs open·show (사본 폴더의 첫 .md 를 연다); crates/ui/shell/src/help_window.rs route_app_link (F1 창 링크 → 앱 처리기); 시험 ui_tests::tutorials::tutorial_link_copies_practice_files_and_asks_before_copying_again"
+
+[[fact]]
+quote = "문서 폴더 아래 `MDStudio 따라하기` 폴더 안의 편 이름 폴더(예: `MDStudio 따라하기\\05-tut-report`)"
+kind = "behavior"
+source = "src/ext/tutorials.rs documents_root (dirs::document_dir) · dest_dir (<문서>\\<tutorial-folder>\\<편>); resources/i18n/ko/ext.ftl tutorial-folder = MDStudio 따라하기"
+
+[[fact]]
+quote = "이미 받은 연습 파일이 있으면 처음 상태로 다시 받을지 묻습니다. **[예]** 버튼은 다시 받고, **[아니요]** 버튼은 지금 있는 것을 그대로 엽니다."
+kind = "behavior"
+source = "src/ext/tutorials.rs open (YesNoCancel: YES 복사, NO 그대로 열기); crates/ui/shell/locales/ko/shell.ftl:200-201 msgbox-yes·no; 시험 ui_tests::tutorials::tutorial_link_copies_practice_files_and_asks_before_copying_again (msgbox-no → 고친 글 그대로, msgbox-yes → 원본으로·사용자가 더한 파일은 남음)"
+
+[[fact]]
+quote = "연습 파일 링크는 앱 안 설명서(F1)에서만 동작합니다."
+kind = "limit"
+source = "build_guide.py(웹 변환)가 mdstudio-tutorial: 링크를 안내 글로 바꾼다(E:\\works\\PROJECTS\\mdstudio\\build_guide.py tutorial_links)"
+
+# ── AI 앱과 함께(2026-11-20, 45-tut-agents) ──
+[[fact]]
+quote = "이 편은 「AI와 확장」 부에 있습니다. Claude Desktop·Claude Code·Codex CLI·Gemini CLI 가운데 하나가 필요합니다."
+kind = "behavior"
+source = "src/ext/help.rs group_of(4x = help-group-ai 「AI와 확장」); 45-tut-agents 는 04~09 「따라하기」 부가 차서 45 에 둔다(docs/100 11.3절); 근거 facts/45-tut-agents.toml(2026-11-20 45-tut-claude 에서 이름 바꿈, 에이전트 넷)"

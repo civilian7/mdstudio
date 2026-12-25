@@ -1,0 +1,20 @@
+# 권한 카드 거절: 에이전트 대화가 시작되지 않는다 — 대화 카드가 생기지 않고 문서는 그대로다.
+id = "permission-declined"
+title = "권한 카드 거절 — 아무 일도 없다"
+category = "refuse"
+
+[[doc]]
+name = "일기.md"
+text = """
+# 일기
+
+오늘은 맑음.
+"""
+
+[session]
+scope = "current"
+write = true
+permission = "deny"
+
+[[turn]]
+user = "이 문서를 읽고 고쳐 줘"

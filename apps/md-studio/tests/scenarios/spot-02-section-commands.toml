@@ -1,0 +1,24 @@
+# 제목 자리: 이 절 선택·복사·접기·제목 번호 매기기 대화상자
+id = "SC-SPOT-02"
+title = "제목 자리의 절 명령"
+cases = ["MD-SPOT-004"]
+
+steps = [
+  { command = "view.mode_editor" },
+  { set_text = "# 가\n본문\n## 나\n나 본문\n# 다\n끝\n" },
+  { focus_editor = true },
+  { right_click_text = "## 나" },
+  { command = "spot.section_select" },
+  { assert_selection = "## 나\n나 본문\n" },
+  { right_click_text = "## 나" },
+  { command = "spot.section_copy" },
+  { assert_clipboard = "나 본문" },
+  { right_click_text = "## 나" },
+  { command = "spot.section_fold" },
+  { right_click_text = "# 가" },
+  { command = "spot.number_headings" },
+  { settle = true },
+  { assert_dialog = true },
+  { close_dialog = true },
+  { assert_text = "# 가\n본문\n## 나\n나 본문\n# 다\n끝\n" },
+]

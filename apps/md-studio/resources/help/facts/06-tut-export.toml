@@ -1,0 +1,28 @@
+# 06-tut-export.md(따라하기: PDF·Word 로 내보내기) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 모든 단계는 짝 시나리오 tests/scenarios/tut-06-export.toml 이 그대로 돈다.
+# 아래한글(.hwpx) 내보내기는 숨겼다(src/export/dialog.rs HANCOM_EXPORT = false) — docs/100 의 「한글로 내보내기」는 되살릴 때 더한다.
+
+[[fact]]
+quote = "`MDStudio 따라하기\\06-tut-export` 폴더의 `주간 보고.md` 탭이 열립니다. 표·그림·링크가 이미 들어 있는 문서입니다."
+kind = "behavior"
+source = "시나리오 tut-06-export(tutorial 06-tut-export → wait_file → assert_title); resources/tutorials/06-tut-export/ko/주간 보고.md (표·그림·링크)"
+
+[[fact]]
+quote = "**보기 > 보기 형태 > 미리보기만** … 소스 편집기가 숨고 문서 모양만 보입니다. … **보기 > 보기 형태 > 편집기 + 미리보기**"
+kind = "behavior"
+source = "시나리오 tut-06-export(command view.mode_preview → assert_checked, command view.mode_split → assert_checked); 시나리오 prev-01-view-modes; resources/i18n/ko/main.ftl:19 미리보기만"
+
+[[fact]]
+quote = "**파일 > 내보내기...**(Ctrl+E) … 「내보내기」 창 … 「PDF 파일」 … 「파일 이름」이 `주간 보고.pdf` … **[확인]** … 창이 닫히고 연습 폴더에 `주간 보고.pdf` 가 생깁니다."
+kind = "behavior"
+source = "시나리오 tut-06-export(command file.export → click lumi-settings-cat-pdf → click md-export-ok → wait_file 주간 보고.pdf, %PDF 머리 → assert_dialog false); resources/i18n/ko/export.ftl:21 내보내기, :25 파일 이름, :45 PDF 파일; 시험 ui_tests::export_dialog::export_dialog_swaps_only_the_extension (기본 이름 = 문서 이름 + 확장자)"
+
+[[fact]]
+quote = "「폴더」는 지금 문서가 있는 폴더로 정해집니다."
+kind = "behavior"
+source = "시험 ui_tests::export_dialog::export_dialog_swaps_only_the_extension (기본 폴더 = 문서 폴더); resources/i18n/ko/export.ftl:24 export-folder = 폴더"
+
+[[fact]]
+quote = "「Word 문서(.docx)」를 선택 … **[확인]** … 연습 폴더에 `주간 보고.docx` 가 생깁니다."
+kind = "behavior"
+source = "시나리오 tut-06-export(command file.export → click lumi-settings-cat-docx → click md-export-ok → wait_file 주간 보고.docx, PK 머리); resources/i18n/ko/export.ftl:49"

@@ -1,0 +1,15 @@
+# 오른쪽 탭 닫기, 탭 고정 켜고 끄기
+id = "SC-WIN-02"
+title = "탭 고정과 오른쪽 탭 닫기"
+cases = ["MD-WIN-006"]
+
+steps = [
+  { open = ["fixtures/a.md", "fixtures/b.md"] },
+  { select_tab = 0 },
+  { command = "tabs.close_right" },
+  { assert_tab_count = 1 },
+  { command = "tabs.pin" },
+  { assert_checked = "tabs.pin" },
+  { command = "tabs.pin" },
+  { assert_unchecked = "tabs.pin" },
+]

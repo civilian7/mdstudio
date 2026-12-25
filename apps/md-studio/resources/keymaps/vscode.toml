@@ -1,0 +1,23 @@
+# VS Code 와 비슷한 편집기 단축키(기본 배치와 다른 것만). 도구 > 키맵 프리셋에서 고르고 [확인]. (Editor shortcuts close to VS Code; only what differs from the default.)
+#
+# 맥(macOS) 키(2026-11-26, docs/104 3.1절): `[bindings]` 는 Windows·Linux 표다. 맥에서는 아래 규칙으로 맥 표를 만든다(src/manage/keymap_presets.rs `parse_preset`).
+#   [preset] mac_ctrl = "secondary"  한 타짜리 `ctrl-` 키를 `cmd-`(⌘)로 옮긴다. 두 타 이상 조합은 첫 타 ⌘K 가 명령 찾기와 겹쳐 Ctrl 그대로.
+#            mac_ctrl = "ctrl"       전부 그대로(안 적으면 이것 — 내 배치 파일은 예전과 같다).
+#   [preset] mac_skip = ["명령 ID"]   맥에서는 그 명령을 배치에서 뺀다(기본 키 그대로 — 맥 예약 키이거나 맥 IDE 에 대응이 없을 때).
+#   [macos] "명령 ID" = [키…]          그 명령은 번역하지 않고 이 목록을 쓴다(`[]` = 키 없음). 맥 IDE 의 실제 배치를 따를 때.
+# 맥 예약 키(⌘Q·W·H·M·Tab·Space·, ⌥⌘Esc ⇧⌘3/4/5)를 쓰면 시험이 막는다.
+
+[preset]
+id = "vscode"
+title = "VS Code"
+mac_ctrl = "secondary"
+
+[bindings]
+"editor.select_next_occurrence" = ["ctrl-d"]
+"editor.select_all_occurrences" = ["ctrl-shift-l"]
+"editor.line_duplicate" = ["shift-alt-down"]
+"editor.add_cursor_above" = ["ctrl-alt-up"]
+"editor.add_cursor_below" = ["ctrl-alt-down"]
+"editor.matching_pair" = ["ctrl-shift-\\"]
+
+# 맥: 모두 mac_ctrl 로 ⌘(다음 같은 것 ⌘D, 같은 것 모두 ⇧⌘L, 위·아래 커서 ⌥⌘↑↓, 짝 괄호 ⇧⌘\\ — VS Code 맥 배치와 같다).

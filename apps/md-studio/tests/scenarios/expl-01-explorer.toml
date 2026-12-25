@@ -1,0 +1,18 @@
+# 탐색기: 열기·새로 고침·숨김 파일 켜고 끄기(설정에 남는다)·모두 접기
+id = "SC-EXPL-01"
+title = "탐색기 보기 명령"
+cases = ["MD-EXPL-003"]
+
+steps = [
+  { open = "fixtures/a.md" },
+  { command = "view.toggle_explorer", note = "처음엔 왼쪽 도크에 탐색기가 보인다 — 한 번 누르면 숨는다" },
+  { assert_panel = { id = "explorer", shown = false } },
+  { command = "view.toggle_explorer" },
+  { assert_panel = "explorer" },
+  { command = "explorer.refresh" },
+  { command = "explorer.collapse_all" },
+  { command = "explorer.toggle_hidden" },
+  { assert_pref = { key = "workspace.show_hidden", value = true } },
+  { command = "explorer.toggle_hidden" },
+  { assert_pref = { key = "workspace.show_hidden", value = false } },
+]

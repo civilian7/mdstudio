@@ -1,0 +1,443 @@
+[
+ {
+  "case": 1,
+  "section": "분수",
+  "why": "★분자·분모를 늘 중괄호로 감싸고 분수 전체도 감싼다 — OVER 는 앞뒤 「항」을 잡으므로 감싸지 않으면 이웃 항까지 분자로 끌려간다",
+  "tex": "\\frac{a}{b}",
+  "expect": "{{a} over {b}}"
+ },
+ {
+  "case": 2,
+  "section": "분수",
+  "why": "근의 공식(저장소 문서의 인라인 수식) — 분수 안의 근호·±·첨자",
+  "tex": "x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}",
+  "expect": "x = {{- b PLUSMINUS sqrt {b^{2} - 4 a c}} over {2 a}}"
+ },
+ {
+  "case": 3,
+  "section": "분수",
+  "why": "\\frac12 — 인자가 중괄호 없이 숫자 하나씩이다. 숫자를 붙여 읽으면 12 가 분자가 된다",
+  "tex": "\\frac12",
+  "expect": "{{1} over {2}}"
+ },
+ {
+  "case": 4,
+  "section": "분수",
+  "why": "\\dfrac 도 같은 분수다",
+  "tex": "\\dfrac{s_1^2}{n_1}",
+  "expect": "{{s_{1}^{2}} over {n_{1}}}"
+ },
+ {
+  "case": 5,
+  "section": "첨자",
+  "why": "아래 첨자",
+  "tex": "x_1",
+  "expect": "x_{1}"
+ },
+ {
+  "case": 6,
+  "section": "첨자",
+  "why": "위 첨자",
+  "tex": "x^2",
+  "expect": "x^{2}"
+ },
+ {
+  "case": 7,
+  "section": "첨자",
+  "why": "아래·위 첨자가 함께 — 저장소 문서의 것",
+  "tex": "s_1^2, s_2^2",
+  "expect": "s_{1}^{2} , s_{2}^{2}"
+ },
+ {
+  "case": 8,
+  "section": "첨자",
+  "why": "★장식 위의 첨자 — 바탕이 빈칸을 품으면 중괄호로 묶어야 첨자가 장식 전체에 붙는다",
+  "tex": "\\bar{X}_1, \\bar{X}_2",
+  "expect": "{bar {X}}_{1} , {bar {X}}_{2}"
+ },
+ {
+  "case": 9,
+  "section": "첨자",
+  "why": "바탕이 없는 첨자(왼쪽 첨자 흉내)",
+  "tex": "{}^{14}C",
+  "expect": "{}^{14} C"
+ },
+ {
+  "case": 10,
+  "section": "첨자",
+  "why": "숫자는 붙여 쓰고 소수점도 숫자 사이면 붙인다",
+  "tex": "p < 0.001",
+  "expect": "p < 0.001"
+ },
+ {
+  "case": 11,
+  "section": "근호",
+  "why": "제곱근",
+  "tex": "\\sqrt{x}",
+  "expect": "sqrt {x}"
+ },
+ {
+  "case": 12,
+  "section": "근호",
+  "why": "거듭제곱근 — ROOT n OF x",
+  "tex": "\\sqrt[3]{x}",
+  "expect": "root {3} of {x}"
+ },
+ {
+  "case": 13,
+  "section": "그리스 문자",
+  "why": "소문자",
+  "tex": "\\alpha \\beta \\gamma",
+  "expect": "alpha beta gamma"
+ },
+ {
+  "case": 14,
+  "section": "그리스 문자",
+  "why": "★대문자는 첫 글자만 대문자다(한컴 표: Gamma·Delta). 그리스 문자는 대소문자를 가린다",
+  "tex": "\\Sigma \\Delta \\Omega",
+  "expect": "Sigma Delta Omega"
+ },
+ {
+  "case": 15,
+  "section": "그리스 문자",
+  "why": "원주율 — pi 는 π 로 읽힌다",
+  "tex": "A = \\pi r^2",
+  "expect": "A = pi r^{2}"
+ },
+ {
+  "case": 16,
+  "section": "그리스 문자",
+  "why": "오일러 항등식",
+  "tex": "e^{i\\pi} + 1 = 0",
+  "expect": "e^{i pi} + 1 = 0"
+ },
+ {
+  "case": 17,
+  "section": "연산·관계",
+  "why": "곱셈·나눗셈·±",
+  "tex": "\\times \\div \\pm",
+  "expect": "times DIV PLUSMINUS"
+ },
+ {
+  "case": 18,
+  "section": "연산·관계",
+  "why": "부등호·같지 않음",
+  "tex": "\\le \\ge \\ne",
+  "expect": "LEQ GEQ !="
+ },
+ {
+  "case": 19,
+  "section": "연산·관계",
+  "why": "근사·합동·비례",
+  "tex": "\\approx \\equiv \\propto",
+  "expect": "APPROX EQUIV PROPTO"
+ },
+ {
+  "case": 20,
+  "section": "연산·관계",
+  "why": "★집합의 이항 연산은 SMALLUNION·SMALLINTER — UNION·INTER 는 큰 연산자다",
+  "tex": "\\in \\subset \\cup \\cap",
+  "expect": "IN SUBSET SMALLUNION SMALLINTER"
+ },
+ {
+  "case": 21,
+  "section": "연산·관계",
+  "why": "★가운뎃점·나블라는 한컴 명령표에 없다 — 짐작한 이름 대신 유니코드 글자를 그대로 넣는다",
+  "tex": "\\cdot \\cdots \\ldots",
+  "expect": "· cdots LDOTS"
+ },
+ {
+  "case": 22,
+  "section": "연산·관계",
+  "why": "무한대·편미분·나블라",
+  "tex": "\\infty \\partial \\nabla",
+  "expect": "inf PARTIAL ∇"
+ },
+ {
+  "case": 23,
+  "section": "연산·관계",
+  "why": "★화살표는 대소문자가 뜻을 가른다 — rarrow(→)·RARROW(⇒)",
+  "tex": "\\to \\Rightarrow \\leftrightarrow",
+  "expect": "-> RARROW lrarrow"
+ },
+ {
+  "case": 24,
+  "section": "연산·관계",
+  "why": "중괄호 글자",
+  "tex": "\\{a\\}",
+  "expect": "LBRACE a RBRACE"
+ },
+ {
+  "case": 25,
+  "section": "연산·관계",
+  "why": "프라임",
+  "tex": "f'(x)",
+  "expect": "f prime ( x )"
+ },
+ {
+  "case": 26,
+  "section": "큰 연산자",
+  "why": "합 — 아래·위가 다 있으면 FROM … TO",
+  "tex": "\\sum_{i=1}^{n} i",
+  "expect": "sum from {i = 1} to {n} i"
+ },
+ {
+  "case": 27,
+  "section": "큰 연산자",
+  "why": "적분 — 위 끝이 명령(\\infty)이어도 인자 하나다. \\, 는 1/4 빈칸",
+  "tex": "\\int_0^\\infty e^{-x^2} \\, dx",
+  "expect": "int from {0} to {inf} e^{- x^{2}} ` d x"
+ },
+ {
+  "case": 28,
+  "section": "큰 연산자",
+  "why": "첨자 없는 큰 연산자",
+  "tex": "\\sum \\prod",
+  "expect": "sum prod"
+ },
+ {
+  "case": 29,
+  "section": "큰 연산자",
+  "why": "선적분",
+  "tex": "\\int \\oint",
+  "expect": "int oint"
+ },
+ {
+  "case": 30,
+  "section": "극한·함수",
+  "why": "극한 — 한컴 예제대로 lim 아래 첨자",
+  "tex": "\\lim_{x \\to 0} \\frac{\\sin x}{x}",
+  "expect": "lim_{x -> 0} {{sin x} over {x}}"
+ },
+ {
+  "case": 31,
+  "section": "극한·함수",
+  "why": "함수 이름은 한컴이 로만체로 알아본다",
+  "tex": "\\log \\ln \\sin \\cos",
+  "expect": "log ln sin cos"
+ },
+ {
+  "case": 32,
+  "section": "극한·함수",
+  "why": "빅오",
+  "tex": "O(\\log n)",
+  "expect": "O ( log n )"
+ },
+ {
+  "case": 33,
+  "section": "극한·함수",
+  "why": "★sup 은 한컴에서 「위 첨자」 명령이다 — 그대로 쓰면 수식이 무너진다. 따옴표로 글자로 박는다",
+  "tex": "\\sup_{n} a_n",
+  "expect": "{rm \"sup\" it}_{n} a_{n}"
+ },
+ {
+  "case": 34,
+  "section": "극한·함수",
+  "why": "★글자를 낱자로 띄운다 — 붙여 두면 「in」·「pi」·「to」 같은 이어진 글자를 한컴이 명령으로 읽는다",
+  "tex": "\\operatorname{argmax}_x",
+  "expect": "{rm a r g m a x it}_{x}"
+ },
+ {
+  "case": 35,
+  "section": "괄호",
+  "why": "크기 맞춤 괄호",
+  "tex": "\\left( 1 - \\frac{a}{b} \\right)",
+  "expect": "LEFT( 1 - {{a} over {b}} RIGHT)"
+ },
+ {
+  "case": 36,
+  "section": "괄호",
+  "why": "괄호 묶음 뒤의 첨자는 묶음 전체에 붙는다",
+  "tex": "\\left(\\frac{a}{b}\\right)^2",
+  "expect": "{LEFT( {{a} over {b}} RIGHT)}^{2}"
+ },
+ {
+  "case": 37,
+  "section": "괄호",
+  "why": "빈 쪽 괄호(.)",
+  "tex": "\\left. \\frac{df}{dx} \\right|_{x=0}",
+  "expect": "{LEFT . {{d f} over {d x}} RIGHT|}_{x = 0}"
+ },
+ {
+  "case": 38,
+  "section": "괄호",
+  "why": "\\big( 는 크기만 버린다",
+  "tex": "\\big( x \\big)",
+  "expect": "( x )"
+ },
+ {
+  "case": 39,
+  "section": "글자",
+  "why": "★한글 단어는 따옴표로 묶는다 — 아홉 자가 넘으면 한컴이 낱말을 둘로 가른다",
+  "tex": "\\text{개선율} = 58.4\\%",
+  "expect": "{rm \"개선율\" it} = 58.4 %"
+ },
+ {
+  "case": 40,
+  "section": "글자",
+  "why": "저장소 문서의 단위 표기",
+  "tex": "45.2\\text{ms} \\rightarrow 12.8\\text{ms}",
+  "expect": "45.2 {rm \"ms\" it} -> 12.8 {rm \"ms\" it}"
+ },
+ {
+  "case": 41,
+  "section": "글자",
+  "why": "미분의 d",
+  "tex": "\\mathrm{d}x",
+  "expect": "{rm d it} x"
+ },
+ {
+  "case": 42,
+  "section": "글자",
+  "why": "실수 집합 — 칠판 굵은 글자는 유니코드로",
+  "tex": "x \\in \\mathbb{R}",
+  "expect": "x IN ℝ"
+ },
+ {
+  "case": 43,
+  "section": "행렬",
+  "why": "괄호 행렬 — 칸은 &, 줄은 #",
+  "tex": "\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}",
+  "expect": "pmatrix{a & b # c & d}"
+ },
+ {
+  "case": 44,
+  "section": "행렬",
+  "why": "경우 나누기 — 저장소 문서의 것",
+  "tex": "\\begin{cases} x^2 & (x \\ge 0) \\\\ -x^2 & (x < 0) \\end{cases}",
+  "expect": "cases{x^{2} & ( x GEQ 0 ) # - x^{2} & ( x < 0 )}"
+ },
+ {
+  "case": 45,
+  "section": "행렬",
+  "why": "세로줄 행렬은 DMATRIX",
+  "tex": "\\begin{vmatrix} 1 & 2 \\\\ 3 & 4 \\end{vmatrix}",
+  "expect": "dmatrix{1 & 2 # 3 & 4}"
+ },
+ {
+  "case": 46,
+  "section": "조합",
+  "why": "이항 계수",
+  "tex": "\\binom{n}{k}",
+  "expect": "{{n} choose {k}}"
+ },
+ {
+  "case": 47,
+  "section": "실패",
+  "why": "★모르는 명령은 실패 — 틀린 수식보다 원문이 낫다",
+  "tex": "\\nosuch{x}",
+  "expect": "fail: \\nosuch"
+ },
+ {
+  "case": 48,
+  "section": "정렬",
+  "why": "aligned 는 한글 수식의 칸 맞춤 EQALIGN 으로 — 줄마다 & 하나가 맞춤 자리다(rhwp 수식 파서가 같은 대응을 쓴다: EQALIGN{왼쪽 & 오른쪽 # …})",
+  "tex": "\\begin{aligned} a &= b \\end{aligned}",
+  "expect": "eqalign{a & = b}"
+ },
+ {
+  "case": 49,
+  "section": "실패",
+  "why": "★굵게는 한컴 bold 가 어디까지 먹는지(it 로 풀리는지) 문서에 없다 — 짐작해 뒤를 통째로 굵게 만들 바에야 원문",
+  "tex": "\\mathbf{x}",
+  "expect": "fail: \\mathbf"
+ },
+ {
+  "case": 50,
+  "section": "실패",
+  "why": "닫히지 않은 중괄호",
+  "tex": "\\frac{a}{b",
+  "expect": "fail: syntax"
+ },
+ {
+  "case": 51,
+  "section": "실패",
+  "why": "★따옴표가 든 글자는 한컴 따옴표 묶음을 깨뜨린다",
+  "tex": "\\text{a\"b}",
+  "expect": "fail: \\text"
+ },
+ {
+  "case": 52,
+  "section": "실패",
+  "why": "★# 은 한컴에서 줄 바꿈이다",
+  "tex": "\\#1",
+  "expect": "fail: \\#"
+ },
+ {
+  "case": 53,
+  "section": "실패",
+  "why": "칠판 글자로 없는 것",
+  "tex": "\\mathbb{x}",
+  "expect": "fail: \\mathbb"
+ },
+ {
+  "case": 54,
+  "section": "실패",
+  "why": "\\right 만 있는 것",
+  "tex": "x \\right)",
+  "expect": "fail: syntax"
+ },
+ {
+  "case": 55,
+  "section": "정렬",
+  "why": "여러 줄 aligned — \\\\ 가 줄(#)이 되고 & 자리에서 맞춘다",
+  "tex": "\\begin{aligned} x + y &= 3 \\\\ x - y &= 1 \\end{aligned}",
+  "expect": "eqalign{x + y & = 3 # x - y & = 1}"
+ },
+ {
+  "case": 56,
+  "section": "정렬",
+  "why": "LaTeX 는 마지막 줄 끝의 \\\\ 를 허용한다 — 한컴에서는 빈 줄이 하나 더 생기므로 뗀다",
+  "tex": "\\begin{aligned} a &= b \\\\ c &= d \\\\ \\end{aligned}",
+  "expect": "eqalign{a & = b # c & = d}"
+ },
+ {
+  "case": 57,
+  "section": "정렬",
+  "why": "split 도 같은 칸 맞춤이다",
+  "tex": "\\begin{split} f(x) &= x^2 \\end{split}",
+  "expect": "eqalign{f ( x ) & = x^{2}}"
+ },
+ {
+  "case": 58,
+  "section": "정렬",
+  "why": "align*(블록 수식에서 KaTeX 가 받는다)도 같다",
+  "tex": "\\begin{align*} a &= 1 \\end{align*}",
+  "expect": "eqalign{a & = 1}"
+ },
+ {
+  "case": 59,
+  "section": "정렬",
+  "why": "★한 줄에 & 가 둘 이상이면 여러 칸 맞춤이다 — EQALIGN 은 줄마다 맞춤 자리 하나라 짐작해 넣지 않고 실패",
+  "tex": "\\begin{aligned} a &= b & c &= d \\end{aligned}",
+  "expect": "fail: \\begin{aligned}"
+ },
+ {
+  "case": 60,
+  "section": "정렬",
+  "why": "맞춤 자리 없는 줄도 받는다 — 그 줄은 왼쪽 칸만 있다",
+  "tex": "\\begin{aligned} a &= b \\\\ c \\end{aligned}",
+  "expect": "eqalign{a & = b # c}"
+ },
+ {
+  "case": 61,
+  "section": "정렬",
+  "why": "gathered 는 가운데로 쌓기 — 한글 수식의 PILE",
+  "tex": "\\begin{gathered} a + b \\\\ c \\end{gathered}",
+  "expect": "pile{a + b # c}"
+ },
+ {
+  "case": 62,
+  "section": "정렬",
+  "why": "gathered 안의 & 는 LaTeX 에서도 오류다 — 실패",
+  "tex": "\\begin{gathered} a & b \\end{gathered}",
+  "expect": "fail: \\begin{gathered}"
+ },
+ {
+  "case": 63,
+  "section": "정렬",
+  "why": "맞춤 안에 행렬이 들어도 그 안의 & 는 행렬 것이다 — 바깥 줄의 맞춤 자리로 세지 않는다",
+  "tex": "\\begin{aligned} A &= \\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix} \\end{aligned}",
+  "expect": "eqalign{A & = pmatrix{1 & 0 # 0 & 1}}"
+ }
+]

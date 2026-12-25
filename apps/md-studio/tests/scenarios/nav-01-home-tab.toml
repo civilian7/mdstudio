@@ -1,0 +1,19 @@
+# 홈 탭으로 시작 → 카드로 새 문서 → 보기 > 홈은 하나만
+id = "SC-NAV-01"
+title = "홈 탭"
+cases = ["MD-NAV-001", "MD-NAV-002"]
+
+start = { home = true }
+
+steps = [
+  { assert_home = true },
+  { assert_tab_count = 0 },
+  { assert_visible = ["home-page", "home-card-file.new", "home-card-file.open"] },
+  { assert_disabled = "file.save" },
+  { click = "home-card-file.new" },
+  { assert_tab_count = 1 },
+  { command = "view.home" },
+  { command = "view.home" },
+  { assert_visible = "home-page" },
+  { assert_tab_count = 1 },
+]

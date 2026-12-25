@@ -1,0 +1,36 @@
+[package]
+name = "lumi-filesearch"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "파일 찾기(이름 찾기 + 내용 찾기): ripgrep 라이브러리 모음과 ignore 로 폴더를 훑는 툴킷 독립 엔진 (docs/24 '파일 찾기')"
+
+[lints]
+workspace = true
+
+[dependencies]
+# 폴더 순회(.gitignore·.ignore·숨김·포함/제외 glob). ripgrep 의 순회기. Unlicense OR MIT (잠금에 있던 판)
+ignore = "0.4.33"
+# 이름 마스크(`*.sql;*.js`). Unlicense OR MIT (잠금에 있던 판)
+globset = "0.4.20"
+# 줄 단위 내용 찾기(ripgrep 라이브러리). Unlicense OR MIT — 새 잠금 항목 3개
+grep-searcher = "0.1.17"
+grep-regex = "0.1.14"
+grep-matcher = "0.1.9"
+# 이름 찾기 정규식·글자 그대로 이스케이프. MIT OR Apache-2.0
+regex = "1"
+# UTF-16(BOM)·CP949 해석. MIT OR Apache-2.0 (잠금에 있던 판)
+encoding_rs = "0.8"
+# 실제 경로(Windows `\\?\` 없이). CC0-1.0 OR MIT-0 OR Apache-2.0 (잠금에 있던 판)
+dunce = "1"
+log = "0.4"
+# 여러 파일 바꾸기: 같은 폴더 임시 파일에 쓰고 이름 바꿔 덮기(replace.rs). MIT OR Apache-2.0
+tempfile = { workspace = true }
+# 이름 찾기의 Everything 색인(IPC, Windows 전용 — 다른 OS 는 Unsupported 라 늘 훑기) (docs/44)
+lumi-everything = { path = "../everything" }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+dunce = "1"

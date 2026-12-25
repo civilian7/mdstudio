@@ -1,0 +1,12 @@
+* text=auto
+*.rs text eol=lf
+*.toml text eol=lf
+*.md text eol=lf
+*.sh text eol=lf
+*.ps1 text eol=crlf
+# 컨테이너 안(리눅스)에서 읽는 설정: CRLF 면 sshd 가 값 끝의 \r 때문에 설정을 거부한다
+docker/ssh/** text eol=lf
+
+# 포크는 업스트림 바이트를 그대로 보존한다. 줄 끝 변환을 하지 않는다 (forks/README.md).
+forks/** -text
+vendor/** -text

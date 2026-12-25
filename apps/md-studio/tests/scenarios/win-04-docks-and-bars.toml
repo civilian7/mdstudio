@@ -1,0 +1,24 @@
+# 도크 접기·펴기, 배치 잠금·되돌리기, 활동 바·상태 표시줄 끄고 켜기
+id = "SC-WIN-04"
+title = "도크와 화면 막대"
+cases = ["MD-WIN-001", "MD-WIN-003"]
+
+steps = [
+  { command = "view.dock.left" },
+  { command = "view.dock.left" },
+  { command = "view.dock.bottom" },
+  { command = "view.dock.bottom" },
+  { command = "view.dock.right" },
+  { command = "view.dock.right" },
+  { command = "view.lock_layout" },
+  { assert_checked = "view.lock_layout" },
+  { command = "view.lock_layout" },
+  { assert_unchecked = "view.lock_layout" },
+  { command = "view.reset_layout" },
+  { command = "view.activity_bar" },
+  { command = "view.activity_bar" },
+  { command = "view.statusbar" },
+  { assert_unchecked = "view.statusbar" },
+  { command = "view.statusbar" },
+  { assert_checked = "view.statusbar" },
+]

@@ -1,0 +1,24 @@
+[package]
+name = "lumi-terminal"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "내장 터미널 엔진: alacritty_terminal(VT 해석 + PTY/ConPTY)을 툴킷 독립으로 감싼다 (docs/39)"
+
+[lints]
+workspace = true
+
+[dependencies]
+# VT 해석·격자·선택·스크롤백 + PTY(Windows ConPTY, Unix openpty). Zed 도 쓴다. Apache-2.0
+alacritty_terminal = "0.26"
+# 글자 폭(전각 2칸). alacritty_terminal 이 쓰는 판과 같다
+unicode-width = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+# 세션마다 Job 객체(KILL_ON_JOB_CLOSE): 앱이 죽어도 자식 셸이 고아로 남지 않게. 종료 코드 조회
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_JobObjects", "Win32_System_Threading", "Win32_Security", "Win32_System_Console"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }

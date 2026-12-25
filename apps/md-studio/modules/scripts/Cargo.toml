@@ -1,0 +1,44 @@
+[package]
+name = "md-studio-scripts"
+description = "MDStudio JS 확장(스크립트): 매니페스트·권한·신뢰 지문·문서 조작 호스트 API(sc.*)·실행기(툴킷 독립, LumiMD.Plugins·PluginOps·PluginTrust 이식, 엔진은 lumi-script)"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lumi-script = { workspace = true }
+# 화면 언어(머리 주석 `@name:en` 같은 언어별 글을 고른다)
+lumi-i18n = { workspace = true }
+md-studio-ai = { path = "../ai" }
+serde = { version = "1", features = ["derive"] }
+# 입력 칸(`@param`·input 의 properties)을 적은 순서대로 보이려고 순서를 지킨다. 워크스페이스의 다른 크레이트가 이 기능을 켜서
+# 앱에서는 이미 그렇게 돌았지만, 그것에 기대면 이 크레이트만 빌드할 때 순서가 달라진다
+serde_json = { version = "1", features = ["preserve_order"] }
+sha2 = "0.10"
+markdown = "1.0.0"
+md-studio-preview = { path = "../preview" }
+# 자동 교정·목차·번호 규칙(이미 옮긴 것), HTML → 마크다운(lumimd.markdown.import)
+md-studio-editing = { path = "../editing" }
+md-studio-structure = { path = "../structure" }
+md-studio-export = { path = "../export" }
+# 템플릿·스니펫(template.* · snippet.insert): 목록·토큰 채우기·값 검사는 MCP·메뉴와 같은 함수(files::templates·tokens),
+# 채운 뒤 표 맞추기(insert::table::realign_keep_caret), 날짜·시각(chrono)
+md-studio-files = { path = "../files" }
+md-studio-insert = { path = "../insert" }
+chrono = { workspace = true }
+# fetch: 허용 목록·SSRF 검사 REST 클라이언트(우리 크레이트), 응답 글 인코딩(잠금에 있는 판)
+lumi-rest = { path = "../../../../crates/net/rest" }
+tokio = { workspace = true }
+encoding_rs = "0.8"
+# fetch Response.arrayBuffer(): 본문 바이트를 base64 로 JS 에 넘긴다(잠금에 있는 판)
+base64 = "0.22"
+# 플러그인 묶음 `.lumiplugin`(zip) — md-studio-files·export 와 같은 판·기능
+zip = { version = "8", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }

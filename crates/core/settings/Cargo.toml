@@ -1,0 +1,22 @@
+[package]
+name = "lumi-settings"
+description = "앱 설정 저장: 플랫폼 폴더, config.toml, 원자적 저장, 복구, 마이그레이션 (craft-settings에서 가져옴)"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lumi-atomic = { workspace = true }
+serde = { version = "1", features = ["derive"] }
+toml_edit = { version = "0.25", features = ["serde"] }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+dirs = "7"
+
+[dev-dependencies]
+tempfile = { workspace = true }

@@ -1,0 +1,20 @@
+# 고른 글에 굵게·기울임·취소선·인라인 코드
+id = "SC-FMT-01"
+title = "인라인 서식"
+cases = ["MD-FMT-001"]
+
+steps = [
+  { set_text = "가 «나» 다\n" },
+  { focus_editor = true },
+  { command = "format.bold" },
+  { assert_text = "가 **나** 다\n" },
+  { set_text = "가 «나» 다\n" },
+  { command = "format.italic" },
+  { assert_contains = "*나*" },
+  { set_text = "가 «나» 다\n" },
+  { command = "format.strike" },
+  { assert_text = "가 ~~나~~ 다\n" },
+  { set_text = "가 «나» 다\n" },
+  { command = "format.code" },
+  { assert_text = "가 `나` 다\n" },
+]

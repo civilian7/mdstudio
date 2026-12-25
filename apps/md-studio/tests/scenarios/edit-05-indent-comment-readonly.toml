@@ -1,0 +1,24 @@
+# 들여쓰기·내어쓰기, 줄 주석, 읽기 전용
+id = "SC-EDIT-05"
+title = "들여쓰기·줄 주석·읽기 전용"
+cases = ["MD-EDIT-007", "MD-EDIT-010"]
+
+steps = [
+  { set_text = "- 항목‸\n" },
+  { focus_editor = true },
+  { command = "editor.indent" },
+  { assert_contains = "  - 항목" },
+  { command = "editor.outdent" },
+  { assert_text = "- 항목\n" },
+  { set_text = "본문‸\n" },
+  { command = "editor.line_comment" },
+  { assert_contains = "<!--" },
+  { command = "editor.line_comment" },
+  { assert_text = "본문\n" },
+  { command = "view.read_only" },
+  { assert_checked = "view.read_only" },
+  { assert_disabled = ["format.bold", "editor.line_delete"] },
+  { command = "view.read_only" },
+  { assert_unchecked = "view.read_only" },
+  { assert_enabled = "editor.line_delete" },
+]

@@ -1,0 +1,12 @@
+# 보고서 플러그인: 결과를 새 탭으로
+id = "SC-PLUG-03"
+title = "보고서 플러그인 새 탭"
+cases = ["MD-PLUG-003"]
+
+steps = [
+  { open = "samples/ko/07-통계.md" },
+  { assert_tab_count = 2 },
+  { plugin = "doc-stats" },
+  { assert_tab_count = 3 },
+  { assert_contains = "|" },
+]

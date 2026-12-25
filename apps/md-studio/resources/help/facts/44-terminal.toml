@@ -1,0 +1,294 @@
+# 44-terminal.md(터미널) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# checked = 작성 기준 커밋. 메뉴 경로·단축키는 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus·
+# manual_shortcuts_match_the_menu_default_keys 가 인벤토리와 대조한다. 「」 화면 문구는 manual_quoted_screen_texts_exist_in_the_catalogs 가 대조한다.
+# 기본값은 이 쪽에 쓰지 않는다(50-settings 기본값 표로 연결). 그래서 kind = "default" 항목은 없다.
+# coverage: 터미널 시험(ui_tests::terminal_panel, crates/ui/terminal-view routing 시험, apps/md-studio/src/terminal.rs 시험)
+# 가 덮는 것은 「시험」으로 적고, 나머지는 소스로만 확인했다.
+
+# ── 열기와 닫기 ──
+
+[[fact]]
+quote = "**보기 > 도구 창 > 터미널**(Ctrl+`)"
+kind = "menu"
+source = "apps/md-studio/src/terminal.rs:115 register_tool_panel(view.terminal, Some secondary-`, 315); src/ui_tests/menu_map.txt:135 view.terminal (view/tool_windows)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "처음 열면 터미널이 하나 자동으로 뜹니다."
+kind = "behavior"
+source = "crates/ui/terminal-view/src/panel.rs:1234-1246 render (auto_started, 패널이 비었으면 new_terminal). 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "Ctrl+`를 다시 누르면 닫힙니다. 초점은 직전 자리(없으면 편집기)로 돌아갑니다."
+kind = "behavior"
+source = "apps/md-studio/src/terminal.rs:196-208 ToggleToolTab → after_toggle (209- 직전 초점 take_return_focus, 없으면 활성 문서 탭에 포커스). routing.rs PASS_THROUGH Ctrl+`. 시험: ui_tests::terminal_panel (secondary-` 토글, src/ui_tests/terminal_panel.rs:160)"
+checked = "3de8017d"
+
+# ── 새 터미널과 셸 ──
+
+[[fact]]
+quote = "**보기 > 도구 창 > 새 터미널**(Ctrl+Shift+`)"
+kind = "menu"
+source = "apps/md-studio/src/terminal.rs:116-120 terminal.new key secondary-shift-`, menu VIEW_TOOL_WINDOWS 316; src/ui_tests/menu_map.txt:136 terminal.new; 시험 ui_tests::terminal_panel:155 (secondary-shift-`)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "도구 모음의 **+** 버튼은 설정한 셸로 새 터미널을 엽니다."
+kind = "behavior"
+source = "crates/ui/terminal-view/src/panel.rs:1309-1310 icon_button terminal-new (Plus, tooltip terminal.new); panel.rs new_terminal(None) → 설정 shell (terminal.rs:128-136 options). 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "**▾** 버튼을 누르면 「셸 선택」 목록이 나오고"
+kind = "screen"
+source = "crates/ui/terminal-view/src/panel.rs:1322-1324 ChevronDown tooltip terminal.shells; resources/i18n/ko/terminal.ftl:4 terminal-shells = 셸 선택. 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "터미널 이름 옆의 **×**(「닫기」)를 누르면 그 터미널이 닫힙니다. 돌고 있는 셸과 그 자식 프로세스도 함께 끝납니다."
+kind = "behavior"
+source = "crates/ui/terminal-view/src/panel.rs:1282-1287 close_button(terminal-close, tooltip terminal.close); panel.rs:486-498 close → panes.remove; crates/core/terminal/src/session.rs:638 impl Drop for Session, job.rs:58 kill (작업 객체). 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "셸이 끝나면 아래 줄에 종료 알림과 「다시 시작」 버튼이 나옵니다."
+kind = "screen"
+source = "crates/ui/terminal-view/src/panel.rs:1470-1495 footer (terminal-exited 문구, chip terminal-restart, terminal.restart = 다시 시작); resources/i18n/ko/terminal.ftl:8,10. 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+# ── 키 ──
+
+[[fact]]
+quote = "터미널에 초점이 있으면 키는 모두 셸로 갑니다. Ctrl+C 중단, Ctrl+D, Ctrl+Z, Tab, Esc, Alt+숫자도 셸이 받습니다."
+kind = "key"
+source = "crates/ui/terminal-view/src/routing.rs route_with (Route::Shell 기본), 시험 routing::tests::shell_signals_stay_in_the_shell; apps/md-studio/src/terminal.rs:148-150 pass_keys alt_digits false (Alt+숫자 셸)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "F1 | 도움말"
+kind = "key"
+source = "crates/ui/terminal-view/src/routing.rs route_with (f1 → App), 시험 routing::tests::app_keys_pass_through"
+checked = "3de8017d"
+
+[[fact]]
+quote = "Ctrl+Tab, Ctrl+Shift+Tab | 문서 탭 이동"
+kind = "key"
+source = "crates/ui/terminal-view/src/routing.rs route_with (ctrl+tab → App; ctrl+shift+tab 은 같은 tab 규칙, 시험 app_keys_pass_through tab CTRL·CS)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "Ctrl+F4, Alt+F4 | 문서·창 닫기"
+kind = "key"
+source = "crates/ui/terminal-view/src/routing.rs route_with (f4 + ctrl/alt → App), 시험 app_keys_pass_through"
+checked = "3de8017d"
+
+[[fact]]
+quote = "Ctrl+Shift+` | 새 터미널"
+kind = "key"
+source = "crates/ui/terminal-view/src/routing.rs NewTerminalKey::CtrlShiftBacktick (Ctrl+Shift+` → App); apps/md-studio/src/terminal.rs:148-150; 시험 routing::tests::pass_keys_choose_alt_digits_and_the_new_terminal_key"
+checked = "3de8017d"
+
+[[fact]]
+quote = "Ctrl+Shift+F | 터미널 안에서 찾기"
+kind = "key"
+source = "crates/ui/terminal-view/src/routing.rs route_with (ctrl+shift+f → Route::Find), panel.rs:281-283 find_key(ctrl-shift-f → open_find). 시험 routing::tests::terminal_commands·pass_keys_choose_alt_digits_and_the_new_terminal_key"
+checked = "3de8017d"
+
+[[fact]]
+quote = "Ctrl+Shift+C 복사, Ctrl+Shift+V 붙여넣기, Ctrl+Shift+A 모두 선택"
+kind = "key"
+source = "crates/ui/terminal-view/src/routing.rs route_with (ctrl+shift c/v/a → Copy/Paste/SelectAll), 시험 routing::tests::terminal_commands"
+checked = "3de8017d"
+
+[[fact]]
+quote = "Ctrl+Insert와 Shift+Insert도 같습니다."
+kind = "key"
+source = "crates/ui/terminal-view/src/routing.rs route_with (insert → Copy/Paste), 시험 routing::tests::terminal_commands"
+checked = "3de8017d"
+
+[[fact]]
+quote = "Shift+PageUp·Shift+PageDown은 스크롤백을, Shift+Home·Shift+End는 맨 위·맨 아래로 옮깁니다. 전체 화면 프로그램에서는 그 프로그램이 받습니다."
+kind = "key"
+source = "crates/ui/terminal-view/src/routing.rs route_with (shift + pageup/pagedown/home/end, !alt_screen 일 때만 스크롤; alt_screen 이면 Shell), 시험 routing::tests::shift_page_keys_scroll_the_history_except_in_full_screen_programs"
+checked = "3de8017d"
+
+[[fact]]
+quote = "> **참고:** Ctrl+C는 복사가 아니라 중단입니다. 복사는 Ctrl+Shift+C입니다."
+kind = "behavior"
+source = "crates/ui/terminal-view/src/routing.rs (ctrl+c → Shell, ctrl+shift+c → Copy), 시험 routing::tests::shell_signals_stay_in_the_shell·terminal_commands"
+checked = "3de8017d"
+
+# ── 찾기 ──
+
+[[fact]]
+quote = "선택한 글이 있으면 검색어로 들어갑니다."
+kind = "behavior"
+source = "crates/ui/terminal-view/src/panel.rs:200-222 open_find (selection_text prefill, 한 줄·200자 이하). 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "스크롤백 전체에서 글자 그대로 찾아 강조합니다."
+kind = "behavior"
+source = "crates/ui/terminal-view/src/panel.rs:226-231 run_find → session.set_search (229); crates/core/terminal/src/session.rs:741-760 set_search/run_search (escape_regex 로 글자 그대로, 기본 대소문자 무시 (?i)). 강조 색 시험 없음. 스크롤백 전체 범위는 session.rs RegexSearch 대상 소스 확인만"
+checked = "3de8017d"
+
+[[fact]]
+quote = "Enter 또는 F3은 다음 일치, Shift+Enter 또는 Shift+F3은 이전 일치로 갑니다."
+kind = "key"
+source = "crates/ui/terminal-view/src/panel.rs:270-288 find_key (enter/f3 → find_step(!shift)), panel.rs:237 find_step. 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "**Aa** 버튼(「대소문자 구분」)을 누르면 대소문자를 구분합니다."
+kind = "screen"
+source = "crates/ui/terminal-view/src/panel.rs:1464 label(\"Aa\"), :1467 tooltip terminal.find.case (ko terminal.ftl:19 = 대소문자 구분), toggle_find_case 로 case 반전 후 run_find"
+checked = "3de8017d"
+
+[[fact]]
+quote = "Esc를 누르면 찾기 줄이 닫히고 초점이 터미널로 돌아갑니다."
+kind = "key"
+source = "crates/ui/terminal-view/src/panel.rs:256-268 close_find (강조 지움, focus), panel.rs:272-275 find_key escape → close_find. 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "찾기 줄에 초점이 있는 동안 입력한 키는 셸로 가지 않습니다."
+kind = "behavior"
+source = "crates/ui/terminal-view/src/panel.rs:269-270 find_key 주석(셸로는 아무것도 보내지 않는다). 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+# ── 마우스 ──
+
+[[fact]]
+quote = "끌면 텍스트를 고릅니다. 더블클릭은 단어, 세 번 클릭은 줄, Alt를 누른 채 끌면 사각형입니다."
+kind = "behavior"
+source = "crates/ui/terminal-view/src/panel.rs:723-770 on_mouse_down (click_count 2 Word, 3+ Line, alt Block). 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "휠은 스크롤백을 움직입니다."
+kind = "behavior"
+source = "crates/ui/terminal-view/src/panel.rs:832-852 on_scroll (mouse_report 아니면 스크롤백). 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "오른쪽 스크롤 막대를 끌거나 막대 바깥을 클릭하면 한 화면씩 움직입니다."
+kind = "behavior"
+source = "crates/ui/terminal-view/src/panel.rs:730-736 (scrollbar::Hit::PageDown/PageUp → scroll_page), Drag::Thumb (panel.rs:784). 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "vim, less처럼 마우스를 쓰는 프로그램 안에서는 클릭과 휠이 그 프로그램으로 갑니다. Shift를 누른 채 쓰면 다시 텍스트를 선택합니다."
+kind = "behavior"
+source = "crates/ui/terminal-view/src/panel.rs:749-752 (mouse_report && !shift → report), panel.rs:832-852 on_scroll 보고. 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "가운데 버튼은 붙여넣기입니다. 오른쪽 클릭 메뉴에는 「복사」, 「붙여넣기」, 「모두 선택」, 「스크롤백 지우기」가 있습니다."
+kind = "screen"
+source = "crates/ui/terminal-view/src/panel.rs:772 MouseButton::Middle → paste_request; panel.rs:1416-1426 문맥 메뉴 terminal.copy·paste·select_all·clear (ko terminal.ftl:9-12). 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+# ── 붙여넣기 ──
+
+[[fact]]
+quote = "「여러 줄을 붙여넣을까요?」 창이 먼저 뜹니다."
+kind = "screen"
+source = "crates/ui/terminal-view/src/panel.rs:646-670 paste_request (confirm_paste && is_multiline → open_destructive, terminal.paste.title = 여러 줄을 붙여넣을까요?). resources/i18n/ko/terminal.ftl:20"
+checked = "3de8017d"
+
+[[fact]]
+quote = "**[붙여넣기]** 버튼을 누르면 붙여넣습니다."
+kind = "screen"
+source = "crates/ui/terminal-view/src/panel.rs:664 (terminal.paste.ok = 붙여넣기), paste_now"
+checked = "3de8017d"
+
+[[fact]]
+quote = "줄 끝은 CR 하나로 바뀌고, 탭 외의 제어 문자(ESC 등)는 빠집니다."
+kind = "behavior"
+source = "crates/core/terminal/src/keys.rs:114-135 paste_bytes ('\\r\\n'·'\\n' → CR, '\\t' 유지, is_control 제거). 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+# ── 설정 ──
+
+[[fact]]
+quote = "**도구 > 설정 > 터미널**"
+kind = "menu"
+source = "resources/i18n/ko/terminal.ftl:30 mdterm-page = 터미널; src/ui_tests/menu_map.txt:102 app.settings (도구 > 설정); 설정 페이지 경로 규칙은 ui_tests::manual_text::check_paths (settings_heads)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "| 셸 | `auto`(PowerShell 7, Windows PowerShell, cmd 순서로 찾음), `pwsh`, `powershell`, `cmd`, `gitbash`, 또는 실행 파일 경로 |"
+kind = "behavior"
+source = "crates/core/terminal/src/shells.rs:1, :67-97 (auto 순서 pwsh → powershell → cmd, gitbash id), :10 설정 값 목록; 시험 shells.rs windows_order_is_pwsh_then_windows_powershell_then_cmd"
+checked = "3de8017d"
+
+[[fact]]
+quote = "500~100,000 줄"
+kind = "limit"
+source = "apps/md-studio/src/terminal.rs:43-45 SCROLLBACK_RANGE, FONT_SIZE_RANGE 500..=100_000, sanitized(); 시험 terminal::tests::defaults_are_safe_and_out_of_range_values_are_fixed"
+checked = "3de8017d"
+
+[[fact]]
+quote = "8~40. 0이면 편집기 글꼴 크기(확대·축소를 따름)"
+kind = "limit"
+source = "apps/md-studio/src/terminal.rs:45 FONT_SIZE_RANGE 8.0..=40.0, font_size 0 = 편집기 글꼴; crates/ui/terminal-view/src/panel.rs:1066 mono_font_size(cx); ko terminal.ftl:mdterm-settings-font_size_hint (0 = 편집기 글꼴 크기). 시험 terminal::tests::defaults_are_safe_and_out_of_range_values_are_fixed"
+checked = "3de8017d"
+
+[[fact]]
+quote = "현재 문서 경로를 환경 변수로 전달"
+kind = "screen"
+source = "resources/i18n/ko/terminal.ftl mdterm-settings-document_env; apps/md-studio/src/terminal.rs:174-180 document_env (켠 때만 LUMI_DOC, 제어 문자 공백). 시험 terminal::tests (document_env)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "켜면 `LUMI_DOC`에 저장한 문서의 경로를 넣습니다. 다른 정보나 비밀은 넘기지 않습니다"
+kind = "behavior"
+source = "apps/md-studio/src/terminal.rs:174-180 document_env (저장한 문서 경로 = current_document 는 tab path, TERM_PROGRAM 외 추가 없음), 주석 '비밀은 없다'"
+checked = "3de8017d"
+
+[[fact]]
+quote = "저장하지 않은 문서면 탐색기의 첫 폴더, 그것도 없으면 홈 폴더입니다."
+kind = "behavior"
+source = "apps/md-studio/src/terminal.rs:161-171 start_dir (지금 문서 폴더 → files.roots 중 있는 첫 폴더 → 홈). 시험 terminal::tests (start_dir 'start_dir(true, Some(&doc), &roots)')"
+checked = "3de8017d"
+
+[[fact]]
+quote = "「새 터미널부터 적용됩니다.」"
+kind = "screen"
+source = "resources/i18n/ko/terminal.ftl mdterm-settings-next_terminal; apps/md-studio/src/terminal.rs:418 hint_text"
+checked = "3de8017d"
+
+# ── 알아 둘 것 ──
+
+[[fact]]
+quote = "AI, 플러그인, MCP는 터미널에 글을 보낼 수 없습니다."
+kind = "behavior"
+source = "apps/md-studio/src/terminal.rs:471-500 only_the_terminal_module_can_write_to_a_session (소스 검사 시험: TerminalPanel 의 paste_now·new_terminal·send_text 호출은 terminal.rs 밖에 없어야 함)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "Windows 10 1809 이상이 필요합니다."
+kind = "limit"
+source = "crates/core/terminal/src/session.rs:349 ConPTY 생성 실패 메시지 'Windows 10 1809 이상이 필요하다'; apps/md-studio/src/package.rs:58 (시작 실패 안내 문구 1809 이상); docs/39·지원 하한 1809(사용자 결정 2026-10-27, docs/todo 참고)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "한글 조합 중인 글은 밑줄로 보입니다."
+kind = "behavior"
+source = "crates/ui/terminal-view/src/panel.rs:1003 marked (조합 중 글), :1208 underline (marked 글 밑줄). 시험 없음 — 소스로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "Windows PowerShell 5.1(`powershell.exe`)은 이모지를 내보내지 못합니다. PowerShell 7(`pwsh`)을 쓰세요."
+kind = "behavior"
+source = "crates/core/terminal/src/shells.rs:2-3 주석 (콘솔 코드 페이지 때문에 이모지를 못 내보내 PowerShell 7 을 먼저 쓴다, docs/39 1.2). 실행 확인은 안 함"
+checked = "3de8017d"
+
+# ── 관련 페이지 링크 ──
+
+[[fact]]
+quote = "[파일에서 찾기](17-find.md)"
+kind = "menu"
+source = "resources/help/ko/17-find.md 존재(파일에서 찾기 절), 17-find facts 항목 「파일에서 찾기」 (Ctrl+Shift+F)"
+checked = "3de8017d"

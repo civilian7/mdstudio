@@ -1,0 +1,517 @@
+# 43-plugin-dev.md(플러그인 만들기) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# checked = 작성 기준 커밋. 참조 쪽이라 크기 상한 예외(약 25KB). 메뉴 경로(`**A > B**`)는 쓰지 않았다.
+# 「…」 화면 문구 인용은 모두 i18n 카탈로그에 있는 것만 썼다. 코드 블록 4개(헤더 예·점검 예·접속 예·이벤트 예)는 sc API 규칙(prelude.js·host.rs)으로 따라가 확인한 것이고 앱에서 실행해 보지는 않았다.
+# 표의 기능 이름·권한·이벤트는 src/ext/help.rs 시험(scripts_page_covers_every_op_permission_and_event)이 OPS·PERMISSIONS·EVENTS 와 대조한다 — 그 시험의 대상 쪽을 42 → 43 으로 옮겨야 한다.
+
+# ── 새 플러그인 ──
+
+[[fact]]
+quote = "매니저 위 도구 줄의 더하기(+) 버튼을 클릭하거나 명령 팔레트(Ctrl+K)에서 「새 플러그인...」을 실행합니다."
+kind = "screen"
+source = "src/ext/plugin_manager.rs:1069 (plugmgr-new, Lucide::Plus, 툴팁 plug-new_tip), src/ext/plugin_new.rs:1-2 (매니저 [+]·명령 팔레트 NewScript), resources/i18n/ko/scripts.ftl action-script-new = 새 플러그인..., plugnew-title = 새 플러그인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "영문 소문자·숫자·`-` 로 64자까지이고 `-` 로 시작하거나 끝날 수 없습니다."
+kind = "limit"
+source = "modules/scripts/src/newplugin.rs:1-6, :20 ID_MAX = 64, :119-132 id_shape (BadChars·TooLong·Reserved); 시험 modules/scripts newplugin tests; scripts.ftl plugnew-id_chars·plugnew-id_long"
+checked = "3de8017d"
+
+[[fact]]
+quote = "이미 있는 ID(기본 플러그인 포함), 같은 이름의 파일, Windows 예약 이름(`con`, `nul`, `com1` 등)은 쓸 수 없고 아래에 까닭이 나옵니다"
+kind = "behavior"
+source = "modules/scripts/src/newplugin.rs:113-117 reserved (con·prn·aux·nul·com0-9·lpt0-9), :136-146 check_id (Taken·FileExists); src/ext/plugin_new.rs (오류 줄); scripts.ftl plugnew-id_taken·plugnew-id_file·plugnew-id_reserved"
+checked = "3de8017d"
+
+[[fact]]
+quote = "비우면 시작 템플릿의 기본 설명이 들어갑니다. 설명은 한 줄과 **사용법**, **한계** 양식으로 만들어집니다"
+kind = "behavior"
+source = "modules/scripts/src/newplugin.rs:154-189 header_info (summary 비면 default_summary, 사용법·한계 자리 글), :213 default_summary"
+checked = "3de8017d"
+
+[[fact]]
+quote = "버전은 `1.0.0` 처럼 숫자와 점으로 적습니다. 만든 사람은 마지막에 적은 값을 기억합니다"
+kind = "default"
+source = "modules/scripts/src/newplugin.rs:148-153 version_ok·:154 header_info (비면 1.0.0), src/ext/plugin_new.rs:1-8 (만든 사람은 설정 [scripts] author 에 마지막 입력 기억); scripts.ftl plugnew-version_bad. 설정 창 항목이 아니라 대화상자 기본값"
+checked = "3de8017d"
+
+[[fact]]
+quote = "권한 체크 상자 10개와 접속할 곳입니다. 경고 색 권한을 체크하거나 템플릿이 쓰는 권한을 빼면 경고 줄이 나옵니다"
+kind = "screen"
+source = "src/ext/plugin_new.rs:35-46 PERMS (10개, 경고 색 4: document.read·document.write·app.commands·workspace.write), scripts.ftl plugnew-risky·plugnew-missing"
+checked = "3de8017d"
+
+[[fact]]
+quote = "문서를 저장한 뒤, 파일을 연 뒤, 파일 탭을 닫은 뒤 중에서 체크합니다. 체크하면 「이벤트로 돌면 묻지 않고 실행됩니다.」가 나옵니다"
+kind = "screen"
+source = "src/ext/plugin_new.rs:50 EVENTS, scripts.ftl plugnew-ev_saved·plugnew-ev_opened·plugnew-ev_closed·plugnew-events_warn"
+checked = "3de8017d"
+
+[[fact]]
+quote = "| 「선택한 텍스트 바꾸기」 | 선택한 텍스트를 읽어 바꾼 뒤 그 자리에 넣습니다(예제: 영문 대문자로) | `text.read` `text.write` |"
+kind = "behavior"
+source = "modules/scripts/src/newplugin.rs:51-60 Starter::permissions (Selection·Document = text.read·text.write, Report = text.read·document.write, Workspace = workspace.read·document.write, Blank = 없음), :232-460 시작 틀 본문; scripts.ftl plugnew-starter_*; 시험 starters_run_with_their_default_permissions"
+checked = "3de8017d"
+
+[[fact]]
+quote = "만든 파일의 헤더 주석 뒤에는 선언 파일 참조 줄(`/// <reference path=\"./_types/sc.d.ts\" />`)이 들어갑니다. 이 앱에서 만든 플러그인은 처음 실행할 때 실행 확인을 묻지 않습니다."
+kind = "behavior"
+source = "modules/scripts/src/newplugin.rs:190 script() (헤더 + reference 줄 + 본문), src/ext/plugin_new.rs:254 scripts_ui::trust_dir"
+checked = "3de8017d"
+
+# ── AI ──
+
+[[fact]]
+quote = "「문서 내용은 보내지 않습니다」. 요청 내용만 보냅니다."
+kind = "behavior"
+source = "src/ext/scripts_author.rs:1-8 (문서 글은 보내지 않는다), aichat.ftl aichat-script-note = 문서 내용은 보내지 않습니다"
+checked = "3de8017d"
+
+[[fact]]
+quote = "AI 채팅 입력란에 `/플러그인` 을 입력합니다."
+kind = "behavior"
+source = "aichat.ftl aichat-slash-script = 플러그인 script (첫 이름 + 별칭), src/ext/ai_chat.rs:246-270 slash_items"
+checked = "3de8017d"
+
+[[fact]]
+quote = "AI 가 코드를 만들면 앱이 형식과 구문을 검사합니다. 걸리면 AI 에게 한 번 다시 요청합니다."
+kind = "behavior"
+source = "aichat.ftl aichat-script-retry_note = 검사에 걸려 한 번 다시 요청합니다, aichat-script-check_failed; modules/scripts/src/author.rs (검사)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "답 아래의 **[미리보기·저장]** 버튼을 클릭하면 코드 전체와 요청한 권한이 보입니다. 문서 읽기·쓰기 밖의 권한은 경고 색으로 따로 나옵니다."
+kind = "screen"
+source = "src/ext/scripts_author.rs:90-100 (scriptauthor-preview_btn = 미리보기·저장), :56-80 extra 줄 (scriptauthor-badge_extra·extra_*); 앱 결함 후보: scripts.ftl scriptauthor-hint 가 「바뀐 내용을 먼저 보여 줍니다」라 하나 manifest.preview 는 읽기만 하고 쓰지 않아(scripts_ui.rs:19 주석) 결과는 바로 문서에 들어간다"
+checked = "3de8017d"
+
+[[fact]]
+quote = "**[저장]** 버튼을 클릭하면 내 플러그인 폴더에 저장합니다. 저장만 하고 실행하지 않으며, 처음 실행할 때 실행 확인을 받습니다."
+kind = "behavior"
+source = "src/ext/scripts_author.rs:5-6 (자동 실행·자동 허락 없음, 저장해도 지문을 기억하지 않음), scripts.ftl scriptauthor-save = 저장·scriptauthor-hint"
+checked = "3de8017d"
+
+# ── 코드 편집 ──
+
+[[fact]]
+quote = "- **저장**(Ctrl+S): 이미 허용한 플러그인이면 저장한 내용에도 허용이 이어집니다."
+kind = "key"
+source = "src/ext/scripts_ui.rs:257-258 (ctrl-s SaveFile, 컨텍스트 MdScripts), src/tab.rs:518-526 keep_trust, src/ext/plugin_bench.rs:7-9"
+checked = "3de8017d"
+
+[[fact]]
+quote = "- **실행**(F5): 저장한 뒤 마지막으로 보던 문서에 실행합니다. 결과가 그 문서에 바로 들어가므로 버려도 되는 문서에서 연습합니다. 열린 문서가 없으면 「플러그인을 실행해 볼 문서를 먼저 여세요.」가 나옵니다."
+kind = "key"
+source = "src/ext/scripts_ui.rs:257 (f5 RunSelected, MdScripts), src/ext/plugin_bench.rs:3-9·:140-165 (document_tab 에 실행, plugedit-need_doc); scripts.ftl plugedit-need_doc = 플러그인을 실행해 볼 문서를 먼저 여세요."
+checked = "3de8017d"
+
+[[fact]]
+quote = "- **플러그인 정보**: 이름, 그룹, 버전, 만든 사람, 설명, 권한, 접속할 곳, 비밀값, 입력값, AI 에이전트 호출, 저장 뒤 자동 실행을 양식으로 고칩니다. 양식에 없는 태그와 권한은 그대로 남습니다."
+kind = "screen"
+source = "src/ext/plugin_header.rs:29-36 PERMS(7), :150-185 info() (알려지지 않은 권한 보존, rest·local_descriptions 보존), modules/scripts/src/header.rs:81-132 HeaderInfo::read/write; scripts.ftl plughdr-*, action-plugin-info = 플러그인 정보 (이름·그룹·권한)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "입력하면 자동 완성이 뜹니다. `sc.` 뒤에는 쓸 수 있는 함수가, `sc.invoke('` 안에서는 앱 기능 이름과 필요한 권한이 나옵니다. 이름에 마우스를 올리면 설명이 보이고 구문 오류는 밑줄로 표시됩니다."
+kind = "behavior"
+source = "src/ext/plugin_assist.rs:1-8 (ScCompletion·ScHover·syntax_diagnostics, invoke_names)"
+checked = "3de8017d"
+
+# ── 파일과 폴더 ──
+
+[[fact]]
+quote = "내 플러그인 폴더는 기본으로 설정 폴더 안의 `plugins` 입니다. 파일을 넣거나 지우면 몇 초 안에 목록이 바뀝니다."
+kind = "default"
+source = "src/ext/scripts_ui.rs:85-88 folder() (설정 폴더/plugins, 설정 [scripts] folder 로 바꿀 수 있음), src/ext/plugin_manager.rs:302-310 (2초마다 폴더를 견줌)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "`_` 나 `.` 으로 시작하는 파일과 폴더는 목록에 들지 않습니다."
+kind = "behavior"
+source = "modules/scripts/src/lib.rs:654-665 discover (이름이 `_`·`.` 으로 시작하는 것을 뺌)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "`main.js` 가 든 폴더도 플러그인으로 읽습니다(예전 형식)."
+kind = "behavior"
+source = "modules/scripts/src/lib.rs:331-333 is_plugin_dir (main.js 또는 manifest.json 이 있는 폴더), modules/scripts/src/package.rs:5-6 (폴더형은 읽기만 남긴 옛 꼴)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "같은 ID 의 플러그인이 둘이면 내 플러그인 쪽은 실행하지 않습니다. 한쪽의 `@id` 나 파일 이름을 바꿉니다."
+kind = "behavior"
+source = "src/ext/scripts_ui.rs:512-523 request_run (builtin 이 아니면 같은 id 의 다른 플러그인이 있을 때 실행하지 않고 오류 알림), ext.ftl scripts-id_clash"
+checked = "3de8017d"
+
+[[fact]]
+quote = "플러그인은 앱 설정 폴더나 다른 프로그램의 설정 폴더에 있는 파일을 열거나 저장할 수 없습니다."
+kind = "behavior"
+source = "modules/scripts/src/host.rs Session::blocked, modules/scripts/src/ops.rs:56-70 blocked_by·refuse_blocked (앱 설정·데이터·플러그인 폴더, 사용자 프로필의 프로그램 설정 폴더); 시험 ops.rs protected_folders_are_refused"
+checked = "3de8017d"
+
+# ── 헤더 주석 ──
+
+[[fact]]
+quote = "`@description` | 설명입니다. 다음 줄부터 여러 줄 마크다운으로 적고 다음 `@` 줄에서 끝납니다. 설명 줄이 `@` 로 시작하면 `\\@` 로 적습니다"
+kind = "behavior"
+source = "modules/scripts/src/lib.rs:472-540 from_header (in_description = key == \"description\", unescape_line), modules/scripts/src/header.rs:36-56 escape_line·unescape_line; 시험 header.rs description_lines_cannot_inject_tags"
+checked = "3de8017d"
+
+[[fact]]
+quote = "`@permissions` | 쓸 권한을 공백으로 나눠 적습니다. 없으면 `text.read` `text.write` 입니다"
+kind = "default"
+source = "modules/scripts/src/lib.rs:586-592 (permissions.unwrap_or_else(text.read·text.write)), `sc.storage` 가 코드에 있으면 storage 추가(같은 곳)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "`@network` | 접속할 사이트를 공백이나 쉼표로 나눠 적습니다. 없으면 접속하지 않습니다"
+kind = "behavior"
+source = "modules/scripts/src/lib.rs `\"network\" => network = words()`, modules/scripts/src/net.rs:90-103 guard_for (비면 망 없음)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "`@title` | 동작 제목입니다. 없으면 이름을 씁니다"
+kind = "behavior"
+source = "modules/scripts/src/lib.rs from_header `\"title\" => title`, operations[0].title = title 비면 name; Manifest::op_title (lib.rs:128-143)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "`@name:en` 등 | `@name:en`, `@title:en`, `@description:en`, `@param:en 이름 제목 — 설명` 으로 화면 언어가 `en` 일 때 보일 글을 적습니다. 없으면 바탕 글을 보입니다"
+kind = "behavior"
+source = "modules/scripts/src/lib.rs:93-143 (LocalText, name_in·description_in·op_title), from_header 의 `key.split_once(':')` 갈래; 기본 플러그인 머리 주석(resources/plugins/*.js)의 @name:en·@param:en"
+checked = "3de8017d"
+
+[[fact]]
+quote = "형은 `string`, `integer`(`integer:1..6` 은 범위), `number`, `boolean`, `uri`, `enum:a|b|c`(고르기), `string[]`(쉼표로 나눠 입력), `string:/정규식/` 입니다. 형을 생략하면 `string` 입니다."
+kind = "behavior"
+source = "modules/scripts/src/lib.rs:355-440 parse_param (doc 주석에 형 목록·이름 규칙), modules/scripts/src/form.rs:12-30 (입력 창 칸 종류)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "입력 창은 필수 입력값이 있을 때만 뜹니다. `doc`(문서 번호)은 묻지 않고 지금 문서를 씁니다."
+kind = "behavior"
+source = "modules/scripts/src/form.rs:2-4·:50-52·:80-83 (needs_form = 필수 칸이 있을 때, doc 칸은 뺌), src/ext/scripts_ui.rs:640-648"
+checked = "3de8017d"
+
+[[fact]]
+quote = "옛 이름 `text` 와 `document` 는 `.read` 와 `.write` 를 모두 뜻합니다."
+kind = "behavior"
+source = "modules/scripts/src/lib.rs:285 주석, :210-218 Manifest::allows (p == base && category 가 .read/.write)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "| `storage` | 설정을 기억합니다. 적지 않아도 쓸 수 있고, 코드에 `sc.storage` 가 있으면 배지가 붙습니다 |"
+kind = "behavior"
+source = "modules/scripts/src/lib.rs:210-214 allows (storage 는 늘 허락), from_header 의 sc.storage 검사(배지용 범주 추가), src/ext/scripts_ui.rs:1409 perm_badges"
+checked = "3de8017d"
+
+# ── 동작 작성 ──
+
+[[fact]]
+quote = "함수의 첫째 인자는 입력값(기본값이 채워진 객체), 둘째 인자 `ctx` 의 `ctx.signal.aborted` 와 `ctx.signal.throwIfAborted()` 로 **[중지]** 버튼을 확인합니다. `ctx.progress(퍼센트, 텍스트)` 는 있지만 지금은 화면에 보이지 않습니다."
+kind = "behavior"
+source = "modules/scripts/src/prelude.js (__mdRun: ctx = {signal, progress}), modules/scripts/src/run.rs:307-320 with_defaults, crates/core/script/src/engine.rs:33-40 (Output::progress 기본은 아무 일 없음)·modules/scripts/src/run.rs:62-90 Collect 는 print 만 구현 — 진행 표시가 없다는 것은 코드로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "문서는 실행 전에 뜬 사본을 읽고 고칩니다. 끝나면 앱이 바뀐 텍스트를 문서마다 편집 한 번으로 넣습니다. 실패하거나 중지하면 문서는 그대로이고, 실행하는 동안 직접 고친 문서에는 결과를 넣지 않습니다."
+kind = "behavior"
+source = "modules/scripts/src/lib.rs:1-14 (실행 모델), src/ext/scripts_ui.rs:985-1030 apply_outcome (editor 값이 실행 전 글과 다르면 skipped), ext.ftl scripts-skipped"
+checked = "3de8017d"
+
+[[fact]]
+quote = "한 번에 하나만 실행합니다. 자바스크립트 실행 시간은 60초, 접속 대기를 포함한 전체는 10분, 자바스크립트 메모리는 256MB 까지입니다."
+kind = "limit"
+source = "src/ext/scripts_ui.rs:888 (Limits { cpu: 60s, wall: 600s, ..Default }), crates/core/script/src/control.rs:8-20 (cpu 호스트 대기 제외·wall 대기 포함, memory 기본 256MB)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "한 실행이 새로 만들 수 있는 문서는 32개이고, 써 넣을 수 있는 텍스트는 합계 256MB 까지입니다."
+kind = "limit"
+source = "modules/scripts/src/host.rs:24 MAX_NEW_DOCS = 32, :28 MAX_WRITE_TOTAL = 256MB"
+checked = "3de8017d"
+
+[[fact]]
+quote = "단축키 칸 명령 ID 는 `script.run_0` 부터 `script.run_63` 까지이고, 칸 번호는 플러그인마다 기억합니다."
+kind = "limit"
+source = "modules/scripts/src/slots.rs:8 MAX_SLOTS = 64, src/ext/scripts_slots.rs:129 (0..MAX_SLOTS 등록), scripts.ftl action-script-run_0..63"
+checked = "3de8017d"
+
+[[fact]]
+quote = "커서가 표 밖인 것처럼 지금은 쓸 수 없는 상황은 `throw new sc.UsageError('안내 텍스트')` 로 알립니다. 오류가 아니라 안내 알림이 한 번 나오고 문서는 그대로입니다."
+kind = "behavior"
+source = "modules/scripts/src/prelude.js (class UsageError, __mdRun 의 catch → ui.notify info, 결과 null), resources/plugins/sort-lines.js"
+checked = "3de8017d"
+
+# ── API 표 ──
+
+[[fact]]
+quote = "| `text.selection` | `text.read` | `{doc?}` → `{text, range, start, end}`."
+kind = "behavior"
+source = "modules/scripts/src/host.rs:222-231 text.selection (text·range{start,end}·start·end(UTF-16)), :250-282 text.replace (edits[{range,text}] → {changed,count})"
+checked = "3de8017d"
+
+[[fact]]
+quote = "| `text.insert` | `text.write` | `{doc?, text, at?: {line, column}}` → `{range}`. `at` 이 없으면 커서 자리에 넣습니다 |"
+kind = "behavior"
+source = "modules/scripts/src/host.rs:232-249 text.insert"
+checked = "3de8017d"
+
+[[fact]]
+quote = "| `document.list` | `document.read` | → `{documents: [{doc, title, path, active}]}` |"
+kind = "behavior"
+source = "modules/scripts/src/host.rs:170-176 document.list, :177-189 document.new (title·text → {doc}), document.get (doc·title·path·active·length)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "| `lumimd.outline.get` | `text.read` | `{doc?}` → `{headings: [{level, title, line}]}` |"
+kind = "behavior"
+source = "modules/scripts/src/ast.rs:187-201 outline (level·title·line), host.rs lumimd.ast.get (types 거름, position.offset UTF-16 — ast.rs:1-2·:76-80)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "| `lumimd.lint.list` | `text.read` | `{doc?}` → `{problems: [{rule, message, line, column, end_line, end_column, fixable}], count}` |"
+kind = "behavior"
+source = "modules/scripts/src/ops.rs:169-180 lint_list (problems·count), :190-210 autofix_run ({fixed,uncertain,unfixable,total}), :217-228 numbering_run ({headings,links}, style 기본 decimal), modules/editing/src/numbering.rs:56-67 NumberStyle::id (none·decimal·decimal_bare·official·chapter·outline·report·word_list); 시험 ops.rs lint_autofix_numbering"
+checked = "3de8017d"
+
+[[fact]]
+quote = "| `lumimd.markdown.import` | 없음 | `{html}` → `{markdown}`. HTML 을 마크다운으로 바꿉니다 |"
+kind = "limit"
+source = "modules/scripts/src/host.rs MAX_IMPORT_BYTES = 16MB, `\"lumimd.markdown.import\"` 갈래; lib.rs op_category(빈 범주)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "| `lumimd.corrections.get` | 없음 | → `{tables: [{name, pairs: [[틀린, 바른], …]}]}`. 설정 폴더의 `corrections` 폴더에 있는 `.csv` 교정표를 읽습니다 |"
+kind = "behavior"
+source = "modules/scripts/src/host.rs:193 (self.corrections → {tables}), modules/scripts/src/pack.rs:610-632 load_corrections (corrections/*.csv, 이름 차례), src/ext/scripts_ui.rs:882-883 (실행마다 `<설정 폴더>/corrections` 를 읽어 채움), resources/plugins/ko-typos.js:205-211 (이 교정표를 씀). 판단 필요: 교정표를 설치하는 화면(데이터 팩)은 이 판에서 숨겨 있어 지금은 파일을 직접 두어야 한다 — 그래도 API 와 시험은 살아 있어 행을 남겼다"
+checked = "3de8017d"
+
+[[fact]]
+quote = "교정표는 한 줄에 `틀린,바른`(쉼표나 탭)을 적고 `#` 줄과 빈 줄은 건너뜁니다. 파일 하나는 512KB, 2,000쌍, 표는 32개까지 읽고 형식이 틀린 파일은 뺍니다."
+kind = "limit"
+source = "modules/scripts/src/pack.rs:36-42 (MAX_ITEM_BYTES 512KB·MAX_PAIRS 2000·MAX_TABLES 32), :172-210 parse_corrections, :620-632 load_corrections (깨진 표는 뺌)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "`document.open` 과 `document.save` 의 파일은 `.md`, `.markdown`, `.mdown`, `.mkd`, `.txt` 의 로컬 절대 경로만 됩니다."
+kind = "limit"
+source = "modules/scripts/src/ops.rs:15 DOC_EXTS, :17-45 check_document_path (UNC·장치·상대·대체 데이터 스트림 거절), :74-111 document_open·:113-150 document_save (reachable·이미 있는 남의 파일은 덮지 않음), :91 MAX_OPEN_BYTES = 32MB; 시험 ops.rs document_paths·open_and_save_stay_inside_the_workspace"
+checked = "3de8017d"
+
+[[fact]]
+quote = "| `app.describe` | `app.read` | `sc.app.describe(부분?)` | 앱 구성을 돌려줍니다."
+kind = "behavior"
+source = "src/ext/scripts_host.rs:46-93 describe (app{name,version,api,locale,theme}·commands·menus·workspace·events), modules/scripts/src/hostapi.rs:195-208 describe"
+checked = "3de8017d"
+
+[[fact]]
+quote = "알림을 띄웁니다. 수준은 `info`, `success`, `warning`, `error` 이고 한 실행에 5개, 300자까지입니다"
+kind = "limit"
+source = "modules/scripts/src/hostapi.rs:27-31·:232-250 notify (MAX_NOTICES = 5, NOTICE_CHARS = 300), :224-230 status_set (STATUS_CHARS = 60); src/ext/scripts_host.rs:162-171 (알림 글은 `이름: 텍스트`)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "앱 명령 실행을 요청합니다. 한 실행에 16개까지입니다"
+kind = "limit"
+source = "modules/scripts/src/hostapi.rs:25 MAX_COMMANDS = 16, :210-222 command_run; src/ext/scripts_host.rs:143-158 apply_requests (끝난 뒤 실행, 꺼진 명령은 건너뛰고 기록)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "`ui.findings.add` 의 항목은 `{ message, severity?, file?, doc?, line?, col? }` 입니다. 심각도는 `error`, `warning`(기본), `info` 입니다. `file` 은 절대 경로이고 비우면 지금 문서입니다. 한 실행에 1,000개까지입니다."
+kind = "limit"
+source = "modules/scripts/src/hostapi.rs:59 MAX_FINDINGS = 1000, :94-139 parse_finding (severity 기본 warning, file 상대 경로는 기준 문서 폴더 기준), :141-175 findings_add; resources/plugins-ref/sc.d.ts ScFinding"
+checked = "3de8017d"
+
+[[fact]]
+quote = "같은 플러그인을 다시 실행하면 그 플러그인 묶음만 바뀝니다. 문제가 없을 때도 `sc.findings.add([])` 를 부르면 지난 결과가 지워지고 「문제가 없습니다」가 나옵니다."
+kind = "behavior"
+source = "modules/scripts/src/hostapi.rs:136-140 (빈 목록도 findings_reported), src/ext/scripts_ui.rs:1115-1117·:1276-1295 publish_findings (replace_group), src/ext/findings_panel.rs:7-8"
+checked = "3de8017d"
+
+[[fact]]
+quote = "종료, 설정, 탐색기 파일 작업, 플러그인, 단축키·MCP·외부 도구 설정 같은 명령은 목록에 없고 실행할 수 없습니다."
+kind = "behavior"
+source = "src/ext/mcp_tools_app.rs:270-283 command_blocked (접두 app.·explorer.·list.·script.·plugin.·outline.·toolbar.·editor.gutter_…·tools.keymap·tools.mcp·tools.file_assoc·tools.external·tools.script), src/ext/scripts_host.rs:35-37 command_allowed"
+checked = "3de8017d"
+
+[[fact]]
+quote = "합계 64KB, 키 256개, 키 이름 128자까지입니다."
+kind = "limit"
+source = "modules/scripts/src/storage.rs:19-23 MAX_BYTES·MAX_KEYS·MAX_KEY_CHARS; 시험 storage.rs"
+checked = "3de8017d"
+
+[[fact]]
+quote = "값은 설정 폴더의 `plugin-data` 폴더에 평문 파일로 남습니다. 토큰 같은 비밀값은 넣지 않고 `@secret` 을 씁니다."
+kind = "behavior"
+source = "src/ext/scripts_ui.rs:90-93 storage_dir (설정 폴더/plugin-data), modules/scripts/src/storage.rs:26-36 path_for (<id>.json), :70 remove (플러그인을 지우면 삭제, scripts_ui.rs:458-470)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "탭을 열지 않고 파일을 읽고 고칩니다. 닿는 곳은 탐색기의 작업 폴더와 열린 문서의 폴더뿐이고, 작업 폴더 밖 문서의 폴더는 그 폴더의 파일만 닿습니다."
+kind = "behavior"
+source = "modules/scripts/src/workspace.rs:388-430 files (뿌리 = 작업 폴더 하위 전체 + 작업 폴더 밖 문서 폴더는 그 폴더의 파일만), src/ext/scripts_ui.rs:95-100 (roots), modules/scripts/src/host.rs Session::roots·doc_scopes"
+checked = "3de8017d"
+
+[[fact]]
+quote = "파일 목록 `{roots, files: [{path, rel, root, name, size}], truncated}` 를 돌려줍니다. 기본은 마크다운 2,000개이고 `max` 로 5,000개까지 늘립니다."
+kind = "limit"
+source = "modules/scripts/src/workspace.rs:27-28 MAX_FILES = 5000·DEFAULT_FILES = 2000, :42 SKIP_DIRS (.git·node_modules·target·.svn·.hg·__pycache__), :388-430 files (exts 기본 md·markdown·mdown·mkd)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "파일 텍스트를 돌려줍니다. 파일 하나 4MB, 한 실행 합계 64MB 까지입니다"
+kind = "limit"
+source = "modules/scripts/src/workspace.rs:30-32 MAX_READ_BYTES·MAX_READ_TOTAL, :432-451 read"
+checked = "3de8017d"
+
+[[fact]]
+quote = "이 실행에서 읽은 파일만 고쳐 씁니다. 한 실행에 500개까지입니다"
+kind = "limit"
+source = "modules/scripts/src/workspace.rs:34 MAX_WRITES = 500, :469-502 write (read_digests 에 없으면 SC_E_INVALID, 확장자 WRITE_EXTS)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "탭으로 열린 파일은 편집기에 편집 한 번으로 넣고 저장하며 고치는 중인 탭은 건너뜁니다. 열리지 않은 파일은 디스크에 쓰되 읽은 뒤 바뀐 파일은 건너뛰고 BOM 과 줄 끝(CRLF)은 그대로 둡니다."
+kind = "behavior"
+source = "modules/scripts/src/workspace.rs:504-540 apply_write (digest 다르면 쓰지 않음, BOM·CRLF 보존, tmp → rename), src/ext/scripts_ui.rs apply_writes; scripts.ftl plug-write_open_changed; 시험 workspace.rs read_exists_and_write_round_trip_keeps_bom_and_crlf"
+checked = "3de8017d"
+
+# ── 접속·비밀값 ──
+
+[[fact]]
+quote = "`@network` 항목은 `example.com`, `*.example.com`, `example.com:8443` 꼴입니다. 기본은 https 이고 `http://` 를 붙여 적은 항목만 평문 접속을 허락합니다. `*` 는 모든 공개 사이트입니다."
+kind = "behavior"
+source = "crates/net/rest/src/guard.rs:132-180 HostRule::parse (https:// 생략 가능·http:// 는 plain_http·`*.` 접두 와일드카드·포트), modules/scripts/src/net.rs:1-6·:90-103 (`*` = any_public)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "루프백과 사설 주소로는 접속하지 않고, 리다이렉트마다 다시 검사합니다."
+kind = "behavior"
+source = "modules/scripts/src/net.rs:1-6 (NetGuard: DNS 결과까지 루프백·사설·링크 로컬 차단, 리다이렉트 걸음마다 검사)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "`fetch(주소, {method, headers, body, timeout})` 의 `body` 는 텍스트이고 `timeout` 은 밀리초입니다. 응답은 `status`, `ok`, `headers`, `text()`, `json()`, `arrayBuffer()` 로 읽습니다. `URL`, `URLSearchParams`, `Headers` 도 쓸 수 있습니다."
+kind = "behavior"
+source = "modules/scripts/src/prelude.js (fetch: body 는 문자열 또는 URLSearchParams, timeout_ms = init.totalTimeout || init.timeout, Response·Headers·URL·URLSearchParams 전역); resources/plugins-ref/sc.d.ts fetch"
+checked = "3de8017d"
+
+[[fact]]
+quote = "응답 본문은 20MB 까지이고 기본 제한 시간은 30초(최대 300초), 동시 요청은 16개, 한 실행의 요청은 1,000개까지입니다."
+kind = "limit"
+source = "modules/scripts/src/net.rs:65 MAX_PARALLEL = 16, :78-80 MAX_BODY = 20MB·DEFAULT_TIMEOUT 30s·MAX_TIMEOUT 300s, :195 max_requests 기본 1000"
+checked = "3de8017d"
+
+[[fact]]
+quote = "`@secret 이름 제목` 으로 선언한 비밀값은 매니저의 「비밀값...」 버튼으로 넣고 OS 키 저장소에 보관합니다. 코드에서는 `sc.secrets.get('이름')` 으로 읽습니다."
+kind = "screen"
+source = "src/ext/plugin_manager.rs:1044-1051 (선언한 플러그인에만 비밀값... 아이콘 버튼), src/ext/scripts_ui.rs:651-700 open_secrets, scripts.ftl scriptmgr-secrets_btn·scriptmgr-secrets_hint (값은 OS 키 저장소에만), modules/scripts/src/prelude.js sc.secrets.get (동기, 값이 없으면 오류), net.rs:1-12 ([secret:이름] 가림)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "`@network *` 와 `@secret` 은 함께 쓸 수 없습니다. 함께 적으면 플러그인을 읽지 못합니다."
+kind = "behavior"
+source = "modules/scripts/src/lib.rs Manifest::parse (\"a script with network [\\\"*\\\"] cannot declare secrets\"), 읽지 못한 플러그인은 목록에 ⚠ 로 나옴(plugin_manager.rs:806-808)"
+checked = "3de8017d"
+
+# ── 이벤트·AI 에이전트·선언 파일 ──
+
+[[fact]]
+quote = "헤더 주석에 `@event 이벤트` 를 적으면 그 일이 일어난 뒤 플러그인이 실행됩니다. 동작은 인자로 `{ event, doc, path, title }` 를 받습니다."
+kind = "behavior"
+source = "modules/scripts/src/hostapi.rs:15-22 (EVENTS 3개와 인자 `{ event, doc, path, title }`, closed 는 doc 없음), src/ext/scripts_host.rs:7-14, modules/scripts/src/lib.rs from_header `\"event\"`"
+checked = "3de8017d"
+
+[[fact]]
+quote = "| `document.saved` | 사용자가 문서를 저장했을 때입니다. 자동 저장과 플러그인·AI 에이전트가 한 저장은 뺍니다 |"
+kind = "behavior"
+source = "modules/scripts/src/hostapi.rs:15-20 EVENTS 주석, src/ext/scripts_host.rs:9-12 suppress (자동 저장·스크립트·MCP 저장은 이벤트를 내지 않음)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "시작과 끝 알림 없이 돌고 「메시지」 탭에 기록합니다. 비밀값이 비어 있으면 건너뜁니다."
+kind = "behavior"
+source = "src/ext/scripts_host.rs:7-14 (미리 보기·시작/끝 알림 없이, 비밀값이 비면 건너뜀), scripts.ftl scripthost-event_run·scripthost-event_no_secret. 플러그인이 낸 `sc.notify` 알림은 이벤트 실행에서도 뜬다(scripts_host.rs:162-171)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "이벤트가 부른 실행이 파일·탭 명령(열기·닫기·저장)을 요청하면 건너뜁니다. 서로 끝없이 부르지 않게 하기 위해서입니다. 밀린 자동 실행이 32개를 넘으면 뒤의 것을 건너뜁니다."
+kind = "limit"
+source = "src/ext/scripts_host.rs:140-150·:176-182 (event_loop_command = file.*·tabs.*, MAX_QUEUE = 32), scripts.ftl scripthost-event_dropped"
+checked = "3de8017d"
+
+[[fact]]
+quote = "헤더 주석에 `@mcp on` 을 적으면 AI 에이전트가 이 플러그인을 부를 수 있고, `@agent` 에 에이전트에게 보일 설명을 적습니다. 접속할 곳과 비밀값이 모두 없는 플러그인은 `@mcp on` 이 없어도 부를 수 있습니다. 직접 만든 플러그인은 한 번 실행해 허락한 뒤에야 에이전트가 부를 수 있습니다."
+kind = "behavior"
+source = "modules/scripts/src/lib.rs:199-203 mcp_callable (op.mcp 이거나 network·secrets·calls 가 모두 비었을 때), src/ext/mcp_tools_app.rs:366-391 list_extensions·src/ext/scripts_ui.rs:780-805 invoke_for_agent (기본 플러그인이 아니면 지문이 허락과 맞아야 함). 앱 결함 후보: invoke_for_agent 의 영어·한국어 오류 문구가 없는 화면(`Settings > Plugins`, `설정 > 플러그인 … [⋯] > 비밀값...`)을 안내한다"
+checked = "3de8017d"
+
+[[fact]]
+quote = "매니저를 열면 내 플러그인 폴더의 `_types/sc.d.ts` 에 TypeScript 선언 파일을 씁니다."
+kind = "behavior"
+source = "src/ext/plugin_package.rs:243 write_dts, src/ext/plugin_manager.rs:309 (매니저를 열 때 write_dts), resources/plugins-ref/sc.d.ts; 시험 dts_covers_every_op_and_api_entry"
+checked = "3de8017d"
+
+# ── 템플릿과 스니펫(2026-11-20) ──
+
+[[fact]]
+quote = "| `template.list` | `app.read` | `{kind?, query?}` → `{items: [{name, kind, category, summary, user, tokens}]}`."
+kind = "behavior"
+source = "modules/scripts/src/lib.rs op_category·OPS (template.list·template.expand = app.read, template.new = document.write, snippet.insert = text.write), modules/scripts/src/templates.rs list·new_doc·insert·expand; 시험 tests_templates::each_op_needs_its_permission·list_gives_kinds_tokens_and_filters"
+checked = "6452fd99"
+
+[[fact]]
+quote = "100개, 값 하나 10,000자까지이고 값 안의 `{{…}}` 는 다시 채우지 않습니다."
+kind = "limit"
+source = "modules/files/src/tokens.rs MAX_VALUES·MAX_VALUE_CHARS·parse_values(MCP 와 공용)·fill(한 번 훑기); 시험 tokens::parse_values_rules, tests_templates::new_fills_values_blanks_user_info_and_keeps_caret"
+checked = "6452fd99"
+
+[[fact]]
+quote = "날짜, 시각, 작성자, 소속, 이메일, 커서 같은 기본 토큰은 앱이 채우며 `values` 에 넣으면 오류가 납니다."
+kind = "behavior"
+source = "modules/files/src/tokens.rs parse_values (is_builtin → 'built-in token' 오류); 시험 tests_templates::builtin_tokens_cannot_be_overridden_and_values_are_checked"
+checked = "6452fd99"
+
+[[fact]]
+quote = "작성자, 소속, 이메일은 설정 > MCP 의 「AI 앱에 사용자 정보(이름·소속·이메일) 제공」이 켜져 있을 때만 채우고 꺼져 있으면 빈 값입니다."
+kind = "behavior"
+source = "src/templates_ui.rs plugin_library (share_user_info 꺼짐 → Library::user = None), src/ext/scripts_ui.rs (wants_templates 일 때 session.library), resources/i18n/ko/ext.ftl mdset-mcp-share_user; 시험 tests_templates::user_info_follows_the_share_setting; docs/93"
+checked = "6452fd99"
+
+[[fact]]
+quote = "새 문서와 넣은 스니펫은 `{{커서}}` 자리에 커서를 둡니다."
+kind = "behavior"
+source = "modules/scripts/src/host.rs DocSnapshot::caret_hint(실행 뒤 그 문서 글을 또 고치면 없음), src/ext/scripts_ui.rs apply_outcome(New: replace_range caret, Tab: set_selected_range); 시험 tests_templates::snippet_goes_to_the_cursor_and_caret_hint_expires_after_more_edits, ui_tests plugin_templates"
+checked = "6452fd99"
+
+[[fact]]
+quote = "「템플릿 값 입력」 창은 띄우지 않습니다."
+kind = "behavior"
+source = "modules/scripts/src/templates.rs 머리 주석(스크립트는 사본으로 따로 돌고 실행 중 앱 창과 주고받는 길이 없다), resources/i18n/ko/files.ftl templates-values_title"
+checked = "6452fd99"
+
+[[fact]]
+quote = "반복 블록(`{{#each 품목}}`)에는 텍스트 배열이나 `{ \"이름\": \"키보드\" }` 같은 객체 배열을 넣습니다. 500개까지이고 배열 안에 배열은 넣을 수 없습니다. 결과의 `tokens.repeats` 에 반복 횟수가 나옵니다. 짝이 맞지 않는 블록 태그가 있거나 결과가 1MB를 넘으면 오류가 납니다."
+kind = "behavior"
+source = "modules/files/src/tokens.rs parse_values·token_report(repeats)·fill_strict(MAX_RESULT_BYTES); modules/scripts/src/templates.rs fill; 시험 md-studio-scripts::tests_templates::repeat_and_condition_blocks, md-studio-files::tokens::tests_blocks::size_limits·builtin_field_names_are_refused (2026-11-20)"
+
+[[fact]]
+quote = "`blocks` 는 반복·조건 블록(`{name, kind: \"each\", fields}`·`{name, kind: \"if\"}`)입니다"
+kind = "behavior"
+source = "modules/scripts/src/templates.rs list(tokens::blocks_json); 시험 md-studio-scripts::tests_templates::repeat_and_condition_blocks·list_gives_kinds_tokens_and_filters (2026-11-20)"
+
+[[fact]]
+quote = "선택한 목록 줄로 기본 템플릿 `체크리스트` 를 채우는 예입니다. 반복 블록 `{{#each 항목}}` 에는 텍스트 배열을 넘깁니다. 줄 앞의 `-`, `1.`, `[x]` 는 떼어 냅니다."
+kind = "behavior"
+source = "resources/templates/ko/개인/체크리스트.md; 시험 md-studio-scripts::tests_templates::help_page_example_runs_with_shipped_templates(쪽의 두 번째 js 예제를 그대로 실행 — 선택 `- 여권`·`* 충전기`·빈 줄·`1. [x] 우산` → 체크 상자 세 줄, repeats 3, 원래 문서 그대로; ko·en) (2026-11-20)"
+
+[[fact]]
+quote = "필드가 여러 개인 반복 블록에는 `{ 이름: '키보드', 수량: '2' }` 같은 객체 배열을 넘깁니다. 합계 같은 계산은 템플릿이 하지 않으므로 플러그인에서 계산해 `values` 에 넣습니다."
+kind = "behavior"
+source = "modules/files/src/tokens.rs parse_values(글 잎 객체 목록); 시험 md-studio-scripts::tests_templates::repeat_and_condition_blocks; 계산 없음 = blocks.rs tag_of(식 없음) (소스만) (2026-11-20)"
+
+[[fact]]
+quote = "`{kind?, query?}` → `{items: [{name, kind, category, summary, user, tokens, blocks}]}`"
+kind = "behavior"
+source = "modules/scripts/src/templates.rs list(json name·kind·category·summary·user·tokens·blocks) (2026-11-20 — 결과 꼴에 blocks 를 더 적음)"

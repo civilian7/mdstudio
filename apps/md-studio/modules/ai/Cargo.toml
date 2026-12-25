@@ -1,0 +1,21 @@
+[package]
+name = "md-studio-ai"
+description = "MDStudio AI·MCP·스크립트가 같이 쓰는 순수 규칙: 선택 영역 AI 편집 프롬프트·답 다듬기, 글 위치(UTF-16·코드 포인트·바이트) 변환과 묶음 편집 계획(툴킷 독립, LumiMD.AiEdit 이식)"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+# 대화 기록(history, 원본 SCAIChatHistory.SQLite)
+rusqlite.workspace = true
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+lumi-ai = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

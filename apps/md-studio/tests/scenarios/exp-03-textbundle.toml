@@ -1,0 +1,12 @@
+# TextBundle 로 저장(저장 창 → .textbundle 폴더)
+id = "SC-EXP-03"
+title = "TextBundle 로 저장"
+cases = ["MD-EXP-006"]
+
+steps = [
+  { open = "fixtures/a.md" },
+  { command = "file.save_as_textbundle" },
+  { answer_save = "a.textbundle" },
+  { wait_file = "a.textbundle/text.md" },
+  { assert_file = { path = "a.textbundle/text.md", contains = ["문서 A"] } },
+]

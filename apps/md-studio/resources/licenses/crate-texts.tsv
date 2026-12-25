@@ -1,0 +1,1070 @@
+ab_glyph	0.2.32	Alex Butler <alexheretic@gmail.com>	LICENSE=0
+ab_glyph_rasterizer	0.1.10	Alex Butler <alexheretic@gmail.com>	LICENSE=0
+accesskit	0.24.1	The AccessKit contributors	standard:MIT=1
+accesskit_atspi_common	0.19.1	The AccessKit contributors	standard:MIT=1
+accesskit_consumer	0.38.0	The AccessKit contributors	standard:MIT=1
+accesskit_macos	0.26.3	The AccessKit contributors	standard:MIT=1
+accesskit_unix	0.22.1	The AccessKit contributors	standard:MIT=1
+accesskit_windows	0.34.0	The AccessKit contributors	standard:MIT=1
+addr2line	0.27.1		LICENSE-APACHE=2;LICENSE-MIT=3
+adler2	2.0.1	Jonas Schievink <jonasschievink@gmail.com>; oyvindln <oyvindln@users.noreply.github.com>	LICENSE-0BSD=4;LICENSE-APACHE=5;LICENSE-MIT=6
+adobe-cmap-parser	0.4.1	Jeff Muizelaar <jmuizelaar@mozilla.com>	standard:MIT=7
+aes	0.8.4	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=9
+aes	0.9.4	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=10
+ahash	0.8.12	Tom Kaitchuck <Tom.Kaitchuck@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=11
+aho-corasick	1.1.5	Andrew Gallant <jamslam@gmail.com>	COPYING=12;LICENSE-MIT=13;UNLICENSE=14
+alacritty_terminal	0.26.0	Christian Duerr <contact@christianduerr.com>; Joe Wilm <joe@jwilm.com>	LICENSE-APACHE=15
+aligned	0.4.3		LICENSE-APACHE=2;LICENSE-MIT=16
+aligned-vec	0.6.4	sarah <>	LICENSE=17
+allocator-api2	0.2.21	Zakarum <zaq.dev@icloud.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+ammonia	4.2.5	Michael Howell <michael@notriddle.com>	LICENSE-APACHE=19;LICENSE-MIT=20
+android_system_properties	0.1.6	Nicolas Silva <nical@fastmail.com>	LICENSE-APACHE=21;LICENSE-MIT=22
+annotate-snippets	0.12.17		LICENSE-APACHE=23;LICENSE-MIT=24
+anstyle	1.0.14		LICENSE-APACHE=19;LICENSE-MIT=24
+anyhow	1.0.104	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+apple-native-keyring-store	1.0.2	Daniel Brotsky <dev@brotsky.com>	LICENSE-APACHE=25;LICENSE-MIT=26
+approx	0.5.1	Brendan Zabarauskas <bjzaba@yahoo.com.au>	LICENSE=27
+arbitrary	1.5.0	The Rust-Fuzz Project Developers; Nick Fitzgerald <fitzgen@gmail.com>; Manish Goregaokar <manishsmail@gmail.com>; Simonas Kazlauskas <arbitrary@kazlauskas.me>; Brian L. Troutwine <brian@troutwine.us>; Corey Farwell <coreyf@rwell.org>	LICENSE-APACHE=2;LICENSE-MIT=28
+arc-swap	1.9.3	Michal 'vorner' Vaner <vorner@vorner.cz>	LICENSE-APACHE=2;LICENSE-MIT=29
+arg_enum_proc_macro	0.3.4	Luca Barbato <lu_zero@gentoo.org>	LICENSE=30
+arraydeque	0.5.1	andylokandy	LICENSE=31
+arrayref	0.3.9	David Roundy <roundyd@physics.oregonstate.edu>	LICENSE=32
+arrayvec	0.7.8	bluss	LICENSE-APACHE=2;LICENSE-MIT=33
+as-raw-xcb-connection	1.0.1		LICENSE-APACHE=27;LICENSE-MIT=34
+as-slice	0.2.1	Jorge Aparicio <jorge@japaric.io>; Emil Fresk <emil.fresk@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=35
+ash	0.38.0+1.3.281	Maik Klein <maikklein@googlemail.com>; Benjamin Saunders <ben.e.saunders@gmail.com>; Marijn Suijten <marijn@traverseresearch.nl>	LICENSE-APACHE=36;LICENSE-MIT=37
+ashpd	0.13.13	Bilal Elmoussaoui <bil.elmoussaoui@gmail.com>	LICENSE=38
+ast_node	5.0.0	강동윤 <kdy1997.dev@gmail.com>	standard:Apache-2.0=18
+async-broadcast	0.7.2	Stjepan Glavina <stjepang@gmail.com>; Yoshua Wuyts <yoshuawuyts@gmail.com>; Zeeshan Ali Khan <zeeshanak@gnome.org>	LICENSE-APACHE=39;LICENSE-MIT=40
+async-channel	2.5.0	Stjepan Glavina <stjepang@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+async-executor	1.14.1	Stjepan Glavina <stjepang@gmail.com>; John Nunley <dev@notgull.net>	LICENSE-APACHE=2;LICENSE-MIT=6
+async-fs	2.2.0	Stjepan Glavina <stjepang@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+async-io	2.6.0	Stjepan Glavina <stjepang@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+async-lock	3.5.0	Stjepan Glavina <stjepang@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+async-net	2.0.0	Stjepan Glavina <stjepang@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+async-process	2.5.0	Stjepan Glavina <stjepang@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+async-recursion	1.2.0	Robert Usher <266585+dcchut@users.noreply.github.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+async-signal	0.2.14	John Nunley <dev@notgull.net>	LICENSE-APACHE=2;LICENSE-MIT=6
+async-task	4.7.1	Stjepan Glavina <stjepang@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+async-trait	0.1.92	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+atoi_simd	0.18.1	Dmitry Rodionov <gh@rdmtr.com>	LICENSE-APACHE=41;LICENSE-MIT=42
+atomic	0.5.3	Amanieu d'Antras <amanieu@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=43
+atomic-waker	1.1.2	Stjepan Glavina <stjepang@gmail.com>; Contributors to futures-rs	LICENSE-APACHE=2;LICENSE-MIT=6;LICENSE-THIRD-PARTY=44
+atspi	0.29.0	Alberto Tirla <albertotirla@gmail.com>; DataTriny <datatriny@gmail.com>; Luuk van der Duim <luukvanderduim@gmail.com>; Michael Connor Buchan <mikey@blindcomputing.org>; Tait Hoyem <tait@tait.tech>	LICENSE-APACHE2.txt=45;LICENSE-MIT.txt=46
+atspi-common	0.13.0		LICENSE-APACHE2.txt=45;LICENSE-MIT.txt=46
+atspi-proxies	0.13.0		LICENSE-APACHE2.txt=45;LICENSE-MIT.txt=46
+av-scenechange	0.14.1	Josh Holmer <jholmer.in@gmail.com>	LICENSE=47
+av1-grain	0.2.5		LICENSE=48
+avif-serialize	0.8.9	Kornel Lesiński <kornel@geekhood.net>	LICENSE=49
+aws-lc-rs	1.19.0	AWS-LibCrypto	LICENSE=50
+aws-lc-sys	0.47.0	AWS-LC	LICENSE=51
+axum	0.8.9		LICENSE=52
+axum-core	0.5.6		LICENSE=53
+backtrace	0.3.77	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=54
+base62	2.2.6	François Bernier <frankbernier@gmail.com>; Chai T. Rex <ChaiTRex@users.noreply.github.com>	LICENSE=55
+base64	0.22.1	Marshall Pierce <marshall@mpierce.org>	LICENSE-APACHE=2;LICENSE-MIT=56
+base64	0.23.1	Marshall Pierce <marshall@mpierce.org>	LICENSE-APACHE=2;LICENSE-MIT=57
+better_scoped_tls	1.0.1	강동윤 <kdy1997.dev@gmail.com>	standard:Apache-2.0=18
+bit-set	0.11.1	Alexis Beingessner <a.beingessner@gmail.com>	LICENSE-APACHE=58;LICENSE-MIT=59
+bit-set	0.8.0	Alexis Beingessner <a.beingessner@gmail.com>	LICENSE-APACHE=58;LICENSE-MIT=59
+bit-set	0.9.1	Alexis Beingessner <a.beingessner@gmail.com>	LICENSE-APACHE=58;LICENSE-MIT=60
+bit-vec	0.10.1	Alexis Beingessner <a.beingessner@gmail.com>	LICENSE-APACHE=58;LICENSE-MIT=59
+bit-vec	0.8.0	Alexis Beingessner <a.beingessner@gmail.com>	LICENSE-APACHE=58;LICENSE-MIT=59
+bit-vec	0.9.1	Alexis Beingessner <a.beingessner@gmail.com>	LICENSE-APACHE=58;LICENSE-MIT=59
+bit_field	0.10.3	Philipp Oppermann <dev@phil-opp.com>	LICENSE-APACHE=19;LICENSE-MIT=61
+bitflags	1.3.2	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+bitflags	2.13.2	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+bitstream-io	4.10.0	Brian Langenberger <bjl@usa.net>	LICENSE-APACHE=2;LICENSE-MIT=63
+block	0.1.6	Steven Sheldon	standard:MIT=64
+block-buffer	0.10.4	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=65
+block-buffer	0.12.1	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=66
+block-padding	0.3.3	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=65
+block-padding	0.4.2	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=66
+block2	0.5.1	Steven Sheldon; Mads Marquart <mads@marquart.dk>	standard:MIT=67
+block2	0.6.2	Mads Marquart <mads@marquart.dk>	standard:MIT=68
+blocking	1.7.0		LICENSE-APACHE=2;LICENSE-MIT=6
+borsh	1.8.1	Near Inc <hello@near.org>	LICENSE-APACHE=69;LICENSE-MIT=6
+borsh-derive	1.8.1	Near Inc <hello@nearprotocol.com>	LICENSE-APACHE=69;LICENSE-MIT=6
+bstr	1.13.1	Andrew Gallant <jamslam@gmail.com>	COPYING=70;LICENSE-APACHE=2;LICENSE-MIT=71
+bumpalo	3.20.3	Nick Fitzgerald <fitzgen@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=72
+by_address	1.2.1	Matt Brubeck <mbrubeck@limpet.net>	LICENSE-APACHE=2;LICENSE-MIT=73
+bytemuck	1.25.2	Lokathor <zefria@gmail.com>	LICENSE-APACHE=74;LICENSE-MIT=75;LICENSE-ZLIB=76
+bytemuck_derive	1.12.1	Lokathor <zefria@gmail.com>	LICENSE-APACHE=74;LICENSE-MIT=75;LICENSE-ZLIB=76
+byteorder	1.5.0	Andrew Gallant <jamslam@gmail.com>	COPYING=12;LICENSE-MIT=13;UNLICENSE=14
+byteorder-lite	0.1.0		LICENSE-MIT=13;UNLICENSE=14
+bytes	1.12.1	Carl Lerche <me@carllerche.com>; Sean McArthur <sean@seanmonstar.com>	LICENSE=77
+bytes-str	0.2.9	Donny <kdy1997.dev@gmail.com>	standard:Apache-2.0=18
+calamine	0.36.1	Johann Tuffe <tafia973@gmail.com>	LICENSE-MIT.md=78
+calloop	0.14.5	Elinor Berger <elinor@safaradeg.net>	LICENSE.txt=79
+calloop-wayland-source	0.4.1	Kirill Chibisov <contact@kchibisov.com>	LICENSE.txt=80
+capacity_builder	0.5.0		LICENSE=81
+capacity_builder_macros	0.3.0		standard:MIT=82
+cbc	0.1.2	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=83
+cbc	0.2.1	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=83
+cfb	0.14.0	Matthew D. Steele <mdsteele@alum.mit.edu>	LICENSE=84
+cff-parser	0.2.0	Evgeniy Reizner <razrfalcon@gmail.com>; Jeff Muizelaar <jrmuizel@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=85
+cfg-if	1.0.5	Alex Crichton <alex@alexcrichton.com>	LICENSE-APACHE=2;LICENSE-MIT=54
+chacha20	0.10.2	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=86
+chrono	0.4.45		LICENSE.txt=87
+cipher	0.4.4	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=88
+cipher	0.5.2	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=89
+cmov	0.5.4	RustCrypto Developers	LICENSE-APACHE=27;LICENSE-MIT=90
+cocoa	0.25.0	The Servo Project Developers	COPYRIGHT=91;LICENSE-APACHE=2;LICENSE-MIT=92
+cocoa	0.26.1	The Servo Project Developers	COPYRIGHT=91;LICENSE-APACHE=2;LICENSE-MIT=92
+cocoa-foundation	0.1.2	The Servo Project Developers	LICENSE-APACHE=2;LICENSE-MIT=92
+cocoa-foundation	0.2.1	The Servo Project Developers	LICENSE-APACHE=2;LICENSE-MIT=92
+codepage	0.1.3	Henri Sivonen <hsivonen@hsivonen.fi>	COPYRIGHT=93;LICENSE-APACHE=27;LICENSE-MIT=94
+codespan-reporting	0.13.1	Brendan Zabarauskas <bjzaba@yahoo.com.au>	LICENSE=27
+color_quant	1.1.0	nwin <nwin@users.noreply.github.com>	LICENSE=95
+combine	4.6.9	Markus Westerlind <marwes91@gmail.com>	LICENSE=96
+concurrent-queue	2.5.0	Stjepan Glavina <stjepang@gmail.com>; Taiki Endo <te316e89@gmail.com>; John Nunley <dev@notgull.net>	LICENSE-APACHE=2;LICENSE-MIT=6
+console_error_panic_hook	0.1.7	Nick Fitzgerald <fitzgen@gmail.com>	LICENSE-APACHE=97;LICENSE-MIT=98
+const-oid	0.10.2	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=99
+const-random	0.1.18	Tom Kaitchuck <Tom.Kaitchuck@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=100
+const-random-macro	0.1.16	Tom Kaitchuck <Tom.Kaitchuck@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=100
+convert_case	0.10.0	rutrum <dave@rutrum.net>	LICENSE=101
+convert_case	0.11.0	rutrum <dave@rutrum.net>	LICENSE=101
+core-foundation	0.10.1	The Servo Project Developers	LICENSE-APACHE=2;LICENSE-MIT=92
+core-foundation	0.9.4	The Servo Project Developers	LICENSE-APACHE=2;LICENSE-MIT=92
+core-foundation-sys	0.8.7	The Servo Project Developers	LICENSE-APACHE=2;LICENSE-MIT=92
+core-graphics	0.23.2	The Servo Project Developers	COPYRIGHT=91;LICENSE-APACHE=2;LICENSE-MIT=92
+core-graphics	0.24.0	The Servo Project Developers	COPYRIGHT=91;LICENSE-APACHE=2;LICENSE-MIT=92
+core-graphics-helmer-fork	0.24.0	The Servo Project Developers; Pranav2612000	COPYRIGHT=91;LICENSE-APACHE=2;LICENSE-MIT=92
+core-graphics-types	0.1.3	The Servo Project Developers	LICENSE-APACHE=2;LICENSE-MIT=92
+core-graphics-types	0.2.0	The Servo Project Developers	LICENSE-APACHE=2;LICENSE-MIT=92
+core-text	21.0.0	The Servo Project Developers	COPYRIGHT=91;LICENSE-APACHE=2;LICENSE-MIT=92
+core_detect	1.0.0	Thom Chiovoloni <chiovolonit@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=102
+core_maths	0.1.1	Robert Bastian <me@robertbastian.dev	LICENSE=103
+cosmic-text	0.19.0	Jeremy Soller <jeremy@system76.com>	LICENSE-APACHE=104;LICENSE-MIT=105
+cpubits	0.1.1	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=106
+cpufeatures	0.2.17	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=107
+cpufeatures	0.3.1	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=99
+crash-context	0.8.0	Jake Shadle <jake.shadle@embark-studios.com>	LICENSE-APACHE=58;LICENSE-MIT=108
+crash-handler	0.8.1	Embark <opensource@embark-studios.com>; Jake Shadle <jake.shadle@embark-studios.com>	LICENSE-APACHE=58;LICENSE-MIT=108
+crc32fast	1.5.4	Sam Rijs <srijs@airpost.net>; Alex Crichton <alex@alexcrichton.com>	LICENSE-APACHE=19;LICENSE-MIT=109
+critical-section	1.2.0		LICENSE-APACHE=2;LICENSE-MIT=110
+crossbeam-channel	0.5.17		LICENSE-APACHE=2;LICENSE-MIT=111;LICENSE-THIRD-PARTY=112
+crossbeam-deque	0.8.8		LICENSE-APACHE=2;LICENSE-MIT=111
+crossbeam-epoch	0.9.21		LICENSE-APACHE=2;LICENSE-MIT=111
+crossbeam-queue	0.3.14		LICENSE-APACHE=2;LICENSE-MIT=111
+crossbeam-utils	0.8.23		LICENSE-APACHE=2;LICENSE-MIT=111
+crunchy	0.2.4	Eira Fransham <jackefransham@gmail.com>	LICENSE=113
+crypto-common	0.1.7	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=114
+crypto-common	0.2.2	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=115
+cssparser	0.36.0	Simon Sapin <simon.sapin@exyr.org>	LICENSE=116
+cssparser	0.38.0	Simon Sapin <simon.sapin@exyr.org>	LICENSE=116
+cssparser-macros	0.6.1	Simon Sapin <simon.sapin@exyr.org>	LICENSE=116
+cssparser-macros	0.7.1	Simon Sapin <simon.sapin@exyr.org>	LICENSE=116
+ctor	1.0.13	Matt Mastracci <matthew@mastracci.com>	LICENSE-APACHE=117;LICENSE-MIT=118
+ctutils	0.4.8	RustCrypto Developers	LICENSE-APACHE=27;LICENSE-MIT=119
+cursor-icon	1.2.0	Kirill Chibisov <contact@kchibisov.com>	LICENSE-APACHE=120;LICENSE-MIT=121;LICENSE-ZLIB=122
+data-url	0.3.2	Simon Sapin <simon.sapin@exyr.org>	LICENSE-APACHE=2;LICENSE-MIT=123
+debug_unsafe	0.1.4	Dmitry Rodionov <gh@rdmtr.com>	LICENSE-APACHE=124;LICENSE-MIT=125
+debugid	0.8.0	Sentry <hello@sentry.io>	LICENSE=2
+deno_ast	0.53.3	the Deno authors	LICENSE=126
+deno_error	0.7.3	the Deno authors	LICENSE=126
+deno_error_macro	0.7.3	the Deno authors	standard:MIT=127
+deno_media_type	0.4.0	the Deno authors	LICENSE=128
+deno_terminal	0.2.3	the Deno authors	LICENSE=126
+deranged	0.5.9	Jacob Pratt <jacob@jhpratt.dev>	LICENSE-Apache=129;LICENSE-MIT=130
+derive_more	2.1.1	Jelte Fennema <github-tech@jeltef.nl>	LICENSE=131
+derive_more-impl	2.1.1	Jelte Fennema <github-tech@jeltef.nl>	LICENSE=131
+des	0.9.0	RustCrypto Developers	LICENSE-APACHE=132;LICENSE-MIT=133
+digest	0.10.7	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=134
+digest	0.11.3	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=135
+directories	6.0.0	Simon Ochsenreither <simon@ochsenreither.de>	LICENSE-APACHE=136;LICENSE-MIT=137
+dirs	5.0.1	Simon Ochsenreither <simon@ochsenreither.de>	LICENSE-APACHE=136;LICENSE-MIT=138
+dirs	6.0.0	Simon Ochsenreither <simon@ochsenreither.de>	LICENSE-APACHE=136;LICENSE-MIT=138
+dirs	7.0.0	Simon Ochsenreither <simon@ochsenreither.de>	LICENSE-APACHE=136;LICENSE-MIT=138
+dirs-sys	0.4.1	Simon Ochsenreither <simon@ochsenreither.de>	LICENSE-APACHE=136;LICENSE-MIT=138
+dirs-sys	0.5.0	Simon Ochsenreither <simon@ochsenreither.de>	LICENSE-APACHE=136;LICENSE-MIT=138
+dispatch	0.2.0	Steven Sheldon	standard:MIT=64
+dispatch2	0.3.1	Mads Marquart <mads@marquart.dk>; Mary <mary@mary.zone>	standard:MIT=139
+displaydoc	0.2.7	Jane Lusby <jlusby@yaah.dev>	LICENSE-APACHE=2;LICENSE-MIT=6
+dlib	0.5.3	Elinor Berger <elinor@safaradeg.net>	LICENSE.txt=140
+document-features	0.2.12	Slint Developers <info@slint.dev>	LICENSE-APACHE=141;LICENSE-MIT=142
+dom_query	0.27.0	niklak <morgenpurple@gmail.com>; importcjj <importcjj@gmail.com>	LICENSE=143
+dom_smoothie	0.17.0	niklak <morgenpurple@gmail.com>	LICENSE=144
+downcast-rs	1.2.1	Ashish Myles <marcianx@gmail.com>; Runji Wang <wangrunji0408@163.com>	LICENSE-APACHE=58;LICENSE-MIT=145
+dprint-core	0.67.4	David Sherret <dsherret@gmail.com>	LICENSE=146
+dprint-core-macros	0.1.0	David Sherret <dsherret@gmail.com>	LICENSE=147
+dprint-plugin-typescript	0.96.1	David Sherret <dsherret@gmail.com>	LICENSE=148
+dprint-swc-ext	0.26.2	David Sherret <dsherret@gmail.com>	standard:MIT=149
+dtoa	1.0.11	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+dtoa-short	0.3.5	Xidorn Quan <me@upsuper.org>	LICENSE=116
+dugong	0.9.3	Mingzhen Zhuang <superfrankie621@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=150
+dugong-graphlib	0.9.3	Mingzhen Zhuang <superfrankie621@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=150
+dunce	1.0.5	Kornel <kornel@geekhood.net>	LICENSE=151
+dwrote	0.11.5	The Servo Project Developers; Vladimir Vukicevic <vladimir@pobox.com>	standard:MPL-2.0=116
+dyn-clone	1.0.20	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+ecb	0.1.2	RustCrypto Developers; magic-akari	LICENSE=152
+either	1.19.0		LICENSE-APACHE=2;LICENSE-MIT=153
+encoding_rs	0.8.44	Henri Sivonen <hsivonen@hsivonen.fi>	COPYRIGHT=154;LICENSE-APACHE=27;LICENSE-MIT=94;LICENSE-WHATWG=155
+encoding_rs_io	0.1.8	Andrew Gallant <jamslam@gmail.com>	COPYING=156;LICENSE-APACHE=2;LICENSE-MIT=13
+endi	1.1.1	Zeeshan Ali Khan <zeenix@gmail.com>	LICENSE-MIT=6
+enum-iterator	2.3.0	Stephane Raux <stephaneyfx@gmail.com>	LICENSE=157
+enum-iterator-derive	1.5.0	Stephane Raux <stephaneyfx@gmail.com>	LICENSE=157
+enumflags2	0.7.12	maik klein <maikklein@googlemail.com>; Maja Kądziołka <maya@compilercrim.es>	LICENSE-APACHE=158;LICENSE-MIT=159
+enumflags2_derive	0.7.12	maik klein <maikklein@googlemail.com>; Maja Kądziołka <maya@compilercrim.es>	LICENSE-APACHE=160;LICENSE-MIT=161
+enumn	0.1.14	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+equator	0.4.2	sarah <>	LICENSE=162
+equator-macro	0.4.2	sarah <>	LICENSE=162
+equivalent	1.0.3		LICENSE-APACHE=2;LICENSE-MIT=163
+errno	0.3.14	Chris Wong <lambda.fairy@gmail.com>; Dan Gohman <dev@sunfishcode.online>	LICENSE-APACHE=2;LICENSE-MIT=164
+error-graph	0.1.1	Chris Martin <marti4d@live.ca>	LICENSE=6
+etagere	0.2.15	Nicolas Silva <nical@fastmail.com>	LICENSE-APACHE=165;LICENSE-MIT=166
+euclid	0.20.14	The Servo Project Developers	COPYRIGHT=91;LICENSE-APACHE=2;LICENSE-MIT=92
+euclid	0.22.14	The Servo Project Developers	COPYRIGHT=91;LICENSE-APACHE=2;LICENSE-MIT=92
+event-listener	5.4.2	Stjepan Glavina <stjepang@gmail.com>; John Nunley <dev@notgull.net>	LICENSE-APACHE=2;LICENSE-MIT=6
+event-listener-strategy	0.5.4	John Nunley <dev@notgull.net>	LICENSE-APACHE=2;LICENSE-MIT=6
+eventsource-stream	0.2.3	Julian Popescu <jpopesculian@gmail.com>	standard:MIT=167
+exr	1.74.2	johannesvollmer <contact@johannesvollmer.com>	LICENSE.md=168
+failspot	0.2.0	Chris Martin <marti4d@live.ca>	LICENSE=169
+fallible-iterator	0.2.0	Steven Fackler <sfackler@gmail.com>	LICENSE-APACHE=19;LICENSE-MIT=170
+fallible-iterator	0.3.0	Steven Fackler <sfackler@gmail.com>	LICENSE-APACHE=19;LICENSE-MIT=170
+fallible-streaming-iterator	0.1.9	Steven Fackler <sfackler@gmail.com>	LICENSE-APACHE=19;LICENSE-MIT=171
+fancy-regex	0.14.0	Raph Levien <raph@google.com>; Robin Stocker <robin@nibor.org>	LICENSE=172
+fast-float2	0.2.4	Ivan Smirnov <i.s.smirnov@gmail.com>; Alex Huszagh <ahuszagh@gmail.com>	LICENSE-APACHE=173;LICENSE-MIT=6
+fastrand	2.5.0	Stjepan Glavina <stjepang@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+fax	0.2.7	Sebastian K <s3bk@protonmail.com>	LICENSE=174
+fdeflate	0.3.7	The image-rs Developers	LICENSE-APACHE=0;LICENSE-MIT=175
+filedescriptor	0.8.3	Wez Furlong	LICENSE.md=176
+fixedbitset	0.5.7	bluss	LICENSE-APACHE=2;LICENSE-MIT=177
+flagset	0.4.7	Nathaniel McCallum <nathaniel@profian.com>	LICENSE=27
+flate2	1.1.10	Alex Crichton <alex@alexcrichton.com>; Josh Triplett <josh@joshtriplett.org>	LICENSE-APACHE=2;LICENSE-MIT=178
+float-cmp	0.9.0	Mike Dilger <mike@mikedilger.com>	LICENSE=179
+float-ord	0.3.2	Michael Howell <michael@notriddle.com>	LICENSE-APACHE=19;LICENSE-MIT=180
+float_next_after	1.0.0	Bronson Brown-deVost <bronsonbdevost@gmail.com>	LICENSE=181
+fluent-bundle	0.16.0	Caleb Maclennan <caleb@alerque.com>; Bruce Mitchener <bruce.mitchener@gmail.com; Zibi Braniecki <zibi@unicode.org>; Staś Małolepszy <stas@mozilla.com>	LICENSE-APACHE=182;LICENSE-MIT=183
+fluent-langneg	0.13.1	Zibi Braniecki <gandalf@mozilla.com>	standard:MIT=184
+fluent-syntax	0.12.0	Caleb Maclennan <caleb@alerque.com>; Bruce Mitchener <bruce.mitchener@gmail.com; Zibi Braniecki <zibi@unicode.org>; Staś Małolepszy <stas@mozilla.com>	LICENSE-APACHE=182;LICENSE-MIT=183
+fluent-uri	0.1.4	Scallop Ye <yescallop@gmail.com>	LICENSE=185
+flume	0.12.0	Joshua Barretto <joshua.s.barretto@gmail.com>	LICENSE-APACHE=186;LICENSE-MIT=6
+fnv	1.0.7	Alex Crichton <alex@alexcrichton.com>	LICENSE-APACHE=2;LICENSE-MIT=187
+foldhash	0.1.5	Orson Peters <orsonpeters@gmail.com>	LICENSE=188
+foldhash	0.2.0	Orson Peters <orsonpeters@gmail.com>	LICENSE=188
+font-types	0.11.3		LICENSE-APACHE=189;LICENSE-MIT=190
+font-types	0.12.7		LICENSE-APACHE=191;LICENSE-MIT=192
+fontconfig-parser	0.5.8		LICENSE=193
+fontdb	0.23.0	Yevhenii Reizner <razrfalcon@gmail.com>	LICENSE=194
+foreign-types	0.5.0	Steven Fackler <sfackler@gmail.com>	LICENSE-APACHE=19;LICENSE-MIT=195
+foreign-types-macros	0.2.4	Steven Fackler <sfackler@gmail.com>	LICENSE-APACHE=19;LICENSE-MIT=195
+foreign-types-shared	0.3.1	Steven Fackler <sfackler@gmail.com>	LICENSE-APACHE=19;LICENSE-MIT=195
+form_urlencoded	1.2.2	The rust-url developers	LICENSE-APACHE=2;LICENSE-MIT=196
+freetype-sys	0.20.1	Coeuvre <coeuvre@gmail.com>	LICENSE=197
+from_variant	3.0.0	강동윤 <kdy1997.dev@gmail.com>	standard:Apache-2.0=18
+futf	0.1.5	Keegan McAllister <kmcallister@mozilla.com>	LICENSE-APACHE=2;LICENSE-MIT=198
+futures	0.3.34		LICENSE-APACHE=199;LICENSE-MIT=200
+futures-channel	0.3.34		LICENSE-APACHE=199;LICENSE-MIT=200
+futures-concurrency	7.7.1	Yoshua Wuyts <yoshuawuyts@gmail.com>	LICENSE-APACHE=39;LICENSE-MIT=40
+futures-core	0.3.34		LICENSE-APACHE=199;LICENSE-MIT=200
+futures-executor	0.3.34		LICENSE-APACHE=199;LICENSE-MIT=200
+futures-io	0.3.34		LICENSE-APACHE=199;LICENSE-MIT=200
+futures-lite	2.6.1	Stjepan Glavina <stjepang@gmail.com>; Contributors to futures-rs	LICENSE-APACHE=2;LICENSE-MIT=6;LICENSE-THIRD-PARTY=44
+futures-macro	0.3.34		LICENSE-APACHE=199;LICENSE-MIT=200
+futures-sink	0.3.34		LICENSE-APACHE=199;LICENSE-MIT=200
+futures-task	0.3.34		LICENSE-APACHE=199;LICENSE-MIT=200
+futures-util	0.3.34		LICENSE-APACHE=199;LICENSE-MIT=200
+fuzzy-matcher	0.3.7	Jinzhou Zhang <lotabout@gmail.com>	LICENSE=201
+generic-array	0.14.7	Bartłomiej Kamiński <fizyk20@gmail.com>; Aaron Trent <novacrazy@gmail.com>	LICENSE=202
+gethostname	1.1.0	Sebastian Wiesner <sebastian@swsnr.de>	LICENSE=2
+getrandom	0.2.17	The Rand Project Developers	LICENSE-APACHE=203;LICENSE-MIT=204
+getrandom	0.3.4	The Rand Project Developers	LICENSE-APACHE=203;LICENSE-MIT=205
+getrandom	0.4.3	The Rand Project Developers	LICENSE-APACHE=203;LICENSE-MIT=206
+gif	0.14.2	The image-rs Developers	LICENSE-APACHE=2;LICENSE-MIT=207
+gimli	0.34.0		LICENSE-APACHE=2;LICENSE-MIT=208
+gjson	0.8.1	Josh Baker <joshbaker77@gmail.com>	LICENSE=209
+glob	0.3.4	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+globset	0.4.21	Andrew Gallant <jamslam@gmail.com>	COPYING=12;LICENSE-MIT=13;UNLICENSE=14
+globwalk	0.8.1	Gilad Naaman <gilad@naaman.io>	LICENSE=210
+glow	0.17.0	Joshua Groves <josh@joshgroves.com>; Dzmitry Malyshau <kvarkus@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6;LICENSE-ZLIB=211
+glutin_wgl_sys	0.6.1	Kirill Chibisov <contact@kchibisov.com>	LICENSE=212
+goblin	0.9.3	m4b <m4b.github.io@gmail.com>; seu <seu@panopticon.re>; Will Glynn <will@willglynn.com>; Philip Craig <philipjcraig@gmail.com>; Lzu Tao <taolzu@gmail.com>	LICENSE=213
+gpu-allocator	0.28.0	Traverse Research <opensource@traverseresearch.nl>	LICENSE-APACHE=214;LICENSE-MIT=215
+gpu-descriptor	0.3.2	Zakarum <zakarumych@ya.ru>	standard:MIT=216
+gpu-descriptor-types	0.2.0	Zakarum <zakarumych@ya.ru>	standard:MIT=216
+gpui-base	0.7.3		LICENSE-APACHE=217
+gpui-component	0.7.3		LICENSE-APACHE=217
+gpui-component-macros	0.7.3		LICENSE-APACHE=218
+gpui-kit	0.7.3		forks/gpui-component/LICENSE-APACHE=217
+gpui-kit-assets	0.7.3		LICENSE-LUCIDE=219
+gpui-pre	0.3.9	Nathan Sobo <nathan@zed.dev>	LICENSE-APACHE=220
+gpui-pre-apple	0.3.9		LICENSE-APACHE=220
+gpui-pre-collections	0.3.9		LICENSE-APACHE=220
+gpui-pre-derive-refineable	0.3.9		LICENSE-APACHE=220
+gpui-pre-http-client	0.3.9		LICENSE-APACHE=220
+gpui-pre-linux	0.3.9		LICENSE-APACHE=220
+gpui-pre-macos	0.3.9		LICENSE-APACHE=220
+gpui-pre-macros	0.3.9		LICENSE-APACHE=220
+gpui-pre-platform	0.3.9		LICENSE-APACHE=220
+gpui-pre-refineable	0.3.9		LICENSE-APACHE=220
+gpui-pre-reqwest	0.12.15	Sean McArthur <sean@seanmonstar.com>	LICENSE-APACHE=221;LICENSE-MIT=222
+gpui-pre-scheduler	0.3.9		LICENSE-APACHE=220
+gpui-pre-shared-string	0.3.9		LICENSE-APACHE=220
+gpui-pre-sum-tree	0.3.9		LICENSE-APACHE=220
+gpui-pre-util	0.3.9		LICENSE-APACHE=220
+gpui-pre-web	0.3.9		LICENSE-APACHE=220
+gpui-pre-wgpu	0.3.9		LICENSE-APACHE=220
+gpui-pre-windows	0.3.9		LICENSE-APACHE=220
+gpui-pre-ztracing	0.3.9		LICENSE-APACHE=220
+gpui-pre-ztracing-macro	0.3.9		LICENSE-APACHE=220
+granit-parser	1.3.0	Ethiraric <ethiraric@gmail.com>; David Aguilar <davvid@gmail.com>; Yuheng Chen <yuhengchen@sensetime.com>; Bourumir Wyngs <bourumir-wyngs@gmail.com>	LICENSE=223
+granit-parser	2.1.0	Ethiraric <ethiraric@gmail.com>; David Aguilar <davvid@gmail.com>; Yuheng Chen <yuhengchen@sensetime.com>; Bourumir Wyngs <bourumir-wyngs@gmail.com>	LICENSE=223
+grep-matcher	0.1.9	Andrew Gallant <jamslam@gmail.com>	LICENSE-MIT=13;UNLICENSE=14
+grep-regex	0.1.14	Andrew Gallant <jamslam@gmail.com>	LICENSE-MIT=13;UNLICENSE=14
+grep-searcher	0.1.17	Andrew Gallant <jamslam@gmail.com>	LICENSE-MIT=13;UNLICENSE=14
+h2	0.4.20	Carl Lerche <me@carllerche.com>; Sean McArthur <sean@seanmonstar.com>	LICENSE=224
+half	2.7.1	Kathryn Long <squeeself@gmail.com>	LICENSE-APACHE=0;LICENSE-MIT=225
+hangul	0.1.3	YujinGaya <yujin.gaya@gmail.com>	standard:MIT=226
+harfrust	0.5.2		standard:MIT=227
+hash32	0.3.1	Jorge Aparicio <jorge@japaric.io>	LICENSE-APACHE=2;LICENSE-MIT=35
+hashbrown	0.14.5	Amanieu d'Antras <amanieu@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=100
+hashbrown	0.15.5	Amanieu d'Antras <amanieu@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=100
+hashbrown	0.16.1	Amanieu d'Antras <amanieu@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=100
+hashbrown	0.17.1		LICENSE-APACHE=2;LICENSE-MIT=100
+heapless	0.9.3	Jorge Aparicio <jorge@japaric.io>; Per Lindgren <per.lindgren@ltu.se>; Emil Fresk <emil.fresk@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=16
+heck	0.5.0		LICENSE-APACHE=2;LICENSE-MIT=208
+hermit-abi	0.5.3		LICENSE-APACHE=2;LICENSE-MIT=6
+hex	0.4.3	KokaKiwi <kokakiwi@kokakiwi.net>	LICENSE-APACHE=19;LICENSE-MIT=228
+hexf-parse	0.2.1	Kang Seonghoon <public+rust@mearie.org>	standard:CC0-1.0=151
+hkdf	0.12.4	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=229
+hkdf	0.13.0	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=229
+hmac	0.12.1	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=134
+hmac	0.13.0	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=134
+home	0.5.12	Brian Anderson <andersrb@gmail.com>	LICENSE-APACHE=5;LICENSE-MIT=6
+hstr	3.0.6	강동윤 <kdy1997.dev@gmail.com>	LICENSE=27
+htmd	0.5.6	letmutex	LICENSE=27
+html-escape	0.2.15	Magic Len <len@magiclen.org>	LICENSE=230
+html5ever	0.27.0	The html5ever Project Developers	LICENSE-APACHE=2;LICENSE-MIT=231
+html5ever	0.38.0	The html5ever Project Developers	LICENSE-APACHE=2;LICENSE-MIT=231
+html5ever	0.40.1	The html5ever Project Developers	LICENSE-APACHE=2;LICENSE-MIT=231
+htmlize	1.1.0	Daniel Parks <oss-htmlize@demonhorse.org>	LICENSE-APACHE=27;LICENSE-MIT=232
+http	1.5.0	Alex Crichton <alex@alexcrichton.com>; Carl Lerche <me@carllerche.com>; Sean McArthur <sean@seanmonstar.com>	LICENSE-APACHE=233;LICENSE-MIT=234
+http-body	1.1.0	Carl Lerche <me@carllerche.com>; Lucio Franco <luciofranco14@gmail.com>; Sean McArthur <sean@seanmonstar.com>	LICENSE=235
+http-body-util	0.1.5	Carl Lerche <me@carllerche.com>; Lucio Franco <luciofranco14@gmail.com>; Sean McArthur <sean@seanmonstar.com>	LICENSE=235
+httparse	1.10.1	Sean McArthur <sean@seanmonstar.com>	LICENSE-APACHE=2;LICENSE-MIT=236
+httpdate	1.0.3	Pyfisch <pyfisch@posteo.org>	LICENSE-APACHE=237;LICENSE-MIT=238
+hybrid-array	0.4.15	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=90
+hyper	1.12.0	Sean McArthur <sean@seanmonstar.com>	LICENSE=239
+hyper-rustls	0.27.10		LICENSE-APACHE=2;LICENSE-ISC=240;LICENSE-MIT=241
+hyper-util	0.1.21	Sean McArthur <sean@seanmonstar.com>	LICENSE=242
+iana-time-zone	0.1.65	Andrew Straw <strawman@astraw.com>; René Kijewski <rene.kijewski@fu-berlin.de>; Ryan Lopopolo <rjl@hyperbo.la>	LICENSE-APACHE=243;LICENSE-MIT=244
+iana-time-zone-haiku	0.1.2	René Kijewski <crates.io@k6i.de>	LICENSE-APACHE=243;LICENSE-MIT=244
+icu_collections	2.4.0	The ICU4X Project Developers	LICENSE=245
+icu_locale_core	2.4.0	The ICU4X Project Developers	LICENSE=245
+icu_normalizer	2.4.0	The ICU4X Project Developers	LICENSE=245
+icu_normalizer_data	2.4.0	The ICU4X Project Developers	LICENSE=245
+icu_properties	2.4.0	The ICU4X Project Developers	LICENSE=245
+icu_properties_data	2.4.0	The ICU4X Project Developers	LICENSE=245
+icu_provider	2.4.0	The ICU4X Project Developers	LICENSE=245
+idna	1.1.0	The rust-url developers	LICENSE-APACHE=2;LICENSE-MIT=123
+idna_adapter	1.2.2	The rust-url developers	LICENSE-APACHE=2;LICENSE-MIT=246
+ignore	0.4.34	Andrew Gallant <jamslam@gmail.com>	COPYING=12;LICENSE-MIT=13;UNLICENSE=14
+image	0.25.10	The image-rs Developers	LICENSE-APACHE=0;LICENSE-MIT=175
+image-webp	0.2.4		LICENSE-APACHE=0;LICENSE-MIT=175
+imagesize	0.14.0	Maid Dog <maiddogsrl@gmail.com>	LICENSE=247
+imgref	1.12.3	Kornel Lesiński <kornel@geekhood.net>	LICENSE-APACHE=27;LICENSE-CC0=151
+indexmap	2.14.2		LICENSE-APACHE=2;LICENSE-MIT=248
+inotify	0.11.5		LICENSE=249
+inotify-sys	0.1.8	Hanno Braun <hb@hannobraun.de>	LICENSE=249
+inout	0.1.4	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=250
+inout	0.2.5	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=251
+instant	0.1.13	sebcrozet <developer@crozet.re>	LICENSE=252
+interpolate_name	0.2.4	Luca Barbato <lu_zero@gentoo.org>	LICENSE=30
+intl-memoizer	0.5.3	Caleb Maclennan <caleb@alerque.com>; Bruce Mitchener <bruce.mitchener@gmail.com; Zibi Braniecki <zibi@unicode.org>; Staś Małolepszy <stas@mozilla.com>	LICENSE-APACHE=182;LICENSE-MIT=183
+intl_pluralrules	7.0.2	Kekoa Riggin <kekoariggin@gmail.com>; Zibi Braniecki <zbraniecki@mozilla.com>	standard:MIT=253
+inventory	0.3.25	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+ipnet	2.12.2	Kris Price <kris@krisprice.nz>	LICENSE-APACHE=254;LICENSE-MIT=255
+is-docker	0.2.0	Sean Larkin <TheLarkInn@users.noreply.github.com>	LICENSE=256
+is-macro	0.3.8	강동윤 <kdy1997.dev@gmail.com>	LICENSE=27
+is-wsl	0.4.0	Sean Larkin <TheLarkInn@users.noreply.github.com>	LICENSE=256
+itertools	0.11.0	bluss	LICENSE-APACHE=2;LICENSE-MIT=153
+itertools	0.13.0	bluss	LICENSE-APACHE=2;LICENSE-MIT=153
+itertools	0.14.0	bluss	LICENSE-APACHE=2;LICENSE-MIT=153
+itoa	1.0.18	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+jni	0.22.4	jni team	standard:MIT=257
+jni-macros	0.22.4		standard:MIT=258
+jni-sys	0.3.1	Steven Fackler <sfackler@gmail.com>	LICENSE-APACHE=19;LICENSE-MIT=259
+jni-sys	0.4.1	Steven Fackler <sfackler@gmail.com>; Robert Bragg <robert@sixbynine.org>	LICENSE-APACHE=19;LICENSE-MIT=259
+jni-sys-macros	0.4.1	Robert Bragg <robert@sixbynine.org>	standard:MIT=260
+js-sys	0.3.107	The wasm-bindgen Developers	LICENSE-APACHE=2;LICENSE-MIT=54
+json5	1.3.7	Callum Oakley <hello@callumoakley.net>	LICENSE=261
+keyring	4.2.0	Daniel Brotsky <dev@brotsky.com>	LICENSE-APACHE=25;LICENSE-MIT=26
+keyring-core	1.0.1	Daniel Brotsky <dev@brotsky.com>	LICENSE-APACHE=25;LICENSE-MIT=26
+khronos-egl	6.0.0	Timothée Haudebourg <author@haudebourg.net>; Sean Kerr <sean@metatomic.io>	LICENSE-APACHE=2;LICENSE-MIT=6
+kqueue	1.2.1	William Orr <will@worrbase.com>	LICENSE=262
+kqueue-sys	1.1.2	William Orr <will@worrbase.com>; Daniel (dmilith) Dettlaff <dmilith@me.com>	LICENSE=262
+krilla	0.8.2	Laurenz Stampfl <laurenz.stampfl@gmail.com>	icc/LICENSE=263
+kurbo	0.13.1		LICENSE-APACHE=27;LICENSE-MIT=264
+lalrpop-util	0.23.2	Niko Matsakis <niko@alum.mit.edu>	LICENSE-APACHE=2;LICENSE-MIT=265
+layout-rs	0.1.3	Nadav Rotem <nadav256@gmail.com>	standard:MIT=266
+lazy_static	1.5.1	Marvin Löbel <loebel.marvin@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+lebe	0.5.3	johannesvollmer <contact@johannesvollmer.com>	LICENSE-BSD-3-Clause=267
+libc	0.2.191		LICENSE-APACHE=18;LICENSE-MIT=268
+libfuzzer-sys	0.4.13	The rust-fuzz Project Developers	LICENSE-APACHE=2;LICENSE-MIT=269
+libloading	0.8.9	Simonas Kazlauskas <libloading@kazlauskas.me>	LICENSE=270
+libm	0.2.16	Alex Crichton <alex@alexcrichton.com>; Amanieu d'Antras <amanieu@gmail.com>; Jorge Aparicio <japaricious@gmail.com>; Trevor Gross <tg@trevorgross.com>	LICENSE.txt=271
+libredox	0.1.25	4lDO2 <4lDO2@protonmail.com>	LICENSE=272
+libsqlite3-sys	0.38.2	The rusqlite developers	LICENSE=273
+linebender_resource_handle	0.1.1		LICENSE-APACHE=0;LICENSE-MIT=225
+link-section	0.19.3	Matt Mastracci <matthew@mastracci.com>	LICENSE-APACHE=117;LICENSE-MIT=118
+linktime-proc-macro	0.2.3	Matt Mastracci <matthew@mastracci.com>	LICENSE-APACHE=117;LICENSE-MIT=118
+linux-raw-sys	0.12.1	Dan Gohman <dev@sunfishcode.online>	COPYRIGHT=274;LICENSE-APACHE=2;LICENSE-Apache-2.0_WITH_LLVM-exception=275;LICENSE-MIT=6
+litemap	0.8.3	The ICU4X Project Developers	LICENSE=245
+litrs	1.0.1	Lukas Kalbertodt <lukas.kalbertodt@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=276
+lock_api	0.4.14	Amanieu d'Antras <amanieu@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=43
+log	0.4.35	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+loop9	0.1.5	Kornel <kornel@geekhood.net>	LICENSE=277
+lopdf	0.42.0	Junfeng Liu <china.liujunfeng@gmail.com>; Emulator <emulator@hotmail.it>	LICENSE=278
+lru-slab	0.1.3	Benjamin Saunders <ben.e.saunders@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=279;LICENSE-ZLIB=280
+lsp-types	0.97.0	Markus Westerlind <marwes91@gmail.com>; Bruno Medeiros <bruno.do.medeiros@gmail.com>	LICENSE=281
+lyon	1.0.19	Nicolas Silva <nical@fastmail.com>	standard:MIT=282
+lyon_algorithms	1.0.22	Nicolas Silva <nical@fastmail.com>	standard:MIT=282
+lyon_geom	1.0.20	Nicolas Silva <nical@fastmail.com>	standard:MIT=282
+lyon_path	1.0.19	Nicolas Silva <nical@fastmail.com>	standard:MIT=282
+lyon_tessellation	1.0.23	Nicolas Silva <nical@fastmail.com>	standard:MIT=282
+mac	0.1.1	Jonathan Reem <jonathan.reem@gmail.com>	standard:MIT=283
+mac-notification-sys	0.6.15	Felix Döring <development@felixdoering.com>; Hendrik Sollich <hendrik@hoodie.de>	standard:MIT=284
+mach2	0.6.0		LICENSE-APACHE=18;LICENSE-BSD=285;LICENSE-MIT=286
+malloc_buf	0.0.6	Steven Sheldon	standard:MIT=64
+manatee	0.9.3	Mingzhen Zhuang <superfrankie621@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=150
+maplit	1.0.2	bluss	LICENSE-APACHE=2;LICENSE-MIT=153
+markdown	1.0.0	Titus Wormer <tituswormer@gmail.com>	license=287
+markup5ever	0.12.1	The html5ever Project Developers	LICENSE-APACHE=2;LICENSE-MIT=231
+markup5ever	0.38.0	The html5ever Project Developers	LICENSE-APACHE=2;LICENSE-MIT=231
+markup5ever	0.40.0	The html5ever Project Developers	LICENSE-APACHE=2;LICENSE-MIT=231
+markup5ever_rcdom	0.3.0	The html5ever Project Developers	LICENSE-APACHE=2;LICENSE-MIT=231
+markup5ever_rcdom	0.38.0+unofficial	The html5ever Project Developers	LICENSE-APACHE=2;LICENSE-MIT=231
+matchers	0.2.0	Eliza Weisman <eliza@buoyant.io>	LICENSE=288
+matchit	0.8.4	Ibraheem Ahmed <ibraheem@ibraheem.ca>	LICENSE=289;LICENSE.httprouter=290
+maybe-rayon	0.1.1		LICENSE=291
+md-5	0.10.6	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=292
+md-5	0.11.0	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=293
+memchr	2.8.3	Andrew Gallant <jamslam@gmail.com>; bluss	COPYING=12;LICENSE-MIT=13;UNLICENSE=14
+memmap2	0.9.12	Dan Burkert <dan@danburkert.com>; Yevhenii Reizner <razrfalcon@gmail.com>; The Contributors	LICENSE-APACHE=294;LICENSE-MIT=295
+memoffset	0.9.1	Gilad Naaman <gilad.naaman@gmail.com>	LICENSE=210
+merman	0.9.3	Mingzhen Zhuang <superfrankie621@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=150
+merman-analysis	0.9.3	Mingzhen Zhuang <superfrankie621@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=150
+merman-ascii	0.9.3	Mingzhen Zhuang <superfrankie621@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=150
+merman-core	0.9.3	Mingzhen Zhuang <superfrankie621@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=150
+merman-editor-core	0.9.3	Mingzhen Zhuang <superfrankie621@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=150
+merman-export	0.9.3	Mingzhen Zhuang <superfrankie621@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=150
+merman-render	0.9.3	Mingzhen Zhuang <superfrankie621@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=150
+merman-unicode-linebreak	0.9.3	Axel Forsman <axelsfor@gmail.com>; Mingzhen Zhuang <superfrankie621@gmail.com>	LICENSE=27
+metal	0.33.0	gfx-rs developers	LICENSE-APACHE=2;LICENSE-MIT=269
+mime	0.3.17	Sean McArthur <sean@seanmonstar.com>	LICENSE-APACHE=2;LICENSE-MIT=296
+mime_guess	2.0.5	Austin Bonander <austin.bonander@gmail.com>	LICENSE=297
+minidump-common	0.26.1	Ted Mielczarek <ted@mielczarek.org>	LICENSE=298
+minidump-writer	0.13.0	Martin Sirringhaus	LICENSE=299
+minidumper	0.11.0	Embark <opensource@embark-studios.com>; Jake Shadle <jake.shadle@embark-studios.com>	LICENSE-APACHE=58;LICENSE-MIT=108
+minimal-lexical	0.2.1	Alex Huszagh <ahuszagh@gmail.com>	LICENSE-APACHE=58;LICENSE-MIT=6;LICENSE.md=300
+miniz_oxide	0.8.9	Frommi <daniil.liferenko@gmail.com>; oyvindln <oyvindln@users.noreply.github.com>; Rich Geldreich richgel99@gmail.com	LICENSE=301;LICENSE-APACHE.md=0;LICENSE-MIT.md=301;LICENSE-ZLIB.md=302
+miniz_oxide	0.9.1	Frommi <daniil.liferenko@gmail.com>; oyvindln <oyvindln@users.noreply.github.com>; Rich Geldreich richgel99@gmail.com	LICENSE=301;LICENSE-APACHE.md=0;LICENSE-MIT.md=301;LICENSE-ZLIB.md=302
+mio	1.2.4	Carl Lerche <me@carllerche.com>; Thomas de Zeeuw <thomasdezeeuw@gmail.com>; Tokio Contributors <team@tokio.rs>	LICENSE=303
+miow	0.6.1	Alex Crichton <alex@alexcrichton.com>	LICENSE-APACHE=2;LICENSE-MIT=54
+moxcms	0.8.1	Radzivon Bartoshyk	LICENSE-APACHE.md=304;LICENSE.md=305
+multiversion_no_op	1.0.0	Henri Sivonen <hsivonen@hsivonen.fi>	COPYRIGHT=306;LICENSE-APACHE=27;LICENSE-MIT=94
+naga	29.0.4	gfx-rs developers	LICENSE.APACHE=0;LICENSE.MIT=307
+ndk-sys	0.6.0+11769913	The Rust Windowing contributors	standard:MIT=308
+new_debug_unreachable	1.0.6	Matt Brubeck <mbrubeck@limpet.net>; Jonathan Reem <jonathan.reem@gmail.com>	LICENSE-MIT=309
+no_std_io2	0.9.4		LICENSE-APACHE=19;LICENSE-MIT=310
+nohash-hasher	0.2.0	Parity Technologies <admin@parity.io>	LICENSE-APACHE=27;LICENSE-MIT=311
+nom	7.1.3	contact@geoffroycouprie.com	LICENSE=312
+nom	8.0.0	contact@geoffroycouprie.com	LICENSE=312
+noop_proc_macro	0.3.0	Luca Barbato <lu_zero@gentoo.org>	LICENSE=313
+normpath	1.5.2	dylni	COPYRIGHT=314;LICENSE-APACHE=0;LICENSE-MIT=315;LICENSE-THIRD-PARTY=316
+notify	8.2.1	Félix Saparelli <me@passcod.name>; Daniel Faust <hessijames@gmail.com>; Aron Heinecke <Ox0p54r36@t-online.de>	LICENSE-CC0=317
+notify-rust	4.18.2	Hendrik Sollich <hendrik@hoodie.de>	LICENSE-Apache=19;LICENSE-MIT=318
+notify-types	2.2.0	Daniel Faust <hessijames@gmail.com>	LICENSE-APACHE=319;LICENSE-MIT=320
+ntapi	0.4.3	MSxDOS <melcodos@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=321
+nu-ansi-term	0.50.3	ogham@bsago.me; Ryan Scheel (Havvy) <ryan.havvy@gmail.com>; Josh Triplett <josh@joshtriplett.org>; The Nushell Project Developers	LICENSE=322
+num	0.4.3	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+num-bigint	0.4.8	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+num-bigint-dig	0.9.1	dignifiedquire <dignifiedquire@gmail.com>; The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+num-complex	0.4.6	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+num-conv	0.2.2	Jacob Pratt <jacob@jhpratt.dev>	LICENSE-Apache=0;LICENSE-MIT=323
+num-derive	0.4.2	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+num-integer	0.1.47	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+num-iter	0.1.46	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+num-rational	0.4.2	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+num-traits	0.2.19	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=62
+num_cpus	1.17.0	Sean McArthur <sean@seanmonstar.com>	LICENSE-APACHE=2;LICENSE-MIT=236
+objc	0.2.7	Steven Sheldon	LICENSE.txt=64
+objc-foundation	0.1.1	Steven Sheldon	standard:MIT=64
+objc-sys	0.3.5	Mads Marquart <mads@marquart.dk>	standard:MIT=68
+objc2	0.5.3	Steven Sheldon; Mads Marquart <mads@marquart.dk>	standard:MIT=67
+objc2	0.6.5	Mads Marquart <mads@marquart.dk>	standard:MIT=68
+objc2-app-kit	0.2.2		standard:MIT=324
+objc2-app-kit	0.3.2		standard:MIT=324
+objc2-cloud-kit	0.3.2		standard:MIT=325
+objc2-core-data	0.2.2		standard:MIT=326
+objc2-core-data	0.3.2		standard:MIT=326
+objc2-core-foundation	0.3.2		standard:MIT=327
+objc2-core-graphics	0.3.2		standard:MIT=328
+objc2-core-image	0.2.2		standard:MIT=329
+objc2-core-image	0.3.2		standard:MIT=329
+objc2-core-services	0.3.2		standard:MIT=330
+objc2-core-text	0.3.2		standard:MIT=331
+objc2-core-video	0.3.2		standard:MIT=332
+objc2-encode	4.1.0	Mads Marquart <mads@marquart.dk>	standard:MIT=68
+objc2-foundation	0.2.2		standard:MIT=333
+objc2-foundation	0.3.2		standard:MIT=333
+objc2-io-surface	0.3.2		standard:MIT=334
+objc2-metal	0.2.2		standard:MIT=335
+objc2-metal	0.3.2		standard:MIT=335
+objc2-quartz-core	0.2.2		standard:MIT=336
+objc2-quartz-core	0.3.2		standard:MIT=336
+objc2-security	0.3.2		standard:MIT=337
+objc2-user-notifications	0.3.2		standard:MIT=338
+objc_exception	0.1.2	Steven Sheldon	standard:MIT=64
+objc_id	0.1.1	Steven Sheldon	standard:MIT=64
+object	0.40.0		LICENSE-APACHE=2;LICENSE-MIT=339
+once_cell	1.21.4	Aleksey Kladov <aleksey.kladov@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+oo7	0.6.0	Bilal Elmoussaoui; Sophie Herold; Maximiliano Sandoval	LICENSE=340
+open	5.4.5	Sebastian Thiel <byronimo@gmail.com>	LICENSE.md=341
+openssl-probe	0.2.2	Alex Crichton <alex@alexcrichton.com>	LICENSE-APACHE=2;LICENSE-MIT=54
+option-ext	0.2.0	Simon Ochsenreither <simon@ochsenreither.de>	LICENSE.txt=342
+ordered-float	5.5.1	Jonathan Reem <jonathan.reem@gmail.com>; Matt Brubeck <mbrubeck@limpet.net>	LICENSE-MIT=309
+ordered-stream	0.2.0	Daniel De Graaf <code@danieldg.net>; Zeeshan Ali Khan <zeeshanak@gnome.org>	LICENSE-APACHE=2;LICENSE-MIT=6
+owned_ttf_parser	0.25.1	Alex Butler <alexheretic@gmail.com>	LICENSE=0
+palette	0.7.7	Erik Hedvall <hello@erikhedvall.nu>	LICENSE-APACHE=2;LICENSE-MIT=343
+palette_derive	0.7.7	Erik Hedvall <hello@erikhedvall.nu>	LICENSE-APACHE=2;LICENSE-MIT=343
+palette_math	0.7.7	Erik Hedvall <hello@erikhedvall.nu>	LICENSE-APACHE=2;LICENSE_MIT=343
+parking	2.2.1	Stjepan Glavina <stjepang@gmail.com>; The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=6;LICENSE-THIRD-PARTY=344
+parking_lot	0.12.5	Amanieu d'Antras <amanieu@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=43
+parking_lot_core	0.9.12	Amanieu d'Antras <amanieu@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=43
+paste	1.0.15	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+pastey	0.1.1	Aditya Kumar <git@adityais.dev>; David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+pastey	0.2.3	Aditya Kumar <git@adityais.dev>; David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+pathfinder_geometry	0.5.1	Patrick Walton <pcwalton@mimiga.net>	standard:MIT=345
+pathfinder_simd	0.5.6	Patrick Walton <pcwalton@mimiga.net>	standard:MIT=345
+pbkdf2	0.12.2	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=346
+pdf-extract	0.12.1	Jeff Muizelaar <jmuizelaar@mozilla.com>	standard:MIT=7
+pdf-writer	0.15.0	Laurenz <laurmaedje@gmail.com>; Martin Haug <mhaug@live.de>	LICENSE-APACHE=18;LICENSE-MIT=225
+percent-encoding	2.3.2	The rust-url developers	LICENSE-APACHE=2;LICENSE-MIT=123
+phf	0.11.3	Steven Fackler <sfackler@gmail.com>	LICENSE=347
+phf	0.13.1	Steven Fackler <sfackler@gmail.com>	LICENSE=347
+phf	0.14.0	Steven Fackler <sfackler@gmail.com>	LICENSE=347
+phf_generator	0.11.3	Steven Fackler <sfackler@gmail.com>	LICENSE=347
+phf_generator	0.13.1	Steven Fackler <sfackler@gmail.com>	LICENSE=347
+phf_generator	0.14.0	Steven Fackler <sfackler@gmail.com>	LICENSE=347
+phf_macros	0.11.3	Steven Fackler <sfackler@gmail.com>	LICENSE=347
+phf_macros	0.13.1	Steven Fackler <sfackler@gmail.com>	LICENSE=347
+phf_macros	0.14.0	Steven Fackler <sfackler@gmail.com>	LICENSE=347
+phf_shared	0.11.3	Steven Fackler <sfackler@gmail.com>	LICENSE=347
+phf_shared	0.13.1	Steven Fackler <sfackler@gmail.com>	LICENSE=347
+phf_shared	0.14.0	Steven Fackler <sfackler@gmail.com>	LICENSE=347
+pico-args	0.5.0	Yevhenii Reizner <razrfalcon@gmail.com>	LICENSE=348
+pin-project	1.1.13		LICENSE-APACHE=0;LICENSE-MIT=6
+pin-project-internal	1.1.13		LICENSE-APACHE=0;LICENSE-MIT=6
+pin-project-lite	0.2.17		LICENSE-APACHE=0;LICENSE-MIT=6
+piper	0.2.5	Stjepan Glavina <stjepang@gmail.com>; John Nunley <dev@notgull.net>	LICENSE-APACHE=2;LICENSE-MIT=6
+plain	0.2.3	jzr	LICENSE-APACHE=2;LICENSE-MIT=349
+png	0.17.16	The image-rs Developers	LICENSE-APACHE=2;LICENSE-MIT=350
+png	0.18.1	The image-rs Developers	LICENSE-APACHE=2;LICENSE-MIT=350
+polling	3.11.0	Stjepan Glavina <stjepang@gmail.com>; John Nunley <dev@notgull.net>	LICENSE-APACHE=2;LICENSE-MIT=6
+pollster	0.2.5	Joshua Barretto <joshua.s.barretto@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=351
+pollster	0.4.0	Joshua Barretto <joshua.s.barretto@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=351
+polycool	0.4.0		LICENSE-APACHE=27;LICENSE-MIT=264
+pom	1.1.0	Junfeng Liu <china.liujunfeng@gmail.com>	LICENSE=278
+portable-atomic	1.15.0		LICENSE-APACHE=0;LICENSE-MIT=6
+portable-atomic-util	0.2.8		LICENSE-APACHE=0;LICENSE-MIT=6
+postage	0.5.0	Austin Jones <implAustin@gmail.com>	LICENSE=352
+postgres-protocol	0.6.12	Steven Fackler <sfackler@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=353
+postgres-types	0.2.14	Steven Fackler <sfackler@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=353
+postscript	0.14.1	Ivan Ukhov <ivan.ukhov@gmail.com>	LICENSE.md=354
+potential_utf	0.1.6	The ICU4X Project Developers	LICENSE=245
+powerfmt	0.2.1	Jacob Pratt <jacob@jhpratt.dev>	LICENSE-Apache=355;LICENSE-MIT=356
+ppv-lite86	0.2.21	The CryptoCorrosion Contributors	LICENSE-APACHE=357;LICENSE-MIT=358
+precomputed-hash	0.1.1	Emilio Cobos Álvarez <emilio@crisal.io>	LICENSE=359
+presser	0.3.1	Embark <opensource@embark-studios.com>; Gray Olson <gray@grayolson.com	LICENSE-APACHE=58;LICENSE-MIT=108
+proc-macro-crate	3.5.0	Bastian Köcher <git@kchr.de>	LICENSE-APACHE=5;LICENSE-MIT=6
+proc-macro2	1.0.107	David Tolnay <dtolnay@gmail.com>; Alex Crichton <alex@alexcrichton.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+process-backend	0.1.0		LICENSE=299
+process-reader	0.1.0		LICENSE=299
+procfs-core	0.18.0	Andrew Chin <achin@eminence32.net>	COPYRIGHT.txt=360;LICENSE-APACHE=19;LICENSE-MIT=361
+profiling	1.0.18	Philip Degarmo <aclysma@gmail.com>	standard:MIT=362
+profiling-procmacros	1.0.18	Philip Degarmo <aclysma@gmail.com>	standard:MIT=362
+proptest	1.12.0	Jason Lingle	LICENSE-APACHE=2;LICENSE-MIT=363
+proptest-macro	0.6.0	The Proptest Developers	LICENSE-APACHE=2;LICENSE-MIT=363
+psm	0.1.32	Simonas Kazlauskas <psm@kazlauskas.me>	LICENSE-APACHE=364;LICENSE-MIT=365
+pulldown-cmark	0.13.6	Raph Levien <raph.levien@gmail.com>; Marcus Klaas de Vries <mail@marcusklaas.nl>	LICENSE=366
+pulp	0.22.3	sarah quiñones <sarah@veganb.tw>	LICENSE=367
+pulp-wasm-simd-flag	0.1.1	sarah quiñones <sarah@veganb.tw>	standard:MIT=368
+pxfm	0.1.30	Radzivon Bartoshyk	LICENSE-APACHE.md=304;LICENSE.md=305
+qoi	0.4.1	Ivan Smirnov <rust@ivan.smirnov.ie>	LICENSE-APACHE=58;LICENSE-MIT=369
+quick-error	1.2.3	Paul Colomiets <paul@colomiets.name>; Colin Kiegel <kiegel@gmx.de>	LICENSE-APACHE=19;LICENSE-MIT=370
+quick-error	2.0.1	Paul Colomiets <paul@colomiets.name>; Colin Kiegel <kiegel@gmx.de>	LICENSE-APACHE=19;LICENSE-MIT=370
+quick-xml	0.41.0		LICENSE-MIT.md=78
+quick-xml	0.42.0		LICENSE-MIT.md=78
+quinn	0.11.12		LICENSE-APACHE=27;LICENSE-MIT=371
+quinn-proto	0.11.19		LICENSE-APACHE=27;LICENSE-MIT=371
+quinn-udp	0.5.16		LICENSE-APACHE=27;LICENSE-MIT=371
+quote	1.0.47	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+r-efi	5.3.0		standard:MIT=372
+r-efi	6.0.0		standard:MIT=372
+rand	0.10.3	The Rand Project Developers; The Rust Project Developers	COPYRIGHT=373;LICENSE-APACHE=374;LICENSE-MIT=375
+rand	0.8.8	The Rand Project Developers; The Rust Project Developers	COPYRIGHT=373;LICENSE-APACHE=374;LICENSE-MIT=375
+rand	0.9.5	The Rand Project Developers; The Rust Project Developers	COPYRIGHT=373;LICENSE-APACHE=374;LICENSE-MIT=375
+rand_chacha	0.3.1	The Rand Project Developers; The Rust Project Developers; The CryptoCorrosion Contributors	COPYRIGHT=373;LICENSE-APACHE=203;LICENSE-MIT=375
+rand_chacha	0.9.0	The Rand Project Developers; The Rust Project Developers; The CryptoCorrosion Contributors	COPYRIGHT=373;LICENSE-APACHE=374;LICENSE-MIT=375
+rand_core	0.10.1	The Rand Project Developers	COPYRIGHT=376;LICENSE-APACHE=377;LICENSE-MIT=378
+rand_core	0.6.4	The Rand Project Developers; The Rust Project Developers	COPYRIGHT=373;LICENSE-APACHE=377;LICENSE-MIT=375
+rand_core	0.9.5	The Rand Project Developers; The Rust Project Developers	COPYRIGHT=373;LICENSE-APACHE=377;LICENSE-MIT=375
+rand_pcg	0.10.2	The Rand Project Developers	COPYRIGHT=373;LICENSE-APACHE=377;LICENSE-MIT=379
+rand_xorshift	0.5.0	The Rand Project Developers; The Rust Project Developers	COPYRIGHT=373;LICENSE-APACHE=374;LICENSE-MIT=375
+range-alloc	0.1.5	the gfx-rs Developers	LICENSE.APACHE=0;LICENSE.MIT=380
+range-map	0.2.0	Joe Neeman <joeneeman@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=62
+rangemap	1.8.0	Jeff Parsons <jeff@parsons.io>	LICENSE-APACHE=381;LICENSE-MIT=382
+ratex-font	0.1.15		standard:MIT=383
+ratex-font-loader	0.1.15		standard:MIT=384
+ratex-katex-fonts	0.1.15		fonts/FONT_NOTICE.txt=385
+ratex-layout	0.1.15		standard:MIT=386
+ratex-lexer	0.1.15		standard:MIT=387
+ratex-parser	0.1.15		standard:MIT=388
+ratex-svg	0.1.15		standard:MIT=389
+ratex-types	0.1.15		standard:MIT=390
+ratex-unicode-font	0.1.15		standard:MIT=391
+rav1e	0.8.1	Thomas Daede <tdaede@xiph.org>	LICENSE=392
+ravif	0.13.0	Kornel Lesiński <kornel@geekhood.net>	LICENSE=393
+raw-cpuid	11.6.0	Gerd Zellweger <mail@gerdzellweger.com>	LICENSE.md=394
+raw-window-handle	0.6.2	Osspial <osspial@gmail.com>	LICENSE-APACHE.md=0;LICENSE-MIT.md=395;LICENSE-ZLIB.md=396
+raw-window-metal	1.1.0		LICENSE-APACHE=27;LICENSE-MIT=397
+rayon	1.12.0		LICENSE-APACHE=2;LICENSE-MIT=269
+rayon-core	1.13.0		LICENSE-APACHE=2;LICENSE-MIT=269
+read-fonts	0.37.0		LICENSE-APACHE=189;LICENSE-MIT=190
+read-fonts	0.39.2		LICENSE-APACHE=189;LICENSE-MIT=190
+read-fonts	0.41.0		LICENSE-APACHE=191;LICENSE-MIT=192
+reborrow	0.5.5	sarah <>	LICENSE=17
+recursive	0.1.1	Orson Peters <orsonpeters@gmail.com>	LICENSE=398
+recursive-proc-macro-impl	0.1.1	Orson Peters <orsonpeters@gmail.com>	LICENSE=398
+redox_syscall	0.5.18	Jeremy Soller <jackpot51@gmail.com>	LICENSE=399
+redox_users	0.4.6	Jose Narvaez <goyox86@gmail.com>; Wesley Hershberger <mggmugginsmc@gmail.com>	LICENSE=400
+redox_users	0.5.3	Jose Narvaez <goyox86@gmail.com>; Wesley Hershberger <mggmugginsmc@gmail.com>	LICENSE=400
+ref-cast	1.0.27	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+ref-cast-impl	1.0.27	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+regex	1.13.1	The Rust Project Developers; Andrew Gallant <jamslam@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=62
+regex-automata	0.4.18	The Rust Project Developers; Andrew Gallant <jamslam@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=62
+regex-lite	0.1.9	The Rust Project Developers; Andrew Gallant <jamslam@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=62
+regex-syntax	0.8.11	The Rust Project Developers; Andrew Gallant <jamslam@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=62
+relative-path	2.0.3	John-John Tedro <udoprog@tedro.se>	LICENSE-APACHE=2;LICENSE-MIT=62
+renderdoc-sys	1.1.0	Eyal Kalderon <ebkalderon@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=401
+reqwest	0.13.5	Sean McArthur <sean@seanmonstar.com>	LICENSE-APACHE=221;LICENSE-MIT=402
+resvg	0.46.0		LICENSE-APACHE=0;LICENSE-MIT=403
+resvg	0.47.0		LICENSE-APACHE=0;LICENSE-MIT=403
+rgb	0.8.53	Kornel Lesiński <kornel@geekhood.net>; James Forster <james.forsterer@gmail.com>	LICENSE=404
+ring	0.17.14		LICENSE=405;LICENSE-BoringSSL=406;LICENSE-other-bits=407
+rmcp	3.8.0		LICENSE=408
+ropey	2.0.0-beta.1	Nathan Vegdahl <cessen@cessen.com>	LICENSE-APACHE=409;LICENSE-MIT=410
+roughr-merman	0.12.5	orhanbalci@gmail.com <orhanbalci@gmail.com>	LICENSE=411
+roxmltree	0.20.0	Yevhenii Reizner <razrfalcon@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=412
+roxmltree	0.21.2	Yevhenii Reizner <razrfalcon@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=412
+rquickjs	0.14.0	Mees Delzenne <mees.delzenne@gmail.com>; K. <kayo@illumium.org>	LICENSE=413
+rquickjs-core	0.14.0	Mees Delzenne <mees.delzenne@gmail.com>; K. <kayo@illumium.org>	standard:MIT=414
+rquickjs-sys	0.14.0	Mees Delzenne <mees.delzenne@gmail.com>	quickjs/LICENSE=415
+rusqlite	0.40.2	The rusqlite developers	LICENSE=273
+rust-embed	8.13.0	pyrossh	LICENSE=416
+rust-embed-impl	8.13.0	pyrossh	LICENSE=416
+rust-embed-utils	8.13.0	pyrossh	LICENSE=416
+rust-i18n	4.2.4	Jason Lee <huacnlee@gmail.com>	LICENSE=417
+rust-i18n-macro	4.2.4		standard:MIT=418
+rust-i18n-support	4.2.4		standard:MIT=419
+rust_decimal	1.43.0	Paul Mason <paul@form1.co.nz>	LICENSE=420
+rustc-demangle	0.1.28	Alex Crichton <alex@alexcrichton.com>	LICENSE-APACHE=2;LICENSE-MIT=54
+rustc-hash	1.1.0	The Rust Project Developers	LICENSE-APACHE=2;LICENSE-MIT=6
+rustc-hash	2.1.3	The Rust Project Developers	LICENSE-APACHE=18;LICENSE-MIT=6
+rustix	1.1.6	Dan Gohman <dev@sunfishcode.online>; Jakub Konka <kubkon@jakubkonka.com>	COPYRIGHT=421;LICENSE-APACHE=2;LICENSE-Apache-2.0_WITH_LLVM-exception=275;LICENSE-MIT=6
+rustix-openpty	0.2.0	Dan Gohman <dev@sunfishcode.online>	COPYRIGHT=422;LICENSE-APACHE=2;LICENSE-Apache-2.0_WITH_LLVM-exception=275;LICENSE-MIT=6
+rustls	0.23.46		LICENSE-APACHE=2;LICENSE-ISC=240;LICENSE-MIT=241
+rustls-native-certs	0.8.5		LICENSE=423;LICENSE-APACHE=2;LICENSE-ISC=240;LICENSE-MIT=241
+rustls-pemfile	2.2.0		LICENSE=424;LICENSE-APACHE=2;LICENSE-ISC=240;LICENSE-MIT=241
+rustls-pki-types	1.15.1		LICENSE-APACHE=425;LICENSE-MIT=426
+rustls-platform-verifier	0.7.1		LICENSE-APACHE=27;LICENSE-MIT=427
+rustls-platform-verifier-android	0.2.0		standard:MIT=428
+rustls-webpki	0.103.16		LICENSE=429
+rustversion	1.0.23	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+rusty-fork	0.3.1	Jason Lingle	LICENSE-APACHE=2;LICENSE-MIT=363
+rustybuzz	0.20.1	Caleb Maclennan <caleb@alerque.com>; Laurenz Stampfl <laurenz.stampfl@gmail.com>; Yevhenii Reizner <razrfalcon@gmail.com>; خالد حسني (Khaled Hosny) <khaled@aliftype.com>	LICENSE=430
+ryu	1.0.23	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-BOOST=431
+ryu-js	1.0.3	David Tolnay <dtolnay@gmail.com>; boa-dev	LICENSE-APACHE=18;LICENSE-BOOST=431
+same-file	1.0.6	Andrew Gallant <jamslam@gmail.com>	COPYING=12;LICENSE-MIT=432;UNLICENSE=14
+schannel	0.1.30	Steven Fackler <sfackler@gmail.com>; Steffen Butzer <steffen.butzer@outlook.com>	LICENSE.md=433
+schemars	1.2.3	Graham Esau <gesau@hotmail.co.uk>	LICENSE=434
+schemars_derive	1.2.3	Graham Esau <gesau@hotmail.co.uk>	LICENSE=434
+scoped-tls	1.0.1	Alex Crichton <alex@alexcrichton.com>	LICENSE-APACHE=2;LICENSE-MIT=54
+scopeguard	1.2.0	bluss	LICENSE-APACHE=2;LICENSE-MIT=435
+screencapturekit	0.2.8	Per Johansson <mail@perjohansson.net>	standard:MIT=436
+screencapturekit-sys	0.2.8	Per Johansson <mail@perjohansson.net>	standard:MIT=436
+scroll	0.12.0	m4b <m4b.github.io@gmail.com>; Ted Mielczarek <ted@mielczarek.org>	LICENSE=437
+scroll_derive	0.12.1	m4b <m4b.github.io@gmail.com>; Ted Mielczarek <ted@mielczarek.org>; Systemcluster <me@systemcluster.me>	LICENSE=438
+seahash	4.1.0	ticki <ticki@users.noreply.github.com>; Tom Almeida <tom@tommoa.me>	standard:MIT=439
+secret-service	5.2.0	Walther Chen <walther.chen@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=440
+security-framework	3.7.0	Steven Fackler <sfackler@gmail.com>; Kornel <kornel@geekhood.net>	LICENSE-APACHE=2;LICENSE-MIT=441
+security-framework-sys	2.17.0	Steven Fackler <sfackler@gmail.com>; Kornel <kornel@geekhood.net>	LICENSE-APACHE=2;LICENSE-MIT=441
+selectors	0.36.1	The Servo Project Developers	standard:MPL-2.0=116
+self_cell	1.3.0	Lukas Bergdoll <lukas.bergdoll@gmail.com>	LICENSE-APACHE=27;LICENSE-GPLv2=442
+semver	1.0.28	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+seq-macro	0.3.6	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+serde	1.0.229	Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+serde-saphyr	1.3.0		LICENSE-APACHE=18;LICENSE-MIT=6
+serde-saphyr	2.1.0		LICENSE-APACHE=18;LICENSE-MIT=6
+serde_bytes	0.11.19	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+serde_core	1.0.229	Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+serde_derive	1.0.229	Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+serde_derive_internals	0.30.0	Erick Tryzelaar <erick.tryzelaar@gmail.com>; David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+serde_json	1.0.154		LICENSE-APACHE=18;LICENSE-MIT=6
+serde_repr	0.1.21	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+serde_spanned	0.6.9		LICENSE-APACHE=19;LICENSE-MIT=24
+serde_spanned	1.1.2		LICENSE-APACHE=23;LICENSE-MIT=24
+serde_urlencoded	0.7.1	Anthony Ramine <n.oxyde@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=443
+serde_yaml_ng	0.10.0	Antoine Catton <devel@antoine.catton.fr>	LICENSE=444
+servo_arc	0.4.3	The Servo Project Developers	LICENSE-APACHE=2;LICENSE-MIT=6
+sha1	0.10.7	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=292
+sha1_smol	1.0.1	Armin Ronacher <armin.ronacher@active-4.com>	LICENSE=445
+sha2	0.10.9	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=292
+sha2	0.11.1	RustCrypto Developers	LICENSE-APACHE=8;LICENSE-MIT=293
+sharded-slab	0.1.7	Eliza Weisman <eliza@buoyant.io>	LICENSE=446
+shellexpand	3.1.2	Vladimir Matveev <vmatveev@citrine.cc>; Ian Jackson <iwj@torproject.org>	LICENSE-APACHE=2;LICENSE-MIT=447
+signal-hook	0.4.6	Michal 'vorner' Vaner <vorner@vorner.cz>; Thomas Himmelstoss <thimm@posteo.de>	LICENSE-APACHE=2;LICENSE-MIT=448
+signal-hook-registry	1.4.8	Michal 'vorner' Vaner <vorner@vorner.cz>; Masaki Hara <ackie.h.gmai@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=448
+simd-adler32	0.3.10	Marvin Countryman <me@maar.vin>	LICENSE.md=449
+simd_cesu8	1.2.0	Sean C. Roach <me@seancroach.dev>	LICENSE-APACHE=2;LICENSE-MIT=6
+simd_helpers	0.1.0	Luca Barbato <lu_zero@gentoo.org>	standard:MIT=450
+simdutf8	0.1.5	Hans Kratz <hans@appfour.com>	LICENSE-Apache=0;LICENSE-MIT=225
+similar	2.7.0	Armin Ronacher <armin.ronacher@active-4.com>; Pierre-Étienne Meunier <pe@pijul.org>; Brandon Williams <bwilliams.eng@gmail.com>	LICENSE=2
+simplecss	0.2.2		LICENSE-APACHE=2;LICENSE-MIT=451
+siphasher	0.3.11	Frank Denis <github@pureftpd.org>	COPYING=452
+siphasher	1.0.4	Frank Denis <github@pureftpd.org>	COPYING=453;LICENSE-APACHE=27;LICENSE-MIT=397
+skrifa	0.40.0		LICENSE-APACHE=189;LICENSE-MIT=190
+skrifa	0.42.1		LICENSE-APACHE=189;LICENSE-MIT=190
+skrifa	0.44.0		LICENSE-APACHE=191;LICENSE-MIT=192
+slab	0.4.12	Carl Lerche <me@carllerche.com>	LICENSE=454
+slotmap	1.1.1	Orson Peters <orsonpeters@gmail.com>	LICENSE=455
+smallvec	1.16.4	The Servo Project Developers	LICENSE-APACHE=2;LICENSE-MIT=456
+smart-default	0.7.1	IdanArye <idanarye@gmail.com>	LICENSE=457
+smartstring	1.0.1	Bodil Stokke <bodil@bodil.org>	LICENCE.md=458
+smol	2.0.2	Stjepan Glavina <stjepang@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+smol_str	0.3.7	Aleksey Kladov <aleksey.kladov@gmail.com>; Lukas Wirth <lukastw97@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+socket2	0.6.5	Alex Crichton <alex@alexcrichton.com>; Thomas de Zeeuw <thomasdezeeuw@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=54
+spin	0.10.1	Mathijs van de Nes <git@mathijs.vd-nes.nl>; John Ericson <git@JohnEricson.me>; Joshua Barretto <joshua.s.barretto@gmail.com>	LICENSE=459
+spin	0.9.9	Mathijs van de Nes <git@mathijs.vd-nes.nl>; John Ericson <git@JohnEricson.me>; Joshua Barretto <joshua.s.barretto@gmail.com>	LICENSE=459
+spirv	0.4.0+sdk-1.4.341.0	Lei Zhang <antiagainst@gmail.com>	standard:Apache-2.0=18
+sqlformat	0.5.0	Josh Holmer <jholmer.in@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+sqlparser	0.63.0	Apache DataFusion <dev@datafusion.apache.org>	LICENSE.TXT=2
+sse-stream	0.2.6	4t145 <u4t145@163.com>	LICENSE-APACHE=27;LICENSE-MIT=460
+stable_deref_trait	1.2.1	Robert Grosse <n210241048576@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=461
+stacker	0.1.25	Alex Crichton <alex@alexcrichton.com>; Simonas Kazlauskas <stacker@kazlauskas.me>	LICENSE-APACHE=2;LICENSE-MIT=54
+static_assertions	1.1.0	Nikolai Vazquez	LICENSE-APACHE=27;LICENSE-MIT=462
+str_indices	0.4.4	Nathan Vegdahl <cessen@cessen.com>	LICENSE-APACHE=409;LICENSE-MIT=225
+streaming-iterator	0.1.9	Steven Fackler <sfackler@gmail.com>	LICENSE-APACHE=19;LICENSE-MIT=463
+strict-num	0.1.1	Yevhenii Reizner <razrfalcon@gmail.com>	LICENSE=464
+string_cache	0.11.0	The Servo Project Developers	LICENSE-APACHE=2;LICENSE-MIT=92
+string_cache	0.8.9	The Servo Project Developers	LICENSE-APACHE=2;LICENSE-MIT=92
+string_cache	0.9.0	The Servo Project Developers	LICENSE-APACHE=2;LICENSE-MIT=92
+string_enum	1.0.2	강동윤 <kdy1997.dev@gmail.com>	standard:Apache-2.0=18
+stringprep	0.1.5	Steven Fackler <sfackler@gmail.com>	LICENSE-APACHE=19;LICENSE-MIT=465
+strsim	0.11.1	Danny Guo <danny@dannyguo.com>; maxbachmann <oss@maxbachmann.de>	LICENSE=466
+strum	0.28.0	Peter Glotfelty <peter.glotfelty@microsoft.com>	LICENSE=467
+strum_macros	0.28.0	Peter Glotfelty <peter.glotfelty@microsoft.com>	LICENSE=467
+subsetter	0.2.6	Laurenz Mädje <laurmaedje@gmail.com>; Laurenz Stampfl <laurenz.stampfl@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=225;NOTICE=468
+subtle	2.6.1	Isis Lovecruft <isis@patternsinthevoid.net>; Henry de Valence <hdevalence@hdevalence.ca>	LICENSE=469
+svg_fmt	0.4.5	Nicolas Silva <nical@fastmail.com>	standard:MIT=282
+svgtypes	0.16.1		LICENSE-APACHE=2;LICENSE-MIT=85
+swash	0.2.10	Chad Brokaw <cbrokaw@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=470
+swc_atoms	9.0.0	강동윤 <kdy1997.dev@gmail.com>	standard:Apache-2.0=18
+swc_common	17.0.1	강동윤 <kdy1997.dev@gmail.com>	standard:Apache-2.0=18
+swc_ecma_ast	18.0.0	강동윤 <kdy1997.dev@gmail.com>	standard:Apache-2.0=18
+swc_ecma_lexer	26.0.0	강동윤 <kdy1997.dev@gmail.com>	standard:Apache-2.0=18
+swc_ecma_parser	27.0.7	강동윤 <kdy1997.dev@gmail.com>	standard:Apache-2.0=18
+swc_eq_ignore_macros	1.0.1	강동윤 <kdy1@dudy.kr>	standard:Apache-2.0=18
+swc_macros_common	1.0.1	강동윤 <kdy1997.dev@gmail.com>	standard:Apache-2.0=18
+swc_visit	2.0.2	강동윤 <kdy1997.dev@gmail.com>	standard:Apache-2.0=18
+symlink	0.1.0	Chris Morgan <me@chrismorgan.info>	COPYRIGHT=471;LICENSE-APACHE=2;LICENSE-MIT=472
+syn	1.0.109	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+syn	2.0.119	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+syn	3.0.9	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+sync_wrapper	1.0.2	Actyx AG <developer@actyx.io>	LICENSE=0
+synstructure	0.14.0	Nika Layzell <nika@thelayzells.com>	LICENSE=473
+sys-locale	0.3.2	1Password	LICENSE-APACHE=27;LICENSE-MIT=474
+sysinfo	0.31.4	Guillaume Gomez <guillaume1.gomez@gmail.com>	LICENSE=475
+system-configuration	0.6.1	Mullvad VPN	LICENSE-APACHE=2;LICENSE-MIT=476
+system-configuration	0.7.0	Mullvad VPN	LICENSE-APACHE=2;LICENSE-MIT=476
+system-configuration-sys	0.6.0	Mullvad VPN	LICENSE-APACHE=2;LICENSE-MIT=476
+system-fonts	0.1.2		LICENSE-APACHE=27;LICENSE-MIT=477
+taffy	0.13.0	Alice Cecile <alice.i.cecile@gmail.com>; Johnathan Kelley <jkelleyrtp@gmail.com>; Nico Burns <nico@nicoburns.com>	standard:MIT=478
+tao-core-video-sys	0.2.0	luozijun <luozijun.assistant@gmail.com>; michael.laifx <cihv2@163.com>	LICENSE=479
+tauri-winrt-notification	0.8.1	allenbenz; Tauri Programme within The Commons Conservancy	LICENSE.spdx=480;LICENSE_APACHE-2.0=0;LICENSE_MIT=481
+tempfile	3.27.0	Steven Allen <steven@stebalien.com>; The Rust Project Developers; Ashley Mannix <ashleymannix@live.com.au>; Jason White <me@jasonwhite.io>	LICENSE-APACHE=2;LICENSE-MIT=482
+tendril	0.4.3	Keegan McAllister <mcallister.keegan@gmail.com>; Simon Sapin <simon.sapin@exyr.org>; Chris Morgan <me@chrismorgan.info>	LICENSE-APACHE=2;LICENSE-MIT=198
+tendril	0.5.1	Keegan McAllister <mcallister.keegan@gmail.com>; Simon Sapin <simon.sapin@exyr.org>; Chris Morgan <me@chrismorgan.info>	LICENSE-APACHE=2;LICENSE-MIT=198
+termcolor	1.4.1	Andrew Gallant <jamslam@gmail.com>	COPYING=12;LICENSE-MIT=13;UNLICENSE=14
+text_lines	0.6.0	David Sherret <dsherret@gmail.com>	LICENSE=483
+thiserror	1.0.69	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+thiserror	2.0.21	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+thiserror-impl	1.0.69	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+thiserror-impl	2.0.21	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+thread_local	1.1.10	Amanieu d'Antras <amanieu@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=43
+tiff	0.11.3	The image-rs Developers	LICENSE=484
+time	0.3.55	Jacob Pratt <open-source@jhpratt.dev>; Time contributors	LICENSE-Apache=0;LICENSE-MIT=485
+time-core	0.1.9	Jacob Pratt <open-source@jhpratt.dev>; Time contributors	LICENSE-Apache=0;LICENSE-MIT=485
+time-macros	0.2.32	Jacob Pratt <open-source@jhpratt.dev>; Time contributors	LICENSE-Apache=0;LICENSE-MIT=485
+tiny-keccak	2.0.2	debris <marek.kotewicz@gmail.com>	LICENSE=151
+tiny-skia	0.11.4	Yevhenii Reizner <razrfalcon@gmail.com>	LICENSE=486
+tiny-skia	0.12.0	Yevhenii Reizner <razrfalcon@gmail.com>	LICENSE=486
+tiny-skia-path	0.11.4	Yevhenii Reizner <razrfalcon@gmail.com>	LICENSE=486
+tiny-skia-path	0.12.0	Yevhenii Reizner <razrfalcon@gmail.com>	LICENSE=486
+tinystr	0.8.5	The ICU4X Project Developers	LICENSE=245
+tinyvec	1.13.3	Lokathor <zefria@gmail.com>	LICENSE-APACHE.md=27;LICENSE-MIT.md=118;LICENSE-ZLIB.md=76
+tokio	1.54.1	Tokio Contributors <team@tokio.rs>	LICENSE=487
+tokio-macros	2.7.2	Tokio Contributors <team@tokio.rs>	LICENSE=488
+tokio-rustls	0.26.6		LICENSE-APACHE=489;LICENSE-MIT=490
+tokio-socks	0.5.3	Yilin Chen <sticnarf@gmail.com>	LICENSE=491
+tokio-stream	0.1.19	Tokio Contributors <team@tokio.rs>	LICENSE=487
+tokio-util	0.7.20	Tokio Contributors <team@tokio.rs>	LICENSE=487
+toml	0.8.23		LICENSE-APACHE=19;LICENSE-MIT=24
+toml_datetime	0.6.11		LICENSE-APACHE=19;LICENSE-MIT=24
+toml_datetime	1.1.2+spec-1.1.0		LICENSE-APACHE=23;LICENSE-MIT=24
+toml_edit	0.22.27		LICENSE-APACHE=19;LICENSE-MIT=24
+toml_edit	0.25.18+spec-1.1.0		LICENSE-APACHE=23;LICENSE-MIT=24
+toml_parser	1.1.5+spec-1.1.0		LICENSE-APACHE=23;LICENSE-MIT=24
+toml_write	0.1.2		LICENSE-APACHE=19;LICENSE-MIT=24
+toml_writer	1.2.0+spec-1.1.0		LICENSE-APACHE=23;LICENSE-MIT=24
+tower	0.5.3	Tower Maintainers <team@tower-rs.com>	LICENSE=492
+tower-http	0.6.11	Tower Maintainers <team@tower-rs.com>	LICENSE=493
+tower-layer	0.3.3	Tower Maintainers <team@tower-rs.com>	LICENSE=492
+tower-service	0.3.3	Tower Maintainers <team@tower-rs.com>	LICENSE=492
+tracing	0.1.44	Eliza Weisman <eliza@buoyant.io>; Tokio Contributors <team@tokio.rs>	LICENSE=494
+tracing-appender	0.2.5	Zeki Sherif <zekshi@amazon.com>; Tokio Contributors <team@tokio.rs>	LICENSE=494
+tracing-attributes	0.1.31	Tokio Contributors <team@tokio.rs>; Eliza Weisman <eliza@buoyant.io>; David Barsky <dbarsky@amazon.com>	LICENSE=494
+tracing-core	0.1.36	Tokio Contributors <team@tokio.rs>	LICENSE=494
+tracing-log	0.2.0	Tokio Contributors <team@tokio.rs>	LICENSE=494
+tracing-subscriber	0.3.23	Eliza Weisman <eliza@buoyant.io>; David Barsky <me@davidbarsky.com>; Tokio Contributors <team@tokio.rs>	LICENSE=494
+trash	5.2.9	Artur Kovacs <kovacs.artur.barnabas@gmail.com>	LICENSE.txt=495
+tree-sitter	0.26.13	Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	LICENSE=496
+tree-sitter-bash	0.23.3	Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	standard:MIT=497
+tree-sitter-c	0.24.2	Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	LICENSE=498
+tree-sitter-css	0.23.2	Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	standard:MIT=497
+tree-sitter-diff	0.1.0	Michael Davis <mcarsondavis@gmail.com>	standard:MIT=499
+tree-sitter-go	0.23.4	Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	standard:MIT=497
+tree-sitter-html	0.23.2	Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	standard:MIT=497
+tree-sitter-java	0.23.5	Ayman Nadeem <aymannadeem@github.com>; Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	standard:MIT=500
+tree-sitter-javascript	0.23.1	Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	standard:MIT=497
+tree-sitter-json	0.24.8	Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	standard:MIT=497
+tree-sitter-language	0.1.9	Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	LICENSE=496
+tree-sitter-lua	0.4.1	Munif Tanjim <hello@muniftanjim.dev>	standard:MIT=501
+tree-sitter-md	0.5.4	MDeiml	standard:MIT=502
+tree-sitter-python	0.23.6	Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	standard:MIT=497
+tree-sitter-rust	0.24.2	Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	LICENSE=503
+tree-sitter-sequel	0.3.11	derek stride	standard:MIT=504
+tree-sitter-toml-ng	0.7.0	Ika <ikatyang@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	standard:MIT=505
+tree-sitter-typescript	0.23.2	Max Brunsfeld <maxbrunsfeld@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	standard:MIT=497
+tree-sitter-xml	0.7.0	ObserverOfTime <chronobserver@disroot.org>; Amaan Qureshi <amaanq12@gmail.com>	standard:MIT=506
+tree-sitter-yaml	0.7.2	Ika <ikatyang@gmail.com>; Amaan Qureshi <amaanq12@gmail.com>	LICENSE=507
+tree-sitter-zig	1.1.2	Amaan Qureshi <amaanq12@gmail.com>	standard:MIT=508
+triomphe	0.1.17	Manish Goregaokar <manishsmail@gmail.com>; The Servo Project Developers	LICENSE-APACHE=509;LICENSE-MIT=28
+try-lock	0.2.5	Sean McArthur <sean@seanmonstar.com>	LICENSE=510
+ttf-parser	0.25.1	Caleb Maclennan <caleb@alerque.com>; Laurenz Stampfl <laurenz.stampfl@gmail.com>; Yevhenii Reizner <razrfalcon@gmail.com>; خالد حسني (Khaled Hosny) <khaled@aliftype.com>	LICENSE-APACHE=2;LICENSE-MIT=85
+type-map	0.5.1	Jacob Brown <kardeiz@gmail.com>	LICENSE-APACHE=511;LICENSE-MIT=512
+type1-encoding-parser	0.1.1	Jeff Muizelaar <jmuizelaar@mozilla.com>	standard:MIT=7
+typed-path	0.12.4	Chip Senkbeil <chip@senkbeil.org>	LICENSE-APACHE=18;LICENSE-MIT=6
+typenum	1.20.1		LICENSE=513;LICENSE-APACHE=514;LICENSE-MIT=515
+ucd-trie	0.1.7	Andrew Gallant <jamslam@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=13
+uds	0.4.2	Torbjørn Birch Moltu <t.b.moltu@lyse.net>	LICENSE-APACHE=27;LICENSE-MIT=516
+uds_windows	1.2.1	Azure IoT Edge Devs; Harald Hoyer <harald@redhat.com>	LICENSE=517
+unarray	0.1.4		LICENSE-APACHE=27;LICENSE-MIT=518
+unic-langid	0.9.6	Zibi Braniecki <gandalf@mozilla.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+unic-langid-impl	0.9.6	Zibi Braniecki <gandalf@mozilla.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+unicase	2.10.0	Sean McArthur <sean@seanmonstar.com>	LICENSE-APACHE=2;LICENSE-MIT=239
+unicode-bidi	0.3.18	The Servo Project Developers	COPYRIGHT=519;LICENSE-APACHE=2;LICENSE-MIT=208
+unicode-bidi-mirroring	0.4.0	Yevhenii Reizner <razrfalcon@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=194
+unicode-ccc	0.4.0	Yevhenii Reizner <razrfalcon@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=194
+unicode-general-category	1.1.0	YesLogic Pty. Ltd. <info@yeslogic.com>	LICENSE=19
+unicode-id	0.3.7	Boshen <boshenc@gmail.com>; erick.tryzelaar <erick.tryzelaar@gmail.com>; kwantam <kwantam@gmail.com>; Manish Goregaokar <manishsmail@gmail.com>	COPYRIGHT=520;LICENSE-APACHE=2;LICENSE-MIT=208
+unicode-id-start	1.5.0	David Tolnay <dtolnay@gmail.com>; Boshen <boshenc@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6;LICENSE-UNICODE=521
+unicode-ident	1.0.27	David Tolnay <dtolnay@gmail.com>	LICENSE-APACHE=18;LICENSE-MIT=6;LICENSE-UNICODE=521
+unicode-linebreak	0.1.5	Axel Forsman <axelsfor@gmail.com>	LICENSE=27
+unicode-normalization	0.1.26	kwantam <kwantam@gmail.com>; Manish Goregaokar <manishsmail@gmail.com>	COPYRIGHT=520;LICENSE-APACHE=2;LICENSE-MIT=208;LICENSE-UNICODE=521
+unicode-properties	0.1.5	Charles Lew <crlf0710@gmail.com>; Manish Goregaokar <manishsmail@gmail.com>	COPYRIGHT=520;LICENSE-APACHE=2;LICENSE-MIT=208;LICENSE-UNICODE=522
+unicode-script	0.5.9	Manish Goregaokar <manishsmail@gmail.com>	LICENSE-APACHE=523;LICENSE-MIT=28
+unicode-segmentation	1.13.3	kwantam <kwantam@gmail.com>; Manish Goregaokar <manishsmail@gmail.com>	COPYRIGHT=520;LICENSE-APACHE=2;LICENSE-MIT=208
+unicode-vo	0.1.0	Evgeniy Reizner <razrfalcon@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=451
+unicode-width	0.2.3	kwantam <kwantam@gmail.com>; Manish Goregaokar <manishsmail@gmail.com>	COPYRIGHT=520;LICENSE-APACHE=2;LICENSE-MIT=208
+unicode-xid	0.2.6	erick.tryzelaar <erick.tryzelaar@gmail.com>; kwantam <kwantam@gmail.com>; Manish Goregaokar <manishsmail@gmail.com>	COPYRIGHT=520;LICENSE-APACHE=2;LICENSE-MIT=208
+unicode_categories	0.1.1	Sean Gillespie <sean@swgillespie.me>	LICENSE-APACHE=19;LICENSE-MIT=524
+unsafe-libyaml	0.2.11	David Tolnay <dtolnay@gmail.com>	LICENSE-MIT=6
+untrusted	0.9.0	Brian Smith <brian@briansmith.org>	LICENSE.txt=525
+url	2.5.8	The rust-url developers	LICENSE-APACHE=2;LICENSE-MIT=123
+urlencoding	2.1.3	Kornel <kornel@geekhood.net>; Bertram Truong <b@bertramtruong.com>	LICENSE=526
+usvg	0.46.0		LICENSE-APACHE=0;LICENSE-MIT=403
+usvg	0.47.0		LICENSE-APACHE=0;LICENSE-MIT=403
+utf-8	0.7.6	Simon Sapin <simon.sapin@exyr.org>	LICENSE-APACHE=18;LICENSE-MIT=6
+utf8_iter	1.1.0	Henri Sivonen <hsivonen@hsivonen.fi>	COPYRIGHT=527;LICENSE-APACHE=27;LICENSE-MIT=94
+utf_types	1.0.0	Henri Sivonen <hsivonen@hsivonen.fi>	COPYRIGHT=528;LICENSE-APACHE=27;LICENSE-MIT=94
+uuid	1.29.0	Ashley Mannix<ashleymannix@live.com.au>; Dylan DPC<dylan.dpc@gmail.com>; Hunar Roop Kahlon<hunar.roop@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=529
+v_frame	0.3.9	Luca Barbato <lu_zero@gentoo.org>	LICENSE=530
+valuable	0.1.1		standard:MIT=531
+vte	0.15.0	Joe Wilm <joe@jwilm.com>; Christian Duerr <contact@christianduerr.com>	LICENSE-APACHE=18;LICENSE-MIT=532
+wait-timeout	0.2.1	Alex Crichton <alex@alexcrichton.com>	LICENSE-APACHE=2;LICENSE-MIT=54
+waker-fn	1.2.0	Stjepan Glavina <stjepang@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+walkdir	2.5.0	Andrew Gallant <jamslam@gmail.com>	COPYING=12;LICENSE-MIT=13;UNLICENSE=14
+want	0.3.2	Sean McArthur <sean@seanmonstar.com>	LICENSE=533
+wasi	0.11.1+wasi-snapshot-preview1	The Cranelift Project Developers	LICENSE-APACHE=2;LICENSE-Apache-2.0_WITH_LLVM-exception=275;LICENSE-MIT=6
+wasip2	1.0.4+wasi-0.2.12		LICENSE-APACHE=2;LICENSE-Apache-2.0_WITH_LLVM-exception=275;LICENSE-MIT=6
+wasm-bindgen	0.2.130	The wasm-bindgen Developers	LICENSE-APACHE=2;LICENSE-MIT=54
+wasm-bindgen-futures	0.4.80	The wasm-bindgen Developers	LICENSE-APACHE=2;LICENSE-MIT=54
+wasm-bindgen-macro	0.2.130	The wasm-bindgen Developers	LICENSE-APACHE=2;LICENSE-MIT=54
+wasm-bindgen-macro-support	0.2.130	The wasm-bindgen Developers	LICENSE-APACHE=2;LICENSE-MIT=54
+wasm-bindgen-shared	0.2.130	The wasm-bindgen Developers	LICENSE-APACHE=2;LICENSE-MIT=54
+wasm-streams	0.4.2	Mattias Buelens <mattias@buelens.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+wasm-streams	0.5.0	Mattias Buelens <mattias@buelens.com>	LICENSE-APACHE=18;LICENSE-MIT=6
+wasm_thread	0.3.3	Jurgis Balciunas <chemicstry@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=6
+wayland-backend	0.3.17	Elinor Berger <elinor@safaradeg.net>	LICENSE.txt=534
+wayland-client	0.31.15	Elinor Berger <elinor@safaradeg.net>	LICENSE.txt=534
+wayland-cursor	0.31.14	Elinor Berger <elinor@safaradeg.net>	LICENSE.txt=534
+wayland-protocols	0.32.13	Elinor Berger <elinor@safaradeg.net>	LICENSE.txt=534
+wayland-protocols-plasma	0.3.12	Elinor Berger <elinor@safaradeg.net>	LICENSE.txt=534
+wayland-protocols-wlr	0.3.12	Elinor Berger <elinor@safaradeg.net>	LICENSE.txt=534
+wayland-scanner	0.31.11	Elinor Berger <elinor@safaradeg.net>	LICENSE.txt=534
+wayland-sys	0.31.11	Elinor Berger <elinor@safaradeg.net>	LICENSE.txt=534
+web-sys	0.3.107	The wasm-bindgen Developers	LICENSE-APACHE=2;LICENSE-MIT=54
+web-time	1.1.0		LICENSE-APACHE=535;LICENSE-MIT=536
+web_atoms	0.2.6	The html5ever Project Developers	LICENSE-APACHE=2;LICENSE-MIT=231
+web_atoms	0.3.0	The html5ever Project Developers	LICENSE-APACHE=2;LICENSE-MIT=231
+webpki-root-certs	1.0.11		LICENSE=537
+weezl	0.1.12	The image-rs Developers	LICENSE-APACHE=2;LICENSE-MIT=538
+wgpu	29.0.4	gfx-rs developers	LICENSE.APACHE=0;LICENSE.MIT=307
+wgpu-core	29.0.4	gfx-rs developers	LICENSE.APACHE=0;LICENSE.MIT=307
+wgpu-core-deps-apple	29.0.4	gfx-rs developers	LICENSE.APACHE=0;LICENSE.MIT=307
+wgpu-core-deps-emscripten	29.0.4	gfx-rs developers	LICENSE.APACHE=0;LICENSE.MIT=307
+wgpu-core-deps-wasm	29.0.4	gfx-rs developers	LICENSE.APACHE=0;LICENSE.MIT=307
+wgpu-core-deps-windows-linux-android	29.0.4	gfx-rs developers	LICENSE.APACHE=0;LICENSE.MIT=307
+wgpu-hal	29.0.4	gfx-rs developers	LICENSE.APACHE=0;LICENSE.MIT=307
+wgpu-naga-bridge	29.0.4	gfx-rs developers	LICENSE.APACHE=0;LICENSE.MIT=307
+wgpu-types	29.0.4	gfx-rs developers	LICENSE.APACHE=0;LICENSE.MIT=307
+which	8.0.6	Harry Fei <tiziyuanfang@gmail.com>, Jacob Kiesel <jake@bitcrafters.co>	LICENSE.txt=539
+winapi	0.3.9	Peter Atashian <retep998@gmail.com>	LICENSE-APACHE=19;LICENSE-MIT=540
+winapi-i686-pc-windows-gnu	0.4.0	Peter Atashian <retep998@gmail.com>	standard:MIT=541
+winapi-util	0.1.11	Andrew Gallant <jamslam@gmail.com>	COPYING=12;LICENSE-MIT=432;UNLICENSE=14
+winapi-x86_64-pc-windows-gnu	0.4.0	Peter Atashian <retep998@gmail.com>	standard:MIT=541
+windows	0.57.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows	0.58.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows	0.61.3	Microsoft	license-apache-2.0=542;license-mit=543
+windows	0.62.2		license-apache-2.0=542;license-mit=543
+windows-capture	1.5.0	NiiightmareXD	LICENCE=544
+windows-collections	0.2.0		license-apache-2.0=542;license-mit=543
+windows-collections	0.3.2		license-apache-2.0=542;license-mit=543
+windows-core	0.57.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-core	0.58.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-core	0.61.2	Microsoft	license-apache-2.0=542;license-mit=543
+windows-core	0.62.2		license-apache-2.0=542;license-mit=543
+windows-future	0.2.1		license-apache-2.0=542;license-mit=543
+windows-future	0.3.2		license-apache-2.0=542;license-mit=543
+windows-implement	0.57.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-implement	0.58.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-implement	0.60.2		license-apache-2.0=542;license-mit=543
+windows-interface	0.57.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-interface	0.58.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-interface	0.59.3		license-apache-2.0=542;license-mit=543
+windows-link	0.1.3	Microsoft	license-apache-2.0=542;license-mit=543
+windows-link	0.2.1		license-apache-2.0=542;license-mit=543
+windows-native-keyring-store	1.1.0	Daniel Brotsky <dev@brotsky.com>	LICENSE-APACHE=25;LICENSE-MIT=26
+windows-numerics	0.2.0		license-apache-2.0=542;license-mit=543
+windows-numerics	0.3.1		license-apache-2.0=542;license-mit=543
+windows-registry	0.4.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-registry	0.6.1		license-apache-2.0=542;license-mit=543
+windows-result	0.1.2	Microsoft	license-apache-2.0=542;license-mit=543
+windows-result	0.2.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-result	0.3.4	Microsoft	license-apache-2.0=542;license-mit=543
+windows-result	0.4.1		license-apache-2.0=542;license-mit=543
+windows-strings	0.1.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-strings	0.3.1	Microsoft	license-apache-2.0=542;license-mit=543
+windows-strings	0.4.2	Microsoft	license-apache-2.0=542;license-mit=543
+windows-strings	0.5.1		license-apache-2.0=542;license-mit=543
+windows-sys	0.48.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-sys	0.52.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-sys	0.59.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-sys	0.61.2		license-apache-2.0=542;license-mit=543
+windows-targets	0.48.5	Microsoft	license-apache-2.0=542;license-mit=543
+windows-targets	0.52.6	Microsoft	license-apache-2.0=542;license-mit=543
+windows-targets	0.53.5		license-apache-2.0=542;license-mit=543
+windows-threading	0.1.0	Microsoft	license-apache-2.0=542;license-mit=543
+windows-threading	0.2.1		license-apache-2.0=542;license-mit=543
+windows-version	0.1.7		license-apache-2.0=542;license-mit=543
+windows_aarch64_gnullvm	0.48.5	Microsoft	license-apache-2.0=542;license-mit=543
+windows_aarch64_gnullvm	0.52.6	Microsoft	license-apache-2.0=542;license-mit=543
+windows_aarch64_gnullvm	0.53.1		license-apache-2.0=542;license-mit=543
+windows_aarch64_msvc	0.48.5	Microsoft	license-apache-2.0=542;license-mit=543
+windows_aarch64_msvc	0.52.6	Microsoft	license-apache-2.0=542;license-mit=543
+windows_aarch64_msvc	0.53.1		license-apache-2.0=542;license-mit=543
+windows_i686_gnu	0.48.5	Microsoft	license-apache-2.0=542;license-mit=543
+windows_i686_gnu	0.52.6	Microsoft	license-apache-2.0=542;license-mit=543
+windows_i686_gnu	0.53.1		license-apache-2.0=542;license-mit=543
+windows_i686_gnullvm	0.52.6	Microsoft	license-apache-2.0=542;license-mit=543
+windows_i686_gnullvm	0.53.1		license-apache-2.0=542;license-mit=543
+windows_i686_msvc	0.48.5	Microsoft	license-apache-2.0=542;license-mit=543
+windows_i686_msvc	0.52.6	Microsoft	license-apache-2.0=542;license-mit=543
+windows_i686_msvc	0.53.1		license-apache-2.0=542;license-mit=543
+windows_x86_64_gnu	0.48.5	Microsoft	license-apache-2.0=542;license-mit=543
+windows_x86_64_gnu	0.52.6	Microsoft	license-apache-2.0=542;license-mit=543
+windows_x86_64_gnu	0.53.1		license-apache-2.0=542;license-mit=543
+windows_x86_64_gnullvm	0.48.5	Microsoft	license-apache-2.0=542;license-mit=543
+windows_x86_64_gnullvm	0.52.6	Microsoft	license-apache-2.0=542;license-mit=543
+windows_x86_64_gnullvm	0.53.1		license-apache-2.0=542;license-mit=543
+windows_x86_64_msvc	0.48.5	Microsoft	license-apache-2.0=542;license-mit=543
+windows_x86_64_msvc	0.52.6	Microsoft	license-apache-2.0=542;license-mit=543
+windows_x86_64_msvc	0.53.1		license-apache-2.0=542;license-mit=543
+winnow	0.7.15		LICENSE-MIT=545
+winnow	1.0.4		LICENSE-MIT=545
+wio	0.2.2	Peter Atashian <retep998@gmail.com>	LICENSE-APACHE=19;LICENSE-MIT=546
+wit-bindgen	0.57.1	Alex Crichton <alex@alexcrichton.com>	LICENSE-APACHE=2;LICENSE-Apache-2.0_WITH_LLVM-exception=275;LICENSE-MIT=6
+write-fonts	0.48.1		LICENSE-APACHE=189;LICENSE-MIT=190
+writeable	0.6.4	The ICU4X Project Developers	LICENSE=245
+x11	2.21.0	daggerbot <daggerbot@gmail.com>; Erle Pereira <erle@erlepereira.com>; AltF02 <contact@altf2.dev>	LICENSE-MIT=6
+x11rb	0.13.2	Uli Schlachter <psychon@znc.in>; Eduardo Sánchez Muñoz <eduardosm-dev@e64.io>; notgull <jtnunley01@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=547
+x11rb-protocol	0.13.2	Uli Schlachter <psychon@znc.in>; Eduardo Sánchez Muñoz <eduardosm-dev@e64.io>; notgull <jtnunley01@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=547
+xcb	1.7.1	Remi Thebault <remi.thebault@gmail.com>	LICENSE=548
+xcursor	0.3.11	Samuele Esposito	LICENSE=549
+xim-ctext	0.3.0	Riey <creeper844@gmail.com>	standard:MIT=550
+xim-parser	0.2.2	Riey <creeper844@gmail.com>	standard:MIT=550
+xkbcommon	0.8.0	Remi THEBAULT <remi.thebault@gmail.com>	LICENSE=551
+xkeysym	0.2.1	John Nunley <jtnunley01@gmail.com>	LICENSE-APACHE=552;LICENSE-MIT=553;LICENSE-ZLIB=554
+xml5ever	0.18.1	The xml5ever project developers	LICENSE-APACHE=2;LICENSE-MIT=231
+xml5ever	0.38.0	The xml5ever project developers	LICENSE-APACHE=2;LICENSE-MIT=231
+xmlwriter	0.1.0	Evgeniy Reizner <razrfalcon@gmail.com>	LICENSE=555
+xmp-writer	0.3.3	Martin Haug <mhaug@live.de>	LICENSE-APACHE=18;LICENSE-MIT=225
+y4m	0.8.0	Kagami Hiiragi <kagami@genshiken.org>	LICENSE=556
+yazi	0.2.2	Chad Brokaw <cbrokaw@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=557
+yeslogic-fontconfig-sys	6.0.1	Austin Bonander <austin.bonander@gmail.com>; The Servo Project Developers; YesLogic Pty. Ltd. <info@yeslogic.com>	LICENSE=558
+yoke	0.8.4	Manish Goregaokar <manishsmail@gmail.com>	LICENSE=245
+yoke-derive	0.8.4	Manish Goregaokar <manishsmail@gmail.com>	LICENSE=245
+zbus	5.19.0	Zeeshan Ali Khan <zeeshanak@gnome.org>	LICENSE=559
+zbus-lockstep	0.5.2	Luuk van der Duim <luukvanderduim@gmail.com>; Tait Hoyem<tait@tait.tech>	LICENSE-MIT=6
+zbus-lockstep-macros	0.5.2	Luuk van der Duim <luukvanderduim@gmail.com>	LICENSE-MIT=6
+zbus-secret-service-keyring-store	1.0.1	Daniel Brotsky <dev@brotsky.com>	LICENSE-APACHE=25;LICENSE-MIT=26
+zbus_macros	5.19.0	Marc-André Lureau <marcandre.lureau@redhat.com>; Zeeshan Ali Khan <zeeshanak@gnome.org>	LICENSE=559
+zbus_names	4.3.5	Zeeshan Ali Khan <zeeshanak@gnome.org>	LICENSE=559
+zbus_xml	5.2.1	Zeeshan Ali Khan <zeeshanak@gnome.org>	LICENSE=559
+zcheapstr	1.2.0	Zeeshan Ali Khan <zeeshanak@gnome.org>	LICENSE=560
+zed-font-kit	0.14.1-zed	Patrick Walton <pcwalton@mimiga.net>	LICENSE-APACHE=2;LICENSE-MIT=6
+zed-scap	0.0.8-zed	Siddharth <siddharth99c@gmail.com>; Pranav <pranav2000joglekar@gmail.com>	LICENSE=561
+zed-xim	0.4.0-zed	Riey <creeper844@gmail.com>	LICENSE=562
+zeno	0.3.3	Chad Brokaw <cbrokaw@gmail.com>	LICENSE-APACHE=2;LICENSE-MIT=470
+zerocopy	0.8.63		LICENSE-APACHE=563;LICENSE-BSD=564;LICENSE-MIT=565
+zerocopy-derive	0.8.63		LICENSE-APACHE=563;LICENSE-BSD=564;LICENSE-MIT=565
+zerofrom	0.1.8	The ICU4X Project Developers	LICENSE=245
+zerofrom-derive	0.1.8	Manish Goregaokar <manishsmail@gmail.com>	LICENSE=245
+zeroize	1.9.1	The RustCrypto Project Developers	LICENSE-APACHE=27;LICENSE-MIT=566
+zeroize_derive	1.5.0	The RustCrypto Project Developers	LICENSE-APACHE=27;LICENSE-MIT=86
+zerotrie	0.2.5	The ICU4X Project Developers	LICENSE=245
+zerovec	0.11.9	The ICU4X Project Developers	LICENSE=245
+zerovec-derive	0.11.7	Manish Goregaokar <manishsmail@gmail.com>	LICENSE=245
+zip	8.6.0	Mathijs van de Nes <git@mathijs.vd-nes.nl>; Marli Frost <marli@frost.red>; Ryan Levick <ryan.levick@gmail.com>; Chris Hennick <hennickc@amazon.com>	LICENSE=459
+zlib-rs	0.6.8		LICENSE=567
+zmij	1.0.23	David Tolnay <dtolnay@gmail.com>	LICENSE-MIT=6
+zopfli	0.8.4		COPYING=568
+zune-core	0.5.3		LICENSE-APACHE=27;LICENSE-MIT=569;LICENSE-ZLIB=570
+zune-inflate	0.2.54		standard:MIT=571
+zune-jpeg	0.5.15	caleb <etemesicaleb@gmail.com>	LICENSE-APACHE=27;LICENSE-MIT=569;LICENSE-ZLIB=570
+zvariant	5.15.1	Zeeshan Ali Khan <zeeshanak@gnome.org>	LICENSE=559
+zvariant_derive	5.15.1	Zeeshan Ali Khan <zeeshanak@gnome.org>	LICENSE=559
+zvariant_utils	4.2.0	Zeeshan Ali Khan <zeeshanak@gnome.org>; turbocooler <turbocooler@cocaine.ninja>	LICENSE=6

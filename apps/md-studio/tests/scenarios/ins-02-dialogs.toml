@@ -1,0 +1,24 @@
+# 링크·그림·기호 대화상자가 열리고 닫힌다(글은 그대로)
+id = "SC-INS-02"
+title = "삽입 대화상자 열고 닫기"
+cases = ["MD-INS-002", "MD-INS-003", "MD-INS-006"]
+
+steps = [
+  { open = "fixtures/a.md", note = "그림 삽입은 저장된 문서에서(그림 폴더 기준)" },
+  { set_text = "본문‸\n" },
+  { focus_editor = true },
+  { command = "insert.link" },
+  { assert_dialog = true },
+  { key = "escape" },
+  { settle = true },
+  { assert_dialog = false },
+  { command = "insert.image" },
+  { settle = true },
+  { assert_dialog = true },
+  { close_dialog = true },
+  { command = "insert.symbol" },
+  { settle = true },
+  { assert_dialog = true },
+  { close_dialog = true },
+  { assert_text = "본문\n" },
+]

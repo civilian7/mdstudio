@@ -1,0 +1,16 @@
+# forks/ 의 원본(업스트림) 기준. 동기화할 때마다 갱신한다 (forks/README.md "업스트림 반영").
+# tools/fork/import-upstream.sh 가 이 값으로 손대지 않은 원본 트리를 다시 만든다.
+
+[gpui-component]
+repo = "https://github.com/longbridge/gpui-component.git"
+rev = "595266c"
+date = "2026-10-14"
+# 가져오는 범위. 나머지(examples, website, docs, script, skills, story-web, webview)는 가져오지 않는다.
+include = ["crates", "themes", "Cargo.toml", "Cargo.lock", "LICENSE-APACHE", "README.md"]
+exclude = ["crates/story-web", "crates/webview", "crates/base/examples/wasm"]
+
+[gpui]
+# crates.io gpui-pre-* 패키지. 버전은 위 gpui-component 의 Cargo.lock 에 적힌 것을 따른다.
+source = "crates.io"
+version = "0.3.9"
+zed_snapshot = "zed@93d7456"

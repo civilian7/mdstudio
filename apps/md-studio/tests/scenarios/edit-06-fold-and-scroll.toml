@@ -1,0 +1,24 @@
+# 접기 수준·모두 접기/펼치기·현재 구역(글은 그대로). 스크롤 명령은 스크롤바 우클릭 메뉴에서만 켜지므로
+# 실제 우클릭으로 시험하는 ui_tests::region_menu 가 맡는다
+id = "SC-EDIT-06"
+title = "접기 명령"
+cases = ["MD-EDIT-011"]
+
+steps = [
+  { set_text = "# 1\n본문\n## 1.1\n본문\n### 1.1.1\n본문\n# 2\n‸본문\n" },
+  { focus_editor = true },
+  { command = "view.mode_editor" },
+  { command = "view.fold_level_1" },
+  { command = "view.unfold_all" },
+  { command = "view.fold_level_2" },
+  { command = "view.fold_level_3" },
+  { command = "view.fold_level_4" },
+  { command = "view.fold_level_5" },
+  { command = "view.fold_level_6" },
+  { command = "view.fold_all" },
+  { command = "view.unfold_all" },
+  { caret_at = "본문\n## 1.1" },
+  { command = "view.fold_current" },
+  { command = "view.unfold_current" },
+  { assert_text = "# 1\n본문\n## 1.1\n본문\n### 1.1.1\n본문\n# 2\n본문\n" },
+]

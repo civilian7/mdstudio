@@ -1,0 +1,7 @@
+{
+  "id": "tech-docs",
+  "name": "기술 문서 세트",
+  "version": "1.0.0",
+  "author": "MDStudio",
+  "description": "CLI 사용법·설정 레퍼런스·릴리스 체크리스트 템플릿, 매개변수·환경 변수·HTTP 상태·버전 호환 표 스니펫"
+}

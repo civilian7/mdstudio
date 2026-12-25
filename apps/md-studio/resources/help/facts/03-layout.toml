@@ -1,0 +1,106 @@
+# 03-layout.md(화면 구성) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 영역별 한두 줄만 남겼다. 상세(실시간 미리보기·탭·목차·문제·문맥 메뉴)는 20·21·22·24·53 쪽과 그 근거 파일에 있다.
+# 기본값 문장(활동 바·상태 표시줄 첫 표시, 홈 탭 시작 시 열기)은 본문에 쓰지 않고 50-settings 로 연결한다.
+# 메뉴 경로·단축키는 시험 ui_tests::manual_text 가 src/ui_tests/menu_map.txt 인벤토리와 대조한다.
+
+[[fact]]
+quote = "파일·편집·검색·서식·보기·도구·창·도움말 메뉴가 있습니다."
+kind = "screen"
+source = "src/ui_tests/menu_map.txt (file·edit·go·format·view·tools·window·help); 이름 resources/i18n/ko/*.ftl menu-file·menu-edit·menu-go(검색)·menu-format·menu-view·menu-tools·menu-window·menu-help; src/menu_layout.rs:121 AI 메뉴 없음"
+checked = "e0958f39"
+
+[[fact]]
+quote = "메뉴에서 찾기 어려운 명령은 명령 팔레트(Ctrl+K)에서 이름으로 찾습니다."
+kind = "key"
+source = "resources/help/ko/01-start.md:13 (같은 키 표기); 명령 팔레트 Ctrl+K 는 53-context-menus.md 근거와 같음"
+checked = "e0958f39"
+
+[[fact]]
+quote = "서식·제목·목록·삽입 같은 편집 명령 버튼이 있고, 맨 앞에는 보기 형태 버튼이 있습니다."
+kind = "screen"
+source = "src/editor_toolbar.rs:21 VIEW_GROUP (맨 앞 묶음: view.mode_editor·split·preview), :178 (마크다운 문서 도구 모음 앞에 늘 붙음); resources/i18n/ko/p15.ftl:18-46 밴드 이름. 20-preview 근거와 같음. 이전 본문의 「문서 탭 줄 오른쪽 끝」은 틀렸다. 시험은 버튼 존재를 직접 보지 않음 — 코드로만"
+checked = "e0958f39"
+
+[[fact]]
+quote = "도구 창 전환 아이콘과 새 문서·열기·저장·다른 이름으로 저장·내보내기 버튼이 있습니다."
+kind = "screen"
+source = "src/main.rs:287 activity_quick_first; 시험 ui_tests::editor_toolbar_custom::activity_bar_puts_quick_actions_first; crates/ui/shell/locales/ko/shell.ftl:192 shell-activity-label = 활동 바"
+checked = "e0958f39"
+
+[[fact]]
+quote = "**보기 > 활동 바**로 켜고 끕니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt view 250 view.activity_bar; resources/i18n/ko/ 의 action-view-activity_bar = 활동 바; src/menu_layout.rs"
+checked = "e0958f39"
+
+[[fact]]
+quote = "열린 문서마다 탭이 하나씩 있습니다."
+kind = "screen"
+source = "src/tab.rs, src/area.rs (문서마다 탭); 24-tabs-windows 근거와 같음"
+checked = "e0958f39"
+
+[[fact]]
+quote = "소스 편집기에서 마크다운 원문을 고치고, 미리보기에서 서식대로 그려진 모습을 봅니다."
+kind = "behavior"
+source = "src/live_preview.rs·src/editor_split.rs·보기 형태 view.mode_* (src/ui_tests/menu_map.txt view/mode); 20-preview 근거와 같음"
+checked = "e0958f39"
+
+[[fact]]
+quote = "왼쪽에는 **탐색기**와 **목차**, 아래에는 **찾기**·**문제**·**터미널**·**점검 결과**·**메시지**, 오른쪽에는 **AI 채팅**과 **플러그인**이 있습니다."
+kind = "screen"
+source = "src/main.rs:432-455 WorkbenchParts (left = tool.explorer·tool.outline, bottom = tool.find·problems·terminal·findings·messages); src/ext.rs:96-104 right_panel (tool.ai_chat, tool.scripts); resources/i18n/ko/files.ftl:80, problems.ftl:3, terminal.ftl:2, scripts.ftl:394·178, ext.ftl:97, aiprov.ftl:77, structure.ftl; coverage MD-WIN-001"
+checked = "e0958f39"
+
+[[fact]]
+quote = "탭을 끌어 다른 자리로 옮길 수 있습니다."
+kind = "behavior"
+source = "문맥 메뉴 view.dock.move_left·right·bottom·top (src/ui_tests/menu_map.txt, 도구 창 탭 메뉴); coverage MD-WIN-001; 24-tabs-windows 근거와 같음"
+checked = "e0958f39"
+
+[[fact]]
+quote = "커서 위치, 글자·단어 수, 인코딩과 줄 끝 같은 문서 정보와 실시간 미리보기를 켜고 끄는 칸이 있습니다."
+kind = "screen"
+source = "resources/i18n/ko/editing.ftl:167 status-summary = 글자 · 단어 · 읽는 시간; src/editing/status.rs:90-98 (인코딩·줄 끝), :183 live_preview::status_chip; 10-documents 근거(상태 표시줄 오른쪽 인코딩·줄 끝)와 같음"
+checked = "e0958f39"
+
+[[fact]]
+quote = "**보기 > 상태 표시줄**로 켜고 끕니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt view 255 view.statusbar; src/menu_layout.rs:114; resources/i18n/ko/ action-view-statusbar = 상태 표시줄"
+checked = "e0958f39"
+
+[[fact]]
+quote = "새 문서·열기 카드, 최근 파일·최근 폴더, 배우기, 오늘의 팁이 있습니다. **보기 > 홈**(Alt+Home)으로 엽니다."
+kind = "key"
+source = "src/home.rs:620 view.home key alt-home; resources/i18n/ko/home.ftl:4,7,10,20,22; menu_map.txt view 245 view.home; 시험 ui_tests::home::view_home_never_opens_a_second_home, recent_file_row_opens_the_document"
+checked = "e0958f39"
+
+[[fact]]
+quote = "활동 바와 상태 표시줄이 처음에 보이는지, 시작할 때 홈 탭을 여는지는 [설정](50-settings.md)에서 확인하고 바꿉니다."
+kind = "behavior"
+source = "50-settings.md 기본값 표(「시작할 때 홈 탭 열기」); 활동 바·상태 표시줄 첫 표시는 본문에 쓰지 않음(코드 주석상 상태 표시줄 기본 꺼짐 — 기본값 확정 때 50-settings 에서 정한다)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "폴더를 탐색기에 열려면 **파일 > 폴더 열기**를 클릭합니다."
+kind = "menu"
+source = "src/menu_layout.rs:90 file.open_folder; src/ui_tests/menu_map.txt file 205"
+checked = "e0958f39"
+
+[[fact]]
+quote = "도구 창을 처음 배치로 되돌리려면 명령 팔레트에서 기본 배치로 되돌리기를 실행합니다."
+kind = "behavior"
+source = "crates/ui/shell/locales/ko/shell.ftl action-view-reset_layout = 기본 배치로 되돌리기(공용 셸 명령 view.reset_layout); src/ui_tests/manual_text.rs:47 허용 문구"
+checked = "e0958f39"
+
+[[fact]]
+quote = "확대·축소는 Ctrl+= / Ctrl+- / Ctrl+0 입니다."
+kind = "key"
+source = "src/ui_tests/menu_map.txt view 400·410·420 view.zoom_in·out·reset; 시험 manual_text 키 대조"
+checked = "e0958f39"
+
+[[fact]]
+quote = '**보기 > 편집기 표시 > 제목 경로**로 켜고 끕니다.'
+kind = "menu"
+source = 'src/status_extra.rs heading_path (display.heading_path 가 켜졌을 때 상태 표시줄 왼쪽); src/cmd_gaps.rs view.heading_path'
+checked = "e6e4badf"

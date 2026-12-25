@@ -1,0 +1,12 @@
+# 점검 플러그인: 「점검 결과」 탭에 발견 사항(문서는 그대로)
+id = "SC-PLUG-02"
+title = "점검 플러그인 결과 탭"
+cases = ["MD-PLUG-002"]
+
+steps = [
+  { open = "samples/ko/04-점검.md" },
+  { plugin = "ko-typos" },
+  { assert_findings = { min = 1 } },
+  { assert_panel = "plugin-findings" },
+  { assert_dirty = false },
+]

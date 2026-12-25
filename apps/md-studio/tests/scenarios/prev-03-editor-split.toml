@@ -1,0 +1,16 @@
+# 편집기 나누기(위아래·좌우·해제)
+id = "SC-PREV-03"
+title = "편집기 나누기"
+cases = ["MD-PREV-005"]
+
+steps = [
+  { set_text = "# 제목\n본문\n" },
+  { command = "view.mode_editor", note = "문서 나누기는 편집기만 보기에서" },
+  { command = "view.split_down" },
+  { assert_enabled = "view.unsplit" },
+  { command = "view.unsplit" },
+  { command = "view.split_right" },
+  { assert_enabled = "view.unsplit" },
+  { command = "view.unsplit" },
+  { assert_text = "# 제목\n본문\n" },
+]

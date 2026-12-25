@@ -1,0 +1,183 @@
+# 11-import.md(다른 형식 문서 열기) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 모든 항목은 커밋 586d0973 기준 소스로 확인했다(앱 실행 확인은 안 함).
+# 메뉴 경로·단축키는 시험 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus / manual_shortcuts_match_the_menu_default_keys 가 인벤토리와 대조한다.
+
+[[fact]]
+quote = "원본 파일은 바뀌지 않습니다."
+kind = "behavior"
+source = "src/hwp_import.rs:237 free_target(있는 파일은 덮어쓰지 않음), :427 결과는 target(.md)에만 atomic_write; 원본은 읽기만(:118 classify); 시험 ui_tests::open_import::open_converts_importable_documents_next_to_the_source"
+
+[[fact]]
+quote = "**파일 > 열기**(Ctrl+O)를 클릭합니다."
+kind = "key"
+source = "src/ui_tests/menu_map.txt file 200 file.open; resources/i18n/ko/main.ftl:5 action-file-open = 열기..."
+
+[[fact]]
+quote = "여러 개를 한 번에 선택해도 됩니다."
+kind = "behavior"
+source = "src/hwp_import.rs:80 (multiple: true); 시험 ui_tests::open_import::open_converts_importable_documents_next_to_the_source (assert o.multiple)"
+
+[[fact]]
+quote = "원본과 같은 폴더에 마크다운 파일이 생기고 새 탭으로 열립니다."
+kind = "behavior"
+source = "src/hwp_import.rs:274-279 start_job(같은 폴더에 쓸 수 있으면 묻지 않음), :437 open_paths; 시험 ui_tests::open_import::open_converts_importable_documents_next_to_the_source (!did_prompt_for_new_path)"
+
+[[fact]]
+quote = "형식은 확장자가 아니라 파일 내용으로 알아봅니다."
+kind = "behavior"
+source = "src/hwp_import.rs:114 maybe_doc_head, :118 classify(doc_import::sniff); modules/export/src/doc_import.rs:13; 시험 open_converts_importable_documents_next_to_the_source (이름만 .bin 인 DOCX → 표.md)"
+
+[[fact]]
+quote = "아래한글 | `.hwp`·`.hwpx` | 본문, 개요 제목, 표, 그림"
+kind = "behavior"
+source = "modules/export/src/doc_import.rs:6-8 갈래 표; 시험 doc_import::tests::hwp5_paragraphs_headings_and_tables(:1845), hwp5_pictures_and_equations(:1718), hwpx_import::tests::mixed_text_and_pictures(:687), style_names(:657). HWP 3.0 도 같은 확장자로 읽음(doc_import.rs:8)"
+
+[[fact]]
+quote = "Word | `.docx` | 제목, 목록, 굵게·기울임, 링크, 표, 그림"
+kind = "behavior"
+source = "modules/export/src/doc_import.rs:9 (제목·목록·굵게/기울임/취소선·링크·표·그림); 시험 doc_import::tests::docx_headings_runs_links_tables_and_images(:1447)"
+
+[[fact]]
+quote = "엑셀 | `.xlsx`·`.xls`·`.ods` | 시트마다 시트 이름 제목과 표"
+kind = "behavior"
+source = "modules/export/src/doc_import.rs:10; 시험 doc_import::tests::xlsx_sheets_become_tables(:1474, 「## 매출」 + 표)"
+
+[[fact]]
+quote = "PDF | `.pdf` | 본문, 제목, 괘선 표. 페이지 번호와 페이지마다 되풀이되는 머리·꼬리 줄은 뺍니다"
+kind = "behavior"
+source = "modules/export/src/pdf_import.rs:11 detectHeadings, :15-16 쪽 번호·쪽 머리/꼬리 지우기, :17 괘선 표 격자; 시험 pdf_import::tests::page_numbers_and_running_heads(:1960), ruled_grid_becomes_table(:2138)"
+
+[[fact]]
+quote = "글꼴·글자 색처럼 마크다운에 없는 서식은 옮겨지지 않습니다."
+kind = "behavior"
+source = "modules/export/src/doc_import.rs docx_to_markdown(:1008~) 이 w:rFonts·w:color·w:sz 를 읽지 않음(grep 0건); 출력은 마크다운 문자열뿐(Doc.markdown, :72)"
+
+[[fact]]
+quote = "스캔한 PDF 는 「이 PDF에는 텍스트 레이어가 없습니다」 알림이 나오고 열리지 않습니다."
+kind = "behavior"
+source = "modules/export/src/pdf_import.rs:1811 DocError::NoText; src/hwp_import.rs:424; resources/i18n/ko/misc6.ftl:3 docimp-no_text"
+
+[[fact]]
+quote = "문서 파일을 창으로 끌어다 놓아도 같은 방법으로 바꿔 엽니다."
+kind = "behavior"
+source = "src/area.rs:1170 drop_paths → :1183-1186 hwp_import::open_files(rest, false). 시험 없음(코드 근거)"
+
+[[fact]]
+quote = "결과는 원본과 같은 폴더의 `이름.md` 입니다."
+kind = "behavior"
+source = "src/hwp_import.rs:274-279 (dir = 원본 폴더, stem = 원본 이름), :237 free_target; 시험 ui_tests::open_import::import_target_never_overwrites"
+
+[[fact]]
+quote = "같은 이름의 `.md` 파일이나 `이름.assets` 폴더가 있으면 덮어쓰지 않고 `이름 (2).md`, `이름 (3).md` 순으로 만듭니다."
+kind = "behavior"
+source = "src/hwp_import.rs:237-247 free_target; 시험 ui_tests::open_import::import_target_never_overwrites (보고서 (2).md, assets 폴더가 있으면 (3))"
+
+[[fact]]
+quote = "그림은 `이름.assets` 폴더에 풉니다."
+kind = "behavior"
+source = "src/hwp_import.rs:404 assets = <이름>.assets, :534 Pandoc 갈래도 같은 폴더; resources/i18n/ko/media.ftl:75 mdmedia-hwp-done_images"
+
+[[fact]]
+quote = "그 폴더에 쓸 수 없으면 저장 창이 열립니다. … 저장 창을 취소하면 그 문서는 열지 않습니다."
+kind = "behavior"
+source = "src/hwp_import.rs:261 dir_writable, :277 dir_writable 분기, :281-291 prompt_for_new_path, 취소 = finish(false). 쓸 수 없는 폴더 시험은 없음(코드 근거)"
+
+[[fact]]
+quote = "여러 문서를 한 번에 열면 하나씩 차례로 바꾸고, 끝나면 「마크다운으로 바꿔 열었습니다」 알림이 나옵니다."
+kind = "screen"
+source = "src/hwp_import.rs:193 run_jobs, :209 run_next(한 개씩), :214; resources/i18n/ko/media.ftl:80 mdmedia-hwp-batch_done"
+
+[[fact]]
+quote = "열기 암호가 걸린 아래한글·PDF 문서를 엽니다. 「암호 문서」 창이 열립니다."
+kind = "screen"
+source = "src/hwp_import.rs:412 askable = Pdf|Hwp|Hwp3|Hwpx, :479 ask_password, :500 docimp.pw.title; resources/i18n/ko/misc6.ftl:20; 시험 ui_tests::j10::locked_pdf_import_asks_for_the_password, ui_tests::k11::locked_hwpx_import_asks_for_the_password; doc_import::tests::hwp5_password_documents_open_with_the_right_password"
+
+[[fact]]
+quote = "「암호」 칸에 암호를 입력합니다. **[확인]** 버튼을 클릭합니다."
+kind = "screen"
+source = "src/hwp_import.rs:515-516 (field_row docimp.pw.label, ok 버튼 common.ok); resources/i18n/ko/misc6.ftl:23; crates/core/i18n/locales/ko/common.ftl:3 common-ok = 확인"
+
+[[fact]]
+quote = "틀리면 「암호가 맞지 않습니다.」가 나오고 다시 묻습니다. **[취소]** 버튼을 클릭하면 열지 않습니다."
+kind = "behavior"
+source = "src/hwp_import.rs:511-512 docimp.pw.wrong, :504-507 on_cancel → finish(false); resources/i18n/ko/misc6.ftl:22; 시험 j10/k11 (틀린 암호 → 다시 묻는 암호 창, 파일 없음)"
+
+[[fact]]
+quote = "입력한 암호는 저장하지 않습니다."
+kind = "behavior"
+source = "src/hwp_import.rs:11 (암호는 메모리에서만), :478 주석; resources/i18n/ko/misc6.ftl:21 docimp-pw-body(암호는 저장하지 않습니다)"
+
+[[fact]]
+quote = "암호가 걸린 Word·엑셀 문서는 열지 못합니다."
+kind = "behavior"
+source = "modules/export/src/doc_import.rs:1340 is_encrypted_ooxml, :1375 → Locked; src/hwp_import.rs:421 (askable 아님 → docimp.locked); 시험 doc_import::tests::encrypted_ooxml_is_reported_as_locked; resources/i18n/ko/misc6.ftl:5"
+
+[[fact]]
+quote = "아래한글 배포용 문서는 열지 못합니다."
+kind = "behavior"
+source = "modules/export/src/doc_import.rs:630, :1359 Distribution; src/hwp_import.rs:422; 시험 doc_import::tests::hwp5_paragraphs_headings_and_tables(:1884 Distribution); resources/i18n/ko/misc6.ftl:6"
+
+[[fact]]
+quote = "그림은 문서 하나에서 2,000개, 한 장에 100MB, 합계 1,024MB 까지 옮깁니다. 넘는 그림은 건너뛰고 나머지를 옮긴 뒤 건너뛴 수를 알려 줍니다."
+kind = "limit"
+source = "modules/export/src/import_limits.rs:14-18 (MAX_IMAGES 2000, MAX_IMAGE_BYTES 100<<20, MAX_TOTAL_BYTES 1<<30 → 알림에 1024MB); src/hwp_import.rs:375 skipped_note, :448; resources/i18n/ko/media.ftl:76; 시험 doc_import::tests::docx_images_over_the_limits_are_skipped_and_counted, hwpx_import·pdf_import·hwp3_import pictures_over_the_limits_are_skipped_and_counted. Pandoc 갈래는 이 상한 밖(hwp_import.rs:19-20)이라 본문은 표의 형식 절 바로 아래에만 둠"
+
+[[fact]]
+quote = "너무 큰 문서는 「문서가 너무 큽니다.」 알림이 나오고 열리지 않습니다."
+kind = "limit"
+source = "modules/export/src/doc_import.rs:24-25 (압축 푼 스트림 64MB, 칸 2백만), :450 :459 TooLarge; modules/export/src/doc_crypt.rs:118; src/hwp_import.rs:423; resources/i18n/ko/misc6.ftl:7. 숫자는 형식마다 달라 본문에 적지 않음"
+
+[[fact]]
+quote = "**설정 > 시스템 > 외부 도구**에서 「Pandoc 사용」을 켜 두고 Pandoc 을 찾을 수 있으면 ODT·EPUB 같은 문서도 같은 방법으로 엽니다."
+kind = "behavior"
+source = "src/export.rs:65-75 pandoc_in(「Pandoc 사용」 끄면 없음); src/hwp_import.rs:133-138 classify → Class::Pandoc; modules/export/src/pandoc.rs:238 IMPORTS(odt·epub …); resources/i18n/ko/p15.ftl:15 mdtools-pandoc-use, system.ftl:4 mdsys-page, media.ftl:122 mdtools-title; 시험 ui_tests::open_import::open_dialog_filters_cover_markdown_and_importable_documents (Pandoc 있으면 epub·odt). 기본값은 적지 않음(docs/96 6절)"
+
+[[fact]]
+quote = "결과 파일 이름과 그림 폴더 규칙은 위와 같습니다."
+kind = "behavior"
+source = "src/hwp_import.rs:274-279 start_job 이 앱 변환·Pandoc 갈래 모두 같은 free_target, :534 media = <이름>.assets"
+
+[[fact]]
+quote = "Pandoc 을 쓸 수 없을 때 이런 문서를 열면 「이 형식은 Pandoc으로 가져옵니다.」 알림이 나옵니다."
+kind = "screen"
+source = "src/hwp_import.rs:137 (zip 머리 + Pandoc 없음 → NeedPandoc), :171; resources/i18n/ko/misc6.ftl:18 docimp-need_pandoc. ODT·EPUB 은 zip 이라 이 갈래"
+
+[[fact]]
+quote = "**파일 > URL에서 열기**(Ctrl+Alt+U)를 클릭합니다."
+kind = "key"
+source = "src/export.rs:100 file.open_url key secondary-alt-u; src/ui_tests/menu_map.txt file 211 file.open_url; resources/i18n/ko/export.ftl:18; 시험 ui_tests::delphi_parity(:296 ctrl-alt-u → file.open_url)"
+
+[[fact]]
+quote = "클립보드에 주소가 있으면 「주소」 칸에 미리 들어 있습니다."
+kind = "behavior"
+source = "src/export/web.rs:136-137 (clipboard_url → default_value); modules/export/src/article.rs 시험 raw_and_clipboard_urls; resources/i18n/ko/export.ftl:87 export-url-label"
+
+[[fact]]
+quote = "「주소」 칸에 `https://` 로 시작하는 주소를 입력합니다. 전에 연 주소는 칸 아래 목록에서 클릭해 넣을 수 있습니다."
+kind = "behavior"
+source = "src/export/web.rs:137 placeholder https://, :160-166 주소 검사(export.url.bad), :90 전에 연 주소 목록 md-url-history(누르면 칸에); resources/i18n/ko/export.ftl:90"
+
+[[fact]]
+quote = "그림까지 받으려면 「그림도 다운로드」를 선택합니다. **[확인]** 버튼을 클릭합니다."
+kind = "screen"
+source = "src/export/web.rs:120 Checkbox mdp15.url.images, :185 ok 버튼 common.ok; resources/i18n/ko/p15.ftl:9; 시험 ui_tests::p15::url_dialog_starts_from_include_images_setting"
+
+[[fact]]
+quote = "웹 페이지의 본문만 추려 새 문서 탭에 엽니다. 「그림도 다운로드」를 선택했으면 문서를 먼저 저장하고 웹 그림을 문서 옆 폴더에 다운로드합니다."
+kind = "behavior"
+source = "src/export/web.rs:246-249 article::extract, :263-265 new_document + save_then_download_images(:302); resources/i18n/ko/export.ftl:88 export-url-hint, p15.ftl:10 mdp15-url-images_hint; 시험 article::tests::keeps_the_article_and_drops_navigation"
+
+[[fact]]
+quote = "마크다운·텍스트 파일 주소는 내용을 그대로 엽니다."
+kind = "behavior"
+source = "src/export/web.rs:241-244 is_md(text/markdown·text/plain·.md·.markdown·.txt → 그대로)"
+
+[[fact]]
+quote = "사설·내부 주소는 열지 않습니다. 응답이 8MB 를 넘거나 30초 안에 오지 않으면 열지 못합니다."
+kind = "limit"
+source = "src/export/web.rs:3-5, :29 MAX_BYTES 8MB, :213 NetGuard::parse_public, :227-228 timeout 30초·max_bytes; crates/net/rest/src/client.rs:292-305 TooLarge; resources/i18n/ko/export.ftl:88"
+
+[[fact]]
+quote = "본문을 찾지 못하면 「본문을 찾지 못했습니다.」 알림이 나오고 문서를 만들지 않습니다."
+kind = "screen"
+source = "src/export/web.rs:7, :248 export.url.no_article, :268 오류 알림(새 문서 없음); resources/i18n/ko/export.ftl:93"

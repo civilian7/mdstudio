@@ -1,0 +1,243 @@
+# 42-plugins.md(플러그인 사용하기) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# checked = 작성 기준 커밋. 이 쪽에는 `**A > B**` 메뉴 경로가 없다(매니저는 메뉴에 두지 않고 활동 바 버튼·명령 팔레트로 연다).
+# 「…」 화면 문구 인용은 모두 i18n 카탈로그(resources/i18n/ko/*.ftl, 공용 셸 카탈로그)에 있는 것만 썼다.
+# 기본 플러그인 표(33개)는 src/ext/help.rs 의 시험이 resources/plugins 와 이름·그룹·파일을 대조한다.
+# 쪽 크기: 표 때문에 약 11KB(요청 상한 7KB 초과) — 시험이 표를 이 쪽에 요구한다(help.rs `builtin_table_matches_the_plugins_folder` 류).
+
+# ── 매니저 ──
+
+[[fact]]
+quote = "활동 바의 **플러그인** 버튼을 클릭하거나 명령 팔레트(Ctrl+K)에서 「플러그인」을 실행합니다. 오른쪽 도구 창에 매니저가 열립니다."
+kind = "behavior"
+source = "src/ext.rs:51-52 주석(활동 바 단추는 도구 창 탭이 내는 것 하나), src/ext/scripts_ui.rs:236 (tools.scripts, 메뉴 없음 — 활동 바·명령 팔레트로), src/ext/plugin_manager.rs:1-2 (오른쪽 도구 창의 탭), resources/i18n/ko/ext.ftl:134 action-tools-scripts = 플러그인, aiprov.ftl:77 tool-scripts = 플러그인, 03-layout.md 오른쪽 도구 창 행. 활동 바 단추의 정확한 자리는 실행 확인 안 함"
+checked = "3de8017d"
+
+[[fact]]
+quote = "**위 도구 줄**: 찾기 칸과 아이콘 버튼(새 플러그인, AI로 만들기, 설치, 예제 문서, 내 플러그인 폴더 열기)이 있습니다."
+kind = "screen"
+source = "src/ext/plugin_manager.rs:1058-1080 render_top (찾기 칸 + 아이콘 버튼 5개, 글자 없는 icon_button 에 툴팁); scripts.ftl plug-new_tip·plug-ai_new_tip·plugpkg-install_tip·plugsamples-tip·plugmgr-my_folder"
+checked = "3de8017d"
+
+[[fact]]
+quote = "처음에는 기본 플러그인만 든 그룹이 접혀 있습니다."
+kind = "default"
+source = "src/ext/plugin_manager.rs:309-311 (builtin_only_groups → collapsed), :332; 시험 plugin_manager 쪽 접기 시험. 설정 창 항목이 아니라 매니저를 열 때의 첫 상태"
+checked = "3de8017d"
+
+[[fact]]
+quote = "줄이나 그룹을 오른쪽 클릭하면 이름 바꾸기, 그룹 옮기기, 모두 접기·모두 펼치기 메뉴가 나옵니다."
+kind = "screen"
+source = "src/ext/plugin_manager.rs:599-668 fold_items·row_menu (실행·코드 편집·이름 바꾸기...·복사본 만들기·내보내기...·그룹 옮기기·폴더 열기·삭제, 모두 접기·모두 펼치기), scripts.ftl plugmgr-rename·plugmgr-move_group·plugmgr-collapse_all·plugmgr-expand_all"
+checked = "3de8017d"
+
+[[fact]]
+quote = "**가운데 도구 줄**: 선택한 플러그인의 **[실행]** 버튼과 「코드 편집...」, 「복사본 만들기」, 「내보내기...」, 「폴더 열기」, 「삭제」 아이콘 버튼이 있습니다."
+kind = "screen"
+source = "src/ext/plugin_manager.rs:988-1055 render_toolbar ([실행] 칩 + 코드 편집·복사·내보내기·비밀값(선언한 때만)·폴더 열기·삭제 아이콘 버튼); scripts.ftl scriptmgr-run·plugmgr-code_edit·plug-copy_menu·plugpkg-export_menu·scripts.ftl/ext.ftl scripts-open_folder·scriptmgr-delete"
+checked = "3de8017d"
+
+[[fact]]
+quote = "**아래**: 설명, 할 수 있는 일, 접속할 곳, 실행하는 법, 최근 실행 결과가 보입니다."
+kind = "screen"
+source = "src/ext/plugin_manager.rs:1098-1190 render_info·info_markdown (설명 → 할 수 있는 일 → 실행하는 법 → 최근 실행)"
+checked = "3de8017d"
+
+# ── 실행 ──
+
+[[fact]]
+quote = "2. **[실행]** 버튼을 클릭합니다. 현재 문서에 실행됩니다."
+kind = "behavior"
+source = "src/ext/plugin_manager.rs:996-1003 ([실행] 칩, 툴팁 plugmgr-run_tip = 현재 문서에 실행합니다), :1099 run()"
+checked = "3de8017d"
+
+[[fact]]
+quote = "명령 팔레트(Ctrl+K)에 `플러그인:` 을 입력해도 실행합니다."
+kind = "behavior"
+source = "scripts.ftl script-slot-palette = 플러그인: { $name }; src/ext/scripts_slots.rs:1-8 (명령 팔레트·단축키로 바로 실행)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "단축키는 설정의 단축키 쪽에서 「플러그인 슬롯 1」부터 「플러그인 슬롯 64」까지에 지정합니다. 칸 번호는 플러그인을 추가하거나 지워도 그 플러그인을 따라갑니다."
+kind = "limit"
+source = "modules/scripts/src/slots.rs:1-12 (MAX_SLOTS = 64, 한 번 받은 칸은 그 플러그인이 있는 동안 그대로), scripts.ftl action-script-run_0..63 = 플러그인 슬롯 1..64; 시험 modules/scripts slots_stay_put_when_scripts_come_and_go·at_most_max_slots"
+checked = "3de8017d"
+
+[[fact]]
+quote = "필수 입력값이 있는 플러그인(예: 웹 문서 스크랩)은 실행 전에 입력 창이 뜹니다. 선택 입력값은 묻지 않고 기본값으로 실행합니다."
+kind = "behavior"
+source = "modules/scripts/src/form.rs:80-83 needs_form (필수 칸이 있을 때만), src/ext/scripts_ui.rs:640-648 prepare, modules/scripts/src/run.rs:307-320 with_defaults; resources/plugins/*.js — @param 필수 칸은 web-clip.js `url` 하나뿐. 앱 결함 후보: 기본 플러그인 설명·예제 README 는 선택 입력값(정렬 방향·제목 단계 변화 등)을 입력 창에서 고를 수 있는 것처럼 적었으나 입력 창이 뜨지 않는다"
+checked = "3de8017d"
+
+[[fact]]
+quote = "한 번에 하나만 실행하며, 실행 중에는 **[중지]** 버튼으로 멈춥니다."
+kind = "behavior"
+source = "src/ext/scripts_ui.rs:507-511 request_run (실행 중이면 scripts.busy 알림), src/ext/plugin_manager.rs:993-995 ([중지] 칩, scriptmgr-stop = 중지)"
+checked = "3de8017d"
+
+# ── 결과 ──
+
+[[fact]]
+quote = "문서에 바로 들어갑니다. 알림에 플러그인 이름과 요약이 나오고 **[되돌리기]** 버튼이 12초 동안 보입니다. 바꿀 곳이 없으면 「바꿀 곳이 없습니다」가 나옵니다"
+kind = "behavior"
+source = "src/ext/scripts_ui.rs:1129-1170 (결과 알림 + [되돌리기] 버튼, 자동 닫힘 끄고 UNDO_TOAST_SECS 뒤 닫음), :1193 UNDO_TOAST_SECS = 12, :1266 Outcome::toast (이름: 요약 / scripts.nothing); ext.ftl scripts-result·scripts-undo·scripts-nothing. 알림 문구의 요약은 「…곳을 수정했습니다」(scripts-fixed_spots) — 숫자가 들어가 인용하지 않음"
+checked = "3de8017d"
+
+[[fact]]
+quote = "아래 도구 창의 「점검 결과」 탭에 플러그인 이름으로 묶여 모입니다. 없으면 「문제가 없습니다」가 나옵니다"
+kind = "screen"
+source = "src/ext/scripts_ui.rs:1276 publish_findings, :1116-1122 (문제가 있으면 점검 결과 탭을 보임); src/ext/findings_panel.rs:1-12; scripts.ftl tool-findings = 점검 결과; ext.ftl scripts-found_none = 문제가 없습니다"
+checked = "3de8017d"
+
+[[fact]]
+quote = "새 탭(저장하지 않은 문서)으로 열립니다"
+kind = "behavior"
+source = "src/ext/scripts_ui.rs:1017 (DocOrigin::New → add_new 후 텍스트를 넣고 제안 이름만 정함, 저장하지 않은 탭)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "바뀐 문서마다 편집이 한 번이므로 Ctrl+Z 한 번으로도 실행 취소합니다. **[되돌리기]** 버튼은 그 뒤에 직접 고친 문서와 플러그인이 파일에 직접 쓴 내용은 되돌리지 않습니다."
+kind = "behavior"
+source = "src/ext/scripts_ui.rs:985-1030 (탭마다 apply_edits 한 번, undo 목록에는 탭 편집만), :1298 undo_last; ext.ftl scripts-undo_stale (그 뒤에 바뀐 문서는 되돌리지 않았습니다). 작업 폴더 파일 직접 쓰기는 undo 목록에 없음(코드로만 확인)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "커서가 표 밖인 것처럼 지금 쓸 수 없는 상황은 오류가 아니라 안내 알림으로 나오고 문서는 그대로입니다."
+kind = "behavior"
+source = "modules/scripts/src/prelude.js (sc.UsageError → ui.notify info, 실행은 정상 끝)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "「메시지」 탭에는 실행 기록, `console.log` 텍스트, 오류가 쌓입니다."
+kind = "screen"
+source = "src/ext/scripts_ui.rs:1118 (done_log 한 줄), src/ext/messages_panel.rs, scripts.ftl tool-messages = 메시지; modules/scripts/src/run.rs:62-90 Collect (console.* 줄)"
+checked = "3de8017d"
+
+# ── 권한과 실행 확인 ──
+
+[[fact]]
+quote = "경고 색 배지는 「문서 파일 열기」, 「문서 만들기·저장」, 「앱 명령 실행」, 「작업 폴더 파일 수정」, 「인터넷 접속」, 「비밀값 사용」, 「다른 플러그인 호출」, 「자동 실행(문서 저장·열기·닫기)」입니다."
+kind = "screen"
+source = "src/ext/scripts_ui.rs:1374-1422 perm_badges (Tone::Warning: document.read=문서 파일 열기, document.write=문서 만들기·저장, 접속할 곳, 비밀값, calls, app.commands, workspace.write, events); scripts.ftl scriptmgr-perm_*·scripthost-perm_*·plug-perm_*"
+checked = "3de8017d"
+
+[[fact]]
+quote = "그 밖의 「문서 읽기」, 「문서 수정」, 「앱 구성 읽기」, 「상태 표시줄」, 「설정 기억」, 「작업 폴더 파일 읽기」는 일반 색입니다."
+kind = "screen"
+source = "src/ext/scripts_ui.rs:1378-1417 perm_badges (Tone::Neutral)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "직접 만들었거나 고친 플러그인과 설치한 플러그인은 처음 실행할 때 「플러그인 실행 확인」 창이 뜹니다."
+kind = "behavior"
+source = "src/ext/scripts_ui.rs:515-541 request_run (builtin 은 바로 prepare, 그 밖은 지문이 허락 기록과 맞아야 통과), :569 confirm_trust; ext.ftl scripts-trust-title = 플러그인 실행 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "폴더, 권한, 접속할 곳, 비밀값, 지문(파일 내용으로 만든 SHA-256 값의 앞 16자리)이 나옵니다. 처음 초점은 **[취소]** 버튼입니다."
+kind = "screen"
+source = "src/ext/scripts_ui.rs:569-626 confirm_trust (폴더·권한(머리 주석 이름)·접속할 곳·비밀값·지문 sha[..16], cancel_focus), modules/scripts/src/lib.rs:689-714 fingerprint (SHA-256); crates/core/i18n common.ftl common-ok = 확인·common-cancel = 취소"
+checked = "3de8017d"
+
+[[fact]]
+quote = "파일이 바뀌면 지문이 달라져 「파일이 허용한 뒤 바뀌었습니다」라고 다시 묻습니다."
+kind = "behavior"
+source = "src/ext/scripts_ui.rs:535-540 (trust_state != Trusted → confirm_trust), :574 scripts.trust.changed; ext.ftl scripts-trust-changed = 플러그인 '{ $name }'의 파일이 허용한 뒤 바뀌었습니다."
+checked = "3de8017d"
+
+[[fact]]
+quote = "앱과 함께 설치된 기본 플러그인과 **새 플러그인** 창으로 만든 플러그인은 묻지 않습니다. 이미 허용한 플러그인을 앱의 코드 탭에서 저장하면 허용이 이어집니다."
+kind = "behavior"
+source = "src/ext/scripts_ui.rs:524-527 (builtin → prepare), src/ext/plugin_new.rs:254 trust_dir, src/tab.rs:518-526 keep_trust(저장 전에 허락돼 있던 플러그인만), src/ext/plugin_bench.rs:7-9"
+checked = "3de8017d"
+
+# ── 설치·내보내기 ──
+
+[[fact]]
+quote = "위 도구 줄의 「플러그인 설치(.lumiplugin)...」 버튼, 명령 팔레트의 「플러그인 설치...」, 파일을 앱 창이나 매니저에 끌어다 놓기 중 하나로 엽니다. 연결해 둔 파일을 Windows 탐색기에서 두 번 클릭해도 됩니다."
+kind = "behavior"
+source = "src/ext/plugin_package.rs:1-8 (설치 길: 매니저 도구 줄·명령 팔레트 plugin.install·끌어 놓기·더블클릭, DocArea::open_paths 가 .lumiplugin 을 설치로 보냄), :105-118 pick_and_install; scripts.ftl plugpkg-install_tip; ext.ftl action-plugin-install; src/file_assoc.rs:1-8, packaging/AppxManifest.xml:87 (.lumiplugin 연결). 실제 두 번 클릭 동작은 실행 확인 안 함"
+checked = "3de8017d"
+
+[[fact]]
+quote = "이름, 버전, 만든 이, 할 수 있는 일, 접속할 곳을 읽습니다. 「자세히 보기」를 펼치면 코드 앞부분 80줄이 보입니다."
+kind = "screen"
+source = "src/ext/plugin_package.rs:133 facts(), :181 code_preview (take(80)), :191-210 confirm (.expanded); crates/ui/shell/locales/ko/shell.ftl:206 msgbox-more = 자세히 보기 (펼침 단추 이름은 공용 대화상자 문구)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "**[설치]** 버튼을 클릭합니다. 같은 ID 가 있으면 버전을 견주어 보여 주고 버튼이 **[덮어쓰기]** 버튼이 됩니다."
+kind = "screen"
+source = "src/ext/plugin_package.rs:157-168 (plugpkg.upgrade·same·downgrade), :191-195 install_label = replace_btn; scripts.ftl plugpkg-install_btn = 설치·plugpkg-replace_btn = 덮어쓰기"
+checked = "3de8017d"
+
+[[fact]]
+quote = "자동 실행, 앱 명령, 파일 수정, 문서 만들기·저장, 모든 사이트 접속, 비밀값을 쓰는 플러그인은 **[취소]** 버튼이 기본 버튼입니다."
+kind = "behavior"
+source = "src/ext/plugin_package.rs:170-176 (risky: events·app.commands·workspace.write·document.write·calls·network_any·secrets), :208 default_button(CANCEL). 시험 plugin_package tests 에는 이 항목 직접 시험 없음 — 코드로만 확인"
+checked = "3de8017d"
+
+[[fact]]
+quote = "설치해도 믿어 주지 않습니다. 설치한 플러그인도 처음 실행할 때 실행 확인을 받습니다. 묶음의 지문은 파일이 깨지지 않았는지 보는 값이지 만든 사람의 서명이 아닙니다."
+kind = "behavior"
+source = "src/ext/plugin_package.rs:11 (신뢰는 주지 않는다), modules/scripts/src/package.rs:15-16 (지문은 깨짐 검사이지 서명이 아니다), scripts.ftl plugpkg-footer"
+checked = "3de8017d"
+
+[[fact]]
+quote = "내보내려면 플러그인을 선택하고 「내보내기...」를 클릭한 뒤 저장 위치를 고릅니다. 기본 이름은 `<ID>-<버전>.lumiplugin` 이며 비밀값과 기억해 둔 값은 묶지 않습니다."
+kind = "behavior"
+source = "src/ext/plugin_package.rs:41 default_name (시험 default_export_name_has_id_and_version), :46 export_with_dialog; modules/scripts/src/package.rs:92-136 gather·export (플러그인 파일과 같은 이름 보조 파일만 묶음 — 키 저장소의 비밀값·plugin-data 는 폴더 밖)"
+checked = "3de8017d"
+
+# ── 관리 ──
+
+[[fact]]
+quote = "「코드 편집...」은 코드 탭을 엽니다. 기본 플러그인은 내 플러그인 폴더에 사본을 만들어 그 사본을 고칩니다. 목록에는 사본만 보이고, 앱을 업데이트해도 고친 내용이 남습니다."
+kind = "behavior"
+source = "src/ext/plugin_manager.rs:20-23 모듈 문서·:573-590 edit_entry·edit_target (override_copy), src/ext/scripts_ui.rs:436 override_copy"
+checked = "3de8017d"
+
+[[fact]]
+quote = "기본 플러그인은 목록에서 숨기기만 하고, 목록 오른쪽 클릭 메뉴의 「숨긴 기본 플러그인 다시 보이기」로 되살립니다. 고친 사본은 사본만 휴지통으로 가고 원래 플러그인이 다시 보입니다. 직접 만든 플러그인은 휴지통으로 가며 비밀값과 기억해 둔 값도 지웁니다."
+kind = "behavior"
+source = "src/ext/plugin_manager.rs:221-229 delete_body_key (hide_body·revert_body·delete_body), :599-612 fold_items (숨긴 것이 있을 때만 unhide 항목); scripts.ftl plugmgr-hide_body·plugmgr-revert_body·scriptmgr-delete_body·plugmgr-unhide; src/ext/scripts_ui.rs:458-470 delete_plugin (storage::remove)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "켜고 끄는 스위치는 없습니다. 내 플러그인 폴더에 `.js` 파일이 있으면 목록에 나타납니다. 이 폴더는 기본으로 설정 폴더 안의 `plugins` 입니다"
+kind = "default"
+source = "src/ext/scripts_ui.rs:263-269 is_disabled (늘 false — 켜기·끄기 스위치를 없앰), src/ext/plugin_manager.rs:795 (스위치는 두지 않는다), :302-310 (2초마다 폴더를 견줌), src/ext/scripts_ui.rs:85-88 folder() (설정 폴더/plugins, 설정 [scripts] folder 로 바꿀 수 있음). 앱 결함 후보: scripts.ftl plugmgr-md_off(「꺼져 있습니다. 왼쪽 스위치로 켜면…」)은 스위치가 없어 쓰이지 않는 낡은 문구"
+checked = "3de8017d"
+
+# ── 기본 플러그인·예제 ──
+
+[[fact]]
+quote = "앱과 함께 설치되는 33개입니다. 모두 파일 하나이고 자동 실행 이벤트가 없습니다."
+kind = "limit"
+source = "resources/plugins/*.js 33개(@event 없음 — grep 확인); 시험 src/ext/help.rs 기본 플러그인 표 대조(파일·이름·그룹·개수), groups.txt 의 그룹 차례"
+checked = "3de8017d"
+
+[[fact]]
+quote = "1. 위 도구 줄의 「예제 문서(플러그인 시험용)」 버튼을 클릭합니다."
+kind = "screen"
+source = "src/ext/plugin_manager.rs:1075-1077 (plugmgr-samples 아이콘 버튼), scripts.ftl plugsamples-tip = 예제 문서(플러그인 시험용)"
+checked = "3de8017d"
+
+[[fact]]
+quote = "예제가 설정 폴더의 `plugin-samples` 폴더로 복사되고, 탐색기에 더해지며 `README.md` 가 열립니다."
+kind = "behavior"
+source = "src/ext/plugin_samples.rs:1-9·:27 dest_for (설정 폴더/plugin-samples/<언어>)·:66-72 show (탐색기에 폴더 추가 + README.md 열기), resources/plugin-samples/ko/README.md"
+checked = "3de8017d"
+
+[[fact]]
+quote = "이미 복사한 예제가 있으면 묻습니다. **[예]** 버튼은 처음 상태로 다시 받고 **[아니요]** 버튼은 지금 있는 것을 그대로 엽니다."
+kind = "behavior"
+source = "src/ext/plugin_samples.rs:33-57 open (YES → copy_and_open, NO → show), scripts.ftl plugsamples-exists_text. 앱 결함 후보: resources/plugin-samples/ko·en README.md 는 이 버튼을 [예제 문서] 단추라 부르고 알림 문구를 「…곳을 고쳤습니다」로 적어 현재 화면 문구(「…곳을 수정했습니다」)와 다르다"
+checked = "3de8017d"
+
+# ── 자주 묻는 것 ──
+
+[[fact]]
+quote = "설치했는데 실행하니 또 묻습니다. 정상입니다. 설치는 실행 허락을 주지 않으므로 권한과 지문을 보고 허락합니다."
+kind = "behavior"
+source = "src/ext/plugin_package.rs:11-12, scripts.ftl plugpkg-footer (설치한 플러그인은 처음 실행할 때 할 수 있는 일을 다시 확인받습니다)"
+checked = "3de8017d"

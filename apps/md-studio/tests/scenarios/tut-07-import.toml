@@ -1,0 +1,58 @@
+# 「따라하기」 07-tut-import(받은 한글·Word 문서를 가져와 고치기, docs/100). 설명서 쪽 resources/help/{ko,en}/07-tut-import.md 의 단계를
+# 같은 순서로 돈다 — 쪽의 굵은 메뉴 경로 차례와 아래 `command` 차례가 같아야 한다(ui_tests::tutorials 짝 검사).
+# 외부 형식은 가져오기만 한다(2026-11-20 사용자 결정 — 한글·Word 로 다시 내보내지 않는다).
+# 연습 파일(.hwpx·.docx)을 가져온 결과는 실행마다 같다(시험 ext::tutorials::tests::import_practice_files_convert_the_same_way_every_time).
+id = "SC-TUT-07"
+title = "따라하기: 받은 한글·Word 문서를 가져와 고치기"
+cases = ["MD-TUT-006"]
+
+steps = [
+  # 시작: [연습 파일 열기] — 열 .md 가 없어 복사만 하고 알린다
+  { tutorial = "07-tut-import" },
+  { wait_file = "MDStudio 따라하기/07-tut-import/받은 보고.hwpx" },
+  { assert_file = { path = "MDStudio 따라하기/07-tut-import/받은 보고.docx", exists = true } },
+  { assert_file = { path = "MDStudio 따라하기/07-tut-import/받은 보고.md", exists = false } },
+  { assert_tab_count = 1 },
+  # 1단계: 파일 > 열기 → 받은 보고.hwpx → 같은 폴더에 받은 보고.md
+  { command = "file.open" },
+  { answer_open = "MDStudio 따라하기/07-tut-import/받은 보고.hwpx" },
+  { wait_file = "MDStudio 따라하기/07-tut-import/받은 보고.md" },
+  { wait_text_contains = "# 주간 업무 보고" },
+  { assert_tab_count = 2 },
+  { assert_title = "받은 보고.md" },
+  { assert_contains = ["# 주간 업무 보고\n", "## 실적", "| 문의 처리 | 40 | 48 |", "• 고객 어플리케이션 로그인 화면 개선"] },
+  { assert_file = { path = "MDStudio 따라하기/07-tut-import/받은 보고.hwpx", exists = true }, note = "원본은 그대로" },
+  # 2단계: 검색 > 바꾸기 → 「• 」 → Tab → 「- 」 → [모두 바꾸기]
+  { focus_editor = true },
+  { command = "edit.replace" },
+  { input = "• " },
+  { key = "tab" },
+  { input = "- " },
+  { click = "search-replace-all" },
+  { assert_contains = ["- 고객 어플리케이션 로그인 화면 개선", "- 어플리케이션 배포 일정 확정", "- 협력사 회의 두 번"] },
+  { assert_not_contains = ["•"] },
+  # 3단계: 검색 > 바꾸기 → 「어플리케이션」 → Tab → 「애플리케이션」 → [모두 바꾸기] → Esc
+  { focus_editor = true },
+  { command = "edit.replace" },
+  { input = "어플리케이션" },
+  { key = "tab" },
+  { key = "secondary-a", note = "바꿀 텍스트 칸에 앞 단계의 「- 」 가 남아 있다" },
+  { input = "애플리케이션" },
+  { click = "search-replace-all" },
+  { key = "escape" },
+  { assert_not_contains = ["어플리케이션"] },
+  { assert_contains = ["- 고객 애플리케이션 로그인 화면 개선", "- 애플리케이션 배포 일정 확정", "다음 주에는 애플리케이션 사용 설명서를 정리합니다."] },
+  # 4단계: 파일 > 저장
+  { command = "file.save" },
+  { assert_dirty = false },
+  { assert_file = { path = "MDStudio 따라하기/07-tut-import/받은 보고.md", contains = ["# 주간 업무 보고", "- 고객 애플리케이션 로그인 화면 개선", "| 문의 처리 | 40 | 48 |"], not_contains = ["•", "어플리케이션"] } },
+  # 5단계: 파일 > 열기 → 받은 보고.docx → 같은 이름 .md 가 있으니 받은 보고 (2).md
+  { command = "file.open" },
+  { answer_open = "MDStudio 따라하기/07-tut-import/받은 보고.docx" },
+  { wait_file = "MDStudio 따라하기/07-tut-import/받은 보고 (2).md" },
+  { wait_text_contains = "# 주간 업무 보고" },
+  { assert_tab_count = 3 },
+  { assert_title = "받은 보고 (2).md" },
+  { assert_contains = ["- 고객 어플리케이션 로그인 화면 개선", "## 실적"] },
+  { assert_file = { path = "MDStudio 따라하기/07-tut-import/받은 보고.md", contains = ["애플리케이션"] }, note = "고친 문서는 덮어쓰지 않는다" },
+]

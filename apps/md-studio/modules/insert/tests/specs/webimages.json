@@ -1,0 +1,138 @@
+[
+ {
+  "case": 1,
+  "section": "모으기",
+  "why": "웹 페이지를 바꾼 본문의 가장 흔한 모양 — 그림 표기 하나에 주소 하나",
+  "markdown": "# 제목\n\n![도표](https://ex.com/a.png)\n",
+  "list": ["https://ex.com/a.png"],
+  "rewritten": "# 제목\n\n![도표](#1)\n"
+ },
+ {
+  "case": 2,
+  "section": "모으기",
+  "why": "같은 그림이 두 번 나오면 한 번만 내려받는다 — 바꾸기는 두 자리 모두",
+  "markdown": "![a](https://ex.com/x.png) 그리고 ![b](https://ex.com/x.png)",
+  "list": ["https://ex.com/x.png"],
+  "rewritten": "![a](#1) 그리고 ![b](#1)"
+ },
+ {
+  "case": 3,
+  "section": "그대로 둘 것",
+  "why": "이미 로컬인 그림·링크(그림이 아닌 [..](..))·data: 는 웹 그림이 아니다",
+  "markdown": "![로컬](note.assets/a.png) [문서](https://ex.com/doc) ![d](data:image/png;base64,AAAA)",
+  "list": [],
+  "rewritten": "![로컬](note.assets/a.png) [문서](https://ex.com/doc) ![d](data:image/png;base64,AAAA)"
+ },
+ {
+  "case": 4,
+  "section": "코드",
+  "why": "★울타리 코드 블록 안의 그림 표기는 예시다 — 내려받으면 설명하던 예시 코드가 로컬 경로로 바뀐다",
+  "markdown": "```md\n![예](https://ex.com/sample.png)\n```\n\n![진짜](https://ex.com/real.png)",
+  "list": ["https://ex.com/real.png"],
+  "rewritten": "```md\n![예](https://ex.com/sample.png)\n```\n\n![진짜](#1)"
+ },
+ {
+  "case": 5,
+  "section": "코드",
+  "why": "인라인 코드 안도 예시다. 짧은 울타리(```)를 품은 긴 울타리(````)는 짧은 줄에서 닫히지 않는다",
+  "markdown": "`![i](https://ex.com/in.png)` 와 ![o](https://ex.com/out.png)\n\n````\n```\n![x](https://ex.com/x.png)\n```\n````",
+  "list": ["https://ex.com/out.png"],
+  "rewritten": "`![i](https://ex.com/in.png)` 와 ![o](#1)\n\n````\n```\n![x](https://ex.com/x.png)\n```\n````"
+ },
+ {
+  "case": 6,
+  "section": "주소 모양",
+  "why": "제목이 붙은 그림·꺾쇠로 감싼 주소 — 주소만 바꾸고 제목과 꺾쇠는 남긴다. ★꺾쇠 속 공백 앞에서 자르면 없는 주소(b)를 받는다",
+  "markdown": "![a](https://ex.com/a.png \"제목\") ![b](<https://ex.com/b c.png>)",
+  "list": ["https://ex.com/b c.png", "https://ex.com/a.png"],
+  "rewritten": "![a](#2 \"제목\") ![b](<#1>)"
+ },
+ {
+  "case": 7,
+  "section": "주소 모양",
+  "why": "위키백과 파일 이름은 괄호를 품는다 — 첫 ) 에서 자르면 없는 주소를 받는다",
+  "markdown": "![지도](https://upload.wikimedia.org/A_(1).png)",
+  "list": ["https://upload.wikimedia.org/A_(1).png"],
+  "rewritten": "![지도](#1)"
+ },
+ {
+  "case": 8,
+  "section": "주소 모양",
+  "why": "링크로 감싼 그림 — 안의 그림 주소만 바꾸고 바깥 링크는 그대로",
+  "markdown": "[![배지](https://img.shields.io/b.svg)](https://ex.com/ci)",
+  "list": ["https://img.shields.io/b.svg"],
+  "rewritten": "[![배지](#1)](https://ex.com/ci)"
+ },
+ {
+  "case": 9,
+  "section": "HTML",
+  "why": "Pandoc 은 크기가 붙은 그림을 <img> 로 낸다 — 속성의 &amp; 는 풀어서 내려받는다",
+  "markdown": "<img src=\"https://ex.com/i.png?a=1&amp;b=2\" width=\"300\">",
+  "list": ["https://ex.com/i.png?a=1&b=2"],
+  "rewritten": "<img src=\"#1\" width=\"300\">"
+ },
+ {
+  "case": 10,
+  "section": "줄바꿈",
+  "why": "CRLF 본문의 줄 끝은 그대로 — 바꾸기가 개행을 바꾸면 문서 전체가 「수정됨」 차이가 된다",
+  "markdown": "a\r\n![x](https://ex.com/x.png)\r\nb",
+  "list": ["https://ex.com/x.png"],
+  "rewritten": "a\r\n![x](#1)\r\nb"
+ },
+ {
+  "case": 11,
+  "section": "형식 가르기",
+  "why": "PNG 머리 — 응답 형식이 octet-stream 이어도 그림이다",
+  "contentType": "application/octet-stream",
+  "hex": "89 50 4E 47 0D 0A 1A 0A 00 00",
+  "expect": ".png"
+ },
+ {
+  "case": 12,
+  "section": "형식 가르기",
+  "why": "★★형식은 image/png 인데 몸은 HTML(로그인·오류 페이지) — 저장하면 깨진 그림이 된다",
+  "contentType": "image/png",
+  "hex": "3C 21 44 4F 43 54 59 50 45 20 68 74 6D 6C 3E",
+  "expect": ""
+ },
+ {
+  "case": 13,
+  "section": "형식 가르기",
+  "why": "JPEG·GIF·WebP 머리",
+  "contentType": "",
+  "hex": "FF D8 FF E0 00 10",
+  "expect": ".jpg"
+ },
+ {
+  "case": 14,
+  "section": "형식 가르기",
+  "why": "WebP 는 RIFF 뒤 네 바이트(크기)를 건너 WEBP 를 본다",
+  "contentType": "image/webp",
+  "hex": "52 49 46 46 24 00 00 00 57 45 42 50 56 50 38",
+  "expect": ".webp"
+ },
+ {
+  "case": 15,
+  "section": "형식 가르기",
+  "why": "SVG 는 글자다 — 응답 형식이 svg 라고 하면 머리 1KB 안의 <svg 로 받는다(배지 그림이 이 모양)",
+  "contentType": "image/svg+xml;charset=utf-8",
+  "hex": "3C 73 76 67 20 78 6D 6C 6E 73 3D 22 22 3E",
+  "expect": ".svg"
+ },
+ {
+  "case": 16,
+  "section": "형식 가르기",
+  "why": "★BM 두 글자는 아무 글에서나 나온다 — 응답 형식이 그림이 아니면 비트맵으로 보지 않는다",
+  "contentType": "text/plain",
+  "hex": "42 4D 20 69 73 20 61 20 77 6F 72 64",
+  "expect": ""
+ },
+ {
+  "case": 17,
+  "section": "형식 가르기",
+  "why": "★UTF-8 이 아닌 바이너리를 글자로 풀다 예외를 내면 안 된다 — 그림이 아닌 값으로 끝난다",
+  "contentType": "application/octet-stream",
+  "hex": "C3 28 A0 A1 E2 28 A1 F0 28 8C BC",
+  "expect": ""
+ }
+]

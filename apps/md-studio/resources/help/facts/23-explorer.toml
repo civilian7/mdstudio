@@ -1,0 +1,273 @@
+# 23-explorer.md(탐색기) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 메뉴 경로·단축키는 시험 ui_tests::manual_text 가 인벤토리와 대조한다. 문맥 메뉴 경로(`… 오른쪽 클릭 > 항목`)는 마지막 이름이 카탈로그에 있는지만 본다.
+# 시험 이름은 src/ui_tests/explorer_vscode.rs · doc_link.rs · b6.rs · flows.rs · keymap.rs 와 crates/ui/file-explorer/src/tests.rs · crates/core/filetree/src/lib.rs 의 함수 이름이다.
+# 「소스만」 은 시험이 없고 코드만 근거인 문장이다. 화면 문구는 resources/i18n/ko/{files,main,misc6,nav}.ftl 와 crates/ui/file-explorer/locales/ko/file-explorer.ftl 값이다.
+# 약칭: fx = crates/ui/file-explorer/src, lk = crates/ui/shell/src/list_keys.rs, md = apps/md-studio/src.
+
+# ── 열기 ──
+
+[[fact]]
+quote = "**보기 > 도구 창 > 탐색기**(Ctrl+Shift+E)"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:130-131 view/tool_windows [100] 아래 view.toggle_explorer [90]; 탐색기 = main.ftl:94 action-view-toggle_explorer; 키 md/explorer.rs:387 register_tool_panel(view.toggle_explorer, Some(\"secondary-shift-e\")) (secondary = Ctrl); 시험 ui_tests::manual_text::manual_shortcuts_match_the_menu_default_keys"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "왼쪽 도구 창에 탐색기가 열립니다."
+kind = "behavior"
+source = "md/main.rs:433-436 ToolWindow::tabbed([탐색기, 목차]) left (소스만, 시험 없음); 탐색기가 열려 있는 시험 ui_tests::flows::explorer_opens_a_document"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "트리는 구역 두 개입니다. 「작업 영역」 구역에는 열어 둔 폴더(작업 폴더)가 고정되고, 「내 컴퓨터」 구역에는 드라이브가 나옵니다."
+kind = "screen"
+source = "시험 ui_tests::explorer_vscode::explorer_sections_pin_order_and_close (구역 머리 줄 files-section-workspace·computer, 드라이브는 작업 폴더 목록에 없음); fx/tests.rs sections_show_workspace_then_lazy_drives; 화면 문구 file-explorer.ftl:17-18 fx-section-workspace = 작업 영역, fx-section-computer = 내 컴퓨터"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "구역 머리 줄을 클릭하면 접힙니다."
+kind = "behavior"
+source = "시험 ui_tests::explorer_vscode::explorer_sections_pin_order_and_close (computer 머리 줄 클릭 → 접힘, prefs collapsed_sections 에 남음, 다시 클릭 → 펼침)"
+checked = "e14d8caf"
+
+# ── 작업 폴더 열기 ──
+
+[[fact]]
+quote = "**파일 > 폴더 열기**"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:24 file.open_folder [205]; 폴더 열기 = main.ftl:96 action-file-open_folder; md/menu_layout.rs:90 place(file.open_folder, FILE, 205); 키 없음(괄호 키 표기 안 씀)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "폴더 선택 대화상자에서 폴더를 선택합니다. 그 폴더가 「작업 영역」 구역에 더해집니다."
+kind = "behavior"
+source = "fx/actions.rs open_folder_dialog(cx.prompt_for_paths, 폴더) → add_root_checked → panel.add_root; md/explorer.rs register_handlers (OpenFolder 뒤 탐색기를 연다); 더하기는 시험 ui_tests::explorer_vscode::explorer_sections_pin_order_and_close (add_folder) (OS 대화상자는 소스만)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "구역 머리의 **+** 는 「루트 폴더 선택」 창을 엽니다. 폴더를 선택하고 Enter 를 누릅니다."
+kind = "behavior"
+source = "시험 ui_tests::explorer_vscode::explorer_sections_pin_order_and_close (files-section-add 존재); fx/tests.rs section_add_button_does_not_fold (+ 클릭 = open_folder 호출); md/explorer.rs:195-201 open_folder → folder_popup::open(…, add_folder) (소스만); 창 제목 misc6.ftl:10 folderpick-title = 루트 폴더 선택, 힌트 misc6.ftl:16 (Enter = 선택한 폴더를 루트로); 시험 ui_tests::b6::folder_popup_replaces_the_root_with_a_sibling (Enter 로 확정)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "**폴더 오른쪽 클릭 > 작업 폴더에 추가**"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:311 md_explorer/folder 330 explorer.pin_folder; files.ftl:153 action-explorer-pin_folder = 작업 폴더에 추가; 시험 ui_tests::explorer_vscode::explorer_sections_pin_order_and_close (explorer.pin_folder 로 고정); md/explorer.rs can_pin (구역 모드·폴더·아직 고정 안 함)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "작업 폴더 줄의 「위로 이동」·「아래로 이동」은 순서를, 「루트 폴더 바꾸기」는 폴더를 바꿉니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:329-330,332 md_explorer/root 510·520·890; files.ftl:149,151 위로 이동·아래로 이동, misc6.ftl:8 루트 폴더 바꾸기...; 시험 ui_tests::explorer_vscode::explorer_sections_pin_order_and_close (move_root_up 뒤 차례·저장), ui_tests::b6::folder_popup_replaces_the_root_with_a_sibling (루트가 형제로 바뀜)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "「작업 폴더에서 닫기」는 목록에서만 뺍니다. 디스크는 그대로입니다."
+kind = "behavior"
+source = "시험 ui_tests::explorer_vscode::explorer_sections_pin_order_and_close (remove_root 뒤 목록에서 빠지고 two.is_dir()); files.ftl:21 action-explorer-remove_root"
+checked = "e14d8caf"
+
+# ── 문서 열기 ──
+
+[[fact]]
+quote = "파일을 더블클릭하거나 선택하고 Enter 를 누릅니다. 문서가 탭으로 열립니다."
+kind = "behavior"
+source = "fx/tests.rs activate_opens_files_and_toggles_folders (Enter = activate → 열기); fx/panel.rs render_rows 왼쪽 누르기 처리 (파일은 click_count == 2 에서 activate, host.single_click_opens 기본 거짓) (더블클릭은 소스만); 시험 ui_tests::flows::explorer_opens_a_document"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "폴더는 한 번 클릭하면 펼치거나 접습니다."
+kind = "behavior"
+source = "fx/panel.rs render_rows 왼쪽 누르기 처리 (폴더는 click_count == 1 에서 toggle_dir) (소스만); fx/tests.rs activate_opens_files_and_toggles_folders (폴더 activate = 펼침)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "텍스트와 소스코드 파일도 열립니다. 열 수 없는 파일은 흐리게 보입니다."
+kind = "behavior"
+source = "md/explorer.rs open (doc_kind::openable 이 None 이면 열지 않음), is_dim (!dir && openable 없음 → 흐림) (소스만); md/doc_kind.rs kind_of_ext (txt·log·소스코드 확장자); 시험 ui_tests::explorer_vscode::active_document_is_revealed_and_files_copy_paste_by_command (그림 파일은 탭으로 열지 않는다)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "현재 문서를 바꾸면 탐색기가 그 파일을 펼쳐 선택합니다."
+kind = "behavior"
+source = "시험 ui_tests::explorer_vscode::active_document_is_revealed_and_files_copy_paste_by_command (문서를 열면 탐색기가 그 파일을 고르고 폴더를 펼침); fx/tests.rs reveal_document_expands_ancestors_selects_and_remembers"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "「이름 필터」 칸에 글자를 입력하면 이름에 그 글자가 든 항목만 보입니다."
+kind = "behavior"
+source = "시험 ui_tests::explorer_vscode::explorer_filter_accepts_typing (칸에 입력됨); crates/core/filetree/src/lib.rs filter (이름 소문자 contains), 단위 시험 filter_keeps_matches_and_their_ancestors_among_loaded_folders; 화면 문구 file-explorer.ftl:1 fx-filter = 이름 필터"
+checked = "e14d8caf"
+
+# ── 만들기와 이름 바꾸기 ──
+
+[[fact]]
+quote = "폴더를 오른쪽 클릭하고 「새 파일」 또는 「새 폴더」를 선택합니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:303-304 md_explorer/folder 100·110 explorer.new_file·new_folder; files.ftl:7,9; 시험 ui_tests::explorer_vscode::explorer_new_file_and_folder_are_context_menu_only (문맥 메뉴에는 있고 도구 줄에는 없음)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "트리 안의 입력란에 이름을 입력하고 Enter 를 누릅니다. 새 파일은 바로 열립니다."
+kind = "behavior"
+source = "fx/tests.rs inline_new_file_row_is_first_child_and_opens_the_file (입력 줄·Enter 확정·만든 파일을 host.open), inline_new_folder_and_blur_commits_or_drops"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "새 파일 이름에 확장자가 없으면 `.md` 가 붙습니다."
+kind = "behavior"
+source = "md/explorer.rs normalize_file_name → md_studio_files::names::with_md_ext (modules/files/src/names.rs:169) (소스만, 시험 없음)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "F2 나 「이름 바꾸기」로 이름을 바꿉니다. Esc 는 취소, 다른 곳 클릭은 확정입니다."
+kind = "key"
+source = "fx/actions.rs:184 key_in(f2) rename; 시험 ui_tests::keymap (explorer.rename = f2 승자 확인, keymap.rs:184); fx/tests.rs inline_rename_starts_on_the_row_and_enter_commits, inline_rename_error_stays_and_escape_cancels, inline_new_folder_and_blur_commits_or_drops (포커스 이탈 = 확정)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "이미 있거나 쓸 수 없는 이름이면 입력란이 남고 「쓸 수 없는 이름입니다.」 같은 까닭이 나옵니다."
+kind = "behavior"
+source = "fx/tests.rs inline_rename_error_stays_and_escape_cancels (이미 있는 이름 → 입력란 유지, file-edit-error); 문구 file-explorer.ftl:35 fx-error-invalid_name; crates/core/filetree/src/ops.rs validate_name, 단위 시험 validate_names"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "이름을 바꾸거나 옮기면 열린 탭이 새 경로를 따라갑니다."
+kind = "behavior"
+source = "fx/tests.rs inline_rename_starts_on_the_row_and_enter_commits (host.moved 호출), copy_cut_and_paste_through_the_clipboard_state (잘라내기 이동 때 moved); md/explorer.rs moved → area.follow_move (탭 쪽은 소스만)"
+checked = "e14d8caf"
+
+# ── 복사·이동·삭제 ──
+
+[[fact]]
+quote = "항목을 선택하고 Ctrl+C(복사) 또는 Ctrl+X(잘라내기)를 누릅니다. Ctrl 이나 Shift 를 누르고 클릭하면 여러 항목을 선택합니다."
+kind = "key"
+source = "fx/actions.rs:158 key_in(secondary-x); lk specs list.copy = secondary-c, 패널이 explorer.copy 로 넘김(fx/panel.rs list_actions); 복사·잘라내기 시험 ui_tests::explorer_vscode::active_document_is_revealed_and_files_copy_paste_by_command; 여러 선택은 fx/panel.rs click (shift 범위·secondary 토글) (소스만)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "놓을 폴더를 선택하고 Ctrl+V 를 누릅니다. 같은 이름이 있으면 `이름 (2)` 로 만들어집니다."
+kind = "key"
+source = "fx/actions.rs:162 key_in(secondary-v); 시험 ui_tests::explorer_vscode::active_document_is_revealed_and_files_copy_paste_by_command (복사 → a (2).md), fx/tests.rs copy_cut_and_paste_through_the_clipboard_state (c (2).md); crates/core/filetree/src/ops.rs unique_child"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "항목을 폴더 위로 끌어 놓으면 같은 작업 폴더 안에서 이동합니다."
+kind = "behavior"
+source = "fx/panel.rs render_rows on_drag(DraggedFiles)·on_drop → act::move_items; fx/actions.rs move_items (같은 루트가 아니면 fx-error-other_root 알림 후 건너뜀) (소스만, 시험 없음)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "Delete 키나 「휴지통으로」는 확인 창에서 **[휴지통으로]** 버튼을 눌러야 실행됩니다. 영구 삭제는 하지 않습니다."
+kind = "behavior"
+source = "fx/actions.rs delete_selected (confirm::open_destructive, 늘 확인), trash_items (OS 휴지통만); file-explorer.ftl:25-29 fx-delete-title·fx-delete-ok = 휴지통으로; 시험 ui_tests::keymap (Delete 는 list.delete → explorer.delete); 실제 휴지통 호출은 시험 없음(소스만)"
+checked = "e14d8caf"
+
+# ── 문맥 메뉴 ──
+
+[[fact]]
+quote = "「숨김 파일 보이기」와 「탐색기 새로 고침」은 작업 폴더 줄 메뉴나 명령 팔레트(Ctrl+K)에 있습니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:324-325 md_explorer/root 400 explorer.refresh, 410 explorer.toggle_hidden; md/menu_layout.rs:232-233 보기 메뉴에서 뺌; 팔레트에서 숨기지 않음(fx/actions.rs add(refresh·toggle_hidden, hidden=false)); main.ftl:98 탐색기 새로 고침, files.ftl:19 숨김 파일 보이기; 시험 ui_tests::explorer_vscode::active_document_is_revealed_and_files_copy_paste_by_command (refresh 명령 등록 목록은 coverage.toml)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "**파일**: 「열기」, 「링크로 등록」, 「잘라내기」, 「복사」, 「붙여넣기」, 「경로 복사」, 「상대 경로 복사」, 「파일 탐색기에서 보기」, 「이름 바꾸기」, 「휴지통으로」"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:289-301 md_explorer/file (열기·링크로 등록·잘라내기·복사·붙여넣기·경로 복사·상대 경로 복사·파일 탐색기에서 보기·폴더 모두 접기·폴더 펼치기·이름 바꾸기·휴지통으로; 접기·펼치기는 설명서에서 생략); files.ftl 라벨"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "**폴더**: 파일 항목에 「새 파일」, 「새 폴더」, 「작업 폴더에 추가」 등이 더해집니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:302-316 md_explorer/folder (새 파일·새 폴더·작업 폴더에 추가·탐색기 새로 고침 등)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "**작업 폴더 줄**: 「새 파일」, 「새 폴더」, 「폴더 열기」, 「붙여넣기」, 「경로 복사」, 「숨김 파일 보이기」, 「작업 폴더에서 닫기」 등"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:317-332 md_explorer/root (새 파일·새 폴더·file.open_folder·붙여넣기·경로 복사·파일 탐색기에서 보기·새로 고침·숨김 파일 보이기·접기·펼치기·작업 폴더에서 닫기·위로/아래로 이동·상위 폴더로·루트 폴더 바꾸기)"
+checked = "e14d8caf"
+
+# ── 키 ──
+
+[[fact]]
+quote = "↑ ↓ PgUp PgDn Home End 이동. Shift+↑↓ 는 범위 선택"
+kind = "key"
+source = "lk specs (up·down·pageup·pagedown·home·end·shift-up·shift-down) 와 fx/panel.rs list_actions (move_selection·select_edge·extend) (소스만, 시험 없음)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "← / → 접기·부모로 / 펼치기·첫 하위로"
+kind = "key"
+source = "fx/tests.rs left_and_right_walk_the_tree (→ 펼침, 펼친 상태 → 첫 자식, ← 부모, ← 접기); 키는 lk specs left·right"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "Enter 파일은 열고 폴더는 펼치거나 접음"
+kind = "key"
+source = "fx/tests.rs activate_opens_files_and_toggles_folders; lk specs list.activate = enter"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "Ctrl+F 「이름 필터」 칸으로"
+kind = "key"
+source = "lk specs list.focus_search = secondary-f, fx/panel.rs list_actions focus_filter (소스만, 시험 없음)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "F2 / Delete 이름 바꾸기 / 휴지통으로"
+kind = "key"
+source = "fx/actions.rs:184 key_in(f2); lk specs list.delete = delete → fx/panel.rs list_actions → explorer.delete; 시험 ui_tests::keymap (keymap.rs:184-185 f2 승자·Delete 주석)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "Shift+Alt+C 경로 복사 / Shift+Alt+R 파일 탐색기에서 보기"
+kind = "key"
+source = "fx/actions.rs:165 key_in(shift-alt-c) copy_path, :171 key_in(shift-alt-r) reveal (소스만; 경로 복사 동작 시험 없음)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "Alt+↑ 상위 폴더로"
+kind = "key"
+source = "md/explorer.rs register go_up key_in(alt-up, MdExplorer); 시험 ui_tests::explorer_vscode::explorer_path_bar_goes_up (explorer.go_up 로 작업 폴더가 부모로 바뀜), explorer_sections_pin_order_and_close (작업 폴더 안 폴더에서는 부모를 선택), explorer_top_level_is_this_pc (드라이브 위 = 내 컴퓨터, Windows); 라벨 misc6.ftl:25 상위 폴더로"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "Esc 이름 입력 취소. 아니면 선택을 풀고 편집기로"
+kind = "key"
+source = "fx/tests.rs inline_rename_error_stays_and_escape_cancels (Esc = 입력 취소); fx/panel.rs list_actions lk::Cancel (타자 찾기 지움 → 여러 선택 풀기 → leave_list 편집기로) (소스만)"
+checked = "e14d8caf"
+
+# ── 링크로 등록 ──
+
+[[fact]]
+quote = "**파일 오른쪽 클릭 > 링크로 등록**"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:290 md_explorer/file 110 explorer.link_document; files.ftl:155 action-explorer-link_document = 링크로 등록; 시험 ui_tests::doc_link::explorer_menu_registers_selected_documents_as_links (파일 문맥 메뉴에 있음)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "선택한 문서를 현재 문서의 `links:` 에 더합니다. 저장한 문서를 열어 둡니다. 마크다운 문서를 하나 이상 선택합니다."
+kind = "behavior"
+source = "시험 ui_tests::doc_link::explorer_menu_registers_selected_documents_as_links (그림 파일·폴더는 쓸 수 없음, b.md 등록 → 문서 속성 생성); md/doc_link.rs can_link (문서가 있고 마크다운 선택); 여러 개 한 번에는 소스만(link_selected 반복)"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "`links:` 항목이 현재 문서 폴더 기준 상대 경로로 한 줄에 하나씩 더해지고, 새 문서는 맨 뒤에 붙습니다."
+kind = "behavior"
+source = "시험 ui_tests::doc_link::explorer_menu_registers_selected_documents_as_links (links: - b.md, - sub/c d.md 순서); doc_link::tests::relative_paths_use_slashes_and_climb_out"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "이미 있는 연결과 문서 자신은 더하지 않습니다. 저장하지 않은 문서와 읽기 전용 문서에는 등록할 수 없습니다."
+kind = "behavior"
+source = "시험 ui_tests::doc_link::explorer_menu_registers_selected_documents_as_links (중복·자기 자신 건너뜀), unsaved_document_cannot_get_links (저장 안 한 문서); 읽기 전용은 md/doc_link.rs link_selected is_read_only 거절 (소스만); 문구 nav.ftl:61-64"
+checked = "e14d8caf"
+
+[[fact]]
+quote = "**편집 > 실행 취소**(Ctrl+Z)로 한 단계씩 취소합니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:3 edit.undo; main.ftl:101; 시험 ui_tests::doc_link::explorer_menu_registers_selected_documents_as_links (edit.undo 한 번에 연결 하나씩 취소)"
+checked = "e14d8caf"

@@ -1,0 +1,16 @@
+[package]
+name = "lumi-everything"
+version = "0.1.0"
+edition.workspace = true
+# src/ipc.rs·src/win.rs 는 delphilite/EverythingSDK(MPL-2.0)를 옮긴 파생물이라 파일 단위로 MPL-2.0, 나머지는 워크스페이스 라이선스
+license = "(MIT OR Apache-2.0) AND MPL-2.0"
+rust-version.workspace = true
+publish = false
+description = "voidtools Everything 색인 IPC(WM_COPYDATA) 클라이언트: 툴킷 독립, Windows 전용(다른 OS 는 Unsupported) (docs/44)"
+
+[lints]
+workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# 숨은 응답 창 + WM_COPYDATA. 잠금에 있던 판(0.61)
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_DataExchange", "Win32_System_LibraryLoader", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi", "Win32_System_Threading"] }

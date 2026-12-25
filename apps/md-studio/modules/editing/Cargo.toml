@@ -1,0 +1,16 @@
+[package]
+name = "md-studio-editing"
+description = "MDStudio 편집 명령의 글 규칙: 목차·제목 번호·자동 교정·코드 붙여넣기·문서 정보·접기·제목 이동(툴킷 독립, Delphi LumiMD 이식)"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+md-studio-document = { path = "../document" }
+regex = "1"
+unicode-width = "0.2"

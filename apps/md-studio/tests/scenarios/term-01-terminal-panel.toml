@@ -1,0 +1,10 @@
+# 터미널 도구 창 열기(아래 도크)
+id = "SC-TERM-01"
+title = "터미널 열기"
+cases = ["MD-TERM-001"]
+
+steps = [
+  { open = "fixtures/a.md" },
+  { command = "view.terminal" },
+  { assert_panel = "terminal" },
+]

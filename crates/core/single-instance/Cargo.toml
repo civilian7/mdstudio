@@ -1,0 +1,19 @@
+[package]
+name = "lumi-single-instance"
+description = "단일 실행: 데이터 폴더마다 하나만 띄우고 다음 실행은 기존 창에 경로를 넘긴다"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+
+[dev-dependencies]
+tempfile = { workspace = true }

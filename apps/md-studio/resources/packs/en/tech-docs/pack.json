@@ -1,0 +1,7 @@
+{
+  "id": "tech-docs",
+  "name": "Technical Docs Set",
+  "version": "1.0.0",
+  "author": "MDStudio",
+  "description": "CLI usage, configuration reference and release checklist templates; parameter, environment variable, HTTP status and version tables"
+}

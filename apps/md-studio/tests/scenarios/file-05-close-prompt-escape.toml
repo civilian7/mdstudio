@@ -1,0 +1,16 @@
+# 고친 문서를 닫을 때 저장 확인에서 Esc = 닫지 않음(글 그대로)
+id = "SC-FILE-05"
+title = "저장 확인 창에서 Esc 는 탭을 남긴다"
+cases = ["MD-FILE-006"]
+
+steps = [
+  { set_text = "지우면 안 되는 글\n" },
+  { command = "file.close" },
+  { assert_dialog = true },
+  { key = "escape" },
+  { settle = true },
+  { assert_dialog = false },
+  { assert_tab_count = 1 },
+  { assert_text = "지우면 안 되는 글\n" },
+  { assert_dirty = true },
+]

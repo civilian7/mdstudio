@@ -1,0 +1,20 @@
+[package]
+name = "lumi-terminal-view"
+description = "내장 터미널 도구 창(GPUI): lumi-terminal 세션의 셀 격자 그리기·선택·스크롤백·찾기·입력기·키 규칙. 앱 차이(설정·시작 폴더·환경 변수)는 TerminalHost 로 뺀다. SQLStudio·MDStudio 공용 (docs/39)"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+gpui-kit = { workspace = true }
+lumi-terminal = { workspace = true }
+lumi-shell = { workspace = true }
+lumi-theme = { workspace = true }
+lumi-i18n = { workspace = true }
+# 세션 사건 → UI 스레드 펌프(unbounded mpsc)
+tokio = { workspace = true }

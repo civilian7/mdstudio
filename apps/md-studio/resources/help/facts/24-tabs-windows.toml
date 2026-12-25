@@ -1,0 +1,226 @@
+# 24-tabs-windows.md(탭·탭 그룹·도구 창) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# checked = 작성 기준 커밋. 메뉴 경로·단축키는 시험 ui_tests::manual_text 가 인벤토리와 대조한다.
+# 시험 이름: ui_tests::k11 = src/ui_tests/k11.rs, flows = flows.rs, p15 = p15.rs, tab_scroll = tab_scroll.rs, delphi_parity = delphi_parity.rs,
+#   editor_toolbar_custom = editor_toolbar_custom.rs, dock::tests = crates/ui/shell/src/dock/tests.rs(공용 셸 시험, 앱과 같은 코드).
+# 「(소스만)」 = 시험 없이 소스로만 확인한 문장. 화면 문구 「…」 는 resources/i18n/ko/*.ftl·crates/ui/shell/locales/ko/shell.ftl 의 값이다.
+# 새 창(window.move_to_new_window)은 doc_window.rs EDITOR_WINDOW_ENABLED=false 라 메뉴·팔레트에서 빠져 있어 쓰지 않았다.
+
+# ── 탭 메뉴 ──
+
+[[fact]]
+quote = "「문서 닫기」, 「다른 탭 닫기」, 「오른쪽 탭 닫기」, 「저장한 탭 닫기」, 「모두 닫기」"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:371-379 md_tabs 100~140 file.close·tabs.close_*; resources/i18n/ko/main.ftl:11 action-file-close = 문서 닫기, files.ftl:48-54 action-tabs-close_*; 시험 k11::tab_menu_close_many_pin_copy_and_recent"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "「저장한 탭 닫기」는 수정한 탭을 남깁니다."
+kind = "behavior"
+source = "시험 k11::tab_menu_close_many_pin_copy_and_recent (close_saved 뒤 고친 탭 남음)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "고정한 탭은 여러 탭 닫기에서 빠집니다. 한 번 더 선택하면 고정이 풀립니다."
+kind = "behavior"
+source = "시험 k11::tab_menu_close_many_pin_copy_and_recent (close_others·close_all 에서 고정 탭 남음, tabs.pin 한 번 더 = 고정 풀기); src/area/files.rs:246 close_many 가 pinned 제외; files.ftl:56 action-tabs-pin = 탭 고정"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "「경로 복사」, 「파일 탐색기에서 보기」: 저장한 문서에서만 나옵니다."
+kind = "behavior"
+source = "src/tab_menu.rs:110-111 enabled_when(has_path = 활성 탭에 경로 있음); src/menu_layout.rs:293-294 문맥 메뉴에서 해당 없는 항목은 숨김 (소스만); 경로 복사 동작은 시험 k11::tab_menu_close_many_pin_copy_and_recent; files.ftl:58-60"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "수정한 탭은 닫을 때 저장 여부를 묻습니다."
+kind = "behavior"
+source = "src/area.rs:847-860 close_tab (수정한 탭은 doc.save_prompt 선택창, 소스만); files.ftl:46 tabs-close-dirty_left (여러 탭 닫기에서 수정한 탭은 하나씩 묻는다)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "탭의 닫기 표시나 가운데 버튼으로도 닫습니다. 고정한 탭은 가운데 버튼으로 닫히지 않습니다."
+kind = "behavior"
+source = "crates/ui/shell/src/doc_tabs.rs:379-383,478-487 closable && !pinned 일 때만 가운데 버튼 닫기 (소스만); src/area/groups.rs:518 on_close"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "**파일 > 문서 닫기**(Ctrl+W)"
+kind = "key"
+source = "src/main.rs:167-172 file.close key ctrl-f4·secondary-w, menu FILE 400; src/ui_tests/menu_map.txt:30; main.ftl:11. 고정 탭도 이 명령으로는 닫힌다: src/area.rs:1155-1157 CloseDocument → close_tab 에 고정 검사 없음 (소스만, 본문은 이 점을 쓰지 않았다)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "**파일 > 모두 닫기**(Ctrl+Shift+W)"
+kind = "key"
+source = "src/tab_menu.rs:112 tabs.close_all key secondary-shift-w, menu FILE 410; src/ui_tests/menu_map.txt:31; files.ftl:54"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "탭을 끌어 다른 탭 앞에 놓으면 순서가 바뀝니다."
+kind = "behavior"
+source = "src/area/groups.rs:532-538 on_move → reorder_in_group; crates/ui/shell/src/doc_tabs.rs:13-14 (탭 앞에 놓기) (소스만, 시험 없음)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "탭이 많으면 마우스 휠로 가로로 넘기고, 「열린 탭 목록」에서 선택할 수 있습니다. 탭 줄 끝의 +는 새 문서입니다."
+kind = "behavior"
+source = "시험 tab_scroll::many_tabs_scroll_with_the_wheel_and_buttons (휠 굴리기·양끝 굴리기 버튼·md-tabs-dropdown 항목 선택 → 그 탭·md-tabs-new + 단추); src/area/groups.rs:515-517 new_tab(file.new)·tab_dropdown; resources/i18n/ko/main.ftl:24 doc-tab_dropdown = 열린 탭 목록"
+checked = "2770dbfd"
+
+# ── 탭 그룹 ──
+
+[[fact]]
+quote = "**창 > 탭 그룹을 오른쪽에 나누기** 또는 **창 > 탭 그룹을 아래에 나누기**"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:147-149 window 100 window.split_right·110 window.split_down; resources/i18n/ko/nav.ftl:3-8 menu-window = 창, action-window-split_*; 시험 flows::editor_groups_split_and_join, p15::split_commands_run"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "나눌 탭을 선택합니다. 그 그룹에 탭이 둘 이상이어야 합니다."
+kind = "limit"
+source = "src/area/groups.rs:219-226 split_active_group (members < 2 이면 아무 일 없음), :623-626 can_split = 그룹 탭 수 > 1 && 그룹 수 < MAX_GROUPS; 시험 flows::editor_groups_split_and_join (탭 2개에서 나뉨)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "선택한 탭이 새 그룹으로 옮겨져 좌우 또는 위아래로 놓입니다."
+kind = "behavior"
+source = "시험 flows::editor_groups_split_and_join (split_right → is_split, 탭 수 그대로); p15::split_commands_run (split_down → is_split); src/area/groups.rs:228-237 split_into (지금 탭을 새 그룹으로)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "탭을 끌어 편집 영역 가장자리에 놓아도 나뉩니다. 가장자리에 가까우면 놓일 자리가 미리 표시되고, 가운데에 놓으면 그 그룹으로 옮겨집니다."
+kind = "behavior"
+source = "src/area/groups.rs:321-345 drop_tab (가장자리 = split_into, 가운데 = move_tab_to_group), :555-575 drop_preview 덮개 (소스만); modules/nav/src/tree.rs:15,403-420 EDGE_BAND 0.25 drop_zone_at"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "그룹 사이 구분선을 끌면 크기가 바뀝니다."
+kind = "behavior"
+source = "src/area/groups.rs:436-485 render_node (resize_handle·set_bar_position, 소스만, 시험 없음)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "그룹을 클릭하면 그 그룹에서 입력합니다."
+kind = "behavior"
+source = "src/area/groups.rs:600-604 capture_any_mouse_down → activate_group (소스만)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "탭이 모두 빠져나간 그룹은 저절로 사라집니다."
+kind = "behavior"
+source = "src/area/groups.rs:177-190 collapse_empty (소스만); 병합·나누기 시험 flows::editor_groups_split_and_join"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "**창** 메뉴 끝에는 열린 문서가 처음 열 개까지 나옵니다. 클릭하면 그 탭으로 갑니다."
+kind = "behavior"
+source = "시험 delphi_parity::window_menu_lists_open_documents (창 메뉴 `n  이름` 3개, window.doc_0 → 그 탭, 없는 칸은 무시); src/area/menu_state.rs:59 WINDOW_DOC_SLOTS = 10"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "그룹 합치기와 이동은 명령 팔레트(Ctrl+K)에 있습니다. 「탭 그룹 합치기」 「다른 그룹으로 이동」 「다음 그룹으로 이동」"
+kind = "menu"
+source = "src/area/groups.rs:617-634 (move_to_other_group·join_groups·focus_next_group 는 메뉴 없이 명령만, 키 없음); nav.ftl:9-14 action-window-*; 시험 flows::editor_groups_split_and_join (join_groups 후 is_split 해제·탭 수 그대로), p15::split_commands_run (move_to_other_group)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "「탭 그룹 합치기」: 모든 탭을 첫 그룹으로 모읍니다. 「다른 그룹으로 이동」: 선택한 탭을 다음 그룹으로 보냅니다. 「다음 그룹으로 이동」: 입력할 그룹만 바꿉니다."
+kind = "behavior"
+source = "src/area/groups.rs:239-281 move_to_other_group·focus_next_group·join_groups (모두 첫 그룹으로, 보던 문서가 앞에); 시험 flows·p15 위 항목"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "**보기 > 편집기 나누기**는 다른 기능입니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:125-128 view/split (view.split_down·view.split_right·view.unsplit); structure.ftl:124 menu-view-split = 편집기 나누기; 시험 flows::editor_split_mirrors_text (한 탭의 둘째 칸)"
+checked = "2770dbfd"
+
+# ── 도구 창 열고 닫기 ──
+
+[[fact]]
+quote = "**보기 > 도구 창**: 탐색기(Ctrl+Shift+E), 목차(F8), 찾기, 문제(Ctrl+Alt+P), 터미널, AI 채팅(Ctrl+Alt+I)"
+kind = "key"
+source = "src/ui_tests/menu_map.txt:130-137 view/tool_windows; 키 src/explorer.rs:387 secondary-shift-e, src/main.rs:178 f8, src/problems_panel.rs:656 secondary-alt-p, src/ext/ai_ui.rs:76 secondary-alt-i; 찾기·터미널은 메뉴에 키 없음(찾기 find_panel.rs:766 None, 터미널 키 secondary-` 는 본문에 쓰지 않음); 이름 main.ftl:93·78, files.ftl:80, problems.ftl:4, terminal.ftl:3, ext.ftl:98"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "같은 항목을 한 번 더 클릭하면 닫힙니다. 활동 바의 버튼도 같습니다."
+kind = "behavior"
+source = "시험 dock::tests::commands_follow_the_panel_wherever_it_moved (보이고 고른 패널의 명령을 또 실행 → 도크 닫기); dock::tests::activity_bar_lists_every_panel_by_dock_and_toggles (이미 고른 패널의 아이콘을 다시 누르면 감춤)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "**보기 > 활동 바**"
+kind = "menu"
+source = "src/menu_layout.rs:113 reg.place(view.activity_bar, VIEW, 250); src/ui_tests/menu_map.txt view [500] 250 view.activity_bar; shell.ftl:138 action-view-activity_bar = 활동 바; 시험 dock::tests::activity_bar_lists_every_panel_by_dock_and_toggles (view.activity_bar 로 끄면 아이콘이 모두 사라짐)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "도구 창 탭의 닫기 표시는 그 탭을 숨기고, 머리 줄의 「숨기기」는 도구 창 전체를 닫습니다."
+kind = "behavior"
+source = "시험 dock::tests::tab_close_hides_and_commands_reopen (탭 × = 숨김, 마지막 보이는 탭이면 도크 닫기), dock::tests::hide_button_and_dock_toggle (머리 줄 숨기기); shell.ftl:40 shell-tool_window-hide = 숨기기"
+checked = "2770dbfd"
+
+# ── 도구 창 옮기기 ──
+
+[[fact]]
+quote = "탭을 끌어 다른 도구 창의 탭 줄이나 창 가장자리에 놓습니다. 끄는 동안 놓일 자리가 표시되고 Esc 를 누르면 취소됩니다."
+kind = "behavior"
+source = "시험 dock::tests::panels_move_to_four_edges_with_tabs_and_splits (탭 묶기·가장자리 띠·미리보기), dock::tests::tabs_drop_between_tabs, dock::tests::escape_cancels_a_panel_drag"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "「패널 숨기기」, 「왼쪽 도크로 옮기기」, 「오른쪽 도크로 옮기기」, 「아래 도크로 옮기기」, 「문서 영역 위로 옮기기」, 「패널 최대화」"
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:161-167 dock/tab; shell.ftl:148-159 action-view-dock-*(앱 ftl 이 덮지 않음); 시험 dock::tests::tab_menu_moves_hides_and_zooms_the_clicked_panel (메뉴 항목 순서·동작)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "탭을 더블클릭하면 최대화하고, 다시 더블클릭하면 돌아옵니다."
+kind = "behavior"
+source = "시험 dock::tests::double_click_zooms_tabs_headers_and_strip_icons"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "도구 창과 문서 영역 사이 경계선을 끌면 크기가 바뀝니다."
+kind = "behavior"
+source = "시험 dock::tests::dragging_the_dock_edge_resizes_it"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "배치는 저장되어 다음 실행에도 유지됩니다."
+kind = "behavior"
+source = "시험 dock::tests::layout_saves_resets_and_restores (저장 → 복원 같은 배치)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "「배치 잠금」은 끌어 옮기기를 막고, 「기본 배치로 되돌리기」는 처음 배치로 돌립니다."
+kind = "behavior"
+source = "시험 dock::tests::layout_lock_blocks_dragging (잠그면 끌어도 안 옮겨지고 명령은 그대로), dock::tests::layout_saves_resets_and_restores (기본 배치로); shell.ftl:129-135 action-view-reset_layout·lock_layout; 팔레트 전용: src/menu_layout.rs:235-236 메뉴에서 뺌, coverage MD-WIN-001"
+checked = "2770dbfd"
+
+# ── 도구 모음 ──
+
+[[fact]]
+quote = "**보기 > 편집기 도구 모음 사용자 지정**을 클릭합니다. 편집기 도구 모음을 오른쪽 클릭해도 열립니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt view 260 editor_toolbar.customize; p15.ftl:56; 시험 editor_toolbar_custom::customize_command_opens_the_buttons_dialog, right_click_opens_the_customize_window_without_a_menu (줄 오른쪽 끝 빈 곳)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "보일 버튼을 체크하고, 줄을 끌거나 Ctrl+↑ / Ctrl+↓ 로 순서를 바꿉니다. [확인]을 클릭해야 반영됩니다. [취소]는 버립니다."
+kind = "behavior"
+source = "시험 editor_toolbar_custom::customize_command_opens_the_buttons_dialog ([확인] 전에는 그대로, 순서 Ctrl+↓·끌기); src/editor_toolbar_window.rs:7-11 모듈 설명 ([취소] 는 버림, 같은 묶음 안에서만 이동); common.ftl common-ok·common-cancel"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "**보기 > 편집기 도구 모음**에서는 묶음 단위로 켜고 끕니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt view/toolbars 102~111 view.band_*; p15.ftl:18 menu-view-toolbars = 편집기 도구 모음; 시험 p15::toolbar_bands_toggle_from_the_view_menu"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "활동 바 버튼은 오른쪽 클릭 메뉴의 「사용자 지정...」으로 바꿉니다."
+kind = "menu"
+source = "시험 dock::tests::activity_context_menu_opens_the_customize_page (우클릭 메뉴 → 접근 키 C 로 사용자 지정 쪽), dock::tests::activity_customize_page_hides_and_reorders_at_once; shell.ftl:183 shell-activity-menu-customize = 사용자 지정..."
+checked = "2770dbfd"

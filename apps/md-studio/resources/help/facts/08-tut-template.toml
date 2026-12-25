@@ -1,0 +1,38 @@
+# 08-tut-template.md(따라하기: 매주 쓰는 보고를 템플릿으로) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 모든 단계는 짝 시나리오 tests/scenarios/tut-08-template.toml 이 그대로 돈다(연습 파일은 설명서 링크와 같은 길 `tutorial`).
+# 토큰은 시나리오가 값을 확인할 수 있는 `{{날짜}}` 만 쓴다(`<today>` 자리표시 — src/ui_tests/scenario.rs vars). `{{커서}}` 는 새 템플릿의 처음 내용으로만 나온다.
+
+[[fact]]
+quote = "`MDStudio 따라하기\\08-tut-template` 폴더의 `주간 보고.md` 탭이 열립니다. 제목 아래 줄이 `작성일: 2026-11-16` 입니다."
+kind = "behavior"
+source = "시나리오 tut-08-template(tutorial → wait_file → assert_title → assert_contains \"# 주간 보고\\n\\n작성일: 2026-11-16\\n\"); resources/tutorials/08-tut-template/ko/주간 보고.md"
+
+[[fact]]
+quote = "`{{날짜}}` 는 템플릿으로 문서를 만들 때 오늘 날짜로 바뀌는 토큰입니다."
+kind = "behavior"
+source = "modules/files/src/tokens.rs expand ({{날짜}} = 지역 시각 %Y-%m-%d); resources/help/ko/18-templates.md 토큰 표; 시나리오 tut-08-template(assert_contains \"작성일: <today>\")"
+
+[[fact]]
+quote = "**파일 > 템플릿으로 새 문서**(Ctrl+Shift+N) … 「템플릿으로 새 문서」 창 … 「새 템플릿」 버튼 … 이름에 `우리 팀 주간 보고` … **[확인]** … 「편집기에서 열어 편집」 버튼 … 창이 닫히고 `우리 팀 주간 보고.md` 탭이 열립니다. 내용은 `# {{커서}}` 한 줄입니다."
+kind = "behavior"
+source = "시나리오 tut-08-template(command file.new_from_template → click mdman-tpl-new → input → click md-name-ok → click mdman-tpl-open → assert_dialog false → assert_title → assert_text \"# {{커서}}\\n\"); src/templates_ui.rs:109 키 secondary-shift-n; modules/manage/src/templates.rs new_template (\"# {{커서}}\\n\"); resources/i18n/ko/manage.ftl:58 mdman-tpl-title, :69 mdman-tpl-open, :71 mdman-tpl-new_template; src/manage/template_manager.rs after_op (만든 파일을 고른다)"
+
+[[fact]]
+quote = "「편집기에서 열어 편집」 버튼이 흐리면 목록에서 방금 만든 「우리 팀 주간 보고」가 선택돼 있지 않은 것입니다."
+kind = "behavior"
+source = "src/manage/template_manager.rs render (b.open = 고른 것이 내 템플릿 파일일 때만 — tm::buttons, 기본 템플릿이면 끔), after_op(만든 파일을 고른다)"
+
+[[fact]]
+quote = "Ctrl+V 를 눌러 1단계에서 복사한 보고를 붙여넣습니다. **파일 > 저장**(Ctrl+S) … 템플릿 탭에 `작성일: {{날짜}}` 가 든 보고가 저장됩니다. 템플릿 파일은 설정 폴더의 `templates` 폴더에 있습니다."
+kind = "behavior"
+source = "시나리오 tut-08-template(key ctrl-a·ctrl-c → assert_clipboard → key ctrl-a·ctrl-v → assert_contains \"작성일: {{날짜}}\" → command file.save → assert_dirty false); src/manage/template_manager.rs user_dir (설정 폴더/templates); resources/help/ko/18-templates.md 내 템플릿 만들기 절"
+
+[[fact]]
+quote = "찾기 칸에 `우리 팀` 을 입력합니다. 목록에서 「우리 팀 주간 보고」가 선택됩니다. **[만들기]** … 새 문서 탭이 열리고 `작성일:` 뒤가 오늘 날짜(예: `2026-11-20`)로 채워져 있습니다."
+kind = "behavior"
+source = "시나리오 tut-08-template(command file.new_from_template → input 우리 팀 → click mdman-tpl-create → assert_dialog false → assert_tab_count 4 → assert_contains \"작성일: <today>\", not_contains {{날짜}}); src/manage/template_manager.rs refilter(보이는 첫 템플릿을 고른다)·open(처음 초점 = 찾기 칸); resources/i18n/ko/manage.ftl:61 만들기"
+
+[[fact]]
+quote = "저장 창에서 `MDStudio 따라하기\\08-tut-template` 폴더를 선택하고 파일 이름이 `우리 팀 주간 보고.md` 인지 확인합니다. … 탭 이름이 `우리 팀 주간 보고.md` 로 바뀝니다."
+kind = "behavior"
+source = "src/templates_ui.rs apply (새 문서 이름 = 템플릿 이름 + .md, saveAs 없을 때); 시나리오 tut-08-template(command file.save → answer_save → wait_file → assert_title → assert_file contains \"작성일: <today>\"); [해 보기] 저장 창 시작 폴더 = 연습 폴더(ui_tests::tutorials::try_link_runs_the_menu_command_of_that_step 04/5 와 같은 길)"

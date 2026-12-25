@@ -1,0 +1,13 @@
+# 줄 정렬 플러그인 → 실행 취소 한 번으로 되돌린다
+id = "SC-PLUG-04"
+title = "줄 정렬 플러그인과 실행 취소"
+cases = ["MD-PLUG-004"]
+
+steps = [
+  { set_text = "«b\na\nc\n»" },
+  { plugin = "sort-lines" },
+  { assert_text = "a\nb\nc\n" },
+  { focus_editor = true },
+  { command = "edit.undo" },
+  { assert_text = "b\na\nc\n" },
+]

@@ -1,0 +1,80 @@
+# 쓰기 도구를 이어 쓴다: 호출마다 확인 창이 뜨고 모두 허락한다. 문서가 차례로 바뀌고, 실행 취소는 호출 수만큼이다.
+id = "write-tools-sweep"
+title = "문서 다듬기 — 쓰기 도구 여럿을 이어서"
+category = "write"
+
+[[doc]]
+name = "안내.md"
+text = """
+# 안내
+
+## 준비
+
+재료를 모은다.
+
+## 순서
+
+섞는다.
+"""
+
+[session]
+scope = "current"
+write = true
+review = false
+permission = "allow"
+
+[[turn]]
+user = "앞맺음에 제목을 넣고, 준비 절에 한 줄 더하고, 연결 문서로 부록.md 를 등록하고, 제목에 번호를 매겨 줘"
+
+[[turn.model]]
+call = "set_front_matter"
+args = { key = "title", value = "요리 안내" }
+confirm = "allow"
+
+[[turn.model]]
+call = "insert_section"
+args = { heading = "준비", text = "도구를 씻는다." }
+confirm = "allow"
+
+[[turn.model]]
+call = "add_link"
+args = { target = "부록.md" }
+confirm = "allow"
+
+[[turn.model]]
+call = "number_headings"
+args = { style = "decimal" }
+confirm = "allow"
+
+[[turn.model]]
+call = "edit_document"
+args = { old_text = "섞는다.", new_text = "잘 섞는다." }
+confirm = "allow"
+
+[[turn.model]]
+say = "앞맺음 제목, 준비 절 한 줄, 연결 문서, 제목 번호, 문장 하나를 고쳤습니다."
+
+[turn.expect]
+doc_contains = ["title: 요리 안내", "도구를 씻는다.", "부록.md", "잘 섞는다."]
+doc_not_contains = ["\n섞는다."]
+undo_steps = 5
+answer_contains = ["고쳤"]
+chat_error = false
+any_of_tools = [["set_front_matter"], ["add_link"], ["insert_section", "insert_text", "edit_document"]]
+# 실제 모델은 문구를 스스로 고른다 — 매이지 않는 것만 본다(앞맺음 제목 키, 연결 문서, 제목 번호)
+live_doc_contains = ["title:", "부록.md", "1. "]
+
+[[turn.expect.results]]
+ok = true
+
+[[turn.expect.results]]
+ok = true
+
+[[turn.expect.results]]
+ok = true
+
+[[turn.expect.results]]
+ok = true
+
+[[turn.expect.results]]
+ok = true

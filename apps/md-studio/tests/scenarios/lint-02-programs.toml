@@ -1,0 +1,13 @@
+# 도구 > 외부 프로그램 설정... 창이 열리고 [취소](Esc)로 닫힌다(등록한 것이 없을 때의 도구 메뉴 명령)
+id = "SC-LINT-02"
+title = "외부 프로그램 설정 창"
+cases = ["MD-LINT-006"]
+
+steps = [
+  { command = "tools.programs_first" },
+  { settle = true },
+  { assert_dialog = true },
+  { assert_visible = "md-programs-add" },
+  { close_dialog = true },
+  { assert_dialog = false },
+]

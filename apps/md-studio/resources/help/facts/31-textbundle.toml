@@ -1,0 +1,193 @@
+# 31-textbundle.md(TextBundle·TextPack) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 메뉴 경로·단축키는 시험 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus / manual_shortcuts_match_the_menu_default_keys 가 인벤토리와 대조한다.
+# 시험 이름은 src/ui_tests/textbundle.rs 의 함수 이름이다. 소스만 근거인 동작은 source 에 「(소스만)」 을 붙였다.
+
+[[fact]]
+quote = "TextBundle 은 본문과 그림을 한 덩어리로 주고받는 형식입니다."
+kind = "behavior"
+source = "modules/files/src/bundle.rs:1-2 (TextBundle 공개 형식, textbundle.org 명세; 묶음 안은 info.json · text.* · assets/)"
+
+[[fact]]
+quote = "TextPack 은 같은 번들을 압축 파일 하나로 묶은 것입니다."
+kind = "behavior"
+source = "modules/files/src/bundle.rs:1-2, :7 (텍스트팩 zip); src/ui_tests/textbundle.rs:57 make_pack"
+
+[[fact]]
+quote = "**파일 > 열기**를 클릭합니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:23 file.open (file [100] 아래 200); resources/i18n/ko/main.ftl:5 action-file-open = 열기..."
+
+[[fact]]
+quote = "`.textpack` 파일을 선택하거나, `.textbundle` 폴더 안의 `text.md`를 선택합니다."
+kind = "behavior"
+source = "src/area.rs:417 (열기 창은 폴더를 못 골라 text.md 를 고른다 → 묶음으로 본다); 시험 textbundle::textpack_opens_saves_back_and_cleans_up, textbundle::textbundle_folder_opens_from_its_text_file"
+
+[[fact]]
+quote = "번들이 마크다운 문서 하나로 열립니다."
+kind = "behavior"
+source = "시험 textbundle::textpack_opens_saves_back_and_cleans_up (text 가 본문과 같다); src/doc_kind.rs:40 (textpack·textbundle → DocKind::Markdown)"
+
+[[fact]]
+quote = "탭 이름은 `이름.textpack` 또는 `이름.textbundle`입니다."
+kind = "behavior"
+source = "시험 textbundle::textpack_opens_saves_back_and_cleans_up (tab_title 「메모.textpack」), textbundle::textbundle_folder_opens_from_its_text_file (「폴더.textbundle」)"
+
+[[fact]]
+quote = "탐색기에서 `.textbundle` 폴더는 폴더가 아니라 문서로 보입니다."
+kind = "behavior"
+source = "src/explorer.rs:73-76 (묶음 문서 판정), :131 (`.textbundle` 폴더는 펼치지 않고 문서로 연다) (소스만, 시험 없음)"
+
+[[fact]]
+quote = "펼치지 않고 문서로 열 수 있습니다."
+kind = "behavior"
+source = "src/explorer.rs:131 (소스만, 시험 없음)"
+
+[[fact]]
+quote = "`.textbundle` 폴더는 제자리에서 고치고, 그림은 그대로 둡니다."
+kind = "behavior"
+source = "시험 textbundle::textbundle_folder_opens_from_its_text_file (「폴더 묶음은 제자리에서 고친다」, 저장 뒤 assets/p.png 바이트 그대로, info.json x-keep 유지)"
+
+[[fact]]
+quote = "다른 앱이 쓴 항목과 그림은 그대로 둡니다."
+kind = "behavior"
+source = "시험 textbundle::textpack_opens_saves_back_and_cleans_up (info.json 「남의 키는 그대로」, assets/p.png 유지); textbundle::textbundle_folder_opens_from_its_text_file (x-keep)"
+
+[[fact]]
+quote = "`.textpack`은 열 때 임시 폴더에 풀고, 저장할 때 압축 파일 전체를 새로 만듭니다."
+kind = "behavior"
+source = "src/tab_files.rs:71 (문서별 텍스트팩 작업 폴더), :195; src/bundle_save.rs:6 (zip 을 한 번에 갈아 끼움); 시험 textbundle::textpack_opens_saves_back_and_cleans_up (작업 폴더 유무)"
+
+[[fact]]
+quote = "번들에 쓰지 못하면 저장이 끝난 것으로 보지 않고 수정됨 표시를 남깁니다."
+kind = "behavior"
+source = "src/tab.rs:43, :533 (묶음 다시 묶기 실패 → 다음 저장이 성공할 때까지 수정됨) (소스만, 시험 없음)"
+
+[[fact]]
+quote = "탭을 닫으면 `.textpack`을 풀어 둔 임시 폴더를 지웁니다."
+kind = "behavior"
+source = "시험 textbundle::textpack_opens_saves_back_and_cleans_up (file.close 뒤 「작업 폴더 정리」); src/tab_files.rs:71 (놓이면 폴더를 지운다)"
+
+[[fact]]
+quote = "**파일 > 내보내기**를 클릭합니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:29 file.export (file [100] 아래 330); resources/i18n/ko/export.ftl:6 action-file-export = 내보내기..."
+
+[[fact]]
+quote = "형식 목록에서 「TextPack 파일(.textpack)」을 선택합니다."
+kind = "screen"
+source = "resources/i18n/ko/export.ftl:50 export-kind-textpack = TextPack 파일(.textpack); 시험 textbundle::export_textpack_makes_a_copy (내보내기 창 목록에 TextPack 있음)"
+
+[[fact]]
+quote = "「폴더」와 「파일 이름」을 확인합니다."
+kind = "screen"
+source = "resources/i18n/ko/export.ftl:24 export-folder = 폴더, :25 export-file_name = 파일 이름"
+
+[[fact]]
+quote = "**[내보내기]** 버튼을 클릭합니다."
+kind = "screen"
+source = "resources/i18n/ko/export.ftl:23 export-export = 내보내기"
+
+[[fact]]
+quote = "저장 창 없이 바로 저장되고"
+kind = "behavior"
+source = "시험 textbundle::export_textpack_makes_a_copy (「TextPack 내보내기는 OS 저장 창을 띄우지 않는다」, Enter 뒤 n.textpack 기록); src/bundle_save.rs:289 (소스 주석)"
+
+[[fact]]
+quote = "「내보냈습니다」 알림에 그림 장 수가 나옵니다."
+kind = "screen"
+source = "resources/i18n/ko/bundle.ftl:1-4 bundle-export-done = { $path }(으)로 내보냈습니다 — 그림 { $count }장.; src/bundle_save.rs:301 (Notification::success)"
+
+[[fact]]
+quote = "내보낸 사본에서는 본문이 가리키는 로컬 그림을 `assets` 폴더로 복사하고 링크를 고칩니다."
+kind = "behavior"
+source = "시험 textbundle::export_textpack_makes_a_copy (zip 에 n.textbundle/assets/i.png, text.md 의 링크 「assets/i.png」)"
+
+[[fact]]
+quote = "웹 주소의 그림은 그대로 둡니다."
+kind = "behavior"
+source = "src/bundle_save.rs:3 (웹 주소·data: 는 그대로) (소스만); 시험 textbundle::save_as_textbundle_and_back_to_markdown (웹 주소 그대로)"
+
+[[fact]]
+quote = "지금 문서는 바뀌지 않습니다."
+kind = "behavior"
+source = "시험 textbundle::export_textpack_makes_a_copy (「지금 문서는 그대로」, 탭 이름 n.md, 묶음 아님); resources/i18n/ko/export.ftl:60 export-note-textpack (현재 문서는 그대로입니다)"
+
+[[fact]]
+quote = "열려 있는 문서와 같은 파일에는 내보낼 수 없습니다."
+kind = "limit"
+source = "resources/i18n/ko/bundle.ftl:4 bundle-export-open_target = 열려 있는 문서에는 내보낼 수 없습니다; src/bundle_save.rs:289-298 (열린 탭의 경로와 같으면 경고) (소스만, 시험 없음)"
+
+[[fact]]
+quote = "**파일 > 다른 이름으로 저장**을 클릭합니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:27 file.save_as (file [100] 아래 310); resources/i18n/ko/main.ftl:9 action-file-save_as = 다른 이름으로 저장..."
+
+[[fact]]
+quote = "파일 이름 끝에 `.textbundle`(폴더)이나 `.textpack`(압축 파일)을 붙여 입력합니다."
+kind = "behavior"
+source = "src/bundle_save.rs:3 (대상 확장자가 .textbundle·.textpack 이면 새 묶음), :174-175 save_as_routed (bundle::kind_of), src/tab.rs:547 (소스만); 시험 textbundle::save_as_textbundle_and_back_to_markdown 은 번들 → .md 방향만 file.save_as 로 확인"
+
+[[fact]]
+quote = "탭 이름이 `이름.textbundle`로 바뀝니다."
+kind = "behavior"
+source = "시험 textbundle::save_as_textbundle_and_back_to_markdown (tab_title 「새 묶음.textbundle」)"
+
+[[fact]]
+quote = "그림은 번들의 `assets` 폴더로 복사되고 본문 링크도 `assets/파일 이름`으로 바뀝니다."
+kind = "behavior"
+source = "시험 textbundle::save_as_textbundle_and_back_to_markdown (bundle/assets/a.png 바이트 같음, 편집기 「![a](assets/a.png)」); src/bundle_save.rs:3"
+
+[[fact]]
+quote = "원래 파일과 그림은 그대로 남습니다."
+kind = "behavior"
+source = "시험 textbundle::save_as_textbundle_and_back_to_markdown (「원래 파일은 그대로」: doc.assets/a.png, doc.md 존재)"
+
+[[fact]]
+quote = "명령 팔레트(Ctrl+K)에서 「TextBundle로 저장...」을 실행해도 됩니다."
+kind = "key"
+source = "resources/i18n/ko/bundle.ftl:2 action-file-save_as_textbundle = TextBundle로 저장...; resources/i18n/ko/scripts.ftl:171 plugmgr-md_how_palette (명령 팔레트(Ctrl+K)); 시험 textbundle::save_as_textbundle_and_back_to_markdown (run_command file.save_as_textbundle)"
+
+[[fact]]
+quote = "이 명령은 메뉴에는 없습니다."
+kind = "menu"
+source = "src/menu_layout.rs:186-188 (file.save_as_textbundle 은 메뉴 제외 목록, 명령 팔레트에 남음); src/ui_tests/menu_map.txt 에 없음"
+
+[[fact]]
+quote = "저장 창에서 이름만 적어도 `.textbundle`이 붙습니다."
+kind = "behavior"
+source = "src/area.rs:797 with_bundle_ext (save_active_with_ext); src/bundle_save.rs:281; src/ui_tests/textbundle.rs:129 주석(「이름만 적어도 확장자가 붙는다」)"
+
+[[fact]]
+quote = "번들 문서를 **파일 > 다른 이름으로 저장**에서 `.md` 이름으로 저장하면 그림을 `이름.assets` 폴더로 꺼내고 링크를 고칩니다."
+kind = "behavior"
+source = "시험 textbundle::save_as_textbundle_and_back_to_markdown (back.md → back.assets/a.png, 편집기 「![a](back.assets/a.png)」); src/bundle_save.rs:4 (묶음 → 보통 파일)"
+
+[[fact]]
+quote = "이 뒤로 문서는 번들이 아닙니다."
+kind = "behavior"
+source = "시험 textbundle::save_as_textbundle_and_back_to_markdown (「이제 묶음이 아니다」)"
+
+[[fact]]
+quote = "번들 문서에 붙여 넣은 그림은 번들의 `assets` 폴더에 들어갑니다."
+kind = "behavior"
+source = "modules/insert/src/image.rs:48 (묶음 본문이면 묶음의 assets/); 시험 textbundle::textpack_opens_saves_back_and_cleans_up (image::folder_for == 묶음 assets) — 실제 붙여 넣기 실행은 안 함"
+
+[[fact]]
+quote = "그림을 찾을 때도 본문 옆의 `assets` 폴더를 기준으로 합니다."
+kind = "behavior"
+source = "시험 textbundle::textpack_opens_saves_back_and_cleans_up (「미리보기 그림 기준 폴더(본문 옆)에 assets」)"
+
+[[fact]]
+quote = "[삽입](16-insert.md)"
+kind = "limit"
+source = "resources/help/ko/16-insert.md 존재 확인(제목 「삽입」)"
+
+[[fact]]
+quote = "[내보내기](30-export.md)"
+kind = "limit"
+source = "resources/help/ko/30-export.md 존재 확인(제목 「내보내기」)"
+
+[[fact]]
+quote = "[문서 열기와 저장](10-documents.md)"
+kind = "limit"
+source = "resources/help/ko/10-documents.md 존재 확인(제목 「문서 열기와 저장」)"

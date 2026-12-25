@@ -1,0 +1,40 @@
+[package]
+name = "md-studio-render"
+description = "MDStudio 미리보기 그림 굽기(툴킷 독립): LaTeX 수식(RaTeX), mermaid(merman), graphviz DOT(layout-rs) → SVG/PNG. Delphi SCRaTeX·SCMermaid(sc_ratex·sc_mermaid DLL) 대응"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[features]
+default = ["math", "mermaid", "graphviz"]
+# 수식: RaTeX(KaTeX 호환 Rust 조판, MIT; KaTeX 글꼴 OFL-1.1 내장)
+math = ["dep:ratex-parser", "dep:ratex-layout", "dep:ratex-types", "dep:ratex-svg"]
+# mermaid: merman(MIT OR Apache-2.0). ELK 배치(EPL-2.0)는 넣지 않는다.
+mermaid = ["dep:merman", "dep:merman-core", "dep:serde_json"]
+# graphviz DOT 부분 집합: layout-rs(MIT)
+graphviz = ["dep:layout-rs"]
+
+[dependencies]
+ratex-parser = { version = "0.1.14", optional = true }
+ratex-layout = { version = "0.1.14", optional = true }
+ratex-types = { version = "0.1.14", optional = true }
+ratex-svg = { version = "0.1.14", features = ["embed-fonts"], optional = true }
+merman = { version = "=0.9.3", default-features = false, features = ["all-diagrams", "complete-svg", "png", "native-fonts", "system-fonts"], optional = true }
+# docs/93: merman 은 기한 기능을 내보내지 않는다 — 같은 판 merman-core 를 직접 걸어 `OperationControl::with_deadline` 을 켠다
+merman-core = { version = "=0.9.3", default-features = false, features = ["operation-deadlines"], optional = true }
+layout-rs = { version = "=0.1.3", optional = true }
+serde_json = { version = "1", optional = true }
+unicode-width = "0.2"
+resvg = { version = "0.46", default-features = false, features = ["text", "system-fonts", "memmap-fonts", "raster-images"] }
+
+[dev-dependencies]
+# docs/80: 원본 LumiMD 배포 문서의 수식·다이어그램 실패 목록(tests/original_docs.rs) — 미리보기와 같은 파싱·같은 판정
+markdown = "1.0.0"
+md-studio-preview = { path = "../preview" }
+# docs/93: `<image href>` data URL 시험
+base64 = "0.22"

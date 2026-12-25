@@ -1,0 +1,51 @@
+# 07-tut-import.md(따라하기: 받은 한글·Word 문서를 가져와 고치기) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 모든 단계는 짝 시나리오 tests/scenarios/tut-07-import.toml 이 그대로 돈다(연습 파일은 설명서 링크와 같은 길 `tutorial`).
+# 외부 형식은 가져오기만 한다(2026-11-20 사용자 결정 — 한글·Word 로 다시 내보내는 단계 없음, docs/100 3절).
+# 연습 파일: resources/tutorials/07-tut-import/{ko,en}/ — 직접 쓴 짧은 보고를 MDStudio 내보내기(docx·hwpx 엔진)로 만들고, .hwpx 는 제목 문단의
+# 스타일만 한글 기본 스타일 「개요 1」「개요 2」로 바꿨다(styleIDRef — 한글에서 개요 스타일로 제목을 쓴 문서처럼). 글머리 기호 `•` 는 글자로 든
+# 문단이다(한글에서 손으로 친 글머리 기호처럼). 개인 정보·시각 외 메타데이터 없음(docProps/core.xml 제목·만든 시각만).
+
+[[fact]]
+quote = "`MDStudio 따라하기\\07-tut-import` 폴더에 `받은 보고.hwpx` 와 `받은 보고.docx` 가 복사되고, 복사한 폴더를 알리는 알림이 나옵니다."
+kind = "behavior"
+source = "src/ext/tutorials.rs show (첫 .md 가 없으면 tutorial-copied 알림); resources/i18n/ko/ext.ftl tutorial-copied; 시나리오 tut-07-import(tutorial → wait_file .hwpx, assert_file .docx, assert_tab_count 1); 시험 ui_tests::tutorials::try_link_opens_windows_after_the_practice_files_and_saves_my_template (탭 수 그대로·알림)"
+
+[[fact]]
+quote = "**파일 > 열기**(Ctrl+O) … `받은 보고.hwpx` … 같은 폴더에 `받은 보고.md` 가 생기고 새 탭으로 열립니다. 제목은 `# 주간 업무 보고`, 절 제목은 `## 실적` 처럼 바뀌고 표도 옮겨집니다. 원본 `받은 보고.hwpx` 는 그대로입니다."
+kind = "behavior"
+source = "시나리오 tut-07-import(command file.open → answer_open 받은 보고.hwpx → wait_file 받은 보고.md → assert_title·assert_contains \"# 주간 업무 보고\", \"## 실적\", \"| 문의 처리 | 40 | 48 |\" → 원본 있음); src/hwp_import.rs 머리 설명(같은 폴더 이름.md); 시험 ext::tutorials::tests::import_practice_files_convert_the_same_way_every_time(두 번 가져와 같음)"
+
+[[fact]]
+quote = "열기 창에 `.hwpx` 파일이 보이지 않으면 창 아래 파일 형식 목록에서 「지원하는 모든 문서」를 선택합니다."
+kind = "behavior"
+source = "src/hwp_import.rs open_filters (첫 필터 = 지원하는 모든 문서, 가져올 수 있는 문서 확장자 포함); resources/i18n/ko/media.ftl:83 doc-open_filter-all"
+
+[[fact]]
+quote = "이 문서의 할 일 세 줄은 `• ` 로 시작하는 문단입니다."
+kind = "behavior"
+source = "시나리오 tut-07-import(assert_contains \"• 고객 어플리케이션 로그인 화면 개선\"); 시험 import_practice_files_convert_the_same_way_every_time (hwpx: `•` 문단, `- ` 없음)"
+
+[[fact]]
+quote = "**검색 > 바꾸기**(Ctrl+H) … 찾기 줄이 열립니다. … 찾을 텍스트 칸에 `• ` … Tab 을 눌러 바꿀 텍스트 칸 … **[모두 바꾸기]** … 세 줄이 `- 고객 어플리케이션 로그인 화면 개선` 처럼 바뀌고"
+kind = "behavior"
+source = "시나리오 tut-07-import(command edit.replace → input \"• \" → key tab → input \"- \" → click search-replace-all → assert_contains 세 줄 \"- …\", assert_not_contains \"•\"); src/menu_layout.rs:35 edit.replace 검색 메뉴; forks/gpui-component/crates/component/src/input/search.rs (Tab = 찾기·바꾸기 칸 오가기, [모두 바꾸기] 선택자 search-replace-all), locales/ko.yml:113 모두 바꾸기"
+
+[[fact]]
+quote = "앞 단계의 `- ` 가 남아 있으므로 Ctrl+A 를 누르고 `애플리케이션` 을 입력합니다. … 문서의 `어플리케이션` 세 곳이 모두 `애플리케이션` 으로 바뀝니다."
+kind = "behavior"
+source = "시나리오 tut-07-import(input 어플리케이션 → tab → ctrl-a(없으면 「- 애플리케이션」 이 되는 것을 2026-11-20 첫 실행에서 확인) → 애플리케이션 → click search-replace-all → assert_not_contains 어플리케이션, assert_contains 세 곳); 시험 import_practice_files_convert_the_same_way_every_time (세 곳)"
+
+[[fact]]
+quote = "모두 바꾸기도 Ctrl+Z 한 번으로 실행 취소합니다."
+kind = "behavior"
+source = "resources/help/facts/17-find.toml (같은 문장의 근거)"
+
+[[fact]]
+quote = "**파일 > 저장**(Ctrl+S) … 고친 내용이 `받은 보고.md` 에 저장됩니다."
+kind = "behavior"
+source = "시나리오 tut-07-import(command file.save → assert_dirty false → assert_file 받은 보고.md contains \"- 고객 애플리케이션 …\", not_contains \"•\", \"어플리케이션\")"
+
+[[fact]]
+quote = "같은 이름의 `받은 보고.md` 가 이미 있으므로 덮어쓰지 않고 `받은 보고 (2).md` 가 생겨 새 탭으로 열립니다. Word 문서의 목록은 처음부터 `- ` 목록으로 옮겨집니다."
+kind = "behavior"
+source = "시나리오 tut-07-import(command file.open → answer_open 받은 보고.docx → wait_file 받은 보고 (2).md → assert_title → assert_contains \"- 고객 어플리케이션 …\" → 받은 보고.md 는 고친 그대로); resources/help/ko/11-import.md 결과 파일 이름 절"

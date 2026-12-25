@@ -1,0 +1,25 @@
+[package]
+name = "lumi-ai-ui"
+description = "AI 제공자 공용 화면 부품: CLI 감지 상태·전송 고지·에이전트 권한 카드·연결 시험. 앱 차이(문구·범위·설정 저장)는 호출하는 앱이 넘긴다. SQLStudio·MDStudio 공용"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+gpui-kit = { workspace = true }
+lumi-ai = { workspace = true }
+lumi-diag = { workspace = true }
+lumi-i18n = { workspace = true }
+lumi-shell = { workspace = true }
+lumi-theme = { workspace = true }
+log = "0.4"
+tokio = { workspace = true }
+
+[dev-dependencies]
+# 시험(TestAppContext): 다른 UI 크레이트와 같이 gpui-kit 의 test-support 대신 같은 GPUI(포크 gpui-pre)에 기능만 켠다.
+gpui = { package = "gpui-pre", path = "../../../forks/gpui/gpui-pre", features = ["test-support"] }

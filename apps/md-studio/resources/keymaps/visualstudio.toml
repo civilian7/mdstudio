@@ -1,0 +1,55 @@
+# 원본 단축키 배치 `COMPONENT\TextEditor\Keymaps\Visual Studio.json`(visualstudio) 를 MDStudio 명령 ID 로 옮긴 것(7차 C).
+# 원본 설명: Visual Studio 텍스트 편집기의 단축키 배치입니다. 주석·북마크·접기는 2단계 조합(Ctrl+K, …)을 사용합니다.
+# 기본 배치와 다른 것만 적는다(원본과 같은 원칙). 옮기지 못한 것은 아래 주석에 까닭을 남긴다.
+#
+# 맥(macOS) 키(2026-11-26, docs/104 3.1절): `[bindings]` 는 Windows·Linux 표다. 맥에서는 아래 규칙으로 맥 표를 만든다(src/manage/keymap_presets.rs `parse_preset`).
+#   [preset] mac_ctrl = "secondary"  한 타짜리 `ctrl-` 키를 `cmd-`(⌘)로 옮긴다. 두 타 이상 조합은 첫 타 ⌘K 가 명령 찾기와 겹쳐 Ctrl 그대로.
+#            mac_ctrl = "ctrl"       전부 그대로(안 적으면 이것 — 내 배치 파일은 예전과 같다).
+#   [preset] mac_skip = ["명령 ID"]   맥에서는 그 명령을 배치에서 뺀다(기본 키 그대로 — 맥 예약 키이거나 맥 IDE 에 대응이 없을 때).
+#   [macos] "명령 ID" = [키…]          그 명령은 번역하지 않고 이 목록을 쓴다(`[]` = 키 없음). 맥 IDE 의 실제 배치를 따를 때.
+# 맥 예약 키(⌘Q·W·H·M·Tab·Space·, ⌥⌘Esc ⇧⌘3/4/5)를 쓰면 시험이 막는다.
+
+[preset]
+id = "visualstudio"
+title = "Visual Studio"
+mac_ctrl = "secondary"
+
+[bindings]
+"editor.line_delete" = ["ctrl-shift-l"]
+"editor.delete_to_line_end" = ["ctrl-delete"]
+"editor.line_insert_above" = ["ctrl-enter"]
+"editor.line_move_up" = ["alt-up"]
+"editor.line_move_down" = ["alt-down"]
+"editor.line_comment" = ["ctrl-k ctrl-c"]
+"go.bookmark_toggle" = ["ctrl-k ctrl-k"]
+"go.bookmark_next" = ["ctrl-k ctrl-n"]
+"go.bookmark_prev" = ["ctrl-k ctrl-p"]
+"editor.matching_pair" = ["ctrl-]"]
+"editor.lower_case" = ["ctrl-u"]
+"editor.upper_case" = ["ctrl-shift-u"]
+"view.fold_current" = ["ctrl-m ctrl-s"]
+"view.unfold_current" = ["ctrl-m ctrl-e"]
+"edit.cut" = ["ctrl-l"]
+"go.bookmark_set_1" = []
+"go.bookmark_set_2" = []
+"go.bookmark_set_3" = []
+"go.bookmark_set_4" = []
+"go.bookmark_set_5" = []
+"go.bookmark_set_6" = []
+"go.bookmark_set_7" = []
+"go.bookmark_set_8" = []
+"go.bookmark_set_9" = []
+"go.bookmark_goto_1" = []
+"go.bookmark_goto_2" = []
+"go.bookmark_goto_3" = []
+"go.bookmark_goto_4" = []
+"go.bookmark_goto_5" = []
+"go.bookmark_goto_6" = []
+"go.bookmark_goto_7" = []
+"go.bookmark_goto_8" = []
+"go.bookmark_goto_9" = []
+
+# 맥: 한 타짜리는 mac_ctrl 로 ⌘(줄 지우기 ⇧⌘L, 줄 끝까지 지우기 ⌘⌦, 위에 줄 넣기 ⌘↩, 소문자 ⌘U·대문자 ⇧⌘U, 오려 두기 ⌘L, 짝 괄호 ⌘]).
+# 두 타 조합(책갈피 ⌃K ⌃K·⌃K ⌃N·⌃K ⌃P, 접기 ⌃M ⌃S·⌃M ⌃E)은 ⌘K 가 명령 찾기라 Ctrl 그대로 둔다. 주석만 맥 Visual Studio 가 쓰는 ⌘/.
+[macos]
+"editor.line_comment" = ["cmd-/"]

@@ -1,0 +1,193 @@
+# 53-context-menus.md(문맥 메뉴) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 항목 이름은 resources/i18n/ko/*.ftl 의 action-<명령 ID(. -> -)> 값과 같다(ftl 파일 = 아래 source 에 줄 번호).
+# 묶음 구성(누른 자리별 명령·순서)은 src/ui_tests/menu_map.txt(문맥 메뉴 절 160~381줄)의 덤프와 같다.
+# 시험 이름은 src/ui_tests/spot_menu.rs · region_menu.rs · menu_enabled.rs · delphi_parity.rs · k11.rs · home.rs · explorer_vscode.rs 의 함수 이름이다.
+# 「(소스만)」 = 시험이 없고 코드만 근거인 문장.
+
+# ── 소스 편집기 본문: 공통 ──
+
+[[fact]]
+quote = "본문을 오른쪽 클릭하면 커서가 그 자리로 옮겨지고(선택한 텍스트 안은 선택 유지)"
+kind = "behavior"
+source = "시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (누른 자리로 캐럿), selection_group_keeps_the_selection (고른 글 안 오른쪽 누르기는 선택 유지); src/editor_spot_menu.rs:28-29 주석"
+checked = "ab427306"
+
+[[fact]]
+quote = "그 자리의 항목이 맨 위에 붙습니다. 해당하지 않는 항목은 흐리게 두지 않고 감춥니다."
+kind = "behavior"
+source = "src/editor_menu.rs:147-159 fill_editor (누른 자리 묶음을 EDITOR_POPUP 앞에, 묶음 사이 구분선); src/editor_spot_menu.rs:1-4·406-446 groups_for (해당 없는 묶음은 붙이지 않음); 시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (제목 1 에서 「제목 수준 올리기」 없음, 목록 줄에서 지금 종류 없음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "자리가 겹치면 선택, 링크·그림, 표, 코드 블록, 줄 종류, 단어, 문제 순서로 쌓입니다."
+kind = "behavior"
+source = "src/editor_spot_menu.rs:406-446 groups_for (선택 → 링크/그림 → 표 → 코드 블록 → 제목·목록·인용·문단·빈 줄 → 단어 → 문제); 시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place ([LINK, TABLE], [HEADING, WORD], [CODE_BLOCK, WORD]), selection_group_keeps_the_selection ([SELECTION, LIST])"
+checked = "ab427306"
+
+[[fact]]
+quote = "마크다운이 아닌 문서에서는 선택과 단어 항목만 붙습니다."
+kind = "behavior"
+source = "시험 ui_tests::spot_menu::plain_text_tabs_get_no_markdown_groups; src/editor_spot_menu.rs:411-417 groups_for (!markdown: 선택·낱말만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "목록 줄에는 지금 종류로 바꾸는 항목이, 제목 1에는 「제목 수준 올리기」가 나오지 않습니다."
+kind = "behavior"
+source = "시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (목록 줄 [한 단계 안으로, 번호 목록으로, 할 일 목록으로] — 지금 종류와 맨 바깥 항목의 「한 단계 밖으로」 숨김; 제목 1 의 묶음에 「제목 수준 올리기」 없음); 화면 문구 resources/i18n/ko/spotmenu.ftl:17 action-spot-heading_promote = 제목 수준 올리기"
+checked = "ab427306"
+
+[[fact]]
+quote = "그 아래는 늘 같습니다: 실행 취소, 다시 실행 — 잘라내기, 복사 — 붙여넣기, 코드 블록으로 붙여넣기 — 삭제(선택했을 때) — 모두 선택 — 찾기 — 줄 복제, 줄 지우기."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt:168-179 md_editor (100 edit.undo, 110 edit.redo, 200 edit.cut, 210 edit.copy, 300 edit.paste, 310 edit.paste_as_code, 500 edit.delete, 600 edit.select_all, 700 edit.find, 800 editor.line_duplicate, 810 editor.line_delete); 시험 ui_tests::delphi_parity::context_menus_follow_the_original_popups; 삭제는 선택 때만: src/editor_menu.rs:55-57 set_popup_visible_when(edit.delete, write_selection), 시험 ui_tests::menu_enabled (선택이 없으면 「삭제(」 감춤); ftl main.ftl:101-111·cmds.ftl:5·editing.ftl:16·manage.ftl:170·175"
+checked = "ab427306"
+
+# ── 본문 표: 누른 자리별 ──
+
+[[fact]]
+quote = "선택한 텍스트 | 굵게, 기울임, 인라인 코드, 링크 — 선택한 텍스트를 새 문서로... — 같은 단어 모두 선택, 선택한 줄마다 커서"
+kind = "menu"
+source = "시험 ui_tests::spot_menu::selection_group_keeps_the_selection (이름 목록 정확히 일치); src/ui_tests/menu_map.txt:230-237 md_editor_at/selection; ftl main.ftl:41-49 action-format-*, files.ftl:118 action-edit-extract_note = 선택한 텍스트를 새 문서로..., selection.ftl:21-23 (같은 단어 모두 선택·선택한 줄마다 커서)"
+checked = "ab427306"
+
+[[fact]]
+quote = "링크 | 링크 따라가기, 링크 편집... — 주소 복사, 링크 해제(텍스트만 남김)"
+kind = "menu"
+source = "시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (LINK_POPUP 이름 목록 정확히 일치); menu_map.txt:204-208 md_editor_at/link; ftl nav.ftl:18 action-go-follow_link, spotmenu.ftl:3-7"
+checked = "ab427306"
+
+[[fact]]
+quote = "그림 | 그림 편집... — 그림 파일 열기, 경로 복사, 파일 탐색기에서 보기"
+kind = "menu"
+source = "menu_map.txt:199-203 md_editor_at/image; ftl spotmenu.ftl:9-15; 시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (그림 위 = IMAGE_POPUP 한 묶음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "표 | 표 편집... — 표 맞추기, 표 압축 — 행 아래에 넣기, 열 오른쪽에 넣기 — 표를 탭 구분 텍스트로 복사, HTML 표로 바꾸기..."
+kind = "menu"
+source = "시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (TABLE_POPUP 이름 목록 정확히 일치); menu_map.txt:238-245; ftl insert.ftl:16-28 action-table-*"
+checked = "ab427306"
+
+[[fact]]
+quote = "코드 블록 | 코드 복사, 언어 바꾸기... (JSON·XML 글이면 JSON/XML 서식 정리, JSON/XML 한 줄로 줄이기도)"
+kind = "menu"
+source = "menu_map.txt:180-182 md_editor/code, 188-190 md_editor_at/code_block; src/editor_menu.rs:88-95·152-162 (JSON/XML 묶음은 코드 블록 묶음 바로 뒤, code_target_applies); 시험 ui_tests::spot_menu::clicked_place_commands_edit_that_place (코드 복사 = 울타리 안 본문), body_groups_follow_the_clicked_place (코드 블록 위 묶음); ftl spotmenu.ftl:37-39, structure.ftl:85·87 (JSON/XML 서식 정리·한 줄로 줄이기). JSON/XML 묶음 표시 조건은 소스만"
+checked = "ab427306"
+
+[[fact]]
+quote = "제목 줄 | 제목 수준 올리기, 제목 수준 내리기, 본문으로 바꾸기 — 이 절 선택, 이 절 접기, 이 절 복사 — 제목 번호 매기기..."
+kind = "menu"
+source = "시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (HEADING_POPUP 이름 목록: 제목 1 이라 올리기만 빠짐); menu_map.txt:191-198; ftl spotmenu.ftl:17-26·44-46"
+checked = "ab427306"
+
+[[fact]]
+quote = "목록 줄 | 완료로 표시 또는 미완료로 표시 — 한 단계 안으로, 한 단계 밖으로 — 글머리 기호 목록으로, 번호 목록으로, 할 일 목록으로"
+kind = "menu"
+source = "menu_map.txt:209-216 md_editor_at/list; 시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (목록 묶음 모양), paragraph_quote_task_and_word_groups_edit_that_place (할 일 표시); 할 일 항목일 때 반대 상태 하나만: src/editor_spot_menu.rs:331-333 set_popup_visible_when(task_check/task_uncheck); ftl spotmenu.ftl:27-36·48-51"
+checked = "ab427306"
+
+[[fact]]
+quote = "인용 줄 | 인용 풀기"
+kind = "menu"
+source = "menu_map.txt:228-229 md_editor_at/quote; 시험 ui_tests::spot_menu::paragraph_quote_task_and_word_groups_edit_that_place; ftl spotmenu.ftl:52"
+checked = "ab427306"
+
+[[fact]]
+quote = "보통 문단 줄 | 제목 1로, 제목 2로, 제목 3으로 — 글머리 기호 목록으로, 번호 목록으로, 할 일 목록으로 — 인용으로, 코드 블록으로"
+kind = "menu"
+source = "시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (PARAGRAPH_POPUP 이름 목록 정확히 일치); menu_map.txt:217-225; ftl spotmenu.ftl:54-62"
+checked = "ab427306"
+
+[[fact]]
+quote = "빈 줄 | 표 삽입..., 그림 삽입..., 링크 삽입..., 다이어그램 삽입"
+kind = "menu"
+source = "시험 ui_tests::spot_menu::blank_lines_offer_insert_items (이름 목록 정확히 일치); menu_map.txt:183-187; ftl spotmenu.ftl:68-74"
+checked = "ab427306"
+
+[[fact]]
+quote = "단어 | 이 단어 찾기, 같은 단어 모두 선택"
+kind = "menu"
+source = "시험 ui_tests::spot_menu::body_groups_follow_the_clicked_place (WORD_POPUP 이름 목록), plain_text_tabs_get_no_markdown_groups (어느 탭에서나); menu_map.txt:246-248; ftl spotmenu.ftl:64-66"
+checked = "ab427306"
+
+[[fact]]
+quote = "고칠 수 있는 문제가 있는 줄 | 이 문제 수정"
+kind = "menu"
+source = "시험 ui_tests::spot_menu::problem_lines_offer_a_fix_in_body_and_gutter (본문에 PROBLEM_POPUP, 그 줄만 수정); menu_map.txt:226-227; ftl spotmenu.ftl:41 action-spot-fix_problem = 이 문제 수정"
+checked = "ab427306"
+
+# ── 그 밖의 자리 ──
+
+[[fact]]
+quote = "줄 번호·북마크 칸 | 이 줄 북마크 설정/해제, 다음 북마크, 이전 북마크, 북마크 모두 지우기 — 이 줄로 이동, 이 줄 선택, 이 줄 복사, 이 줄 복제, 이 줄 지우기, 이 문제 수정(문제가 있는 줄만) — 줄 번호"
+kind = "menu"
+source = "시험 ui_tests::region_menu::gutter_right_click_shows_line_menu_and_keeps_caret (이름 목록 정확히 일치: 문제 수정 제외), spot_menu::problem_lines_offer_a_fix_in_body_and_gutter (문제 없는 줄에는 「이 문제 수정」 없음); menu_map.txt:262-273; ftl regionmenu.ftl:2-19, editing.ftl:20-24, cmds.ftl:27"
+checked = "ab427306"
+
+[[fact]]
+quote = "줄 번호 칸, 접기 칸, 미니맵, 스크롤바는 커서와 선택을 옮기지 않고 누른 줄이나 자리에 일합니다."
+kind = "behavior"
+source = "시험 ui_tests::region_menu::gutter_right_click_shows_line_menu_and_keeps_caret (선택 0..1 유지, 누른 줄 3 에 북마크), scrollbar_right_click_scrolls_without_moving_the_caret, minimap_right_click_shows_minimap_menu (캐럿 그대로), fold_column_right_click_folds_that_section"
+checked = "ab427306"
+
+[[fact]]
+quote = "접기 칸 | 이 구역 접기 또는 이 구역 펼치기 — 모두 접기, 모두 펼치기, 제목 수준까지 접기 — 접기 여백"
+kind = "menu"
+source = "시험 ui_tests::region_menu::fold_column_right_click_folds_that_section (펼친 구역이면 「이 구역 접기」만, 「제목 수준까지 접기」 하위 메뉴 있음); menu_map.txt:249-261; ftl regionmenu.ftl:10-13·36, editing.ftl:36·38, cmds.ftl:31. 모두 접기·모두 펼치기·접기 여백 항목은 소스만(menu_map 덤프)"
+checked = "ab427306"
+
+[[fact]]
+quote = "미니맵 | 여기로 이동 — 맨 위로, 맨 아래로 — 미니맵"
+kind = "menu"
+source = "시험 ui_tests::region_menu::minimap_right_click_shows_minimap_menu (끝 항목 = 미니맵); menu_map.txt:278-282; ftl regionmenu.ftl:20-26, cmds.ftl:37"
+checked = "ab427306"
+
+[[fact]]
+quote = "스크롤바 | 여기로 스크롤 — 맨 위로, 맨 아래로 — 한 페이지 위로, 한 페이지 아래로(세로). 가로는 맨 왼쪽으로, 맨 오른쪽으로"
+kind = "menu"
+source = "시험 ui_tests::region_menu::scrollbar_right_click_scrolls_without_moving_the_caret (세로), horizontal_scrollbar_right_click_shows_horizontal_menu (가로); menu_map.txt:274-277·283-288; ftl regionmenu.ftl:22-35"
+checked = "ab427306"
+
+[[fact]]
+quote = "문서 탭 | 문서 닫기, 다른 탭 닫기, 오른쪽 탭 닫기, 저장한 탭 닫기, 모두 닫기 — 탭 고정 — 경로 복사, 파일 탐색기에서 보기 — 탭 그룹을 오른쪽에 나누기, 탭 그룹을 아래에 나누기"
+kind = "menu"
+source = "menu_map.txt:371-381 md_tabs (100 file.close ~ 410 window.split_down); 시험 ui_tests::k11::tab_menu_close_many_pin_copy_and_recent (닫기·고정·오른쪽 닫기 동작), delphi_parity::context_menus_follow_the_original_popups (문서 주소 복사 없음); ftl main.ftl:11 action-file-close, files.ftl:48-60, nav.ftl:5-7"
+checked = "ab427306"
+
+[[fact]]
+quote = "탐색기 파일 | 열기, 링크로 등록 — 잘라내기, 복사, 붙여넣기 — 경로 복사, 상대 경로 복사, 파일 탐색기에서 보기 — 이름 바꾸기..., 휴지통으로..."
+kind = "menu"
+source = "menu_map.txt:289-301 md_explorer/file (열기 100, 링크로 등록 110, 잘라내기·복사·붙여넣기 200~220, 경로 복사 300·310, 보기 320, 이름 바꾸기 500, 삭제 900); ftl files.ftl:11-155 (action-explorer-open=열기, link_document=링크로 등록, delete=휴지통으로...); 시험 ui_tests::explorer_vscode::active_document_is_revealed_and_files_copy_paste_by_command (복사·붙여넣기 명령). 메뉴 모양 전체 대조 시험 없음(소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "탐색기 폴더·작업 폴더 줄 | 새 파일..., 새 폴더...(도구 줄에는 없습니다)와 파일 항목. 작업 폴더 줄에는 폴더 열기..., 숨김 파일 보이기, 작업 폴더에서 닫기 등이 더해집니다"
+kind = "menu"
+source = "menu_map.txt:302-332 md_explorer/folder·md_explorer/root (root: 새 파일 100, 새 폴더 110, file.open_folder 150, 숨김 파일 보이기 410, 작업 폴더에서 닫기 500, 위로/아래로 이동 510·520); 시험 ui_tests::explorer_vscode::explorer_new_file_and_folder_are_context_menu_only (도구 줄에 새 파일·새 폴더 버튼 없음, 문맥 메뉴에는 있음); ftl files.ftl:7-9·19-21, main.ftl:96. 폴더가 파일 항목을 포함한다는 것은 menu_map 덤프(소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "목차 항목, 문제 창 줄 | 목차는 제목, 그림, 표, 묶음 머리 줄마다 다릅니다. 문제 창에는 이동, 미리보기, 이 문제 수정, 빠른 수정..., 메시지 복사가 있습니다"
+kind = "menu"
+source = "목차: 시험 ui_tests::outline_problems::outline_context_menu_by_row_kind, menu_map.txt:333-363 (md_outline_figure·group·heading·table); 문제 창: src/problems_panel.rs:218-235 context_menu, 시험 ui_tests::outline_problems::problems_panel_fixes_one_problem (이 문제 수정); ftl problems.ftl problems-menu-go·preview·fix-one·quick-fix·copy (이동·미리보기·이 문제 수정·빠른 수정...·메시지 복사, problems.ftl:20~)"
+checked = "ab427306"
+
+[[fact]]
+quote = "미리보기 | 복사(선택했을 때만), 모두 선택 — 찾기, 다음 찾기·이전 찾기(찾은 곳이 있을 때만) — 내보내기..."
+kind = "menu"
+source = "시험 ui_tests::menu_enabled::preview_popup_dims_copy_and_find_steps_without_selection_or_matches (고른 글 없으면 복사 흐림, 찾은 곳 없으면 다음·이전 흐림, 모두 선택은 늘 켜짐), delphi_parity::context_menus_follow_the_original_popups (PREVIEW_POPUP 명령 순서); menu_map.txt:364-370; ftl export.ftl:6 action-file-export = 내보내기..."
+checked = "ab427306"
+
+# ── 메뉴 막대에 없는 항목 ──
+
+[[fact]]
+quote = "메뉴 막대에서 뺀 명령은 문맥 메뉴에서 씁니다. 선택한 텍스트를 새 문서로..., JSON/XML 서식 정리, 링크 따라가기, 표 편집·표 맞추기 같은 표 명령, 모두 접기·제목 수준까지 접기가 그렇습니다. 명령 팔레트(Ctrl+K)에도 있습니다."
+kind = "behavior"
+source = "src/menu_layout.rs trim_menu_bar (unplace: edit.extract_note, edit.code_format, edit.code_minify, go.follow_link, table.row_below·col_right·compact·copy_tsv, view.fold_all·unfold_all·fold_level_1~6 — 주석 「명령·단축키·명령 팔레트·문맥 메뉴는 그대로」); src/ui_tests/menu_map.txt 1~158 (메뉴 막대에 table.edit·table.fit·table.to_html 도 없음); 등록에 hidden_in_palette 없음: src/compose_cmd.rs:115, src/structure/code_format.rs:26-27, src/nav_links.rs:263, src/insert.rs:100-106, src/editing/folding.rs:33·36. 팔레트에 나오는지 확인하는 시험은 없다(소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "이 단어 찾기, 이 절 선택, 코드 복사, 링크 해제(텍스트만 남김), 주소 복사, 이 줄 복제처럼 누른 자리에서만 하는 항목은 문맥 메뉴에만 있고 명령 팔레트에도 없습니다."
+kind = "behavior"
+source = "src/editor_spot_menu.rs:194 cmd(...).hidden_in_palette() (spot.* 전부), src/editor_region_menu.rs:100-127 (editor.gutter_*·scroll_* hidden_in_palette); 메뉴 막대에는 menu_map.txt 1~158 에 spot.*·editor.gutter_* 없음. 시험 없음(소스만)"
+checked = "ab427306"

@@ -1,0 +1,23 @@
+[package]
+name = "lumi-theme"
+description = "테마 토큰(원색 → 의미 → 컴포넌트)과 GPUI 테마 적용. 값은 IntelliJ Islands(Apache-2.0)에서 생성"
+version = "0.1.0"
+edition.workspace = true
+# 코드는 우리 것(MIT OR Apache-2.0). themes/*.json 의 값은 JetBrains intellij-community(Apache-2.0)에서
+# 변환했다. NOTICE 를 본다.
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+gpui-kit = { workspace = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = { workspace = true }
+
+[dev-dependencies]
+# 갤러리 예제의 SQL 에디터가 SQL 문법을 쓴다.
+gpui-kit = { workspace = true, features = ["tree-sitter"] }

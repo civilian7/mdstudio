@@ -1,0 +1,15 @@
+# PDF·Word 내보내기가 파일을 쓴다(HWPX 내보내기는 숨겼다 — `export::HANCOM_EXPORT`, 되살리면 단계를 다시 넣는다)
+id = "SC-EXP-02"
+title = "PDF·Word 내보내기"
+cases = ["MD-EXP-002", "MD-EXP-003"]
+
+steps = [
+  { open = "fixtures/report.md" },
+  { command = "file.export_pdf" },
+  { key = "enter" },
+  { wait_file = "report.pdf" },
+  { settle = true },
+  { command = "file.export_docx" },
+  { key = "enter" },
+  { wait_file = "report.docx" },
+]

@@ -1,0 +1,49 @@
+[package]
+name = "lumi-mcp-bridge"
+version = "0.1.0"
+description = "stdio ↔ Streamable HTTP 다리: stdio 만 지원하는 MCP 클라이언트를 MDStudio MCP 서버(127.0.0.1)에 잇는다. 토큰은 OS 키 저장소에서 읽는다."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[[bin]]
+name = "lumi-mcp-bridge"
+path = "src/main.rs"
+
+# MDStudio 배포판(MDStudio.MCP.exe): 동작은 위와 같고 아이콘·파일 설명만 MDStudio(src/mdstudio_mcp.rs, build.rs)
+[[bin]]
+name = "mdstudio-mcp"
+path = "src/mdstudio_mcp.rs"
+test = false
+
+[dependencies]
+tokio = { workspace = true, features = ["io-std", "io-util", "net", "time"] }
+serde_json = "1"
+# 루프백 평문 HTTP/1.1 만(src/http.rs). reqwest 를 쓰면 기능 합침으로 TLS 가 통째로 링크된다(docs/31 3.4). 잠금 파일에 있는 판
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+# `--verify-server`: 무작위 nonce·HMAC-SHA256 검증(docs/93 M9)
+ring = "0.17"
+
+# 앱과 같은 OS 키 저장소(서비스 MDStudio, 계정 mcp-token, src/secret.rs)
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security_Credentials"] }
+
+[target.'cfg(not(windows))'.dependencies]
+keyring = "4.2"
+
+[dev-dependencies]
+# 시험의 중계 가짜 서버, 앱(keyring)이 쓴 값을 다리가 읽는지
+reqwest = { version = "0.13", default-features = false }
+rustls = { version = "0.23.45", default-features = false, features = ["ring", "std"] }
+keyring = "4.2"
+tokio = { workspace = true, features = ["process", "time"] }
+
+[lints]
+workspace = true
+
+[build-dependencies]
+# Windows exe icon + version info (rc.exe); same version GPUI already uses
+embed-resource = "3"

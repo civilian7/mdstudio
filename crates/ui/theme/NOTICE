@@ -1,0 +1,43 @@
+lumi-theme 고지 (NOTICE)
+
+이 크레이트의 `themes/islands-dark.json`, `themes/islands-light.json` 에 담긴 색·치수 값은
+JetBrains s.r.o. 의 IntelliJ IDEA 소스에서 가져와 변환한 것이다.
+
+  원저작물   IntelliJ IDEA (JetBrains/intellij-community)
+  저작권     Copyright (C) JetBrains s.r.o.
+  주소       https://github.com/JetBrains/intellij-community
+  라이선스   Apache License, Version 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+  기준 커밋  facf403338f27999a983900b052ff328c3bb1796
+
+  사용한 원본 파일 (모두 위 커밋, 저장소 기준 경로)
+    platform/platform-resources/src/themes/islands/ManyIslandsDark.theme.json
+    platform/platform-resources/src/themes/islands/ManyIslandsLight.theme.json
+    platform/platform-resources/src/themes/islands/IslandSchemeDark.xml
+    platform/platform-resources/src/themes/expUI/expUI_dark.theme.json
+    platform/platform-resources/src/themes/expUI/expUI_light.theme.json
+    platform/platform-resources/src/themes/expUI/expUI_light_with_light_header.theme.json
+    platform/platform-resources/src/themes/expUI/expUI_lightScheme.xml
+    platform/platform-resources/src/DefaultColorSchemesManager.xml   (Darcula, Default 색 구성표)
+
+  원본 저장소의 NOTICE.txt
+    This software includes code from IntelliJ IDEA
+    Copyright (C) JetBrains s.r.o.
+    https://www.jetbrains.com/idea/
+
+변경 사실 (Apache-2.0 4(b))
+  값은 `tools/gen_theme.py` 가 변환했다. 변경 내용:
+    - 이름 있는 색 참조와 부모 테마·부모 색 구성표 상속을 풀어 #RRGGBB[AA] 로 적었다.
+    - 우리의 토큰 구조(palette / semantic / component / editor / syntax / metrics)로 다시 배열했다.
+    - 원본에 없는 값(예: 그리드의 제출 전 변경 셀 색, 글꼴 후보, 일부 간격)은 우리가 정했고,
+      각 토큰의 출처는 JSON 의 `sources` 표에 `colors:`, `ui:`, `scheme:`(원본 키) 또는 `ours`(우리 값)로 남겼다.
+    - 글자 대비(4.5:1)를 맞추려고 원본 값 일부를 바꿨다(2026-10-25, `gen_theme.py` 의 `LUMI_FIXES`):
+      다크 선택 줄 색(selection-bg-active blue-50 → blue-40), 그리드 NULL 글자(text-secondary → text-muted),
+      라이트 오류·경고·성공 글자(-80 → -70 단계). 해당 토큰의 `sources` 에 "ours:lumi 보정 … (원본 …)" 으로 남겼다.
+    - 크기 토큰 tab_height·title_bar_height·toolbar_height 는 원본(40) 대신 이 앱 화면의 실제 값(30·34·32)을 쓴다.
+  원본 파일 자체는 이 저장소에 들어 있지 않다.
+
+JetBrains 의 상표·로고·서비스 이름은 이 라이선스에 포함되지 않는다. 이 프로젝트는 JetBrains 와 관련이 없다.
+(저장소의 LICENSE.txt "JetBrains Open-Source Build Terms" 는 JetBrains 가 배포하는 오픈소스 빌드 제품에
+적용되는 조건이다. 소스 파일의 라이선스는 Apache-2.0 이다.)
+
+Apache License 2.0 전문: https://www.apache.org/licenses/LICENSE-2.0

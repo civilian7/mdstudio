@@ -1,0 +1,14 @@
+# AI 채팅 도구 창: 첫 실행에 열려 있다(2026-11-20) → 토글로 닫고 다시 열기·새 대화(제공자 호출 없음)
+id = "SC-AI-01"
+title = "AI 채팅 창 열기"
+cases = ["MD-AI-001"]
+
+steps = [
+  { assert_panel = "ai_chat" },
+  { command = "view.toggle_ai_chat" },
+  { assert_panel = { id = "ai_chat", shown = false } },
+  { command = "view.toggle_ai_chat" },
+  { assert_panel = "ai_chat" },
+  { command = "ai.new_chat" },
+  { assert_panel = "ai_chat" },
+]

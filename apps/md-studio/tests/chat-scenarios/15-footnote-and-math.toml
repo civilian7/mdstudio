@@ -1,0 +1,50 @@
+# 쓰기: 각주를 달고(insert_footnote) 수식을 넣는다(insert_math).
+id = "footnote-and-math"
+title = "각주와 수식 넣기"
+category = "write"
+
+[[doc]]
+name = "노트.md"
+text = """
+# 물리 노트
+
+질량과 에너지는 서로 바뀔 수 있다.
+
+끝.
+"""
+
+[session]
+scope = "current"
+write = true
+review = false
+permission = "allow"
+
+[[turn]]
+user = "'질량과 에너지는 서로 바뀔 수 있다.' 문장 끝에 '출처: 사내 위키'라는 각주를 달고, 그 문단 아래에 수식 E=mc^2 를 블록 수식으로 넣어 줘"
+
+[[turn.model]]
+call = "insert_footnote"
+args = { text = "출처: 사내 위키", line = 3, column = 21 }
+confirm = "allow"
+
+[[turn.model]]
+call = "insert_math"
+args = { tex = "E=mc^2", block = true, line = 4, column = 1 }
+confirm = "allow"
+
+[[turn.model]]
+say = "각주와 블록 수식을 넣었습니다."
+
+[turn.expect]
+doc_contains = ["[^1]", "출처: 사내 위키", "$$", "E=mc^2"]
+undo_steps = 2
+answer_contains = ["각주"]
+chat_error = false
+any_of_tools = [["insert_footnote", "edit_document", "insert_text"], ["insert_math", "edit_document", "insert_text"]]
+live_doc_contains = ["[^", "출처: 사내 위키", "E=mc^2"]
+
+[[turn.expect.results]]
+ok = true
+
+[[turn.expect.results]]
+ok = true

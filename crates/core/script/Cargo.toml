@@ -1,0 +1,22 @@
+[package]
+name = "lumi-script"
+description = "스크립트 엔진(rquickjs/QuickJS-ng)을 가두는 크레이트: 전용 스레드·한도·취소·호스트 모듈·값 변환 (docs/26 6.1, docs/27 8.4)"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+# JS 엔진(quickjs-ng 0.16.2 번들, MIT). 저장소에서 rquickjs 에 기대는 곳은 이 크레이트뿐이다(docs/26 6.1).
+# 기능: std + loader(ES 모듈 `import`, docs/27 S2 — 이름 풀기·읽기는 호스트가 한다. 새 빌드 의존은 relative-path 2.0.3(MIT/Apache-2.0,
+# 잠금 파일에 이미 있던 판)뿐). 매크로·async 는 쓰지 않는다(동기 API — docs/27 5.1).
+rquickjs = { version = "0.14.0", default-features = false, features = ["std", "loader"] }
+rust_decimal.workspace = true
+chrono.workspace = true
+log = "0.4"
+
+[dev-dependencies]

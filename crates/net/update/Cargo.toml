@@ -1,0 +1,40 @@
+[package]
+name = "lumi-update"
+description = "업데이트 확인(docs/41): 정적 매니페스트 JSON 읽기·semver 비교·확인 주기 판단. 툴킷 독립, 읽기 전용 GET 한 번"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+lumi-rest = { path = "../rest" }
+# 잠금 파일에 이미 있는 판(semver 1.0.28)
+semver = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 서명 검증(docs/41): rustls 가 이미 쓰는 ring 0.17, base64 0.22, sha2 0.10 — 모두 잠금 파일에 있던 판
+ring = "0.17"
+base64 = "0.22"
+sha2 = "0.10"
+# GitHub 릴리스 zip 풀기(docs/50): 잠금 파일에 이미 있는 판(zip 8.6.0, calamine·rust_xlsxwriter 가 쓴다), deflate 만
+zip = { version = "8", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+# 설치 준비(install::prepare): 풀기·검사를 블로킹 풀에서 돌린다. 두 앱이 이미 쓰는 런타임
+tokio = { workspace = true }
+log = "0.4"
+
+[target.'cfg(windows)'.dependencies]
+# 적용 보조 모드: 옛 프로세스가 끝나기를 기다린다(OpenProcess·WaitForSingleObject). 잠금 파일에 있는 판
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_System_Threading", "Win32_System_Diagnostics_Debug"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["rt-multi-thread", "macros", "net", "io-util", "time"] }
+tempfile = "3"
+
+[[example]]
+name = "release-sign"
+# 라이선스 발급 도구 왕복 시험(keygen → issue → verify)을 `cargo test -p lumi-update`에서 돌린다
+test = true
+
+[lints]
+workspace = true

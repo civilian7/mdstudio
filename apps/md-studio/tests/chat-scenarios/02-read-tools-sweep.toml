@@ -1,0 +1,141 @@
+# 읽기 도구 전부: 문서를 여러 각도로 살핀다(상황·목록·목차·선택·문제·통계·구조·기호·찾기·링크·연결 문서·앞맺음).
+id = "read-tools-sweep"
+title = "문서 점검 — 읽기 도구 13개 모두"
+category = "read"
+
+[[doc]]
+name = "설계.md"
+text = """
+---
+title: 설계 메모
+tags: [설계, 초안]
+links:
+  - 참고.md
+---
+# 설계 메모
+
+구조는 [개요](#개요)와 [없는 절](#없는-절)을 본다.
+
+## 개요
+
+모듈은 셋이다. 
+
+| 이름 | 역할 |
+|---|---|
+| core | 계산 |
+
+## 세부
+
+끝.
+"""
+
+[session]
+scope = "current"
+write = false
+permission = "allow"
+
+[[turn]]
+user = "이 문서를 전체적으로 점검해 줘. 구조, 문제, 링크, 통계를 알려 줘"
+
+[[turn.model]]
+call = "get_context"
+
+[[turn.model]]
+call = "list_documents"
+
+[[turn.model]]
+call = "get_outline"
+
+[[turn.model]]
+call = "get_selection"
+
+[[turn.model]]
+call = "get_problems"
+
+[[turn.model]]
+call = "get_stats"
+
+[[turn.model]]
+call = "get_ast"
+args = { types = ["table", "link"] }
+
+[[turn.model]]
+call = "find_symbols"
+args = { query = "화살표", limit = 5 }
+
+[[turn.model]]
+call = "search_document"
+args = { query = "모듈" }
+
+[[turn.model]]
+call = "check_links"
+
+[[turn.model]]
+call = "get_links"
+
+[[turn.model]]
+call = "get_front_matter"
+
+[[turn.model]]
+say = "제목 3개, 표 1개입니다. 「없는 절」 링크가 깨져 있고 줄 끝 공백이 1곳 있습니다."
+
+[turn.expect]
+doc_unchanged = true
+answer_contains = ["깨져"]
+chat_error = false
+any_of_tools = [["get_outline", "read_document"], ["check_links", "get_problems"]]
+
+# get_context
+[[turn.expect.results]]
+ok = true
+
+# list_documents
+[[turn.expect.results]]
+ok = true
+
+# get_outline
+[[turn.expect.results]]
+ok = true
+contains = ["개요", "세부"]
+
+# get_selection
+[[turn.expect.results]]
+ok = true
+
+# get_problems — 줄 끝 공백(MD009)
+[[turn.expect.results]]
+ok = true
+contains = ["MD009"]
+
+# get_stats
+[[turn.expect.results]]
+ok = true
+
+# get_ast
+[[turn.expect.results]]
+ok = true
+contains = ["table"]
+
+# find_symbols
+[[turn.expect.results]]
+ok = true
+
+# search_document
+[[turn.expect.results]]
+ok = true
+contains = ["모듈은 셋이다"]
+
+# check_links — 없는 앵커
+[[turn.expect.results]]
+ok = true
+contains = ["없는-절"]
+
+# get_links
+[[turn.expect.results]]
+ok = true
+contains = ["참고.md"]
+
+# get_front_matter
+[[turn.expect.results]]
+ok = true
+contains = ["title", "설계 메모", "tags"]

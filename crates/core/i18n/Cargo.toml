@@ -1,0 +1,17 @@
+[package]
+name = "lumi-i18n"
+description = "키 기반 문구 카탈로그(영어 폴백)"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+fluent-bundle = "0.16"
+unic-langid = "0.9"
+log = "0.4"
+fluent-syntax = "0.12"

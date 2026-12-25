@@ -1,0 +1,15 @@
+# 다이어그램 견본 넣기, 스니펫 창 열기
+id = "SC-INS-03"
+title = "다이어그램 넣기와 스니펫 창"
+cases = ["MD-INS-005", "MD-INS-007"]
+
+steps = [
+  { set_text = "‸" },
+  { focus_editor = true },
+  { command = "insert.diagram" },
+  { assert_contains = "```mermaid" },
+  { command = "edit.insert_snippet_file" },
+  { settle = true },
+  { assert_dialog = true },
+  { close_dialog = true },
+]

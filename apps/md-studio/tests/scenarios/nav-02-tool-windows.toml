@@ -1,0 +1,18 @@
+# 도구 창 켜고 끄기: 목차·탐색기·문제·플러그인·AI 채팅
+id = "SC-NAV-02"
+title = "도구 창 토글"
+cases = ["MD-NAV-003", "MD-NAV-005", "MD-LINT-001", "MD-WIN-001"]
+
+steps = [
+  { set_text = "# 하나\n\n## 둘\n" },
+  { command = "view.toggle_outline" },
+  { assert_panel = "outline" },
+  { command = "view.toggle_explorer" },
+  { assert_panel = "explorer" },
+  { command = "view.toggle_problems" },
+  { assert_panel = "problems" },
+  { command = "tools.scripts" },
+  { assert_panel = "plugins" },
+  { command = "view.toggle_ai_chat" },
+  { assert_panel = "ai_chat" },
+]

@@ -1,0 +1,13 @@
+# 고치는 플러그인: 문서를 바로 고치고 알림 「N곳을 고쳤습니다」
+id = "SC-PLUG-01"
+title = "고치는 플러그인 결과 알림"
+cases = ["MD-PLUG-001"]
+
+steps = [
+  { set_text = "이번Release는 GitHub저장소에\n" },
+  { plugin = "cjk-spacing" },
+  { assert_text = "이번 Release는 GitHub 저장소에\n" },
+  { assert_toast = "2곳을 수정했습니다" },
+  { plugin = "tidy-whitespace" },
+  { assert_toast = "바꿀 곳이 없습니다" },
+]

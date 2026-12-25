@@ -1,0 +1,18 @@
+# 탭 그룹 나누기·다음 그룹·합치기
+id = "SC-WIN-01"
+title = "탭 그룹 나누고 합치기"
+cases = ["MD-WIN-002"]
+
+steps = [
+  { open = "fixtures/a.md" },
+  { open = "fixtures/b.md" },
+  { assert_tab_count = 3 },
+  { command = "window.split_right" },
+  { assert_enabled = "window.join_groups" },
+  { command = "window.focus_next_group" },
+  { command = "window.move_to_other_group" },
+  { assert_enabled = "window.join_groups" },
+  { command = "window.join_groups" },
+  { assert_disabled = "window.join_groups" },
+  { assert_tab_count = 3 },
+]

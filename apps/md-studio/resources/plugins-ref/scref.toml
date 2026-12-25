@@ -1,0 +1,249 @@
+# 플러그인(JS) API 표: 플러그인 편집기의 자동 완성·마우스 설명의 원천(`src/plugin_assist.rs`, 형식은 `lumi-jsassist` — SQLStudio jsref.toml 과 같다).
+# 근거: modules/scripts/src/prelude.js(`sc` 객체), host.rs·hostapi.rs(앱 기능), 도움말 42-plugins.md. 바뀌면 함께 고친다.
+# `sc.invoke('이름', …)` 의 이름(앱 기능)은 이 표가 아니라 `md_studio_scripts::OPS` 에서 온다(`plugin_assist::invoke_names`).
+# 바깥 편집기용 TypeScript 선언은 sc.d.ts(같은 폴더) — 이 표·OPS 와 어긋나면 시험 `dts_covers_every_op_and_api_entry` 가 실패한다.
+
+[complete.receivers]
+sc = "Sc"
+app = "ScApp"
+status = "ScStatus"
+util = "ScUtil"
+secrets = "ScSecrets"
+storage = "ScStorage"
+workspace = "ScWorkspace"
+console = "console"
+
+[complete.globals]
+sc = "Sc"
+console = "console"
+
+[[entry]]
+name = "sc"
+kind = "global"
+sig = "sc: Sc"
+ko = "플러그인 API. 동작을 등록하고 앱 기능을 부른다."
+en = "The plugin API: register operations and call app functions."
+
+[[entry]]
+name = "sc.operation"
+kind = "method"
+sig = "sc.operation(name, async (args, ctx) => { … })"
+ko = "동작을 등록한다. name 은 manifest.json 의 operations 에 적은 이름."
+en = "Registers an operation. The name must be listed under operations in manifest.json."
+
+[[entry]]
+name = "sc.invoke"
+kind = "method"
+sig = "sc.invoke(name, args?) → Promise<object>"
+ko = "앱 기능을 부른다(text.get · text.replace · document.new · template.new · snippet.insert · app.describe …). 권한은 manifest.json 의 permissions."
+en = "Calls an app function (text.get, text.replace, document.new, template.new, snippet.insert, app.describe …). Permissions come from manifest.json."
+
+[[entry]]
+name = "sc.command"
+kind = "method"
+sig = "sc.command({ name, caption, operation })"
+ko = "명령 정보를 적어 둔다(지금은 보이기만 한다)."
+en = "Declares a command (informational for now)."
+
+[[entry]]
+name = "sc.notify"
+kind = "method"
+sig = "sc.notify(text, level?) → Promise<{ shown }>"
+ko = "실행이 끝난 뒤 알림을 띄운다. level: info · success · warning · error."
+en = "Shows a notification after the run. level: info, success, warning, error."
+
+[[entry]]
+name = "sc.UsageError"
+kind = "class"
+sig = "throw new sc.UsageError(text)"
+ko = "쓸 수 없는 상황(커서가 표 밖 …)을 사용 안내로 알린다 — 오류가 아니라 정보 알림 한 줄로 끝난다."
+en = "Reports an unusable situation (cursor outside a table …) as guidance, not a failure: ends with one info notification."
+
+[[entry]]
+name = "sc.app"
+kind = "property"
+returns = "ScApp"
+sig = "sc.app: ScApp"
+ko = "앱 구성 읽기·앱 명령 실행(권한 app.read · app.commands)."
+en = "Read the app layout and run app commands (permissions app.read, app.commands)."
+
+[[entry]]
+name = "sc.status"
+kind = "property"
+returns = "ScStatus"
+sig = "sc.status: ScStatus"
+ko = "상태 표시줄의 이 플러그인 칸(권한 ui.status)."
+en = "This plugin's status bar item (permission ui.status)."
+
+[[entry]]
+name = "sc.findings"
+kind = "property"
+returns = "ScFindings"
+sig = "sc.findings: ScFindings"
+ko = "점검형 플러그인의 발견 사항 — 실행이 끝나면 「점검 결과」 탭에 이 플러그인 이름으로 묶여 보인다(권한 없이)."
+en = "Findings of a check plugin — shown in the Check Results panel, grouped under this plugin (no permission)."
+
+[[entry]]
+name = "findings.add"
+kind = "method"
+sig = "sc.findings.add(item | items[]) → Promise<{ added, total, dropped }>"
+ko = "발견 사항을 더한다. 항목 = { message, severity?: 'error'|'warning'|'info', file?, doc?, line?, col? }(줄·칸 1부터, 위치를 비우면 지금 문서). 빈 배열 = 「문제 없음」(이 플러그인의 지난 결과를 지운다). 한 실행 1,000개까지."
+en = "Adds findings. Item = { message, severity?: 'error'|'warning'|'info', file?, doc?, line?, col? } (1-based; no place = the active document). An empty array means \"no problems\" (clears this plugin's previous results). Up to 1,000 per run."
+
+[[entry]]
+name = "sc.util"
+kind = "property"
+returns = "ScUtil"
+sig = "sc.util: ScUtil"
+ko = "위치 계산 도우미."
+en = "Position helpers."
+
+[[entry]]
+name = "sc.secrets"
+kind = "property"
+returns = "ScSecrets"
+sig = "sc.secrets: ScSecrets"
+ko = "manifest.json 의 secrets 에 적은 비밀값."
+en = "Secrets declared under secrets in manifest.json."
+
+[[entry]]
+name = "app.describe"
+kind = "method"
+sig = "sc.app.describe(part?) → Promise<{ app, commands, menus, workspace, events }>"
+ko = "앱 구성 사본. part 로 한 부분만: app · commands · menus · workspace · events."
+en = "A snapshot of the app layout. Pass part for one section: app, commands, menus, workspace, events."
+
+[[entry]]
+name = "app.run"
+kind = "method"
+sig = "sc.app.run(commandId) → Promise<{ queued }>"
+ko = "앱 명령 실행을 요청한다(실행이 끝난 뒤 차례대로). app.describe 의 commands 에 있는 것만."
+en = "Queues an app command (run after the plugin ends). Only commands listed by app.describe."
+
+[[entry]]
+name = "status.set"
+kind = "method"
+sig = "sc.status.set(text, tooltip?) → Promise<{ text }>"
+ko = "상태 표시줄 칸의 글을 정한다(60자까지)."
+en = "Sets the status bar item text (up to 60 characters)."
+
+[[entry]]
+name = "status.clear"
+kind = "method"
+sig = "sc.status.clear() → Promise<{ text }>"
+ko = "상태 표시줄 칸을 지운다."
+en = "Clears the status bar item."
+
+[[entry]]
+name = "util.range"
+kind = "method"
+sig = "sc.util.range(text, startUtf16, endUtf16) → { start: { line, column }, end: { line, column } }"
+ko = "UTF-16 위치 둘을 text.replace 가 받는 범위로 바꾼다."
+en = "Turns two UTF-16 offsets into the range text.replace expects."
+
+[[entry]]
+name = "secrets.get"
+kind = "method"
+sig = "sc.secrets.get(name) → string"
+ko = "비밀값을 읽는다(선언한 이름만, 값이 없으면 오류)."
+en = "Reads a secret (declared names only; throws when it has no value)."
+
+[[entry]]
+name = "fetch"
+kind = "function"
+sig = "fetch(url, { method?, headers?, body? }) → Promise<Response>"
+ko = "인터넷 요청. manifest.json 의 network 에 적은 곳만 접속한다."
+en = "An HTTP request. Only hosts listed under network in manifest.json are reachable."
+
+[[entry]]
+name = "console.log · warn · error"
+kind = "method"
+sig = "console.log(...values)"
+ko = "출력에 한 줄을 적는다."
+en = "Writes a line to the output."
+
+[[entry]]
+name = "app.locale"
+kind = "method"
+sig = "sc.app.locale() → Promise<string>"
+ko = "앱 화면 언어 코드('ko' · 'en' …). 권한 없이 쓴다 — 만드는 글·알림을 앱 언어로 쓸 때."
+en = "The app's UI language code ('ko', 'en' …). No permission needed — use it to write generated text in the app language."
+
+[[entry]]
+name = "sc.storage"
+kind = "property"
+returns = "ScStorage"
+sig = "sc.storage: ScStorage"
+ko = "이 플러그인의 작은 저장소(실행 사이에 남는다, 64KB·키 256개). 평문이므로 비밀값은 넣지 않는다(sc.secrets)."
+en = "This plugin's small key-value store (kept between runs, 64 KB, 256 keys). Plain text — never store secrets (use sc.secrets)."
+
+[[entry]]
+name = "storage.get"
+kind = "method"
+sig = "sc.storage.get(key, fallback?) → Promise<any>"
+ko = "값을 읽는다. 없으면 fallback."
+en = "Reads a value, or fallback when the key is missing."
+
+[[entry]]
+name = "storage.set"
+kind = "method"
+sig = "sc.storage.set(key, value) → Promise<{ size }>"
+ko = "값을 적는다(JSON 으로 바꿀 수 있는 값). 실행이 성공으로 끝난 뒤 파일에 쓴다."
+en = "Stores a JSON-serializable value. Written to disk after the run succeeds."
+
+[[entry]]
+name = "storage.delete"
+kind = "method"
+sig = "sc.storage.delete(key) → Promise<boolean>"
+ko = "키를 지운다(있었으면 true)."
+en = "Deletes a key (true when it existed)."
+
+[[entry]]
+name = "storage.keys"
+kind = "method"
+sig = "sc.storage.keys() → Promise<string[]>"
+ko = "적어 둔 키들."
+en = "The stored keys."
+
+[[entry]]
+name = "storage.clear"
+kind = "method"
+sig = "sc.storage.clear() → Promise<boolean>"
+ko = "저장소를 비운다."
+en = "Empties the store."
+
+[[entry]]
+name = "sc.workspace"
+kind = "property"
+returns = "ScWorkspace"
+sig = "sc.workspace: ScWorkspace"
+ko = "작업 폴더·열린 문서 폴더의 파일(탭을 열지 않고). 권한 workspace.read · workspace.write."
+en = "Files in the workspace folders and the folders of open documents, without opening tabs. Permissions workspace.read, workspace.write."
+
+[[entry]]
+name = "workspace.files"
+kind = "method"
+sig = "sc.workspace.files({ folder?, exts?, max? }) → Promise<{ roots, files: [{ path, rel, root, name, size }], truncated }>"
+ko = "파일 목록(기본 마크다운, 최대 2000개 — max 로 5000까지). .git·node_modules 는 건너뛴다."
+en = "Lists files (Markdown by default, up to 2000 — max raises it to 5000). Skips .git and node_modules."
+
+[[entry]]
+name = "workspace.read"
+kind = "method"
+sig = "sc.workspace.read(path) → Promise<string>"
+ko = "문서 파일을 읽는다(파일 하나 4MB, 한 실행 합계 64MB)."
+en = "Reads a document file (4 MB per file, 64 MB per run)."
+
+[[entry]]
+name = "workspace.exists"
+kind = "method"
+sig = "sc.workspace.exists(paths) → Promise<(boolean | null)[]>"
+ko = "파일이 있는지(닿을 수 없는 곳은 null)."
+en = "Whether files exist (null for places outside reach)."
+
+[[entry]]
+name = "workspace.write"
+kind = "method"
+sig = "sc.workspace.write(path, text) → Promise<{ queued }>"
+ko = "이 실행에서 읽은 파일을 고쳐 쓴다(끝난 뒤 앱이 쓴다 — 그 사이 바뀐 파일은 건너뛴다)."
+en = "Rewrites a file read in this run (written after the run; files changed meanwhile are skipped)."

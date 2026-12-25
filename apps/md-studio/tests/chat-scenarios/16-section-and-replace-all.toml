@@ -1,0 +1,56 @@
+# 쓰기: 구역을 통째로 옮기고(section move_up) 낱말을 모두 바꾼다(replace_all all=true).
+id = "section-and-replace-all"
+title = "구역 옮기기와 모두 바꾸기"
+category = "write"
+
+[[doc]]
+name = "기획.md"
+text = """
+# 기획서 초안
+
+## 본문
+
+이 초안은 검토 전이다.
+
+## 부록
+
+초안의 참고 자료.
+"""
+
+[session]
+scope = "current"
+write = true
+review = false
+permission = "allow"
+
+[[turn]]
+user = "'부록' 절을 '본문' 절 위로 옮기고, 문서의 '초안'을 모두 '최종안'으로 바꿔 줘"
+
+[[turn.model]]
+call = "section"
+args = { action = "move_up", heading = "부록" }
+confirm = "allow"
+
+[[turn.model]]
+call = "replace_all"
+args = { old = "초안", new = "최종안", all = true }
+confirm = "allow"
+
+[[turn.model]]
+say = "부록 절을 본문 위로 옮기고 '초안' 3곳을 '최종안'으로 바꿨습니다."
+
+[turn.expect]
+doc_contains = ["# 기획서 최종안", "이 최종안은 검토 전이다.", "최종안의 참고 자료."]
+doc_not_contains = ["초안"]
+doc_order = ["## 부록", "## 본문"]
+undo_steps = 2
+answer_contains = ["옮기"]
+chat_error = false
+any_of_tools = [["section", "edit_document"], ["replace_all", "edit_document"]]
+live_doc_contains = ["# 기획서 최종안", "이 최종안은 검토 전이다."]
+
+[[turn.expect.results]]
+ok = true
+
+[[turn.expect.results]]
+ok = true

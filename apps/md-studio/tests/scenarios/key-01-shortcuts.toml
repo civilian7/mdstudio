@@ -1,0 +1,18 @@
+# 기본 단축키가 명령에 닿는다(Ctrl+N 새 문서, Ctrl+B 굵게, Ctrl+W 닫기) — 키는 `secondary-`(Windows Ctrl · 맥 ⌘, 앱 키 표와 같은 표기)
+id = "SC-KEY-01"
+title = "기본 단축키"
+cases = ["MD-KEY-001"]
+
+steps = [
+  { focus_editor = true },
+  { key = "secondary-n" },
+  { assert_tab_count = 2 },
+  { set_text = "«굵게»" },
+  { focus_editor = true },
+  { key = "secondary-b" },
+  { assert_text = "**굵게**" },
+  { set_text = "" },
+  { focus_editor = true },
+  { key = "secondary-w" },
+  { assert_tab_count = 1 },
+]

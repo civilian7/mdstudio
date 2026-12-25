@@ -1,0 +1,245 @@
+# 30-export.md(내보내기) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 메뉴 경로·단축키는 시험 ui_tests::manual_text::manual_menu_paths_exist_in_the_menus / manual_shortcuts_match_the_menu_default_keys 가 인벤토리와 대조한다.
+# 시험 이름은 src/ui_tests/export_dialog.rs · flows.rs · q16.rs · textbundle.rs · p15.rs 의 함수 이름이다. 소스만 근거인 동작은 source 에 「(소스만)」 을 붙였다.
+
+# ── 열기와 형식 ──
+
+[[fact]]
+quote = "**파일 > 내보내기**(Ctrl+E)를 클릭하면 「내보내기」 창이 열립니다."
+kind = "menu"
+source = "src/menu_layout.rs:171 (trim_menu_bar 가 내보내기 하위 메뉴만 뺀다); src/export.rs:85 file.export menu(menus::FILE, 330); src/ui_tests/menu_map.txt:29 file 330 file.export; crates/ui/shell/locales/ko/shell.ftl:4 menu-file = 파일; resources/i18n/ko/export.ftl:6 action-file-export = 내보내기...; 시험 ui_tests::export_dialog::export_dialog_swaps_only_the_extension (run_command file.export)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "(Ctrl+E)"
+kind = "key"
+source = "src/export.rs:85 key(\"secondary-e\"); 시험 ui_tests::delphi_parity::restored_original_keys_dispatch_from_the_editor (ctrl-e → file.export)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "「내보내기」 창"
+kind = "screen"
+source = "resources/i18n/ko/export.ftl:21 export-title = 내보내기; src/export/dialog.rs:491 form_dialog(\"HelpExport\", export.title)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "왼쪽 목록에서 형식을 선택하면 오른쪽에 그 형식의 칸이 나옵니다."
+kind = "behavior"
+source = "src/export/dialog.rs:357 file_body / :386 clip_body (선택한 갈래의 칸을 그린다); src/export/dialog.rs:116-121 entries (목록); 시험 ui_tests::export_dialog::export_list_titles_fit_in_ko_and_en (왼쪽 목록 「내보내기」 창)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "인라인 스타일 HTML"
+kind = "screen"
+source = "modules/export/src/targets.rs ExportKind::ALL (목록 차례); resources/i18n/ko/export.ftl:45-53 export-kind-pdf·html·docx·textpack·pandoc·inline·plain; src/export/dialog.rs:118-121 (ALL 에서 클립보드 갈래는 목록 파일 쪽, Pandoc 은 조건부)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "미리보기 모양대로 저장합니다. 한글 글꼴이 들어갑니다"
+kind = "behavior"
+source = "resources/i18n/ko/export.ftl:55 export-note-pdf = 미리보기 모양대로 PDF로 저장합니다(한글 글꼴 포함); src/export.rs:191-194 (PDF 글꼴 세트); 시험 ui_tests::flows::export_html_and_pdf_write_files (%PDF 머리)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "스타일과 그림을 담은 HTML 파일 하나입니다"
+kind = "behavior"
+source = "resources/i18n/ko/export.ftl:56 export-note-html; src/export.rs:179 HtmlOptions embed_images: true (소스만, 그림 담기는 시험 없음)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "Word나 Pandoc 없이 저장합니다"
+kind = "behavior"
+source = "resources/i18n/ko/export.ftl:59 export-note-docx = Word 문서로 저장합니다. Word나 Pandoc이 없어도 됩니다.; 시험 ui_tests::q16::export_docx_is_listed_without_pandoc_and_writes_a_word_document (Pandoc 끈 채 목록에 있고 .docx 를 짓는다)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "본문과 그림을 zip 파일 하나에 담은 사본입니다. 지금 문서는 그대로입니다"
+kind = "behavior"
+source = "resources/i18n/ko/export.ftl:60 export-note-textpack; src/bundle_save.rs:290 export_textpack_to (TextPack 은 문서 탭에서 짓는다); 시험 ui_tests::textbundle::export_textpack_makes_a_copy (zip 항목, 지금 문서 그대로)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "PDF·HTML·Word·Pandoc은 명령 팔레트(Ctrl+K)에서도 실행할 수 있습니다."
+kind = "behavior"
+source = "src/export.rs:85-100 명령 등록(file.export_pdf·html·docx·pandoc, 명령별 open_with_kind); crates/ui/shell/src/registry.rs:162 in_palette 기본 true; crates/ui/shell/src/palette/view.rs:182 (in_palette 항목만 목록); 시험 ui_tests::flows::export_html_and_pdf_write_files (file.export_html·file.export_pdf 명령은 저장 창 없이 그 형식으로 연다)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "명령 팔레트(Ctrl+K)"
+kind = "key"
+source = "resources/i18n/ko/scripts.ftl:171 (명령 팔레트(Ctrl+K)); 시험 ui_tests::p15::original_keys_for_snippet_and_settings (app.command_palette = secondary-k)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "이 명령들은 메뉴 막대에는 없습니다."
+kind = "behavior"
+source = "src/menu_layout.rs:171 (EXPORT_MENU 하위 메뉴를 메뉴 막대에서 뺀다, 명령은 그대로); src/export.rs:87-100 (하위 메뉴 등록 그대로)"
+checked = "2770dbfd"
+
+# ── 파일로 내보내기 ──
+
+[[fact]]
+quote = "파일 형식은 저장 창 없이 정한 자리에 바로 씁니다."
+kind = "behavior"
+source = "src/export/dialog.rs:submit (파일 갈래는 OS 저장 창 없이 write_export); 시험 ui_tests::export_dialog::export_dialog_writes_directly_and_opens (「저장 창을 띄우지 않는다」), flows::export_html_and_pdf_write_files"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "이름 칸의 확장자가 그 형식의 것으로 바뀌고, 고친 이름은 그대로 남습니다."
+kind = "behavior"
+source = "src/export/dialog.rs:267-279 select (swap_ext, 이름 부분 유지); 시험 ui_tests::export_dialog::export_dialog_swaps_only_the_extension (고친 「새 이름」 유지)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "「폴더」와 「파일 이름」"
+kind = "screen"
+source = "resources/i18n/ko/export.ftl:24 export-folder = 폴더; :25 export-file_name = 파일 이름"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "**[찾아보기...]**"
+kind = "screen"
+source = "crates/core/i18n/locales/ko/common.ftl:38 common-browse = 찾아보기...; src/export/dialog.rs:357 file_body (path_field browse)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "저장한 파일을 바로 열려면 「내보낸 뒤 열기」를 켭니다."
+kind = "behavior"
+source = "resources/i18n/ko/export.ftl:26 export-open_after; src/export.rs:273 open_after && safe_to_open → open_with_system; 시험 ui_tests::export_dialog::export_dialog_writes_directly_and_opens (SystemOpener 로 열림)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "실행 파일은 열지 않습니다."
+kind = "limit"
+source = "src/export.rs:273 (safe_to_open 판정); src/export/target_path.rs:105 safe_to_open (실행 파일 확장자는 false)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "**[확인]** 버튼을 클릭합니다. Enter 키로도 실행합니다."
+kind = "behavior"
+source = "src/export/dialog.rs:497-504 open_inner (주 단추 main = common.ok → 확인); resources/i18n/ko/common.ftl (crates/core/i18n/locales/ko/common.ftl:3 common-ok = 확인); 시험 ui_tests::export_dialog::export_dialog_writes_directly_and_opens (press enter)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "「저장했습니다: …」 알림에 저장한 경로가 나옵니다."
+kind = "screen"
+source = "resources/i18n/ko/export.ftl:70 export-saved = 저장했습니다: { $path }; src/export.rs:242-282 write_export (성공 알림)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "같은 이름의 파일이 있으면 「파일 덮어쓰기」 창이 먼저 묻습니다. 처음 선택은 「취소」입니다."
+kind = "behavior"
+source = "resources/i18n/ko/export.ftl:29-31 export-overwrite_title·export-overwrite·export-overwrite_ok; crates/core/i18n/locales/ko/common.ftl:4 common-cancel = 취소; src/export/dialog.rs:514-562 submit (path.exists → confirm::open_destructive); 시험 ui_tests::export_dialog::export_dialog_asks_before_overwriting (처음 초점 = 취소, Enter 는 취소)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "쓸 수 없는 이름(`\\ / : * ? \" < > |`, `CON` 같은 예약 이름)이면 칸 아래에 이유가 나오고 **[확인]** 버튼이 흐려집니다."
+kind = "behavior"
+source = "resources/i18n/ko/export.ftl:36-40 export-err_name_char·end·reserved·long·blocked; src/export/dialog.rs:319-345 target (Problem::Name); src/export/dialog.rs:497-500 (ready = !file || target.is_ok → disabled); 시험 ui_tests::export_dialog::export_dialog_rejects_bad_names (?, CON, 빈 이름, |)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "확장자를 적지 않으면 형식의 확장자가 붙습니다."
+kind = "behavior"
+source = "src/export/dialog.rs:319-345 target (final_name(name, entry.ext())); 시험 ui_tests::export_dialog::export_dialog_swaps_only_the_extension (「확장자 없음」 → .docx)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "Pandoc은 확장자로 형식을 정하므로 직접 적습니다."
+kind = "behavior"
+source = "resources/i18n/ko/export.ftl:41 export-err_name_noext = 확장자를 입력하세요(예: .docx, .epub).; src/export/dialog.rs:319-345 (Pandoc 은 check_name(.., ext none) → 확장자 필수); resources/i18n/ko/export.ftl:61 export-note-pandoc"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "기본 폴더는 문서가 저장된 폴더입니다. 저장하지 않은 문서는 마지막으로 내보낸 폴더를 씁니다."
+kind = "behavior"
+source = "src/export/dialog.rs:152-162 default_dir (문서 폴더 → last_dir → 기본 문서 폴더 → 홈); 시험 ui_tests::export_dialog::export_dialog_swaps_only_the_extension (기본 폴더 = 문서 폴더); 저장 안 한 문서의 last_dir 경로는 소스만(시험 없음)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "마지막으로 고른 형식·폴더·「내보낸 뒤 열기」는 다음에도 그대로 남습니다."
+kind = "behavior"
+source = "src/media_prefs.rs:73-86 ExportPrefs (설정 [export] last_kind·last_dir·open_after); src/export/dialog.rs:477-485 open_inner (마지막 갈래 선택), :543-549 submit (remember); 시험 ui_tests::export_dialog::export_dialog_writes_directly_and_opens (다시 열면 HtmlFile·열기 체크 유지)"
+checked = "2770dbfd"
+
+# ── 붙여넣기 형식 ──
+
+[[fact]]
+quote = "인라인 스타일 HTML과 순수 HTML은 파일을 만들지 않고 클립보드에 복사합니다."
+kind = "behavior"
+source = "modules/export/src/targets.rs is_clipboard (InlineHtml·PlainHtml); src/export/dialog.rs:514-530 submit (클립보드 갈래 → put_html); src/export.rs:326 put_html (소스만, 복사 시험 없음)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "「복사했습니다」 알림이 나옵니다."
+kind = "screen"
+source = "resources/i18n/ko/export.ftl:82 export-copied = 복사했습니다. 붙여넣을 편집기에 붙여넣으세요."
+checked = "2770dbfd"
+
+[[fact]]
+quote = "그림은 「그림 #N.」 자리 표시자로 바뀝니다."
+kind = "behavior"
+source = "resources/i18n/ko/export.ftl:83 export-copied_images; src/export.rs:312-315 clipboard_html (인라인 갈래는 inline_html 의 image_count, 소스만)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "순수 HTML은 스타일 태그를 가진 온전한 HTML 문서이며, 그림을 문서 안에 넣습니다."
+kind = "behavior"
+source = "src/export.rs:315 clipboard_html PlainHtml embed_images: true (소스만, 시험 없음); resources/i18n/ko/export.ftl:63 export-note-plain"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "미리보기는 긴 문서의 앞부분만 보여 줍니다(약 64KB 또는 600줄)."
+kind = "limit"
+source = "src/export/dialog.rs:209-210 PREVIEW_MAX_BYTES 64*1024, PREVIEW_MAX_LINES 600; src/export/dialog.rs:281-310 refresh (preview_excerpt); resources/i18n/ko/export.ftl:67 export-preview_cut = 미리보기는 앞부분만 보여 줍니다."
+checked = "2770dbfd"
+
+[[fact]]
+quote = "복사는 문서 전체를 대상으로 합니다."
+kind = "behavior"
+source = "src/export/dialog.rs:514-530 submit (doc.clone 전체 text), src/export/dialog.rs:281-310 refresh (미리보기만 head 로 자름) (소스만)"
+checked = "2770dbfd"
+
+# ── Pandoc 형식 ──
+
+[[fact]]
+quote = "**설정 > 시스템 > 외부 도구**"
+kind = "menu"
+source = "src/ext/settings_ui.rs:94 Page::ExternalTools => Page::Network (시스템 쪽 아래); resources/i18n/ko/system.ftl:4 mdsys-page = 시스템; resources/i18n/ko/media.ftl:122 mdtools-title = 외부 도구; 경로 검사는 ui_tests::manual_text::check_paths 의 설정 창 머리(설정)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "「Pandoc 사용」을 켭니다."
+kind = "screen"
+source = "resources/i18n/ko/p15.ftl:15 mdtools-pandoc-use = Pandoc 사용; src/external_tools.rs:88-96 pandoc_enabled·set_use_pandoc"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "「경로」 칸에 Pandoc 실행 파일을 적습니다. 칸을 비워 두면 자동으로 찾습니다."
+kind = "behavior"
+source = "resources/i18n/ko/media.ftl:125-126 mdtools-pandoc-path = 경로, mdtools-pandoc-auto = 비우면 자동으로 찾기; src/external_tools.rs:50-51 pandoc_path (비우면 자동으로 찾기); src/export.rs:73-80 pandoc() (설정한 경로가 먼저)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "Pandoc을 쓰는 형식(ODT·EPUB 등)은 Pandoc 사용을 켜고 실행 파일을 찾을 수 있을 때만 목록에 나옵니다."
+kind = "behavior"
+source = "src/export/dialog.rs:117-121 entries (Pandoc 은 pandoc_in 이 있을 때만); src/export.rs:65-70 pandoc_in (pandoc_enabled 가 꺼져 있으면 없음); src/external_tools.rs:88-92 pandoc_enabled; 시험 ui_tests::q16::export_docx_is_listed_without_pandoc_and_writes_a_word_document (Pandoc 끈 채 목록에 Pandoc 없음)"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "이름 칸에 확장자를 직접 적습니다(예: `.epub`). 확장자가 형식을 정합니다."
+kind = "behavior"
+source = "resources/i18n/ko/export.ftl:61 export-note-pandoc (확장자로 형식을 정한다); src/export.rs:242-260 write_export → md_studio_export::pandoc::export (path 의 확장자); 시험 ui_tests::q16::export_pandoc_runs_the_executable_with_expected_args"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "Pandoc이 2분 안에 끝나지 않으면 실패로 알립니다."
+kind = "limit"
+source = "resources/i18n/ko/export.ftl:80 export-pandoc_timeout = Pandoc이 2분 안에 끝나지 않았습니다.; modules/export/src/pandoc.rs:21 TIMEOUT = 120초"
+checked = "2770dbfd"
+
+[[fact]]
+quote = "Pandoc 2.15 이상이 필요합니다. 더 오래된 Pandoc은 쓸 수 없습니다."
+kind = "limit"
+source = "resources/i18n/ko/export.ftl:81 export-pandoc_too_old (안전 모드 2.15 이상); src/export.rs:283 pandoc_error (P::TooOld)"
+checked = "2770dbfd"

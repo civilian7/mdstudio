@@ -1,0 +1,15 @@
+# 열린 문서 사이 이동: 창 > 열린 문서 N, 다음·이전 문서
+id = "SC-NAV-03"
+title = "열린 문서 사이 이동"
+cases = ["MD-NAV-006"]
+
+steps = [
+  { open = ["fixtures/a.md", "fixtures/b.md"] },
+  { assert_title = "b.md" },
+  { command = "window.doc_1" },
+  { assert_title = "a.md" },
+  { command = "go.next_document" },
+  { assert_title = "b.md" },
+  { command = "go.prev_document" },
+  { assert_title = "a.md" },
+]

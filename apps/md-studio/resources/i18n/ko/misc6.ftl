@@ -1,0 +1,32 @@
+## MDStudio 6차 B 나머지: 읽기 전용 거절·문서 가져오기·루트 폴더 고르기 등(기록 비교 문구는 2026-11-13 Git 기능과 함께 지웠다).
+doc-read_only_refused = 읽기 전용 문서입니다 — 편집하려면 편집 > 읽기 전용을 끄세요.
+docimp-no_text = 이 PDF에는 텍스트 레이어가 없습니다(스캔한 문서). 글자 인식(OCR)을 거친 PDF나 원본(아래한글·Word)을 가져오세요.
+docimp-unknown = 아래한글(.hwp·.hwpx)·Word(.docx)·Excel(.xlsx·.xls)·ODS·PDF 문서가 아닙니다.
+docimp-locked = 이 형식의 암호 문서는 가져올 수 없습니다. 암호를 푼 뒤 다시 가져오세요.
+docimp-distribution = 배포용 문서는 본문이 암호화되어 있어 가져올 수 없습니다.
+docimp-too_large = 문서가 너무 큽니다.
+action-explorer-pick_root = 루트 폴더 바꾸기...
+action-explorer-pick_root-key = G
+folderpick-title = 루트 폴더 선택
+folderpick-choose = 이 폴더를 루트로
+folderpick-where = 위치:
+folderpick-drives = 드라이브
+folderpick-empty = 하위 폴더가 없습니다.
+folderpick-read_failed = 폴더를 읽지 못했습니다: { $message }
+folderpick-hint = ↑↓ 선택 · → 또는 더블클릭 = 들어가기 · ← = 위로 · Enter = 선택한 폴더를 루트로
+docimp-pandoc_filter = Pandoc이 읽는 문서(ODT·EPUB·RTF·LaTeX·HTML …)
+docimp-need_pandoc = 이 형식은 Pandoc으로 가져옵니다. Pandoc을 직접 설치하세요.
+docimp-pandoc_failed = Pandoc으로 바꾸지 못했습니다: { $message }
+docimp-pw-title = 암호 문서
+docimp-pw-body = 이 문서는 열기 암호가 걸려 있습니다. 암호를 넣으면 가져옵니다(암호는 저장하지 않습니다).
+docimp-pw-wrong = 암호가 맞지 않습니다. 다시 입력하세요.
+docimp-pw-label = 암호
+docimp-pw-open = 가져오기
+action-explorer-go_up = 상위 폴더로
+action-explorer-go_up-key = U
+action-help-homepage = 홈페이지
+action-help-homepage-key = H
+action-help-privacy = 개인정보 처리방침
+action-help-privacy-key = P
+action-help-store_update = 업데이트 확인(Microsoft Store)
+action-help-store_update-key = U

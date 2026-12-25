@@ -1,0 +1,255 @@
+# 52-markdown.md(마크다운 문법 요약) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# 앱 실행 확인은 안 함. 시험 이름은 src/ui_tests/*.rs · modules/*/src 안 #[test] · 포크 markdown.rs 의 함수 이름이다. 소스만 = 시험 없이 코드만 근거.
+# 메뉴 경로·단축키는 ui_tests::manual_text 가 인벤토리와 대조한다. 화면 문구 「…」 는 resources/i18n/ko/look.ftl 값과 같다.
+
+[[fact]]
+quote = "줄 끝 공백 두 개 또는 `\\` | 문단 안 줄 바꿈(그냥 줄을 바꾸면 공백)"
+kind = "behavior"
+source = "시험 포크 text::format::markdown::tests::test_soft_break_reflows_to_space (한 번 줄 바꿈 = 공백), test_soft_break_reflows_while_hard_break_survives (강제 줄 바꿈은 줄로 남음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "`~~취소선~~`"
+kind = "behavior"
+source = "modules/preview/src/lib.rs:parse_options (gfm_strikethrough_single_tilde=false, 취소선은 `~~` 만); 시험 md-studio-preview syntax_ext_tests::sub_and_sup (`~~지움~~` → del)"
+checked = "ab427306"
+
+[[fact]]
+quote = "미리보기의 상자를 클릭하면 원문의 `[ ]`·`[x]`가 바뀝니다"
+kind = "behavior"
+source = "시험 ui_tests::preview_syntax::extended_syntax_renders_in_the_preview (toggle_task 로 `- [ ]` → `- [x]`, 상자 안 할 일 포함)"
+checked = "ab427306"
+
+[[fact]]
+quote = "NOTE·TIP·IMPORTANT·WARNING·CAUTION 다섯 종류"
+kind = "behavior"
+source = "시험 md-studio-preview callout::tests::github_alert·colors_match_original (다섯 종류), plain_quotes_are_not_alerts (그 밖 이름은 보통 인용); 그리기 src/preview_ext.rs:534 (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "표지 뒤 글은 제목이 됩니다"
+kind = "behavior"
+source = "시험 md-studio-preview callout::tests::title_case_and_fold_marker (`>[!warning]- 조심` → 제목 조심)"
+checked = "ab427306"
+
+[[fact]]
+quote = "고정폭 글꼴, 복사 버튼"
+kind = "behavior"
+source = "src/preview_ext.rs:707 code_copy_button (툴팁 resources/i18n/ko/preview.ftl:16 prv-code-copy = 복사) — 소스만, 시험 없음. 고정폭은 포크 CodeBlock 그리기(소스만, 확인 약함)"
+checked = "ab427306"
+
+[[fact]]
+quote = "`문장[^1]`과 `[^1]: 본문`. 참조는 위첨자 번호, 클릭하면 정의로 갑니다"
+kind = "behavior"
+source = "시험 md-studio-preview footnote::tests::numbers_follow_first_reference (번호는 처음 나온 차례), superscripts (위첨자 번호); src/preview_ext.rs:543-575 FootnoteRef (jump_to_footnote) — 그리기·클릭은 소스만, 시험 없음"
+checked = "ab427306"
+
+[[fact]]
+quote = "맨 위 `---`로 감싼 `이름: 값` 줄이 목록으로 보입니다"
+kind = "behavior"
+source = "포크 crates/component/src/text/frontmatter.rs:70-81 render (DescriptionList 이름·값, 소스만); modules/preview/src/lib.rs:parse_options constructs.frontmatter=true; 시험 없음"
+checked = "ab427306"
+
+[[fact]]
+quote = "**도구 > 설정 > 미리보기**의 「문서 위 속성 표시」로 숨길 수 있습니다"
+kind = "screen"
+source = "resources/i18n/ko/look.ftl:24 mdlook-preview-properties, :14 mdlook-preview-section = 미리보기; src/preview_more.rs:23-24·55-57 Props::render (SHOW_PROPS 꺼지면 빈 칸) — 소스만. 메뉴 경로는 20-preview 가 같은 경로를 씀"
+checked = "ab427306"
+
+[[fact]]
+quote = "머리글 행은 음영으로 보이고, 머리글 칸이 모두 비면 머리글 행을 그리지 않습니다"
+kind = "behavior"
+source = "시험 ui_tests::preview_tables::preview_table_looks_like_the_original (머리글 음영 하나, 빈 머리글 행은 그리지 않음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "칸 안의 `\\|`, `<br>`, 굵게·취소선은 그대로 그려집니다"
+kind = "behavior"
+source = "시험 ui_tests::preview_tables::preview_table_cells_keep_escapes_breaks_and_inline_marks"
+checked = "ab427306"
+
+[[fact]]
+quote = "`:--`는 왼쪽, `--:`는 오른쪽, `:-:`는 가운데 정렬입니다"
+kind = "behavior"
+source = "포크 text/format/markdown.rs Table.column_aligns (GFM 구분 줄, 소스만); 시험 ui_tests::preview_tables 는 정렬 모양을 검사하지 않음"
+checked = "ab427306"
+
+[[fact]]
+quote = "| `$a^2+b^2=c^2$` | 문장 속 수식 |"
+kind = "behavior"
+source = "시험 md-studio-render lib::tests::math_renders_with_baseline (문장 속 baseline), display_math_is_taller_than_inline (`$$`), math_syntax_error_is_reported; 미리보기 쪽 그리기 src/preview_ext.rs:306 (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "| ```` ```mermaid ```` | mermaid 다이어그램 |"
+kind = "behavior"
+source = "시험 md-studio-render lib::tests::kinds_from_fence_language (mermaid·dot·graphviz), mermaid_renders_flowchart_and_respects_max, dot_renders, mermaid_garbage_is_an_error"
+checked = "ab427306"
+
+[[fact]]
+quote = "`$` 바로 안쪽이 공백이거나 닫는 `$` 뒤에 숫자가 오면 수식이 아니라 글자입니다(`$5와 $10`)"
+kind = "behavior"
+source = "시험 md-studio-preview inline_math::tests::pandoc_dollar_rules (`$ a$`·`$5 그리고 $`·`$a$3` 은 수식 아님); 포크 markdown.rs::tests::unclaimed_inline_math_parses_its_span_as_prose"
+checked = "ab427306"
+
+[[fact]]
+quote = "그리지 못한 수식과 다이어그램은 그 자리에 오류 문구가 나옵니다"
+kind = "behavior"
+source = "resources/i18n/ko/preview.ftl:9 prv-math-error·:11 prv-diagram-error; src/preview_ext.rs Slot::Failed 그리기 (소스만, 시험 없음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "링크는 웹(http·https)·메일 주소, 문서 안 `#제목`, 다른 마크다운 문서, `[[…]]`를 클릭해 엽니다. 그 밖의 주소는 열지 않습니다"
+kind = "behavior"
+source = "시험 preview::tests::links_only_open_http_and_anchors (file:·javascript: 은 Blocked), md-studio-preview links::tests::kinds (문서·위키·앵커·URL 갈래); src/preview.rs:704-717 follow_link (mailto 허용, 막힌 주소는 알림, 소스)"
+checked = "ab427306"
+
+[[fact]]
+quote = "`![[문서]]`는 한 줄에 혼자 쓰면 그 문서(또는 `#제목` 부분)를 펼쳐 보여 줍니다"
+kind = "behavior"
+source = "시험 md-studio-preview embed::tests::line_rules (줄 단독만, 그림 확장자는 아님), sections_and_blocks (#제목 절), expands_nested_and_stops_cycles"
+checked = "ab427306"
+
+[[fact]]
+quote = "문서 폴더 안 마크다운만 되고 4단계, 한 문서에 64개까지입니다"
+kind = "limit"
+source = "modules/preview/src/embed.rs:16 MAX_DEPTH=4, :18 MAX_EMBEDS=64; 시험 embed::tests::paths_stay_in_folder_and_markdown_only, depth_limit"
+checked = "ab427306"
+
+[[fact]]
+quote = "**도구 > 설정 > 미리보기**의 「임베드 ![[문서]] 펼치기」로 끕니다"
+kind = "screen"
+source = "resources/i18n/ko/look.ftl:28 mdlook-preview-embeds; src/preview_more.rs:24·28 EMBEDS 플래그 (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "그림은 문서 폴더 안의 파일만 보입니다"
+kind = "limit"
+source = "시험 preview::tests::images_stay_inside_the_document_folder, missing_and_blocked_images_show_a_placeholder"
+checked = "ab427306"
+
+[[fact]]
+quote = "| `==형광==` | 형광펜 |"
+kind = "behavior"
+source = "시험 ui_tests::preview_syntax::extended_syntax_renders_in_the_preview (구분자 `==`·`++` 사라짐); md-studio-preview syntax_ext_tests::mark_and_ins"
+checked = "ab427306"
+
+[[fact]]
+quote = "| `H~2~O` · `9m^2^` | 아래첨자 · 위첨자(안에 공백 없음, `~~`는 취소선) |"
+kind = "behavior"
+source = "시험 ui_tests::preview_syntax::extended_syntax_renders_in_the_preview (H2O·9m2), syntax_ext_tests::sub_and_sup (공백 있으면 첨자 아님)"
+checked = "ab427306"
+
+[[fact]]
+quote = "| `#태그` | 태그 칩 |"
+kind = "behavior"
+source = "시험 syntax_ext_tests::tags_and_block_ids (`#프로젝트` 는 태그, `C#`·`#123` 은 아님), ui_tests::preview_syntax (글자 `#태그` 가 그대로 보임); 칩 모양 src/preview_syntax.rs:105-110 (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "| `%%주석%%` | 숨김(`%%` 한 줄로 감싸면 여러 줄) |"
+kind = "behavior"
+source = "시험 syntax_ext_tests::obsidian_comments (문단 안·여러 줄, 닫는 줄 없으면 그대로), ui_tests::preview_syntax (주석 글자 안 보임)"
+checked = "ab427306"
+
+[[fact]]
+quote = "| `문장 ^블록-id` | 문단 끝 블록 참조(흐리게) |"
+kind = "behavior"
+source = "시험 syntax_ext_tests::tags_and_block_ids (문단 끝만), ui_tests::preview_syntax (^blk-1 보임); 흐림 src/preview_syntax.rs:111-115 opacity 0.4 (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "| `## 제목 {#아이디}` | 제목 아이디 — `[가기](#아이디)`로 이동 |"
+kind = "behavior"
+source = "시험 syntax_ext_tests::attributes (heading_id_line), ui_tests::preview_syntax ({# 제거); 이동 src/preview.rs:722-727 scroll_to_anchor (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "| `![그림](a.png){width=320}` | 그림 크기 |"
+kind = "behavior"
+source = "시험 syntax_ext_tests::attributes (`{width=320 height=200}` → img width·height)"
+checked = "ab427306"
+
+[[fact]]
+quote = "| `:smile:` · `:+1:` · `:)` | 이모지(코드 안은 그대로) |"
+kind = "behavior"
+source = "시험 ui_tests::preview_syntax::emoji_and_abbreviations_render_in_the_preview, syntax_ext_tests::emoji_shortcodes"
+checked = "ab427306"
+
+[[fact]]
+quote = "약어 정의 — 정의 줄은 숨고, 문서의 `HTML`에 점선 밑줄과 풀이 툴팁"
+kind = "behavior"
+source = "시험 ui_tests::preview_syntax::emoji_and_abbreviations_render_in_the_preview (정의 줄 숨김, 풀이 저장); 점선 밑줄·툴팁 src/preview_syntax.rs:117-132 (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "| `<kbd>`·`<b>`·`<i>`·`<u>`·`<del>`·`<mark>` | 해당 서식 |"
+kind = "behavior"
+source = "시험 포크 markdown.rs::tests::inline_html_formatting_tags_pair_across_siblings (b·i·del), inline_html_mark_applies_highlight_colors (mark); kbd·u 는 inline_html_mark 코드만(소스, 시험 없음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "| `<br>` · `<img src=\"a.png\" width=\"32\">` | 줄 바꿈 · 크기를 준 그림 |"
+kind = "behavior"
+source = "시험 포크 markdown.rs::tests::inline_html_formatting_tags_pair_across_siblings (`<br>` → 줄 바꿈), test_inline_html_image_stays_in_markdown_paragraph (width·height)"
+checked = "ab427306"
+
+[[fact]]
+quote = "첫 줄이 괘선(`┌─┐`)인 코드 블록과 ```` ```boxtable ````·```` ```boxtree ````는 줄 사이 틈 없이 그립니다"
+kind = "behavior"
+source = "포크 text/lumi_box_text.rs is_box_text·looks_like_box_table (줄 높이를 글꼴 줄 높이로, 시험 languages_and_auto_detection)"
+checked = "ab427306"
+
+[[fact]]
+quote = "상자 안도 마크다운으로 그려지고, 모르는 이름은 테두리 상자입니다"
+kind = "behavior"
+source = "시험 syntax_ext_tests::box_kinds_and_columns (모르는 이름 BoxKind::Other), boxes_become_fences_with_same_lines, ui_tests::preview_syntax (상자 안 할 일 상자); 테두리 src/preview_syntax.rs 머리 주석 (소스만)"
+checked = "ab427306"
+
+[[fact]]
+quote = "`::: columns` 안에 `::: column` 상자를 두면 한 열씩 나란히 놓입니다"
+kind = "behavior"
+source = "시험 syntax_ext_tests::box_kinds_and_columns (split_columns; 시험 입력은 `::: col`). 열 그리기 src/preview_syntax.rs 머리 주석 (소스만). modules/preview/src/syntax_ext.rs:464 split_columns 는 자식 상자 이름을 가리지 않음"
+checked = "ab427306"
+
+[[fact]]
+quote = "details는 머리를 클릭해 접고 펴며 처음에는 접혀 있습니다"
+kind = "behavior"
+source = "src/preview_syntax.rs:6-7 머리 주석·:264 details_key (소스만, 시험 없음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "HTML `<details><summary>`도 같은 상자로 그립니다"
+kind = "behavior"
+source = "시험 md-studio-preview syntax_ext_tests::html_details_become_fold_boxes (`<details>` → `::: details`)"
+checked = "ab427306"
+
+[[fact]]
+quote = "웹 주소·폴더 밖·저장하지 않은 문서의 그림은 깨진 그림 표시로 나옵니다"
+kind = "limit"
+source = "시험 preview::tests::missing_and_blocked_images_show_a_placeholder"
+checked = "ab427306"
+
+[[fact]]
+quote = "중첩이 지나치게 깊은 문서는 서식 없이 원문 그대로 보이고"
+kind = "limit"
+source = "시험 ui_tests::preview_window::deeply_nested_text_falls_back_to_plain_view"
+checked = "ab427306"
+
+[[fact]]
+quote = "`<script>`·`<style>` 안은 그리지 않습니다"
+kind = "behavior"
+source = "포크 text/format/html.rs:239 style·script => None (소스만, 시험 없음)"
+checked = "ab427306"
+
+[[fact]]
+quote = "제목 기호 뒤에 공백이 없음: `#제목` → `# 제목`."
+kind = "behavior"
+source = "시험 syntax_ext_tests::tags_and_block_ids (`#첫머리 글` 은 제목이 아니라 태그); 규칙 MD018 은 22-problems 근거"
+checked = "ab427306"
+
+[[fact]]
+quote = "**도구 > 문제 자동 수정**(F7)이 고칩니다"
+kind = "menu"
+source = "22-problems.toml 과 같은 메뉴·키; 시험 ui_tests::manual_text 가 인벤토리와 대조"
+checked = "ab427306"

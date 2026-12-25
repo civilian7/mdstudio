@@ -1,0 +1,211 @@
+## MDStudio bundle E: settings, help, AI, scripts, MCP, updates.
+
+menu-tools = Tools
+menu-tools-key = T
+menu-ai = AI
+menu-ai-key = A
+
+## Settings dialog
+mdset-title = Settings
+mdset-page-general = General
+mdset-page-document = Document
+mdset-doc-section = Saving
+mdset-page-view = View
+mdset-page-ai = AI
+mdset-page-mcp = MCP
+mdset-page-update = Updates
+mdset-range_invalid = { $field }: enter a number from { $min } to { $max }.
+mdset-open_file = Open Settings File
+mdset-close = Close
+mdset-next_tab = Applies to tabs opened from now on.
+mdset-user-section = User Information
+mdset-user-name = Name
+mdset-user-org = Organization
+mdset-user-email = Email
+mdset-user-email_invalid = Not an email address.
+mdset-user-hint = Used by the author, organization and email template tokens.
+mdset-font-section = Fonts
+mdset-font-ui_size = UI font size
+mdset-font-editor_size = Editor font size
+mdset-doc-bom = BOM on save
+mdset-doc-eol = Line endings on save
+mdset-doc-keep = Keep the opened file's
+mdset-doc-bom_never = Never
+mdset-doc-bom_always = Always
+mdset-doc-tab_width = Tab width
+mdset-doc-autosave = Autosave interval (s)
+mdset-doc-autosave_hint = 0 = off; saved documents only
+mdset-doc-external = Changed outside
+mdset-doc-external_ask = Ask
+mdset-doc-external_reload = Reload
+mdset-doc-external_ignore = Keep mine
+mdset-view-preview = Show preview
+mdset-view-soft_wrap = Soft wrap
+mdset-ai-provider = Provider
+mdset-ai-url = URL
+mdset-ai-url_invalid = The URL must start with http:// or https:// and cannot contain a user name or password.
+mdset-ai-model = Model
+mdset-ai-max_tokens = Max output tokens
+mdset-ai-key = API key
+mdset-ai-key_placeholder = New key (save empty to delete)
+mdset-ai-key_save = Save Key
+mdset-ai-key_saved = Saved the API key to the OS keychain.
+mdset-ai-key_deleted = Deleted the API key.
+mdset-ai-key_error = Cannot use the OS keychain: { $error }
+mdset-ai-key_checking = Checking the key…
+mdset-ai-key_present = A key is saved.
+mdset-ai-key_absent = No key is saved. Local servers (127.0.0.1) work without a key.
+mdset-ai-privacy = Keys are stored only in the OS keychain, never in the settings file or logs.
+mdset-mcp-enabled = Enable the MCP server
+mdset-mcp-port = Port
+mdset-mcp-allow_write = Allow write tools
+mdset-mcp-share_user = Share user info with AI apps (name, organization, e-mail)
+mdset-mcp-folders = Allowed folders
+mdset-mcp-folders_hint = File tools for AI apps (open, save, export, insert image, search file contents) work only inside allowed folders. Folders opened in the explorer and the folders of open documents are always allowed.
+mdset-mcp-folders_empty = No folders added.
+mdset-mcp-folders_add = Add Folder...
+mdset-mcp-folders_remove = Remove
+mdset-mcp-folders_pick = Choose a folder to allow
+mdset-update-auto = Check for updates at startup
+mdset-update-repo = Release repository
+mdset-update-repo_invalid = Enter owner/repo.
+mdset-update-hint = Leave the repository empty to use the default (civilian7/mdstudio). Checking only reads; nothing is sent. Enter a public key only to add an extra one.
+
+## Help
+action-help-manual = User Guide
+action-help-manual-key = G
+help-title = User Guide
+help-close = Close
+help-group-start = Getting started
+help-group-writing = Writing
+help-group-viewing = Viewing and navigating
+help-group-export = Exporting
+help-group-ai = AI and extensions
+help-group-settings = Settings and reference
+help-group-help = Help
+help-group-tutorials = Tutorials
+
+## Tutorial practice files (the guide's [Open the practice files])
+tutorial-folder = MDStudio Tutorials
+tutorial-title = Practice Files
+tutorial-exists = The practice files for this tutorial are already there ({ $path }). [Yes] copies them again from scratch (your changes are lost); [No] opens what is there as it is.
+tutorial-missing = Could not find the practice files. Please reinstall MDStudio.
+tutorial-no_documents = Could not find your Documents folder, so the practice files cannot be copied.
+tutorial-copy_failed = Could not copy the practice files: { $error }
+tutorial-copied = Copied the practice files to { $path }. Choose a document in this folder from the File > Open dialog.
+tutorial-try-title = Try It
+tutorial-try-done = Ran "{ $path }" from the menu.
+tutorial-try-disabled = "{ $path }" is not available right now. Do the earlier steps first.
+tutorial-try-outside = The current document is outside the practice folder ({ $folder }), so "{ $path }" was not run. To do it on this document, choose it from the menu yourself.
+tutorial-try-save = Save "{ $name }" in the practice folder.
+tutorial-try-save_template = Save your template "{ $name }".
+tutorial-try-no_practice = The practice files for this tutorial have not been copied yet, so "{ $path }" was not run. Click the Open the practice files link at the top of the page first.
+
+## Keymap file
+action-tools-keymap_file = Open Keymap File
+action-tools-keymap_reload = Reload Keymap
+keymap-write_error = Cannot create the keymap file: { $error }
+keymap-read_error = Cannot read the keymap file: { $error }
+keymap-reloaded = Applied { $count } shortcut overrides.
+keymap-dropped = Dropped: { $items }
+
+## AI
+tool-ai_chat = AI Chat
+action-view-toggle_ai_chat = AI Chat
+action-view-toggle_ai_chat-key = C
+action-ai-edit-summarize = Summarize
+action-ai-edit-summarize-key = S
+action-ai-edit-translate_en = Translate to English
+action-ai-edit-translate_en-key = E
+action-ai-edit-translate_ko = Translate to Korean
+action-ai-edit-translate_ko-key = K
+action-ai-edit-polish = Polish Writing
+action-ai-edit-polish-key = P
+action-ai-edit-simplify = Simplify
+action-ai-edit-simplify-key = Y
+action-ai-edit-title = Suggest Titles
+action-ai-edit-title-key = T
+action-ai-edit-structure = Organize into Headings and Lists
+action-ai-edit-structure-key = R
+action-ai-settings = AI Settings...
+action-ai-settings-key = G
+ai-need_selection = Select the text for AI first.
+ai-no_key = No API key. Save one in Tools > Settings... > AI.
+ai-key_store_error = Cannot read the OS keychain: { $error }
+ai-truncated = The answer was cut at the output limit. Raise the max output tokens in Settings.
+ai-cancelled = Stopped.
+ai-doc_changed = The document changed meanwhile, so nothing was inserted. Select again and rerun.
+ai-copy = Copy
+ai-send = Send
+ai-stop = Stop
+ai-writing = AI is writing…
+ai-preview_hint = Nothing changes until you press OK. One Ctrl+Z undoes it.
+ai-chat-placeholder = Type a question and press Enter
+ai-chat-attached = Attached: { $name }
+
+## Scripts
+action-tools-scripts = Plugins
+action-tools-scripts-key = M
+action-tools-script_stop = Stop Plugin
+action-tools-script_stop-key = S
+action-plugin-install = Install Plugin...
+scripts-open_folder = Open Folder
+scripts-no_perms = none
+scripts-busy = Another plugin is running.
+scripts-read_error = Cannot read the extension files: { $error }
+scripts-started = Running plugin '{ $name }'… (Tools > Stop Plugin)
+scripts-failed = Plugin '{ $name }' failed: { $error }
+scripts-result = { $name }: { $summary }
+scripts-done_log = Done: { $name } ({ $secs }s) — { $summary }
+scripts-fixed_spots = fixed { $count } place(s)
+scripts-fixed_doc = changed the document
+scripts-fixed_docs = changed { $count } documents
+scripts-found = { $count } problem(s)
+scripts-found_none = no problems
+scripts-opened_one = opened the result in a new tab
+scripts-opened_many = opened the results in { $count } new tabs
+scripts-nothing = nothing to change
+scripts-undo = Undo
+scripts-undone = { $name }: changes undone.
+scripts-undo_stale = { $name }: { $count } document(s) changed afterwards were not undone (use Undo, Ctrl+Z).
+scripts-skipped = Skipped { $count } document(s) edited while the plugin ran.
+scripts-trust-title = Run Plugin?
+scripts-trust-new = '{ $name }' has never run before.
+scripts-trust-changed = The files of '{ $name }' changed since you allowed it.
+scripts-trust-folder = Folder
+scripts-trust-perms = Permissions
+scripts-trust-sha = Fingerprint
+scripts-trust-warn = Plugins can read and change your documents. Run only ones you trust.
+scripts-trust-allow = Allow and Run
+
+## MCP
+action-tools-mcp_toggle = MCP Server
+action-tools-mcp_toggle-key = M
+action-tools-mcp_claude_desktop = Copy Claude Desktop Config
+mcp-token_error = Cannot store the MCP token in the OS keychain, so the server was not started: { $error }
+status-sponsor = Sponsor
+status-sponsor_tip = If this program helps you, consider sponsoring it — opens GitHub Sponsors
+status-mcp_tip_on = MCP server on
+status-mcp_tip_starting = MCP server starting
+status-mcp_tip_off = MCP server off
+mcp-start_error = Cannot start the MCP server: { $error }
+mcp-copied = Copied the Claude Desktop config snippet. Paste it into claude_desktop_config.json and restart Claude Desktop.
+mcp-copied_off = The MCP server is off. Turn it on in Tools > MCP Server.
+mcp-confirm-title = Document Change by an AI Agent
+mcp-confirm-body = An AI agent wants to change a document ({ $tool }).
+mcp-confirm-doc = Document
+mcp-confirm-warn = If you allow it, the change goes in right away (one Ctrl+Z undoes it). Decline anything you do not expect.
+mcp-confirm-expired = The AI agent stopped waiting, so the request is no longer valid. Nothing was changed.
+
+## Updates
+action-help-check_update = Check for Updates...
+action-help-check_update-key = U
+update-title = New Version
+update-no_repo = No release repository to check. Set one in Tools > Settings... > Updates.
+update-latest = You have the latest version ({ $version }).
+update-error = Cannot check for updates: { $error }
+update-available = Version { $version } is available (you have { $current }).
+
+scripts-open_pending = The document the plugin opened is not open yet, so its changes were not applied: { $path }
+scripts-open_differs = The document differs from what the plugin read (another encoding, or it changed meanwhile), so its changes were not applied: { $path }
+scripts-id_clash = Another plugin uses the same id ({ $id }), so this one was not run. Change the @id or the file name of one of them: { $other }

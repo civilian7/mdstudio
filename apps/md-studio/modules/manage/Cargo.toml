@@ -1,0 +1,16 @@
+[package]
+name = "md-studio-manage"
+description = "MDStudio 관리 화면 규칙(툴킷 독립): 서식 관리 트리·숨김 목록. Delphi LumiMD.TemplateManagerForm·Templates 숨김 이식"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+
+[dev-dependencies]
+tempfile = { workspace = true }

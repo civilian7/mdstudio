@@ -1,0 +1,23 @@
+# 편집기 찾기(Ctrl+F) → 다음 찾기, 찾기 도구 창에서 하나씩 바꾸기
+id = "SC-FIND-01"
+title = "찾기와 하나씩 바꾸기"
+cases = ["MD-FIND-001", "MD-FIND-002"]
+
+steps = [
+  { set_text = "one\ntwo\nthree two\n" },
+  { focus_editor = true },
+  { command = "edit.find" },
+  { input = "two" },
+  { focus_editor = true },
+  { command = "edit.find_next" },
+  { assert_selection = "two" },
+  { set_text = "a1 ‸a2 a3" },
+  { find_in_document = { query = "a?", wildcard = true } },
+  { replace_one = "X" },
+  { assert_text = "a1 X a3" },
+  { replace_one = "X" },
+  { assert_text = "a1 X X" },
+  { focus_editor = true },
+  { command = "edit.undo" },
+  { assert_text = "a1 X a3" },
+]

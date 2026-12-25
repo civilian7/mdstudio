@@ -1,0 +1,1572 @@
+# MDStudio 시험 대응표(docs/92-mdstudio-test-plan.md 의 원본 — docs/92 의 표는 이 파일에서 만든다).
+#
+# - [[area]]   기능 영역. 케이스 ID `MD-<영역>-NNN` 의 가운데가 영역 ID 다.
+# - [[case]]   시험 케이스 하나: what(무엇을 확인하나 한 줄), kind(unit = 비시각 단위 | ui = UI 제어 | manual = 사람이 눈으로),
+#              tests(덮는 시험 — 앱은 `ui_tests::파일::함수`·`모듈::tests::함수`, 모듈 크레이트는 `md-studio-xxx::경로`,
+#              끝 `::*` 는 그 아래 모두), commands(이 케이스가 다루는 명령 ID, 끝 `*` 는 접두어).
+#              시나리오(tests/scenarios/*.toml)는 머리 `cases` 로 케이스에 붙으므로 여기에 적지 않는다.
+#              tests 도 없고 시나리오도 없으면 「미덮음」, kind = manual 이면 「수동 점검표」.
+# - [exempt]   케이스가 없는 명령과 그 이유(공용 셸 몫 등).
+#
+# 새 명령·기능을 넣으면: 케이스를 더하거나 기존 케이스 commands 에 넣고, 시험(또는 시나리오)을 붙인다.
+# 검사: `cargo test -p md-studio ui_tests::coverage` — 명령 누락·없는 시험 이름·docs/92 표가 낡음을 잡는다.
+# docs/92 표 다시 쓰기: `MDSTUDIO_UPDATE_TEST_PLAN=1 cargo test -p md-studio ui_tests::coverage::test_plan_doc_is_current`
+
+[[area]]
+id = "FILE"
+name = "문서 열기·저장·인코딩·복구·세션"
+[[area]]
+id = "EDIT"
+name = "편집(키 명령·실행 취소·여러 커서·줄·접기·북마크·이동)"
+[[area]]
+id = "FIND"
+name = "찾기·바꾸기·파일에서 찾기"
+[[area]]
+id = "FMT"
+name = "마크다운 서식(인라인·제목·목록·인용·블록)"
+[[area]]
+id = "INS"
+name = "삽입(표·링크·그림·기호·수식·다이어그램·스니펫·템플릿)"
+[[area]]
+id = "TBL"
+name = "표 편집(표 명령·그리드 편집 창·박스 표)"
+[[area]]
+id = "SPOT"
+name = "문맥 메뉴(누른 자리·여백·스크롤바·미니맵)"
+[[area]]
+id = "PREV"
+name = "미리 보기(보기 형태·분할·동기 스크롤·확장 문법)"
+[[area]]
+id = "LIVE"
+name = "실시간 미리 보기(편집기 안 위젯)"
+[[area]]
+id = "NAV"
+name = "홈 탭·도구 창·문서 사이 이동"
+[[area]]
+id = "OUTL"
+name = "목차 도구 창"
+[[area]]
+id = "EXPL"
+name = "탐색기 도구 창"
+[[area]]
+id = "LINT"
+name = "문제·자동 수정·도구(한영 변환·박스 그리기)"
+[[area]]
+id = "EXP"
+name = "내보내기(HTML·PDF·HWPX·Word·Pandoc·TextBundle)"
+[[area]]
+id = "IMP"
+name = "가져오기(HWP·HWPX·Word·PDF·웹 문서)"
+[[area]]
+id = "SET"
+name = "설정 창 10쪽"
+[[area]]
+id = "KEY"
+name = "단축키·키맵 프리셋·메뉴 접근 키"
+[[area]]
+id = "PLUG"
+name = "플러그인(실행·결과 표시·매니저·설치·새 플러그인·예제)"
+[[area]]
+id = "AI"
+name = "AI 채팅·에이전트"
+[[area]]
+id = "MCP"
+name = "MCP 서버"
+[[area]]
+id = "TERM"
+name = "터미널"
+[[area]]
+id = "HELP"
+name = "도움말·업데이트·프로그램 정보·문구"
+[[area]]
+id = "TUT"
+name = "설명서 따라하기(연습 파일·짝 시나리오, docs/100)"
+[[area]]
+id = "WIN"
+name = "창·도크·탭 그룹·도구 모음·테마·언어"
+[[area]]
+id = "SYS"
+name = "파일 연결·단일 실행·시작 인자·진단·성능"
+
+# ───────────────────────────── FILE ─────────────────────────────
+[[case]]
+id = "MD-FILE-001"
+what = "새 문서 만들기·닫기(고치지 않은 문서는 묻지 않음)"
+kind = "ui"
+tests = ["ui_tests::flows::new_and_close_documents", "ui_tests::app_starts_with_one_new_document"]
+commands = ["file.new", "file.close"]
+
+[[case]]
+id = "MD-FILE-002"
+what = "저장(경로 없는 문서는 저장 창)·닫기·열기 왕복, 새 문서는 CRLF·BOM 없음"
+kind = "ui"
+tests = ["ui_tests::flows::save_close_and_reopen_round_trip"]
+commands = ["file.save", "file.open"]
+
+[[case]]
+id = "MD-FILE-003"
+what = "연 파일의 BOM·줄 끝을 저장 때 그대로(keep 정책)·섞인 줄 끝은 알리고 많은 쪽으로 통일"
+kind = "ui"
+tests = ["ui_tests::flows::open_keeps_bom_and_line_endings_on_save", "ui_tests::save_watch::mixed_line_endings_are_announced_on_open", "tab::tests::same_as_lf_matches_normalized_compare"]
+
+[[case]]
+id = "MD-FILE-004"
+what = "인코딩 판별·저장 계획·서식(UTF-8/16·CP949·BOM·줄 끝)·손상 문서는 원본 경로만 거절·열기 크기 상한"
+kind = "unit"
+tests = ["md-studio-document::tests::*", "md-studio-document::scan::tests::*", "md-studio-document::plan::tests::*", "md-studio-document::format::tests::*", "md-studio-document::stamp::tests::*"]
+
+[[case]]
+id = "MD-FILE-005"
+what = "다른 이름으로 저장(경로·제목이 함께 바뀜)·손상 문서는 읽기 전용으로 열고 확인 뒤 다른 이름으로만 저장"
+kind = "ui"
+tests = ["ui_tests::save_watch::big_save_as_switches_path_and_title_at_once", "ui_tests::save_watch::big_save_as_failure_keeps_the_tab", "ui_tests::save_watch::damaged_document_opens_read_only_and_saves_under_another_name", "ui_tests::save_watch::damaged_document_refuses_save_as_over_the_original", "ui_tests::save_watch::damaged_bundle_save_as_through_an_alias_does_not_overwrite_the_original", "ui_tests::save_watch::same_file_through_an_alias_path_opens_one_tab", "bundle_save::tests::alias_spellings_are_the_same_file_and_inside"]
+commands = ["file.save_as"]
+
+[[case]]
+id = "MD-FILE-006"
+what = "고친 문서 닫기 저장 확인(Enter = 저장, Esc = 탭 유지, 「저장 안 함」은 한 번에)"
+kind = "ui"
+tests = ["ui_tests::dialogs::save_prompt_escape_keeps_the_tab", "ui_tests::dialogs::save_prompt_dont_save_closes_in_one_click_and_enter_still_saves"]
+
+[[case]]
+id = "MD-FILE-007"
+what = "모두 저장·문서 주소·참조 복사"
+kind = "ui"
+tests = ["ui_tests::p15::file_commands_save_all_and_copy_references"]
+commands = ["file.save_all", "file.copy_doc_uri", "edit.send_to_agent"]
+
+[[case]]
+id = "MD-FILE-008"
+what = "최근 파일 목록(메뉴 10칸·비우기·없는 파일)"
+kind = "ui"
+tests = ["ui_tests::k11::tab_menu_close_many_pin_copy_and_recent", "md-studio-files::recent::tests::*"]
+commands = ["file.recent_*", "file.clear_recent"]
+
+[[case]]
+id = "MD-FILE-009"
+what = "세션 저장·복원(설정 없이 늘 켬, 캐럿 자리 복원, 열기가 늦어도 탭 상태 유지·복원 중에는 세션을 쓰지 않음)"
+kind = "ui"
+tests = ["ui_tests::flows::session_save_and_restore", "ui_tests::k11::late_opens_during_session_restore_keep_tab_state", "area::files::ordered_write_tests::stale_writes_are_skipped_per_file", "ui_tests::open_import::session_restores_without_any_setting", "ui_tests::open_import::old_restore_session_setting_is_read_and_ignored", "ui_tests::delphi_parity::saved_caret_place_is_restored_on_reopen", "md-studio-files::session::tests::*", "md-studio-files::carets::tests::*"]
+
+[[case]]
+id = "MD-FILE-010"
+what = "문서 정보 대화상자(글자·낱말 수)"
+kind = "ui"
+tests = ["md-studio-editing::stats::tests::*"]
+commands = ["tools.doc_info"]
+
+[[case]]
+id = "MD-FILE-011"
+what = "저장하지 않은 글 복구 사본 쓰기(모달 중에도·쓰기 성공 뒤에 기록)·다음 시작 때 되살리기"
+kind = "ui"
+tests = ["ui_tests::review_fixes::unsaved_text_is_written_for_recovery_and_restored", "ui_tests::review_fixes::recovery_copy_is_written_while_a_dialog_is_open", "recovery::tests::written_is_recorded_only_after_a_successful_write", "ui_tests::review_fixes::restored_copy_is_kept_until_rewritten_and_pid_reuse_is_restored", "recovery::tests::adopted_copy_is_released_only_after_a_newer_write_succeeds", "recovery::tests::own_copies_are_told_by_run_prefix_not_pid", "recovery::tests::only_old_unreadable_copies_are_stale"]
+
+[[case]]
+id = "MD-FILE-012"
+what = "큰 문서 배경 저장(실패 보고·다시 저장·저장 중 다른 이름 저장)"
+kind = "ui"
+tests = ["ui_tests::save_watch::big_save_runs_in_background_and_later_edits_stay_dirty", "ui_tests::save_watch::background_save_failure_is_reported_and_stays_dirty", "ui_tests::save_watch::resave_during_background_save_writes_the_latest_text", "ui_tests::save_watch::save_during_background_save_as_goes_to_the_new_path", "ui_tests::save_watch::small_document_still_saves_synchronously", "ui_tests::big_doc::dirty_follows_editor_text_and_save_writes_it", "ui_tests::review_fixes::dirty_flag_avoids_full_compares_while_typing", "ui_tests::save_watch::rename_during_background_save_is_followed_after_the_write", "ui_tests::save_watch::textpack_renamed_during_background_save_keeps_the_last_edit", "ui_tests::save_watch::textbundle_folder_renamed_during_background_save_is_saved_at_the_new_path", "ui_tests::save_watch::save_as_during_background_save_waits_its_turn", "ui_tests::save_watch::sync_save_during_autosave_is_not_refused", "ui_tests::save_watch::stuck_open_is_given_up_after_the_deadline", "ui_tests::save_watch::bookmarks_are_flushed_by_the_quit_guard"]
+
+[[case]]
+id = "MD-FILE-013"
+what = "바깥에서 바뀐 파일 감시(깨끗하면 다시 읽기, 고쳤으면 묻기)·저장할 때는 정책과 무관하게 묻기(덮어쓰기·다시 불러오기·취소)"
+kind = "ui"
+tests = ["ui_tests::save_watch::save_asks_even_when_policy_is_reload", "ui_tests::save_watch::save_asks_even_when_policy_is_ignore", "ui_tests::save_watch::close_prompt_save_asks_about_outside_change_then_closes", "ui_tests::save_watch::textpack_changed_outside_is_reloaded_when_clean", "ui_tests::save_watch::dirty_textpack_changed_outside_asks_before_overwrite", "ui_tests::save_watch::ticker_notices_textpack_change_on_dirty_tab", "ui_tests::save_watch::cancelled_save_conflict_is_not_reloaded_by_the_watcher", "ui_tests::save_watch::cancelled_save_conflict_still_asks_on_the_next_save", "ui_tests::save_watch::cancelled_save_conflict_is_asked_again_only_when_the_disk_changes_again"]
+
+[[case]]
+id = "MD-FILE-014"
+what = "자동 저장(`[workspace] autosave_secs`) 주기 저장(크기와 무관하게 배경 저장·실패 알림은 탭마다 한 번)"
+kind = "ui"
+tests = ["ui_tests::save_watch::autosave_goes_through_background_save_for_small_documents", "ui_tests::save_watch::autosave_failure_is_reported_once_per_tab"]
+
+[[case]]
+id = "MD-FILE-015"
+what = "URL 에서 열기(그림 포함 설정·웹 기사 본문 추출)"
+kind = "ui"
+tests = ["ui_tests::p15::url_dialog_starts_from_include_images_setting", "md-studio-export::article::tests::*"]
+commands = ["file.open_url"]
+
+[[case]]
+id = "MD-FILE-016"
+what = "느린 열기 표식(「여는 중」)·취소하면 다음 문서로·크기 상한을 넘는 파일 거절·끌어 놓아 열기"
+kind = "ui"
+tests = ["ui_tests::k11::slow_open_shows_opening_strip_then_tab", "ui_tests::k11::slow_open_can_be_cancelled_and_the_queue_moves_on", "ui_tests::k11::files_over_the_size_cap_are_refused_with_a_notice", "ui_tests::external_drop::dropped_markdown_opens_with_and_without_open_documents", "ui_tests::external_drop::files_dragged_from_the_explorer_panel_open_when_dropped_on_the_editor"]
+
+[[case]]
+id = "MD-FILE-017"
+what = "문서 종류(마크다운·텍스트·코드 탭)와 마크다운 전용 명령 흐림"
+kind = "ui"
+tests = ["ui_tests::doc_kinds::text_and_code_tabs_edit_but_markdown_commands_are_off", "ui_tests::doc_kinds::tab_label_follows_the_document_title", "doc_kind::tests::kinds_by_extension_and_name"]
+
+[[case]]
+id = "MD-FILE-018"
+what = "파일 이름 규칙·사용자 폴더·묶음(TextBundle) 순수 규칙"
+kind = "unit"
+tests = ["md-studio-files::names::tests::*", "md-studio-files::user_folder::tests::*", "md-studio-files::bundle::tests::*", "md-studio-files::compose::tests::*", "md-studio-files::tokens::tests::*"]
+
+[[case]]
+id = "MD-FILE-019"
+what = "번들 풀기(일반 문서는 거절)"
+kind = "ui"
+tests = ["ui_tests::p15::unpack_bundle_refuses_a_plain_document", "md-studio-commands::unbundle::tests::*"]
+commands = ["file.unpack_bundle"]
+
+[[case]]
+id = "MD-FILE-020"
+what = "선택한 텍스트를 새 문서로"
+kind = "ui"
+tests = ["ui_tests::menu_enabled::caret_context_rules", "compose_cmd::tests::stem_drops_md_extension_and_link_keeps_newline"]
+commands = ["edit.extract_note"]
+
+[[case]]
+id = "MD-FILE-021"
+what = "종료는 저장 확인(종료 가드)을 거친다"
+kind = "ui"
+tests = ["ui_tests::q16::quit_goes_through_the_guard"]
+commands = ["app.quit"]
+
+[[case]]
+id = "MD-FILE-022"
+what = "UTF-8 이 아닌 문서(CP949·UTF-16)를 저장해 UTF-8 로 바뀌면 저장 성공 뒤 탭마다 한 번 알림(모달 없음·동기·배경·다른 이름·자동 저장, UTF-8·BOM 은 알리지 않음)·저장 뒤 상태 표시줄·문서 정보의 인코딩은 UTF-8"
+kind = "ui"
+tests = ["md-studio-document::tests::utf8_notice_targets_only_non_utf8_encodings", "md-studio-document::tests::utf8_notice_is_given_once_per_document_after_a_successful_save", "ui_tests::save_encoding::cp949_document_is_announced_once_when_saved_as_utf8", "ui_tests::save_encoding::utf8_documents_are_not_announced_on_save", "ui_tests::save_encoding::background_save_of_a_converted_document_is_announced_once", "ui_tests::save_encoding::autosave_announces_the_first_conversion_once", "md-studio-document::tests::converted_from_clears_after_a_successful_save", "ui_tests::save_encoding::status_bar_and_doc_info_show_utf8_after_the_save"]
+
+# ───────────────────────────── EDIT ─────────────────────────────
+[[case]]
+id = "MD-EDIT-001"
+what = "실행 취소·다시 실행(기록 따라 켜짐)"
+kind = "ui"
+tests = ["ui_tests::menu_enabled::undo_redo_follow_history"]
+commands = ["edit.undo", "edit.redo"]
+
+[[case]]
+id = "MD-EDIT-002"
+what = "잘라내기·복사·붙여넣기·삭제·모두 선택·코드 블록으로 붙여넣기"
+kind = "ui"
+tests = ["ui_tests::p15::edit_clipboard_commands_run", "ui_tests::c7::large_tabbed_paste_asks_first", "md-studio-editing::paste::tests::*"]
+commands = ["edit.cut", "edit.copy", "edit.paste", "edit.delete", "edit.select_all", "edit.paste_as_code"]
+
+[[case]]
+id = "MD-EDIT-003"
+what = "줄 명령(복제·지우기·옮기기·위에 새 줄·줄 끝까지 지우기)"
+kind = "ui"
+tests = ["ui_tests::c7::editor_key_commands_work_from_keys", "md-studio-editing::lines::tests::*"]
+commands = ["editor.line_duplicate", "editor.line_delete", "editor.line_move_up", "editor.line_move_down", "editor.line_insert_above", "editor.delete_to_line_end"]
+
+[[case]]
+id = "MD-EDIT-004"
+what = "단어·줄·문서 단위 캐럿 이동과 선택(단어 선택 포함)"
+kind = "ui"
+tests = ["ui_tests::c7::editor_keys_match_fork_bindings", "ui_tests::c7::fork_input_key_can_be_overridden", "ui_tests::flows::double_click_selects_the_word", "manage::editor_keys::tests::words_and_case"]
+commands = ["editor.word_left", "editor.word_right", "editor.select_word_left", "editor.select_word_right", "editor.delete_word_left", "editor.delete_word_right", "editor.line_start", "editor.line_end", "editor.doc_start", "editor.doc_end", "editor.select_doc_start", "editor.select_doc_end", "editor.select_word"]
+
+[[case]]
+id = "MD-EDIT-005"
+what = "대소문자 바꾸기(대문자·소문자·뒤집기)"
+kind = "ui"
+tests = ["manage::editor_keys::tests::words_and_case"]
+commands = ["editor.upper_case", "editor.lower_case", "editor.toggle_case"]
+
+[[case]]
+id = "MD-EDIT-006"
+what = "여러 커서(같은 단어 선택·줄마다 커서·위/아래 커서·열 블록)"
+kind = "ui"
+tests = ["ui_tests::discoverability::caret_commands_work_from_the_menu", "ui_tests::discoverability::column_mode_plain_drag_selects_a_block"]
+commands = ["editor.select_next_occurrence", "editor.unselect_occurrence", "editor.select_all_occurrences", "editor.add_carets_to_line_ends", "editor.add_cursor_above", "editor.add_cursor_below", "editor.column_select_up", "editor.column_select_down"]
+
+[[case]]
+id = "MD-EDIT-007"
+what = "들여쓰기·내어쓰기·Tab 키가 줄 종류를 따른다, 줄 주석"
+kind = "ui"
+tests = ["ui_tests::c7::indent_follows_the_line_kind", "ui_tests::c7::tab_key_follows_the_line_kind", "manage::editor_keys::tests::line_comments_toggle", "md-studio-editing::indent::tests::*"]
+commands = ["editor.indent", "editor.outdent", "editor.line_comment"]
+
+[[case]]
+id = "MD-EDIT-008"
+what = "북마크(설정·다음·이전·지우기·번호 북마크 1~9·여백 표시)"
+kind = "ui"
+tests = ["ui_tests::menu_enabled::bookmark_commands_follow_bookmarks", "ui_tests::bookmark_gutter::gutter_click_toggles_bookmark_in_the_app_editor", "ui_tests::bookmark_gutter::bookmark_mark_is_painted", "editing::bookmarks::tests::smallest_free_number", "md-studio-structure::bookmarks::tests::*"]
+commands = ["go.bookmark_*"]
+
+[[case]]
+id = "MD-EDIT-009"
+what = "이동(줄로·제목 다음/이전·마지막 편집 위치·짝·문제 다음/이전)"
+kind = "ui"
+tests = ["ui_tests::flows::find_and_go_to_line", "ui_tests::flows::heading_navigation_moves_caret", "ui_tests::p15::go_commands_move_the_caret", "manage::editor_keys::tests::matching_pairs", "manage::editor_keys::tests::matching_pair_survives_long_multibyte_lines", "md-studio-editing::nav::tests::*"]
+commands = ["go.line", "go.heading_next", "go.heading_prev", "go.last_edit", "editor.matching_pair", "go.problem_next", "go.problem_prev"]
+
+[[case]]
+id = "MD-EDIT-010"
+what = "읽기 전용(쓰기 명령 흐림·프로그램 편집 거절)"
+kind = "ui"
+tests = ["ui_tests::menu_enabled::read_only_dims_write_commands", "ui_tests::b6::read_only_tab_refuses_programmatic_edits", "ui_tests::flows::status_read_only_chip_toggles"]
+commands = ["view.read_only"]
+
+[[case]]
+id = "MD-EDIT-011"
+what = "접기(제목 수준별·모두·현재 구역, 접을 수 있는 것은 절·펜스·표)"
+kind = "ui"
+tests = ["ui_tests::fold_kinds::only_sections_fences_and_tables_are_foldable", "ui_tests::p15::view_toggles_flip_and_restore", "md-studio-editing::fold::tests::*", "lumi-code-highlight::folds::tests::delphi_folds_reach_fold_ranges"]
+commands = ["view.fold_*", "view.unfold_*"]
+
+[[case]]
+id = "MD-EDIT-012"
+what = "스크롤 명령(맨 위·맨 아래·쪽·왼쪽·오른쪽·여기로)"
+kind = "ui"
+tests = ["ui_tests::region_menu::scrollbar_right_click_scrolls_without_moving_the_caret", "ui_tests::region_menu::horizontal_scrollbar_right_click_shows_horizontal_menu"]
+commands = ["editor.scroll_*"]
+
+[[case]]
+id = "MD-EDIT-013"
+what = "열 블록 선택 모드"
+kind = "ui"
+tests = ["ui_tests::discoverability::column_mode_plain_drag_selects_a_block"]
+commands = ["editor.column_mode"]
+
+[[case]]
+id = "MD-EDIT-014"
+what = "자동 완성(스니펫 이름·펜스 언어·이름 있는 항목)"
+kind = "ui"
+tests = ["ui_tests::delphi_parity::completion_offers_snippets_by_name", "editing::complete::tests::fence_language_details_match_the_compiled_grammars", "editing::complete::tests::named_items_word_and_keyword_rules", "md-studio-editing::complete::tests::*", "md-studio-structure::complete_extra::tests::*"]
+commands = ["edit.show_completions"]
+
+[[case]]
+id = "MD-EDIT-015"
+what = "여는 기호로 고른 글 감싸기·마크다운 짝 기호"
+kind = "ui"
+tests = ["ui_tests::flows::typing_an_opener_over_a_selection_wraps_it", "manage::editor_keys::tests::markdown_pairs_html_tags_fences_math_comments"]
+
+[[case]]
+id = "MD-EDIT-016"
+what = "편집 순수 규칙(블록·편집 묶음·번호·목차·자동 수정)"
+kind = "unit"
+tests = ["md-studio-editing::blocks::tests::*", "md-studio-editing::edits::tests::*", "md-studio-editing::numbering::tests::*", "md-studio-editing::toc::tests::*", "md-studio-editing::codelang::tests::*"]
+
+[[case]]
+id = "MD-EDIT-017"
+what = "편집기 본문 펜스 코드 색·구문 강조(문법 없는 언어 포함, Markdown 밖 문법 18종은 정적 링크)"
+kind = "ui"
+tests = ["ui_tests::fence_colors::fence_colors_follow_edits_and_switches", "ui_tests::fence_colors::fences_without_a_grammar_get_theme_colors", "ui_tests::fence_colors::big_document_paints_only_near_the_viewport", "ui_tests::doc_kinds::languages_without_a_grammar_are_painted_by_the_definitions", "ui_tests::doc_kinds::delphi_xml_doc_comment_tags_are_painted", "code_colors::tests::*", "lumi-code-highlight::fences::tests::*", "lumi-code-highlight::colors::tests::*", "source_colors::tests::*"]
+
+[[case]]
+id = "MD-EDIT-018"
+what = "개체 편집(캐럿 자리의 표·그림·HTML 표)"
+kind = "ui"
+tests = ["ui_tests::b6::edit_object_opens_html_table_before_images", "md-studio-commands::object::tests::*", "menu_ctx::tests::caret_objects"]
+commands = ["edit.edit_object"]
+
+[[case]]
+id = "MD-EDIT-019"
+what = "편집기 원문 이모지(VS16·ZWJ·키캡)를 이모지 글꼴 한 덩어리로 — 폭·캐럿·누르기·줄 바꿈이 그리기와 같고 미리보기와 같은 판정"
+kind = "ui"
+tests = ["ui_tests::editor_emoji::editor_emoji_rule_matches_the_preview", "ui_tests::editor_emoji::editor_emoji_lay_out_with_the_emoji_font_width", "ui_tests::editor_emoji::editor_emoji_soft_wrap_matches_painting"]
+
+# ───────────────────────────── FIND ─────────────────────────────
+[[case]]
+id = "MD-FIND-001"
+what = "편집기 찾기 패널(Ctrl+F)·다음/이전 찾기"
+kind = "ui"
+tests = ["ui_tests::flows::find_and_go_to_line", "ui_tests::p15::find_current_color_is_stronger_than_other_matches"]
+commands = ["edit.find", "edit.find_next", "edit.find_previous", "edit.replace"]
+
+[[case]]
+id = "MD-FIND-002"
+what = "문서에서 찾기(일반·와일드카드·정규식)·하나씩 바꾸기(실행 취소 한 번)"
+kind = "ui"
+tests = ["ui_tests::k11::document_find_modes_plain_wildcard_and_regex", "ui_tests::k11::document_replace_one_steps_and_wraps", "md-studio-nav::replace::tests::*", "md-studio-nav::query::tests::*", "md-studio-nav::searchquery_cases"]
+commands = ["edit.find_in_document"]
+
+[[case]]
+id = "MD-FIND-003"
+what = "파일에서 찾기 도구 창(내용·이름 찾기, 검색 기록 앞뒤)·찾은 내용 바꾸기(열린 탭은 편집기 편집, 닫힌 파일은 탭을 열지 않고 디스크에 바로 — 건너뛴 파일 수 알림)"
+kind = "ui"
+tests = ["ui_tests::chat_find::find_panel_searches_with_filesearch_and_remembers_queries", "ui_tests::chat_find::find_key_is_ctrl_shift_f_like_sql_studio", "find_panel::tests::memo_round_trip_and_broken_file", "md-studio-files::find::tests::*", "ui_tests::k11::replace_in_files_writes_closed_files_to_disk_and_edits_open_tabs", "find_replace::tests::*", "ui_tests::k11::replace_finds_the_open_tab_under_another_spelling_of_its_path", "ui_tests::k11::replace_skips_tabs_edited_after_the_preview", "find_replace::tests::disk_apply_changes_only_the_replaced_bytes", "find_replace::tests::path_keys_match_other_spellings_of_the_same_file"]
+commands = ["edit.find_in_files", "view.toggle_find", "find.query_older", "find.query_newer", "go.find_file"]
+
+[[case]]
+id = "MD-FIND-004"
+what = "미리보기만 보기에서 찾기는 미리보기 안에서"
+kind = "ui"
+tests = ["ui_tests::editor_toolbar_custom::preview_only_find_opens_in_the_preview"]
+
+# ───────────────────────────── FMT ─────────────────────────────
+[[case]]
+id = "MD-FMT-001"
+what = "인라인 서식(굵게·기울임·취소선·코드·링크)"
+kind = "ui"
+tests = ["ui_tests::flows::format_commands_apply_to_the_editor", "ui_tests::flows::code_format_command_wraps_with_backticks"]
+commands = ["format.bold", "format.italic", "format.strike", "format.code", "format.link"]
+
+[[case]]
+id = "MD-FMT-002"
+what = "제목 1~6·본문 전환"
+kind = "ui"
+tests = ["ui_tests::flows::format_commands_apply_to_the_editor"]
+commands = ["format.h*", "format.paragraph"]
+
+[[case]]
+id = "MD-FMT-003"
+what = "목록(글머리·번호·할 일)·인용·가로줄·코드 블록"
+kind = "ui"
+tests = ["ui_tests::flows::format_commands_apply_to_the_editor"]
+commands = ["format.bullet", "format.ordered", "format.task", "format.quote", "format.rule", "format.code_block"]
+
+[[case]]
+id = "MD-FMT-004"
+what = "제목 번호 매기기"
+kind = "ui"
+tests = ["ui_tests::menu_enabled::commands_wait_for_something_to_do", "md-studio-editing::numbering::tests::*", "md-studio-commands::heading::tests::*"]
+commands = ["tools.number_headings"]
+
+[[case]]
+id = "MD-FMT-005"
+what = "JSON/XML 서식 정리·한 줄로 줄이기"
+kind = "ui"
+tests = ["ui_tests::p15::table_and_code_commands_change_the_text", "md-studio-structure::codeformat::tests::*", "structure::code_format::tests::targets"]
+commands = ["edit.code_format", "edit.code_minify"]
+
+# ───────────────────────────── INS ─────────────────────────────
+[[case]]
+id = "MD-INS-001"
+what = "표 삽입 대화상자(행·열 고르기 → 표)"
+kind = "ui"
+tests = ["md-studio-insert::table::tests::*", "md-studio-insert::tabletext::tests::*", "md-studio-insert::tabletext_cases"]
+commands = ["insert.table"]
+
+[[case]]
+id = "MD-INS-002"
+what = "링크 삽입 대화상자·링크 규칙"
+kind = "ui"
+tests = ["md-studio-insert::links::tests::*", "md-studio-insert::linkscan_cases"]
+commands = ["insert.link"]
+
+[[case]]
+id = "MD-INS-003"
+what = "그림 삽입·붙여넣기(자산 폴더 저장)·끌어 놓기 한도"
+kind = "ui"
+tests = ["ui_tests::p15::image_snippet_quickpick_and_update_forms_open", "ui_tests::flows::paste_image_saves_asset_and_inserts_markdown", "image_drop::tests::*", "md-studio-insert::image::tests::*", "md-studio-insert::crop::tests::*", "md-studio-insert::image_edit::tests::*", "md-studio-insert::width::tests::*"]
+commands = ["insert.image", "insert.paste_image"]
+
+[[case]]
+id = "MD-INS-004"
+what = "웹 그림 다운로드(개수·총량 한도)·깨진 링크·그림 찾기"
+kind = "unit"
+tests = ["insert::web_images::tests::*", "md-studio-insert::webimages::tests::*", "md-studio-insert::webimages_cases"]
+commands = ["insert.download_images", "insert.check_links"]
+
+[[case]]
+id = "MD-INS-005"
+what = "다이어그램 견본 하나가 그려진다"
+kind = "ui"
+tests = ["ui_tests::doc_kinds::insert_menu_has_one_diagram_sample_that_renders"]
+commands = ["insert.diagram"]
+
+[[case]]
+id = "MD-INS-006"
+what = "기호 삽입 대화상자·기호 표"
+kind = "ui"
+tests = ["md-studio-insert::symbols::tests::*"]
+commands = ["insert.symbol"]
+
+[[case]]
+id = "MD-INS-007"
+what = "스니펫 창(템플릿 창의 스니펫 갈래)"
+kind = "ui"
+tests = ["ui_tests::template_window::snippet_command_opens_same_window_and_kind_switches"]
+commands = ["edit.insert_snippet_file"]
+
+[[case]]
+id = "MD-INS-008"
+what = "템플릿으로 새 문서·템플릿 관리 한 창(고르기·새로·복제·이름 바꾸기·삭제)·토큰을 채운 뒤 표 다시 맞춤·사용자 정의 토큰 값 입력 창·반복·조건 블록(여러 줄 칸 탭/| 나누기·500개 한도·배포 예제 견적서·회의 결과 요약·출장 신청서·체크리스트, 스니펫 할 일 목록·붙여 넣은 행으로 표 — 빈 값·채운 값 문제 0)"
+kind = "ui"
+tests = ["ui_tests::template_window::pick_and_create_opens_a_new_tab", "ui_tests::template_window::custom_tokens_ask_for_values_before_inserting", "ui_tests::template_window::repeat_blocks_ask_for_rows_in_a_multiline_field", "md-studio-files::tokens::tests_blocks::*", "md-studio-scripts::tests_templates::shipped_block_examples_fill_and_lint_clean", "ui_tests::template_window::manage_in_the_same_window", "ui_tests::template_window::manager_is_not_in_menus_and_old_command_opens_same_window", "md-studio-manage::templates::tests::*", "md-studio-files::templates::tests::*", "templates_ui::realign_tests::meeting_minutes_table_lines_up_after_tokens", "md-studio-insert::table::tests::realign_tables_fixes_filled_templates_only"]
+commands = ["file.new_from_template", "file.manage_templates"]
+
+[[case]]
+id = "MD-INS-009"
+what = "내 템플릿 폴더 열기(OS 탐색기)"
+kind = "manual"
+tests = []
+commands = ["file.open_template_folder"]
+
+[[case]]
+id = "MD-INS-010"
+what = "수식·각주·유튜브·박스 표 순수 규칙"
+kind = "unit"
+tests = ["md-studio-insert::math::tests::*", "md-studio-insert::youtube::tests::*", "md-studio-insert::boxtable::tests::*", "md-studio-insert::lines::tests::*"]
+
+# ───────────────────────────── TBL ─────────────────────────────
+[[case]]
+id = "MD-TBL-001"
+what = "표 명령(맞추기·압축·행 아래·열 오른쪽·TSV 복사·HTML 표로)·표 문맥 툴바가 표 글을 덮지 않음"
+kind = "ui"
+tests = ["ui_tests::flows::table_commands_paste_fit_and_copy", "ui_tests::b6::table_row_and_column_insert_at_caret_cell", "ui_tests::p15::table_and_code_commands_change_the_text", "md-studio-insert::table_html::tests::*", "ui_tests::context_bar_table::table_toolbar_never_covers_the_table_or_the_line_above", "ui_tests::context_bar_table::table_spot_prefers_right_then_below_then_above"]
+commands = ["table.fit", "table.compact", "table.row_below", "table.col_right", "table.copy_tsv", "table.to_html"]
+
+[[case]]
+id = "MD-TBL-002"
+what = "표 밖에서는 표 명령이 흐리다(켜짐 판정)"
+kind = "ui"
+tests = ["ui_tests::menu_enabled::caret_context_rules"]
+
+[[case]]
+id = "MD-TBL-003"
+what = "표 편집 창 = 그리드(칸 편집·되돌리기·HTML 병합 칸·파이프와 줄바꿈 왕복)"
+kind = "ui"
+tests = ["ui_tests::table_grid::markdown_table_edits_in_the_grid_and_writes_back_once", "ui_tests::table_grid::pipes_and_line_breaks_round_trip_and_cancel_keeps_text", "ui_tests::table_grid::undo_inside_dialog_and_discard_prompt", "ui_tests::table_grid::html_table_locks_covered_cells_and_merges_ranges", "ui_tests::table_grid::broken_html_table_is_left_alone", "md-studio-insert::tablerw_cases"]
+commands = ["table.edit"]
+
+[[case]]
+id = "MD-TBL-004"
+what = "박스 표 맞추기·박스 트리 맞추기·선 그리기"
+kind = "ui"
+tests = ["ui_tests::editor_toolbar_custom::align_box_table_replaces_off_grid_symbols", "ui_tests::c7::box_draw_moves_along_existing_lines", "md-studio-editing::boxtree::tests::*", "md-studio-structure::boxdraw::tests::*", "box_draw::tests::spans", "box_lines::tests::*"]
+commands = ["table.align_box", "tools.box_tree", "tools.box_draw"]
+
+[[case]]
+id = "MD-TBL-005"
+what = "표 칸에서 한글 조합 입력이 칸 편집을 시작한다"
+kind = "ui"
+tests = ["ui_tests::table_grid::korean_ime_composition_starts_cell_edit"]
+
+# ───────────────────────────── SPOT ─────────────────────────────
+[[case]]
+id = "MD-SPOT-001"
+what = "본문 문맥 메뉴: 누른 자리(제목·목록·표·링크·그림·코드·문단·낱말) 묶음이 맨 위"
+kind = "ui"
+tests = ["ui_tests::spot_menu::body_groups_follow_the_clicked_place", "ui_tests::spot_menu::selection_group_keeps_the_selection", "ui_tests::spot_menu::plain_text_tabs_get_no_markdown_groups", "ui_tests::spot_menu::access_keys_do_not_clash_across_groups_shown_together", "ui_tests::menu_enabled::body_popup_hides_inapplicable_items", "ui_tests::menu_enabled::editor_popup_uses_clicked_caret", "editor_region_menu::tests::regions_pick_their_menus", "md-studio-commands::spot::tests::*"]
+
+[[case]]
+id = "MD-SPOT-002"
+what = "자리 명령이 그 자리를 고친다(제목 수준·목록 종류·할 일·인용·링크 풀기·코드 복사·낱말)"
+kind = "ui"
+tests = ["ui_tests::spot_menu::clicked_place_commands_edit_that_place", "ui_tests::spot_menu::paragraph_quote_task_and_word_groups_edit_that_place"]
+commands = ["spot.heading_*", "spot.list_*", "spot.task_*", "spot.quote", "spot.unquote", "spot.code_block", "spot.code_copy", "spot.link_copy_url", "spot.link_unwrap", "spot.find_word", "spot.select_word_all", "go.follow_link"]
+
+[[case]]
+id = "MD-SPOT-003"
+what = "빈 줄 자리: 표·그림·링크·다이어그램 삽입 묶음"
+kind = "ui"
+tests = ["ui_tests::spot_menu::blank_lines_offer_insert_items"]
+commands = ["spot.insert_*"]
+
+[[case]]
+id = "MD-SPOT-004"
+what = "제목 자리: 절 선택·접기·복사·제목 번호"
+kind = "ui"
+tests = []
+commands = ["spot.section_*", "spot.number_headings"]
+
+[[case]]
+id = "MD-SPOT-005"
+what = "링크·그림·코드 자리: 링크 편집·주소 복사·그림 편집·경로 복사·코드 언어 바꾸기"
+kind = "ui"
+tests = []
+commands = ["spot.link_edit", "spot.image_edit", "spot.image_copy_path", "spot.code_language"]
+
+[[case]]
+id = "MD-SPOT-006"
+what = "문제 자리: 본문·여백 메뉴의 「이 문제 교정」"
+kind = "ui"
+tests = ["ui_tests::spot_menu::problem_lines_offer_a_fix_in_body_and_gutter"]
+commands = ["spot.fix_problem", "editor.gutter_fix_problem"]
+
+[[case]]
+id = "MD-SPOT-007"
+what = "여백(거터) 메뉴: 이 줄 북마크·이동·선택·복사·복제·지우기, 누른 칸이 대상"
+kind = "ui"
+tests = ["ui_tests::region_menu::gutter_right_click_shows_line_menu_and_keeps_caret", "ui_tests::region_menu::split_pane_gutter_menu_targets_the_pressed_pane", "ui_tests::region_menu::doc_window_gutter_menu_targets_its_pane", "ui_tests::region_menu::region_menus_stay_enabled_when_read_only"]
+commands = ["editor.gutter_bookmark", "editor.gutter_goto", "editor.gutter_select", "editor.gutter_copy", "editor.gutter_duplicate_line", "editor.gutter_delete_line"]
+
+[[case]]
+id = "MD-SPOT-008"
+what = "접기 여백·스크롤바·미니맵 오른쪽 클릭 메뉴"
+kind = "ui"
+tests = ["ui_tests::region_menu::fold_column_right_click_folds_that_section", "ui_tests::region_menu::minimap_right_click_shows_minimap_menu", "ui_tests::region_menu::scrollbar_right_click_scrolls_without_moving_the_caret", "ui_tests::region_menu::body_right_click_keeps_the_editor_menu"]
+commands = ["editor.gutter_fold", "editor.gutter_unfold", "editor.minimap_here"]
+
+[[case]]
+id = "MD-SPOT-010"
+what = "그림 자리: 그림 파일 열기·파일 탐색기에서 보기(OS 프로그램을 띄운다)"
+kind = "manual"
+tests = []
+commands = ["spot.image_open", "spot.image_reveal"]
+
+[[case]]
+id = "MD-SPOT-009"
+what = "문맥 메뉴가 원본 팝업과 같은 항목·하위 메뉴 없음"
+kind = "ui"
+tests = ["ui_tests::delphi_parity::context_menus_follow_the_original_popups", "ui_tests::discoverability::editor_popup_has_no_submenus_and_keeps_line_items"]
+
+# ───────────────────────────── PREV ─────────────────────────────
+[[case]]
+id = "MD-PREV-001"
+what = "보기 형태 세 가지(편집기만·분할·미리보기만)와 F9 차례 넘기기"
+kind = "ui"
+tests = ["ui_tests::view_modes::three_view_modes_and_split_only_in_editor_mode", "ui_tests::p15::start_in_preview_opens_files_preview_only"]
+commands = ["view.mode_editor", "view.mode_split", "view.mode_preview", "view.preview", "view.preview_only"]
+
+[[case]]
+id = "MD-PREV-002"
+what = "미리보기만이면 편집 명령 흐림·미리보기 메뉴(복사·찾기 단계)"
+kind = "ui"
+tests = ["ui_tests::menu_enabled::preview_only_dims_editor_commands", "ui_tests::menu_enabled::preview_popup_dims_copy_and_find_steps_without_selection_or_matches", "ui_tests::editor_toolbar_custom::preview_only_toolbar_offers_preview_features"]
+
+[[case]]
+id = "MD-PREV-003"
+what = "미리보기 창 구간·스크롤 동기·썸 끌기·큰 문서 측정 예산"
+kind = "ui"
+tests = ["ui_tests::preview_window::preview_window_shows_only_the_segment_around_the_editor", "ui_tests::preview_window::thumb_drag_follows_mouse_and_shows_content_live", "ui_tests::preview_window::thumb_drag_is_stable_in_a_whole_document_too", "ui_tests::preview_window::preview_only_keyboard_end_rebuilds_the_window_at_the_end", "ui_tests::preview_window::dragging_preview_into_the_spacer_rebuilds_the_segment", "ui_tests::preview_window::preview_measures_blocks_within_a_frame_budget", "ui_tests::bookmark_gutter::preview_only_scrolls_with_the_keyboard", "md-studio-preview::segment::tests::*", "md-studio-preview::view_window::tests::*"]
+
+[[case]]
+id = "MD-PREV-004"
+what = "표시 켜고 끄기(줄 번호·자동 줄 바꿈·미니맵·제목 경로·구문 강조·접기 여백·미니 도구 모음)·설정에 저장"
+kind = "ui"
+tests = ["ui_tests::p15::view_toggles_flip_and_restore", "ui_tests::flows::toggling_a_view_setting_is_saved", "ui_tests::minimap_close::close_button_turns_the_minimap_off", "ui_tests::doc_kinds::syntax_toggle_keeps_the_code_tab_language"]
+commands = ["view.line_numbers", "view.word_wrap", "view.minimap", "view.heading_path", "view.syntax_highlight", "view.folding", "view.context_bar"]
+
+[[case]]
+id = "MD-PREV-005"
+what = "편집기 나누기(위아래·좌우·해제), 두 칸이 같은 글"
+kind = "ui"
+tests = ["ui_tests::flows::editor_split_mirrors_text", "ui_tests::a6::split_has_no_drag_handle_and_commands_split", "ui_tests::p15::split_commands_run", "ui_tests::minimap_close::split_second_pane_has_the_button_and_off_means_none"]
+commands = ["view.split_down", "view.split_right", "view.unsplit"]
+
+[[case]]
+id = "MD-PREV-006"
+what = "확장 문법(각주·콜아웃·약어·이모지·수식·할 일·임베드) 미리보기"
+kind = "ui"
+tests = ["ui_tests::preview_syntax::extended_syntax_renders_in_the_preview", "ui_tests::preview_syntax::emoji_and_abbreviations_render_in_the_preview", "ui_tests::preview_syntax::emoji_sequences_render_whole_in_the_preview", "md-studio-preview::syntax_ext::tests::*", "md-studio-preview::footnote::tests::*", "md-studio-preview::callout::tests::*", "md-studio-preview::abbr::tests::*", "md-studio-preview::emoji::tests::*", "md-studio-preview::inline_math::tests::*", "md-studio-preview::task::tests::*", "md-studio-preview::embed::tests::*", "md-studio-preview::blocks::tests::*", "md-studio-preview::links::tests::*", "md-studio-preview::golden_structure_matches_original"]
+
+[[case]]
+id = "MD-PREV-007"
+what = "미리보기 표(원본 모양·이스케이프·줄바꿈·정렬·PNG 복사)"
+kind = "ui"
+tests = ["ui_tests::preview_tables::preview_table_looks_like_the_original", "ui_tests::preview_tables::preview_table_cells_keep_escapes_breaks_and_inline_marks", "ui_tests::preview_tables::preview_table_copies_as_png", "ui_tests::k11::preview_table_sort_and_embed_problem_texts", "preview_table::tests::*"]
+
+[[case]]
+id = "MD-PREV-008"
+what = "미리보기 안전(그림은 문서 폴더 안만·링크는 http/앵커만·SVG 소독·파서 패닉 격리)"
+kind = "unit"
+tests = ["preview::tests::*", "ui_tests::preview_window::parser_panic_text_does_not_kill_the_app", "md-studio-preview::safe::tests::*", "md-studio-preview::depth::tests::*", "preview_ext::depth_tests::*", "safe_open::tests::*", "insert::image_ui::tests::*", "dll_search::tests::*"]
+
+[[case]]
+id = "MD-PREV-009"
+what = "미리보기 코드 블록 구문 색·글꼴 크기는 편집기 글꼴을 따르고, 탭은 편집기와 같은 탭 위치까지(원문 탭 그대로 복사)"
+kind = "ui"
+tests = ["ui_tests::preview_font::preview_body_size_follows_the_editor_font_size", "md-studio-preview::srccolor::tests::*", "ui_tests::view5b::preview_tabs_reach_the_next_tab_stop"]
+
+[[case]]
+id = "MD-PREV-010"
+what = "수식·mermaid·graphviz 그림 굽기(렌더 모듈)"
+kind = "unit"
+tests = ["md-studio-render::tests::*", "md-studio-render::dot::tests::*", "md-studio-render::table::tests::*", "md-studio-render::boxtext::tests::*", "preview_ext::cache_tests::*"]
+
+[[case]]
+id = "MD-PREV-011"
+what = "떠 있는 단추(표 도구·코드 복사)가 다가가는 동안 보인다"
+kind = "ui"
+tests = ["ui_tests::floating_buttons::preview_code_copy_stays_while_reaching_it", "ui_tests::floating_buttons::preview_table_tools_sit_on_the_table_and_stay_while_reaching_them", "ui_tests::mouse_only::diagram_copy_button_puts_the_picture_on_the_clipboard"]
+
+[[case]]
+id = "MD-PREV-012"
+what = "링크 위에 마우스를 올리면 주소가 보인다"
+kind = "ui"
+tests = ["ui_tests::link_hover::hovering_a_link_shows_its_address_until_the_mouse_leaves"]
+
+[[case]]
+id = "MD-PREV-013"
+what = "큰 마크다운은 화면 둘레만 구문 해석"
+kind = "ui"
+tests = ["ui_tests::big_parse::big_markdown_is_parsed_around_the_view", "ui_tests::big_parse::small_markdown_is_parsed_whole", "big_doc::tests::*", "ui_tests::big_doc::big_document_outline_waits_and_hidden_preview_catches_up"]
+
+# ───────────────────────────── LIVE ─────────────────────────────
+[[case]]
+id = "MD-LIVE-001"
+what = "실시간 미리보기 켜고 끄기(편집기만 보기에서, 상태 표시줄 칩)"
+kind = "ui"
+tests = ["ui_tests::live_widgets::live_preview_only_in_editor_view_mode", "ui_tests::live_widgets::status_bar_chip_toggles_live_preview", "ui_tests::view5b::live_preview_ignores_stale_sub_settings"]
+commands = ["view.live_preview"]
+
+[[case]]
+id = "MD-LIVE-002"
+what = "표기 감추기(캐럿 줄 밖)·건드린 구문만 드러내기·원본과 같은 감출 표기"
+kind = "ui"
+tests = ["ui_tests::view5b::live_preview_hide_conceals_markup_off_the_caret_line", "ui_tests::view5b::live_preview_reveals_only_the_touched_construct", "ui_tests::live_parity::live_preview_hides_every_inline_marker_like_the_original", "md-studio-preview::livemark::tests::*"]
+
+[[case]]
+id = "MD-LIVE-003"
+what = "위젯(글머리·할 일 상자·인용·알림·가로줄·제목 크기·각주 번호)"
+kind = "ui"
+tests = ["ui_tests::view5b::live_preview_draws_bullets_and_toggles_task_boxes", "ui_tests::view5b::live_preview_draws_quotes_alerts_and_rules", "ui_tests::live_widgets::caret_line_heading_is_big_in_the_source", "ui_tests::live_widgets::long_and_setext_headings_scale_without_covering", "ui_tests::live_parity::live_preview_numbers_footnotes", "md-studio-preview::liveblock::tests::*"]
+
+[[case]]
+id = "MD-LIVE-004"
+what = "표 위젯(칸 편집·도구 줄·줄바꿈·원본 모양)"
+kind = "ui"
+tests = ["ui_tests::live_widgets::table_widget_cell_edits_in_place", "ui_tests::live_widgets::table_widget_toolbar_runs_table_commands", "ui_tests::live_view6::table_cells_wrap_and_rows_grow", "ui_tests::live_parity::live_preview_draws_tables_like_the_original", "ui_tests::floating_buttons::live_table_toolbar_sits_on_the_table_and_stays_while_reaching_it", "md-studio-preview::livetable::tests::*"]
+
+[[case]]
+id = "MD-LIVE-005"
+what = "코드·수식·다이어그램·그림 위젯(깨진 다이어그램은 원문)"
+kind = "ui"
+tests = ["ui_tests::live_view6::code_block_box_with_language_tag_and_copy_button", "ui_tests::live_view6::diagram_and_math_fences_draw_pictures_in_the_source", "ui_tests::live_view6::broken_diagram_stays_plain_source_without_an_error", "ui_tests::live_view6::images_keep_ratio_side_by_side_with_status", "ui_tests::live_view6::double_click_edits_the_code_until_the_caret_leaves", "ui_tests::live_view6::typing_a_fence_closed_keeps_the_code_and_no_room_means_edit", "ui_tests::live_view6::arrows_and_single_clicks_skip_over_pictures", "ui_tests::live_widgets::inline_math_is_drawn_in_a_gap_off_the_caret_line", "ui_tests::live_widgets::math_blocks_reserve_rows_and_preview_below_the_source", "ui_tests::live_widgets::widgets_cover_headings_and_tables_until_the_caret_enters", "ui_tests::floating_buttons::live_code_copy_shows_over_the_whole_block_and_stays_while_reaching_it", "md-studio-preview::livesvg::tests::*"]
+
+[[case]]
+id = "MD-LIVE-006"
+what = "큰 문서는 보이는 줄 둘레만 꾸민다"
+kind = "ui"
+tests = ["ui_tests::live_window::big_document_is_decorated_around_the_visible_lines", "ui_tests::live_window::widgets_follow_the_visible_segment"]
+
+# ───────────────────────────── NAV ─────────────────────────────
+[[case]]
+id = "MD-NAV-001"
+what = "홈 탭: 시작 때 열림·설정 끄기·모든 탭 닫으면 홈·하나만"
+kind = "ui"
+tests = ["ui_tests::home::home_opens_at_start_instead_of_a_blank_document", "ui_tests::home::home_setting_off_starts_with_a_blank_document", "ui_tests::home::closing_every_tab_opens_home", "ui_tests::home::view_home_never_opens_a_second_home", "ui_tests::home::status_bar_hides_document_cells_without_a_document", "ui_tests::home::bottom_dock_follows_whether_a_document_is_open"]
+commands = ["view.home"]
+
+[[case]]
+id = "MD-NAV-002"
+what = "홈 탭 카드·최근 파일(열기·없는 파일·고정·제거)·최근 폴더·팁·키보드"
+kind = "ui"
+tests = ["ui_tests::home::recent_file_row_opens_the_document", "ui_tests::home::missing_recent_file_is_listed_but_not_opened", "ui_tests::home::recent_files_pin_and_remove", "ui_tests::home::recent_file_context_menu_does_not_open", "ui_tests::home::added_explorer_folder_shows_in_recent_folders", "ui_tests::home::tip_cycles_and_closes", "ui_tests::home::keyboard_moves_through_cards_and_enter_runs", "home::model::tests::*"]
+
+[[case]]
+id = "MD-NAV-003"
+what = "목차 도구 창 켜고 끄기(F8)"
+kind = "ui"
+tests = ["ui_tests::flows::outline_follows_headings"]
+commands = ["view.toggle_outline"]
+
+[[case]]
+id = "MD-NAV-005"
+what = "탐색기 도구 창 켜고 끄기·폴더 열기"
+kind = "ui"
+tests = ["ui_tests::flows::explorer_opens_a_document"]
+commands = ["view.toggle_explorer", "file.open_folder"]
+
+[[case]]
+id = "MD-NAV-006"
+what = "열린 문서 사이 이동(창 > 열린 문서 1~10·다음/이전 문서·문서로 이동)"
+kind = "ui"
+tests = ["ui_tests::delphi_parity::window_menu_lists_open_documents", "ui_tests::p15::go_commands_move_the_caret"]
+commands = ["window.doc_*", "go.next_document", "go.prev_document", "go.document"]
+
+[[case]]
+id = "MD-NAV-007"
+what = "문서 링크(lumimd:// 주소·블록 참조·링크 해석·문서 링크로 등록)"
+kind = "ui"
+tests = ["ui_tests::doc_link::explorer_menu_registers_selected_documents_as_links", "ui_tests::doc_link::unsaved_document_cannot_get_links", "doc_link::tests::*", "nav_links::tests::*", "md-studio-commands::uri::tests::*", "md-studio-files::uri_cases", "md-studio-nav::resolve::tests::*", "md-studio-nav::blockref::tests::*", "md-studio-nav::blockref_cases"]
+
+[[case]]
+id = "MD-NAV-008"
+what = "상태 표시줄 제목 경로 조각을 누르면 그 자리로"
+kind = "ui"
+tests = ["ui_tests::flows::status_breadcrumb_parts_jump_to_their_place"]
+
+# ───────────────────────────── OUTL ─────────────────────────────
+[[case]]
+id = "MD-OUTL-001"
+what = "목차가 제목·그림·표 묶음을 따라간다(탭 바꿈·닫힌 탭)"
+kind = "ui"
+tests = ["ui_tests::flows::outline_follows_headings", "ui_tests::review_fixes::outline_follows_tab_switch_while_waiting", "ui_tests::review_fixes::closed_tabs_leave_no_outline_entries", "ui_tests::outline_fold::three_groups_number_in_document_order_and_fold", "md-studio-structure::outline::tests::*", "outline::tests::line_offsets"]
+
+[[case]]
+id = "MD-OUTL-002"
+what = "목차 접기(꺾쇠·화살표 키·모두 접기/펴기·탭마다·세션 복원)"
+kind = "ui"
+tests = ["ui_tests::outline_fold::chevron_folds_and_each_tab_keeps_its_folds", "ui_tests::outline_fold::arrow_keys_fold_and_walk_the_tree", "ui_tests::outline_fold::toggle_all_and_caret_reveals_current_heading", "ui_tests::outline_fold::toggle_all_covers_groups_session_and_items_do_not_drag", "ui_tests::outline_fold::outline_folds_survive_session_restore"]
+commands = ["outline.fold", "outline.unfold", "outline.fold_all", "outline.unfold_all", "outline.fold_children", "outline.unfold_children"]
+
+[[case]]
+id = "MD-OUTL-003"
+what = "목차 문맥 메뉴(이동·절 선택·올리기/내리기·절 복사·삭제·그림 열기/주소·표 편집)"
+kind = "ui"
+tests = ["ui_tests::outline_problems::outline_context_menu_by_row_kind", "md-studio-structure::outline_ops::tests::*"]
+commands = ["outline.go", "outline.select_section", "outline.promote", "outline.demote", "outline.copy_section", "outline.delete_section", "outline.open_image", "outline.copy_image_url", "outline.edit_table"]
+
+[[case]]
+id = "MD-OUTL-004"
+what = "목차 끌어 옮기기(접힌 절은 자식째)·검색 거르기"
+kind = "ui"
+tests = ["ui_tests::outline_fold::dragging_a_folded_section_moves_hidden_children", "ui_tests::outline_problems::outline_search_filters_and_restores_folds", "ui_tests::review_fixes::outline_keys_and_rows_do_not_rebuild_per_row"]
+
+[[case]]
+id = "MD-OUTL-005"
+what = "연결 문서 묶음(앞맺음 링크·끌어 옮기기·큰 문서)"
+kind = "ui"
+tests = ["ui_tests::outline_links::linked_documents_group_lists_front_matter_links_and_opens_them", "ui_tests::outline_links::dashed_header_line_makes_linked_documents", "ui_tests::outline_links::documents_without_links_have_no_linked_group", "ui_tests::outline_links::dragging_linked_documents_moves_link_lines_and_undoes", "ui_tests::outline_links::multi_link_lines_cannot_be_dragged", "ui_tests::outline_links::reordered_links_follow_in_large_documents", "md-studio-structure::frontmatter::tests::*", "md-studio-structure::frontmatter::set_property_tests::*"]
+
+[[case]]
+id = "MD-OUTL-006"
+what = "잘린 제목·파일 이름은 툴팁으로 전체"
+kind = "ui"
+tests = ["ui_tests::trunc_tooltip::outline_truncated_heading_shows_full_text_tooltip", "ui_tests::trunc_tooltip::explorer_long_name_is_not_truncated_and_the_list_scrolls_sideways"]
+
+# ───────────────────────────── EXPL ─────────────────────────────
+[[case]]
+id = "MD-EXPL-001"
+what = "탐색기 맨 위 「내 컴퓨터」·경로 막대 위로·작업 영역 고정·차례·닫기"
+kind = "ui"
+tests = ["ui_tests::explorer_vscode::explorer_top_level_is_this_pc", "ui_tests::explorer_vscode::explorer_path_bar_goes_up", "ui_tests::explorer_vscode::explorer_sections_pin_order_and_close", "ui_tests::b6::folder_popup_replaces_the_root_with_a_sibling", "folder_popup::tests::*"]
+commands = ["explorer.go_up", "explorer.pin_folder", "explorer.remove_root", "explorer.move_root_up", "explorer.move_root_down", "explorer.pick_root"]
+
+[[case]]
+id = "MD-EXPL-002"
+what = "탐색기 파일 작업(새 파일·새 폴더·잘라내기·복사·붙여넣기·이름 바꾸기·휴지통)"
+kind = "ui"
+tests = ["ui_tests::explorer_vscode::explorer_new_file_and_folder_are_context_menu_only", "ui_tests::explorer_vscode::active_document_is_revealed_and_files_copy_paste_by_command"]
+commands = ["explorer.new_file", "explorer.new_folder", "explorer.cut", "explorer.copy", "explorer.paste", "explorer.rename", "explorer.delete"]
+
+[[case]]
+id = "MD-EXPL-003"
+what = "탐색기 보기(지금 문서 드러내기·거르기 입력·모두 접기/펴기·새로 고침·숨김 파일)"
+kind = "ui"
+tests = ["ui_tests::explorer_vscode::active_document_is_revealed_and_files_copy_paste_by_command", "ui_tests::explorer_vscode::explorer_filter_accepts_typing"]
+commands = ["explorer.collapse_all", "explorer.expand_all", "explorer.refresh", "explorer.toggle_hidden"]
+
+[[case]]
+id = "MD-EXPL-004"
+what = "탐색기에서 열기·경로 복사·상대 경로 복사"
+kind = "ui"
+tests = ["ui_tests::flows::explorer_opens_a_document"]
+commands = ["explorer.open", "explorer.copy_path", "explorer.copy_relative_path", "explorer.link_document"]
+
+[[case]]
+id = "MD-EXPL-005"
+what = "OS 파일 탐색기에서 보기(탐색기·탭·그림)"
+kind = "manual"
+tests = []
+commands = ["explorer.reveal", "tabs.reveal"]
+
+# ───────────────────────────── LINT ─────────────────────────────
+[[case]]
+id = "MD-LINT-001"
+what = "문제 도구 창: 목록·거르기·검색·줄로 이동·상한 표시"
+kind = "ui"
+tests = ["ui_tests::outline_problems::problems_tool_window_lists_filters_and_jumps", "ui_tests::outline_problems::problems_search_filters_rows", "ui_tests::outline_problems::problems_are_capped_and_the_panel_says_so", "ui_tests::outline_problems::wrapped_long_line_problem_is_listed_once_and_selectable"]
+commands = ["view.toggle_problems"]
+
+[[case]]
+id = "MD-LINT-002"
+what = "문제 자동 수정(문서 전체·한 줄·깨진 링크)과 빠른 수정 메뉴"
+kind = "ui"
+tests = ["ui_tests::quick_fix::broken_link_quick_fix_unlinks_and_undoes_once", "ui_tests::quick_fix::code_action_menu_lists_the_fixes", "ui_tests::quick_fix::line_fix_changes_only_that_line_and_offers_f7", "ui_tests::quick_fix::problems_panel_quick_fix_opens_the_menu", "ui_tests::outline_problems::problems_panel_fixes_one_problem", "ui_tests::quick_fix::bare_url_quick_fix_wraps_the_urls_on_that_line", "ui_tests::quick_fix::f7_fixes_several_rules_at_once", "ui_tests::quick_fix::structure_quick_fixes_change_one_problem", "lint_fixes::tests::*", "md-studio-editing::autofix::tests::*"]
+commands = ["tools.autofix"]
+
+[[case]]
+id = "MD-LINT-003"
+what = "린트 규칙·편집기 표시(물결선이 편집을 따라간다)"
+kind = "ui"
+tests = ["ui_tests::outline_problems::lint_reaches_the_editor_and_follows_edits", "lint_marks::tests::*", "md-studio-structure::lint::tests::*", "md-studio-commands::problems::tests::*"]
+
+[[case]]
+id = "MD-LINT-004"
+what = "한영 변환(캐럿 앞 낱말·고른 글)"
+kind = "ui"
+tests = ["ui_tests::doc_kinds::hangul_swap_converts_the_word_before_the_caret", "hangul_fix::tests::*"]
+commands = ["tools.hangul_fix"]
+
+[[case]]
+id = "MD-LINT-005"
+what = "외부 프로그램 메뉴(등록한 것이 없으면 설정 명령 하나·있으면 하위 메뉴)·명령 팔레트·단축키 칸"
+kind = "ui"
+tests = ["ui_tests::programs::menu_palette_and_keymap_follow_the_list", "ui_tests::programs::shortcut_runs_program_and_output_opens_as_new_document"]
+commands = ["tools.program_*", "tools.programs", "tools.programs_first"]
+
+[[case]]
+id = "MD-LINT-006"
+what = "외부 프로그램 설정 창(추가·매크로 넣기·순서·삭제·검사·[저장]만 씀·지문)"
+kind = "ui"
+tests = ["ui_tests::programs::dialog_adds_orders_validates_and_saves", "programs::tests::prefs_round_trip_and_tolerate_unknown_output", "programs::tests::fingerprint_changes_with_program_args_or_folder"]
+
+[[case]]
+id = "MD-LINT-007"
+what = "외부 프로그램 매크로 펼치기·인자 배열(셸 없음)·셸 주입·옵션 주입 거절·실행 파일 검사·처음 실행 확인"
+kind = "ui"
+tests = ["programs::macros::tests::*", "programs::tests::plan_uses_document_folder_by_default", "ui_tests::programs::shell_injection_and_missing_values_are_refused", "ui_tests::programs::unconfirmed_program_asks_first_and_messages_get_output", "programs::tests::plugins_and_mcp_cannot_run_programs", "ui_tests::programs::unix_scripts_run_with_verbatim_arguments_and_need_the_execute_bit"]
+
+[[case]]
+id = "MD-LINT-008"
+what = "외부 프로그램 출력 받기(메시지 창·새 문서, 시간 한도·취소·큰 출력 자르기·UTF-8/CP949)"
+kind = "ui"
+tests = ["programs::runner::tests::*", "ui_tests::programs::unconfirmed_program_asks_first_and_messages_get_output"]
+commands = ["tools.program_stop"]
+
+# ───────────────────────────── EXP ─────────────────────────────
+[[case]]
+id = "MD-EXP-001"
+what = "HTML 내보내기(대화상자 → 문서 옆 파일)"
+kind = "ui"
+tests = ["ui_tests::flows::export_html_and_pdf_write_files", "md-studio-export::html_ext::tests::*", "md-studio-export::tests::*"]
+commands = ["file.export_html"]
+
+[[case]]
+id = "MD-EXP-002"
+what = "PDF 내보내기"
+kind = "ui"
+tests = ["ui_tests::flows::export_html_and_pdf_write_files", "md-studio-export::pdf::tests::*", "md-studio-export::math_bake::tests::*"]
+commands = ["file.export_pdf"]
+
+[[case]]
+id = "MD-EXP-003"
+what = "Word(.docx) 내보내기(Pandoc 없이)"
+kind = "ui"
+tests = ["ui_tests::q16::export_docx_is_listed_without_pandoc_and_writes_a_word_document", "md-studio-export::docx::tests::*"]
+commands = ["file.export_docx"]
+
+[[case]]
+id = "MD-EXP-004"
+what = "아래한글(.hwpx) 내보내기(패키지 구조·다시 들여오기) — 화면·MCP 에서는 숨김(한컴 한글 실물 확인 전), 시험만 켜서 짓는다"
+kind = "ui"
+tests = ["ui_tests::q16::export_hwpx_writes_a_valid_package", "md-studio-export::hwpx::tests::*", "md-studio-export::hwpeqn::tests::*", "md-studio-export::hwpeqn_rev::tests::*", "md-studio-export::hwpeqn_specs"]
+commands = ["file.export_hwpx"]
+
+[[case]]
+id = "MD-EXP-005"
+what = "Pandoc 내보내기(인수·.part 바꿔 끼우기·「Pandoc 사용」 끄면 숨김·내려받기 이어받기)"
+kind = "ui"
+tests = ["ui_tests::q16::export_pandoc_runs_the_executable_with_expected_args", "ui_tests::p15::use_pandoc_off_hides_pandoc", "external_tools::tests::pandoc_download_resumes_and_checks_the_hash", "md-studio-export::pandoc::tests::*"]
+commands = ["file.export_pandoc"]
+
+[[case]]
+id = "MD-EXP-006"
+what = "TextBundle·TextPack 저장·열기·내보내기·열린 묶음의 이름 바꾸기·옮기기 따라가기"
+kind = "ui"
+tests = ["ui_tests::save_watch::renamed_textpack_is_followed_by_its_tab", "ui_tests::save_watch::renamed_textbundle_folder_is_followed_by_its_tab", "tab_files::tests::resolve_in_runs_off_thread_with_a_given_work_dir", "ui_tests::textbundle::save_as_textbundle_and_back_to_markdown", "ui_tests::textbundle::textbundle_folder_opens_from_its_text_file", "ui_tests::textbundle::textpack_opens_saves_back_and_cleans_up", "ui_tests::textbundle::textpack_with_content_at_root", "ui_tests::textbundle::export_textpack_makes_a_copy", "ui_tests::save_watch::big_textpack_saves_in_background_without_false_alarm", "ui_tests::save_watch::big_save_as_textpack_and_back_in_background", "ui_tests::save_watch::textpack_with_big_images_repacks_in_background", "bundle_save::tests::*"]
+commands = ["file.save_as_textbundle"]
+
+[[case]]
+id = "MD-EXP-007"
+what = "내보내기 대화상자(이름 검사·확장자만 바꿈·덮어쓰기 확인·바로 쓰고 열기·왼쪽 목록 이름 안 잘림)"
+kind = "ui"
+tests = ["ui_tests::export_dialog::export_dialog_writes_directly_and_opens", "ui_tests::export_dialog::export_dialog_asks_before_overwriting", "ui_tests::export_dialog::export_dialog_rejects_bad_names", "ui_tests::export_dialog::export_dialog_swaps_only_the_extension", "export::target_path::tests::*", "md-studio-export::targets::tests::*", "ui_tests::export_dialog::export_list_titles_fit_in_ko_and_en"]
+commands = ["file.export"]
+
+[[case]]
+id = "MD-EXP-008"
+what = "클립보드 HTML·공유 형식"
+kind = "unit"
+tests = ["md-studio-export::cf_html::tests::*", "md-studio-export::share::tests::*"]
+
+[[case]]
+id = "MD-EXP-009"
+what = "내보낸 결과물의 실제 모양(PDF·Word·HWPX 를 한글·Word·PDF 뷰어로 열어 본다)"
+kind = "manual"
+tests = []
+
+# ───────────────────────────── IMP ─────────────────────────────
+[[case]]
+id = "MD-IMP-001"
+what = "열기가 가져오기 형식(HWP·HWPX·Word·PDF·엑셀)을 같은 폴더 .md 로 바꿔 연다(덮어쓰지 않음)"
+kind = "ui"
+tests = ["ui_tests::open_import::open_converts_importable_documents_next_to_the_source", "ui_tests::open_import::import_target_never_overwrites", "ui_tests::open_import::open_dialog_filters_cover_markdown_and_importable_documents"]
+commands = ["file.import_hwp"]
+
+[[case]]
+id = "MD-IMP-002"
+what = "암호 걸린 PDF·HWPX 는 암호를 묻는다"
+kind = "ui"
+tests = ["ui_tests::j10::locked_pdf_import_asks_for_the_password", "ui_tests::k11::locked_hwpx_import_asks_for_the_password", "md-studio-export::doc_crypt::tests::*"]
+
+[[case]]
+id = "MD-IMP-003"
+what = "HWP(3·5)·HWPX 가져오기 변환 규칙"
+kind = "unit"
+tests = ["md-studio-export::hwp3_import::tests::*", "md-studio-export::hwp3_johab::tests::*", "md-studio-export::hwp5::tests::*", "md-studio-export::hwpx_import::tests::*", "md-studio-export::doc_import::tests::*"]
+
+[[case]]
+id = "MD-IMP-004"
+what = "PDF 가져오기(단·표·영역·글자 묶음)"
+kind = "unit"
+tests = ["md-studio-export::pdf_import::tests::*", "md-studio-export::pdf_cluster::tests::*", "md-studio-export::pdf_columns::tests::*", "md-studio-export::pdf_regions::tests::*", "md-studio-export::pdf_geom::tests::*", "md-studio-export::pdf_fix::tests::*", "md-studio-export::pdf_clip::tests::*"]
+
+[[case]]
+id = "MD-IMP-005"
+what = "HTML → 마크다운·가져오기 한도(그림 수·총량)"
+kind = "unit"
+tests = ["md-studio-export::html2md::tests::*", "md-studio-export::import_limits::tests::*"]
+
+[[case]]
+id = "MD-IMP-006"
+what = "실제 한글·Word·PDF 문서 묶음(사람이 가진 파일) 가져오기 결과 확인"
+kind = "manual"
+tests = []
+
+# ───────────────────────────── SET ─────────────────────────────
+[[case]]
+id = "MD-SET-001"
+what = "설정 창 [확인] = 파일에 쓰기, [취소]·Esc = 열 때 값, 틀린 값이면 열린 채"
+kind = "ui"
+tests = ["ui_tests::settings_txn::save_writes_the_changed_value", "ui_tests::settings_txn::cancel_restores_values_and_leaves_the_file", "ui_tests::settings_txn::invalid_value_keeps_the_dialog_open", "ext::settings_ui::tests::validators"]
+commands = ["app.settings"]
+
+[[case]]
+id = "MD-SET-002"
+what = "일반 쪽(홈 탭·창 위치 기억·미리보기로 열기)"
+kind = "ui"
+tests = ["ui_tests::p15::remember_window_checkbox_drives_the_shell_setting", "ui_tests::p15::start_in_preview_opens_files_preview_only", "ui_tests::home::home_setting_off_starts_with_a_blank_document"]
+
+[[case]]
+id = "MD-SET-003"
+what = "설정 값 기본값·부분 TOML·옛 키 무시"
+kind = "unit"
+tests = ["ui_tests::p15::new_setting_defaults_and_round_trip", "prefs::tests::old_git_sections_are_ignored", "look_prefs::tests::*", "media_prefs::tests::*", "system_prefs::tests::*", "manage::editor_prefs::tests::*", "cmd_gaps::tests::display_defaults_and_partial_toml", "ext::ext_prefs::tests::*", "ui_tests::a6::everything_key_migrates_to_files"]
+
+[[case]]
+id = "MD-SET-004"
+what = "10쪽이 모두 열린다(일반·문서·편집기·단축키·모양·구문 색·AI·MCP·시스템·터미널)·공용 틀"
+kind = "ui"
+tests = ["ui_tests::p15::settings_dialog_uses_the_shared_frame"]
+
+[[case]]
+id = "MD-SET-005"
+what = "편집기 글꼴·UI 글꼴 고르기(고정폭 거르기·키)"
+kind = "ui"
+tests = ["ui_tests::font_pick::editor_font_picker_filters_monospace_and_picks", "ui_tests::font_pick::ui_font_picker_lists_all_and_keys_work", "font_install::tests::*"]
+
+[[case]]
+id = "MD-SET-006"
+what = "구문 색 쪽이 설정에 쓴다"
+kind = "ui"
+tests = ["ui_tests::g9::source_colors_page_writes_prefs"]
+
+[[case]]
+id = "MD-SET-007"
+what = "시스템 쪽: 네트워크·프록시·진단 로그·미니덤프 동의"
+kind = "ui"
+tests = ["ui_tests::a6::network_page_and_proxy_applied", "ui_tests::a6::crash_dump_asks_for_consent_once", "ui_tests::p15::diag_log_off_means_level_off"]
+
+[[case]]
+id = "MD-SET-008"
+what = "외부 도구 쪽([저장]·[취소] 따름)"
+kind = "ui"
+tests = ["ui_tests::c7::external_tools_page_follows_save_and_cancel"]
+commands = ["tools.external"]
+
+[[case]]
+id = "MD-SET-009"
+what = "설정 창 각 쪽의 실제 모양(배치·잘림·색)"
+kind = "manual"
+tests = []
+
+# ───────────────────────────── KEY ─────────────────────────────
+[[case]]
+id = "MD-KEY-001"
+what = "기본 단축키가 편집기에서 명령에 닿는다·원본 단축키"
+kind = "ui"
+tests = ["ui_tests::keymap::shortcuts_reach_commands_from_the_editor", "ui_tests::delphi_parity::original_default_shortcuts_reach_the_same_commands", "ui_tests::delphi_parity::restored_original_keys_dispatch_from_the_editor", "ui_tests::p15::original_keys_for_snippet_and_settings"]
+
+[[case]]
+id = "MD-KEY-002"
+what = "단축키 겹침 없음·예약 키 피하기·3타 이하·실제 초점 자리"
+kind = "ui"
+tests = ["ui_tests::keymap::shortcuts_do_not_conflict_in_registry", "ui_tests::keymap::shortcuts_have_at_most_three_keys_and_avoid_reserved_keys", "ui_tests::keymap::no_hidden_conflicts_at_real_focus_targets", "ui_tests::review_fixes::disabled_commands_do_not_run_from_keys"]
+
+[[case]]
+id = "MD-KEY-003"
+what = "단축키 설정 쪽(가상화 목록·찾기·키 지정·파일 쓰기)·단축키 파일"
+kind = "ui"
+tests = ["ui_tests::keymap_page::keymap_page_opens_from_the_menu_and_virtualizes_the_list", "ui_tests::keymap_page::keymap_page_search_filters_and_sorts", "ui_tests::keymap_page::keymap_page_assigns_keys_and_writes_the_file", "manage::keymap_ui::tests::*", "ext::keymap_file::tests::*"]
+commands = ["tools.keymap", "tools.keymap_file", "tools.keymap_reload"]
+
+[[case]]
+id = "MD-KEY-004"
+what = "편집기 단축키 배치(프리셋 미리 보기·적용·되돌리기·VS Code 프리셋)"
+kind = "ui"
+tests = ["ui_tests::c7::editor_keymap_presets_preview_apply_and_undo", "ui_tests::data_packs::vscode_keymap_is_a_builtin_preset_without_rejections", "ext::data_pack::tests::builtin_keymap_ids_follow_the_preset_files", "manage::keymap_presets::tests::*"]
+commands = ["tools.keymap_presets"]
+
+[[case]]
+id = "MD-KEY-005"
+what = "메뉴 접근 키(겹침 없음·영어는 이름 안 글자)·메뉴 모양·메뉴 지도"
+kind = "ui"
+tests = ["ui_tests::menus::every_menu_and_popup_item_has_a_unique_access_key", "ui_tests::menus::english_access_keys_are_letters_inside_the_name", "ui_tests::menus::menu_bar_menus_are_short_and_shallow", "ui_tests::menus::menu_map_matches_the_registry", "ui_tests::menus::zip_menu_map_differs_only_by_the_store_update_item", "ui_tests::menus::menu_review_layout_holds", "ui_tests::menus::menu_bar_commands_have_icons", "ui_tests::menus::menus_rebuild_without_documents", "cmd_gaps::tests::catalog_keys_match_and_access_keys_are_unique", "ui_tests::discoverability::edit_menu_has_no_table_lines_selection_submenus"]
+
+[[case]]
+id = "MD-KEY-006"
+what = "명령 켜짐 판정(문서 없음·할 일 기다림·캐럿 문맥·탭 수)·재진입 안전"
+kind = "ui"
+tests = ["ui_tests::menu_enabled::without_documents_document_commands_are_dim", "ui_tests::menu_enabled::commands_wait_for_something_to_do", "ui_tests::menu_enabled::caret_context_rules", "ui_tests::menu_enabled::tabs_split_and_tab_count", "ui_tests::menu_enabled::caret_moves_do_not_rebuild_menus", "ui_tests::reentry::*"]
+
+[[case]]
+id = "MD-KEY-007"
+what = "원본(Delphi) 명령마다 대응 명령이 있다"
+kind = "ui"
+tests = ["ui_tests::delphi_parity::every_original_command_has_a_registry_command", "ui_tests::p15::phrase_and_user_info_commands_are_gone"]
+
+[[case]]
+id = "MD-KEY-008"
+what = "명령 팔레트"
+kind = "ui"
+tests = ["ui_tests::p15::remaining_edit_and_app_commands_run"]
+commands = ["app.command_palette"]
+
+[[case]]
+id = "MD-KEY-009"
+what = "한글 IME 실입력(조합 중 단축키·자동 완성·표 칸) — 3개 OS"
+kind = "manual"
+tests = []
+
+# ───────────────────────────── PLUG ─────────────────────────────
+[[case]]
+id = "MD-PLUG-001"
+what = "고치는 플러그인: 바로 반영·알림 「N곳을 고쳤습니다」·[되돌리기]"
+kind = "ui"
+tests = ["ui_tests::plugin_extras::fixing_plugin_shows_a_toast_and_undo_restores_the_document"]
+
+[[case]]
+id = "MD-PLUG-002"
+what = "점검 플러그인: 「점검 결과」 탭(플러그인별 묶음·다시 실행 교체·줄로 이동)"
+kind = "ui"
+tests = ["ui_tests::plugin_extras::check_plugin_fills_the_findings_tab_and_rerun_replaces_its_group"]
+
+[[case]]
+id = "MD-PLUG-003"
+what = "보고서 플러그인: 제목 붙은 새 탭"
+kind = "ui"
+tests = ["ui_tests::plugin_extras::report_plugin_opens_a_titled_new_tab"]
+
+[[case]]
+id = "MD-PLUG-004"
+what = "플러그인 칸 명령(팔레트·단축키)·실행 취소 한 번"
+kind = "ui"
+tests = ["ui_tests::scripts_easy::script_slot_runs_from_palette_and_undo_reverts", "md-studio-scripts::slots::tests::*"]
+commands = ["script.run_*", "plugin.run", "tools.script_stop"]
+
+[[case]]
+id = "MD-PLUG-005"
+what = "플러그인 매니저(목록 하나·복사·켜기/끄기·그룹 관리·처음 접힘·기본 편집은 사본)"
+kind = "ui"
+tests = ["ui_tests::scripts_easy::plugin_manager_lists_copies_toggles_and_runs", "ui_tests::scripts_easy::plugin_manager_manages_groups", "ui_tests::scripts_easy::plugin_manager_shows_one_list_and_edits_builtins_through_copies", "ui_tests::plugin_extras::manager_orders_builtin_groups_and_starts_folded", "ext::scripts_ui::tests::*", "ext::plugin_manager::tests::*", "ext::plugin_manager::icon_tests::*"]
+commands = ["tools.scripts"]
+
+[[case]]
+id = "MD-PLUG-006"
+what = "플러그인 코드 탭(JS 완성·실행은 마지막 문서에)·정보 대화상자(머리 주석 다시 쓰기)"
+kind = "ui"
+tests = ["ui_tests::scripts_easy::plugin_file_opens_as_a_code_tab_and_runs_on_the_last_document", "ui_tests::scripts_easy::plugin_info_dialog_rewrites_the_header_comment", "ext::plugin_assist::tests::*", "md-studio-scripts::header::tests::*"]
+commands = ["plugin.info"]
+
+[[case]]
+id = "MD-PLUG-007"
+what = "「새 플러그인」 대화상자(이름·ID 중복·그룹·권한·이벤트·시작 틀)"
+kind = "ui"
+tests = ["ui_tests::plugin_new::fill_create_opens_code_tab_and_selects_in_manager", "ui_tests::plugin_new::duplicate_id_blocks_and_korean_name_needs_an_id", "ui_tests::plugin_new::group_dropdown_and_new_group", "ui_tests::plugin_new::starter_permissions_events_and_network_reach_the_header", "ui_tests::plugin_new::focus_rings_are_not_clipped", "ext::plugin_new::tests::*", "md-studio-scripts::newplugin::tests::*"]
+commands = ["script.new"]
+
+[[case]]
+id = "MD-PLUG-008"
+what = "AI 로 플러그인 만들기(검사 → 미리 보기 → 실행 허락 없이 저장)"
+kind = "ui"
+tests = ["ui_tests::scripts_easy::ai_script_draft_is_checked_previewed_and_saved_untrusted", "md-studio-scripts::author::tests::*"]
+commands = ["script.ai_new"]
+
+[[case]]
+id = "MD-PLUG-009"
+what = ".lumiplugin 설치(확인 상자·신뢰 안 줌·끌어 놓기·시작 인자·둘째 실행)·내보내기"
+kind = "ui"
+tests = ["ui_tests::plugin_extras::package_install_confirms_and_never_trusts", "ui_tests::plugin_assoc::launch_argument_package_opens_install_confirm_not_a_tab", "ui_tests::plugin_assoc::second_instance_package_opens_install_confirm", "ext::plugin_package::tests::*", "md-studio-scripts::package::tests::*"]
+commands = ["plugin.install"]
+
+[[case]]
+id = "MD-PLUG-010"
+what = "플러그인 호스트(sc.storage·이벤트 고리 방지·작업 폴더 쓰기·앱 요청·권한)"
+kind = "ui"
+tests = ["ui_tests::plugin_extras::storage_survives_between_runs_and_failed_runs_do_not_write", "ui_tests::plugin_extras::opened_and_closed_events_run_once_without_loops", "ui_tests::plugin_extras::workspace_writes_are_applied_after_the_run", "ui_tests::scripts_host::saved_event_runs_trusted_scripts_once", "ui_tests::scripts_host::script_reads_the_app_and_its_requests_are_applied", "ui_tests::scripts_host::script_without_permission_gets_no_app_description"]
+
+[[case]]
+id = "MD-PLUG-011"
+what = "플러그인 엔진(JS 실행·기능 표 OPS·권한·저장소·작업 폴더·자료 묶음)"
+kind = "unit"
+tests = ["md-studio-scripts::tests::*", "md-studio-scripts::hostapi::tests::*", "md-studio-scripts::ops::tests::*", "md-studio-scripts::ops::blocked_tests::*", "md-studio-scripts::storage::tests::*", "md-studio-scripts::workspace::tests::*", "md-studio-scripts::pack::tests::*", "md-studio-scripts::form::tests::*", "md-studio-scripts::net::tests::*", "md-studio-scripts::tests_m::*", "md-studio-scripts::tests_recipes::*"]
+
+[[case]]
+id = "MD-PLUG-012"
+what = "기본 플러그인 33개가 예제 문서에서 기대대로(고침·점검·보고서·상태)"
+kind = "unit"
+tests = ["md-studio-scripts::tests_plugins_a::*", "md-studio-scripts::tests_plugins_b::*", "md-studio-scripts::tests_samples::*", "md-studio-scripts::tests_examples::*"]
+
+[[case]]
+id = "MD-PLUG-013"
+what = "플러그인 예제 문서 받기([예제 문서] → 복사·README·다시 받기 확인)"
+kind = "ui"
+tests = ["ui_tests::plugin_extras::sample_documents_button_copies_opens_readme_and_asks_before_recopying"]
+
+[[case]]
+id = "MD-PLUG-014"
+what = "자료 묶음(숨김 상태 — 기본 묶음 유효성·설치 경로)"
+kind = "ui"
+tests = ["ui_tests::data_packs::hidden_by_default_manager_has_no_pack_section_and_pack_files_are_refused", "ui_tests::data_packs::bundled_pack_installs_into_lists_and_is_removed_by_pack", "ui_tests::data_packs::manager_pack_section_joins_list_keys_and_search", "ui_tests::data_packs::new_pack_form_lists_my_items_and_builds", "ui_tests::data_packs::pack_file_installs_through_the_plugin_door_and_feeds_keymaps_and_corrections", "ui_tests::data_packs::same_names_are_skipped_by_default_and_overwritten_on_choice", "ext::data_pack::tests::bundled_packs_are_valid_and_match_between_languages"]
+
+[[case]]
+id = "MD-PLUG-015"
+what = "네트워크를 쓰는 기본 플러그인(웹 스크랩·링크 검사)을 실제 웹에 돌려 본다"
+kind = "manual"
+tests = []
+
+[[case]]
+id = "MD-PLUG-016"
+what = "플러그인 템플릿·스니펫 API(template.list·template.new·snippet.insert·template.expand — 권한·기본 토큰 보호·사용자 정보 공유 설정·값 검사·{{커서}} 캐럿·설명서 예제 둘(회의록 새 문서·선택한 목록으로 체크리스트)·반복·조건 블록 blocks·목록 values)"
+kind = "ui"
+tests = ["ui_tests::plugin_templates::plugin_inserts_snippets_and_makes_documents_from_templates", "ui_tests::plugin_templates::plugin_without_permission_cannot_use_templates", "md-studio-scripts::tests_templates::*", "md-studio-files::tokens::tests::parse_values_rules"]
+
+# ───────────────────────────── AI ─────────────────────────────
+[[case]]
+id = "MD-AI-001"
+what = "AI 채팅 창(슬래시 카드·자료·즐겨찾기·보이는 카드만 그리기)"
+kind = "ui"
+tests = ["ui_tests::chat_find::chat_panel_slash_cards_and_material", "ui_tests::chat_find::chat_favorites_keep_and_reuse_prompts", "ui_tests::chat_find::chat_list_builds_only_visible_cards", "ext::ai_chat::tests::*"]
+commands = ["view.toggle_ai_chat", "ai.new_chat", "ai.cancel"]
+
+[[case]]
+id = "MD-AI-002"
+what = "AI 설정 쪽(공용 제공자 목록·Gemini CLI 프리셋)"
+kind = "ui"
+tests = ["ui_tests::ai_settings::ai_page_uses_the_shared_provider_list", "ui_tests::ai_settings::gemini_cli_preset_is_listed_and_usable", "ext::ai_providers::tests::*", "md-studio-ai::preset::tests::*"]
+commands = ["ai.settings"]
+
+[[case]]
+id = "MD-AI-003"
+what = "채팅 시나리오(가짜 제공자): 읽기 도구·쓰기 도구·권한 거절·쓰기 거절·틀린 인자"
+kind = "ui"
+tests = ["ui_tests::chat_scenarios::*"]
+
+[[case]]
+id = "MD-AI-004"
+what = "에이전트 도구(문서 읽기·쓰기 확인·제안 모아 검토·취소)"
+kind = "ui"
+tests = ["ui_tests::agent_tools::*", "ui_tests::mouse_only::agent_permission_card_starts_only_on_click", "ext::ai_agent::tests::fingerprint_depends_on_cli_and_scope", "ext::ai_agent::tests::http_tool_handler_reads_scoped_docs_only", "ext::ai_agent::tests::session_token_goes_only_to_cli_parts", "ext::ai_agent::tests::write_confirmation_wait_is_cancellable_and_has_a_deadline", "ext::ai_review::tests::*", "md-studio-commands::agent::tests::*"]
+
+[[case]]
+id = "MD-AI-005"
+what = "대화 기록(문서별 저장·불러오기·끄기)"
+kind = "ui"
+tests = ["ui_tests::g9::chat_history_is_saved_per_document_and_loads_back", "ui_tests::g9::chat_history_can_be_turned_off", "md-studio-ai::history::tests::*"]
+
+[[case]]
+id = "MD-AI-006"
+what = "AI 편집 명령(요약·번역·다듬기·쉽게·제목·구조·교정·문서 구조·링크) — 고른 글 판정"
+kind = "ui"
+tests = ["ui_tests::menu_enabled::caret_context_rules", "md-studio-ai::prompt::tests::*", "md-studio-ai::textpos::tests::*"]
+commands = ["ai.edit.*"]
+
+[[case]]
+id = "MD-AI-007"
+what = "실제 AI 제공자(Claude·OpenAI·Gemini CLI·Ollama) 호출"
+kind = "manual"
+tests = []
+
+[[case]]
+id = "MD-AI-008"
+what = "부적절한 응답 신고(Store 11.16): 답 카드·AI 편집 미리보기에만 버튼, 지원 페이지를 바깥 주소 관문으로 열고 알림 — 응답은 보내지 않음"
+kind = "ui"
+tests = ["ui_tests::ai_policy::report_button_is_on_answer_cards_and_opens_the_support_page"]
+
+[[case]]
+id = "MD-AI-009"
+what = "HTTP 제공자 첫 전송 고지(Store 10.5.2): (제공자, 호스트)마다 한 번, 로컬 서버 제외, [취소]는 보내지 않고 입력을 남김 · [전송 동의 초기화](CLI·HTTP)"
+kind = "ui"
+tests = ["ui_tests::ai_policy::http_provider_asks_once_before_sending", "ui_tests::ai_policy::consent_reset_clears_cli_and_http_consent", "md-studio-ai::preset::tests::http_consent_is_per_provider_and_host"]
+
+[[case]]
+id = "MD-AI-010"
+what = "저장된 키·토큰 모두 삭제(Store 10.2.7): 확인 뒤 이 앱이 아는 항목(AI 키 `ai:<프리셋>`·MCP 연결 토큰·설치된 플러그인의 비밀값)만 지우고 키 상태 표시가 바로 바뀜, 모르는 이름은 남김"
+kind = "ui"
+tests = ["ui_tests::ai_policy::delete_all_keys_removes_only_the_app_ai_keys"]
+
+[[case]]
+id = "MD-AI-011"
+what = "설치된 AI CLI 자동 연결: 시작 때 배경에서 실행 파일만 찾음(주 스레드 기다리지 않음, 가짜 찾기), 없음/Claude/Codex/Gemini/여럿 → Claude Code → Codex → Gemini CLI 차례로 기본, 알림 한 번, 사용자 선택·키 있는 HTTP 제공자 보존, 자동 선택 뒤 CLI 가 사라지면 다음 것·빈 상태, 빈 상태 [AI 설정] 버튼·모델 칩 「AI 설정 필요」, [다시 찾기] 뒤 연결"
+kind = "ui"
+tests = ["ui_tests::ai_autodetect::*", "md-studio-ai::preset::tests::auto_pick_follows_installed_clis_until_the_user_chooses"]
+
+# ───────────────────────────── MCP ─────────────────────────────
+[[case]]
+id = "MD-MCP-001"
+what = "MCP 도구: 문서 열기·저장·내보내기·검색·그림·템플릿(사용자 정의 토큰 values·반복·조건 블록)·스냅숏·앱 도구·열 블록 고르기·범위 지우기"
+kind = "ui"
+tests = ["ui_tests::mcp_review::open_document_plain_bundles_and_conversion", "ui_tests::mcp_review::save_document_plain_and_bundles", "ui_tests::mcp_review::export_every_built_in_format", "ui_tests::mcp_review::builtin_export_answers_from_the_background", "ui_tests::mcp_review::insert_undo_and_template_tools", "ui_tests::mcp_review::snapshot_follows_new_document_and_sequential_edits", "ui_tests::mcp_review::render_picture_tool", "ui_tests::mcp_review::view_and_read_app_tools", "ui_tests::mcp_review::list_commands_menu_shortcut_runs_and_hidden_tools", "ui_tests::mcp_review::search_find_and_open_url", "ui_tests::mcp_review::select_block_is_the_editor_column_block", "ui_tests::mcp_review::delete_range_confirms_and_undoes_in_one_step", "ui_tests::mcp_review::template_values_fill_custom_tokens_only", "ui_tests::mcp_review::template_blocks_repeat_rows_from_list_values"]
+
+[[case]]
+id = "MD-MCP-002"
+what = "MCP 안전(허용 폴더·읽기 전용 탭 거절·확인 기한·종료 금지·run_command 허용 목록·사용자 정보 기본 끔·호출 기록)"
+kind = "ui"
+tests = ["ui_tests::mcp_review::file_tools_stay_inside_allowed_folders", "ui_tests::mcp_review::read_only_tab_refuses_writes", "ui_tests::mcp_review::expired_confirmation_closes_and_late_approve_changes_nothing", "ui_tests::k11::mcp_app_tools_confirm_and_never_quit", "ui_tests::mcp_review::run_command_allow_list_matches_the_registry", "ui_tests::mcp_review::allow_list_has_no_protection_toggles_or_forwarders", "ui_tests::mcp_review::agent_snippets_and_templates_withhold_user_info_when_sharing_is_off", "ui_tests::mcp_review::mcp_calls_are_logged_in_the_messages_panel", "ui_tests::mcp_review::textpack_outside_change_is_reported_as_disk_changed", "ext::mcp_tools_more::tests::*"]
+
+[[case]]
+id = "MD-MCP-003"
+what = "MCP 서버 켜기·연결 설정(토큰 일부 표시·Codex 설정 병합·Claude Desktop 복사·옛 등록 자동 갱신)"
+kind = "ui"
+tests = ["ui_tests::a6::mcp_connect_rows_render_masked", "ui_tests::a6::mcp_connect_rows_have_register_in_zip_build", "mcp_connect::tests::*", "ui_tests::editor_toolbar_custom::status_bar_shows_mcp_state_and_zoom_control", "md-studio-mcp::connect::tests::*"]
+commands = ["tools.mcp_toggle", "tools.mcp_claude_desktop"]
+
+[[case]]
+id = "MD-MCP-004"
+what = "MCP 프로토콜·도구 목록·경로·문서 규칙(모듈)"
+kind = "unit"
+tests = ["md-studio-mcp::tests::*", "md-studio-mcp::catalog::tests::*", "md-studio-mcp::docs::tests::*", "md-studio-mcp::paths::tests::*"]
+
+[[case]]
+id = "MD-MCP-005"
+what = "실제 Claude Code·Codex·Claude Desktop 에 연결해 도구 호출"
+kind = "manual"
+tests = []
+
+# ───────────────────────────── TERM ─────────────────────────────
+[[case]]
+id = "MD-TERM-001"
+what = "터미널(문서 폴더에서 시작·에코·닫으면 셸 종료·다시 열면 폴더 따라감)"
+kind = "ui"
+tests = ["ui_tests::terminal_panel::terminal_opens_in_the_document_folder_and_echoes", "ui_tests::terminal_panel::terminal_close_ends_the_shell_process", "ui_tests::terminal_panel::reopening_the_terminal_follows_the_document_folder"]
+commands = ["view.terminal", "terminal.new"]
+
+[[case]]
+id = "MD-TERM-002"
+what = "터미널 키(통과 목록 밖은 셸로)·설정 쪽·문서 환경 변수 기본 끔"
+kind = "ui"
+tests = ["ui_tests::terminal_panel::terminal_keys_go_to_the_shell_except_the_pass_through_list", "ui_tests::terminal_panel::terminal_settings_page_and_menu", "ui_tests::terminal_panel::terminal_document_env_is_off_by_default", "terminal::tests::*"]
+
+# ───────────────────────────── HELP ─────────────────────────────
+[[case]]
+id = "MD-HELP-001"
+what = "F1 도움말·프로그램 정보(버전 히스토리·이용약관·라이선스 링크)"
+kind = "ui"
+tests = ["ui_tests::flows::f1_opens_help_and_about_opens", "manage::licenses::tests::*", "app_version::tests::*", "app_icon::tests::*"]
+commands = ["app.about", "help.manual", "help.licenses", "help.terms"]
+
+[[case]]
+id = "MD-HELP-002"
+what = "마크다운 문법 안내·단축키 목록(제스처 절)"
+kind = "ui"
+tests = ["ui_tests::p15::help_and_manager_commands_open_dialogs", "ui_tests::discoverability::shortcuts_page_has_gestures_section"]
+commands = ["help.markdown_guide", "help.shortcuts"]
+
+[[case]]
+id = "MD-HELP-003"
+what = "도움말 쪽(ko/en 구조 같음·링크 해석·대화상자 F1 문맥·플러그인 쪽 표)"
+kind = "unit"
+tests = ["ext::help::tests::*", "ui_tests::dialogs::every_dialog_has_an_f1_context_with_a_help_page"]
+
+[[case]]
+id = "MD-HELP-009"
+what = "도움말 목차 부 머리글(번호 십 단위)·머리글이 있어도 쪽 선택·웹용 그림 줄 거르기"
+kind = "ui"
+tests = ["ui_tests::manual::help_toc_has_part_headings_and_pages_still_select", "ext::help::tests::image_only_lines_are_dropped_outside_fences", "ext::help::tests::page_names_are_numbered_in_order_and_grouped"]
+
+[[case]]
+id = "MD-HELP-004"
+what = "설명서 대조(메뉴·설정 칸이 설명서에 나온다 — 대조율이 떨어지지 않는다)"
+kind = "ui"
+tests = ["ui_tests::manual::dump_ui_lists_menus_settings_and_dialogs", "ui_tests::manual::manual_coverage_does_not_drop", "manual_inventory::tests::*"]
+
+[[case]]
+id = "MD-HELP-010"
+what = "설명서 본문 검증(금지 용어·메뉴 경로·단축키 표기·숨긴 기능 문구·화면 문구 인용 — 파서는 코드·링크 대상 제외)"
+kind = "unit"
+tests = ["ui_tests::manual_text::*", "ui_tests::manual_md::*"]
+
+[[case]]
+id = "MD-HELP-005"
+what = "업데이트 확인(건너뛴 판·새 판 안내 한 번·적용 모드 이름)"
+kind = "ui"
+tests = ["ui_tests::p15::update_notes_open_once_after_the_new_version_starts", "ui_tests::p15::zip_build_has_check_update_only", "ui_tests::p15::store_build_has_store_update_item_only", "package::tests::desktop_integration_follows_package_and_test_override", "ext::update_ui::tests::*", "update_install::tests::*", "external_tools::tests::latest_release_check_reads_the_fake_api"]
+# `help.check_update` 는 패키지 밖(zip) 판에만 있다(스토어 판은 없음 — 덮임 검사가 `mode_only_commands` 로 넘어간다, docs/93 M11)
+commands = ["help.check_update"]
+
+[[case]]
+id = "MD-HELP-006"
+what = "문구: 하드코딩 금지(한글·영어)·카탈로그 완비·두 언어"
+kind = "unit"
+tests = ["ui_tests::strings::*", "ui_tests::catalogs::registry_and_catalogs_are_complete", "ui_tests::home::home_strings_exist_in_both_languages", "find_panel::tests::every_find_text_has_both_languages", "ext::ai_providers::tests::page_strings_exist"]
+
+[[case]]
+id = "MD-HELP-007"
+what = "대화상자 규칙(초점 안에서 열림·Esc 닫힘·버튼 자리)"
+kind = "ui"
+tests = ["ui_tests::dialogs::dialogs_open_with_focus_inside_and_close_on_escape", "ui_tests::dialogs::dialog_buttons_use_role_slots"]
+
+[[case]]
+id = "MD-HELP-008"
+what = "홈페이지 열기(바깥 브라우저)·실제 업데이트 서버"
+kind = "manual"
+tests = []
+commands = ["help.homepage", "help.privacy", "help.store_update"]
+
+# ───────────────────────────── TUT ─────────────────────────────
+[[case]]
+id = "MD-TUT-001"
+what = "따라하기 기반: F1 링크 mdstudio-tutorial: → 등록된 편만 연습 파일 복사·첫 문서 열기·다시 받기 확인, 홈 배우기 카드, 쪽 ↔ 시나리오 짝 검사, 자료 폴더"
+kind = "ui"
+tests = ["ui_tests::tutorials::*", "ext::tutorials::tests::*", "resources::tests::*"]
+
+[[case]]
+id = "MD-TUT-002"
+what = "04 새 문서를 만들어 저장하기(보기 형태·새 문서·제목 1·글머리 기호·저장)"
+kind = "ui"
+tests = []
+
+[[case]]
+id = "MD-TUT-003"
+what = "05 보고서 꾸미기(연습 파일·표 격자·그림 넣기 창·링크 삽입·저장)"
+kind = "ui"
+tests = []
+
+[[case]]
+id = "MD-TUT-004"
+what = "06 PDF·Word 로 내보내기(미리보기만·내보내기 창 PDF·DOCX — HWPX 는 숨김)"
+kind = "ui"
+tests = []
+
+[[case]]
+id = "MD-TUT-005"
+what = "[해 보기] 링크 mdstudio-tutorial:<편>/<k>: 쪽의 k번째 메뉴 경로 ↔ 링크 짝(ko·en), 링크를 눌러 명령 실행·알림, 저장은 묻고 새 문서 저장 창은 연습 폴더, 창만 여는 명령(열기·템플릿 창)은 연습 파일을 받은 뒤에만, 내 템플릿 저장은 묻고, 거절(없는 편·범위 밖 번호·연습 폴더 밖 쓰기)"
+kind = "ui"
+tests = ["ui_tests::tutorials::try_links_follow_the_menu_paths_of_each_page", "ui_tests::tutorials::try_link_runs_the_menu_command_of_that_step", "ui_tests::tutorials::try_link_refuses_unknown_steps_and_writes_outside_the_practice_folder", "ui_tests::tutorials::try_link_opens_windows_after_the_practice_files_and_saves_my_template", "ext::tutorials::tests::try_links_resolve_only_steps_of_tutorial_pages"]
+
+[[case]]
+id = "MD-TUT-006"
+what = "07 받은 한글·Word 문서를 가져와 고치기(연습 .hwpx·.docx — 가져오기만, 열기 → 같은 폴더 .md, 찾기 줄 모두 바꾸기 두 번, 저장, 같은 이름이면 (2)) — 가져온 결과가 실행마다 같음"
+kind = "ui"
+tests = ["ext::tutorials::tests::import_practice_files_convert_the_same_way_every_time"]
+
+[[case]]
+id = "MD-TUT-007"
+what = "08 매주 쓰는 보고를 템플릿으로(날짜 → {{날짜}} 토큰, 템플릿 창 새 템플릿·편집기에서 열어 편집·붙여넣기·저장, 찾기 칸·만들기 → 오늘 날짜, 저장 창)"
+kind = "ui"
+tests = []
+
+[[case]]
+id = "MD-TUT-008"
+what = "09 실수했을 때 되살리기(선택 지우기 → 실행 취소·다시 실행·실행 취소, 저장한 뒤 실행 취소·다시 저장) — 복구 사본·세션 복원은 앱 재시작이 필요해 12-recovery 로 링크만"
+kind = "ui"
+tests = []
+
+[[case]]
+id = "MD-TUT-009"
+what = "45 AI 에이전트(Claude·Codex·Gemini CLI)로 MDStudio 조작하기(「AI와 확장」 부, 2026-11-20 45-tut-claude 에서 이름 바꿈): 설정 > MCP 켜기·쓰기 허용·Claude Desktop/Claude Code/Codex/Gemini CLI 연결 [복사](클립보드 내용 넷)·견적서 내 템플릿(시나리오, 이름 「우리 견적서」·품목 표 행 반복), 쪽의 예제 요청 표 9줄(견적서는 품목 두 개를 반복 블록 목록 values 로)을 실제 MCP 클라이언트처럼 Streamable HTTP 로 보내 결과 확인(확인 창 허락·메시지 탭 기록), 쪽 표 ↔ 시험 도구 차례·확인 창 짝(ko·en)"
+kind = "ui"
+tests = ["ui_tests::tutorial_agents::*"]
+
+# ───────────────────────────── WIN ─────────────────────────────
+[[case]]
+id = "MD-WIN-001"
+what = "도크 켜고 끄기·패널 옮기기·최대화·배치 잠금·기본 배치(첫 실행: 좌우 폭 = 창 너비 비율, AI 채팅 열림, 고친 배치 유지)"
+kind = "ui"
+tests = ["ui_tests::home::bottom_dock_follows_whether_a_document_is_open", "ui_tests::first_layout::*"]
+commands = ["view.dock.*", "view.reset_layout", "view.lock_layout"]
+
+[[case]]
+id = "MD-WIN-002"
+what = "탭 그룹(나누기·다른 그룹으로·합치기·다음 그룹)"
+kind = "ui"
+tests = ["ui_tests::flows::editor_groups_split_and_join", "ui_tests::p15::split_commands_run", "md-studio-nav::grouptree_cases", "md-studio-nav::editorlayout_cases", "md-studio-nav::tree::tests::*", "md-studio-nav::context::tests::*"]
+commands = ["window.split_right", "window.split_down", "window.move_to_other_group", "window.join_groups", "window.focus_next_group"]
+
+[[case]]
+id = "MD-WIN-003"
+what = "활동 바·상태 표시줄·주 도구 모음(없음)·편집기 도구 모음 밴드·사용자 지정"
+kind = "ui"
+tests = ["ui_tests::p15::toolbar_bands_toggle_from_the_view_menu", "ui_tests::editor_toolbar_custom::customize_command_opens_the_buttons_dialog", "ui_tests::editor_toolbar_custom::added_and_ordered_buttons_coexist_with_band_toggles", "ui_tests::editor_toolbar_custom::right_click_opens_the_customize_window_without_a_menu", "ui_tests::editor_toolbar_custom::narrow_window_gives_the_editor_toolbar_an_overflow_button", "ui_tests::editor_toolbar_custom::activity_bar_puts_quick_actions_first", "ui_tests::editor_toolbar_custom::activity_bar_candidates_exclude_editing_commands", "ui_tests::main_toolbar::*", "bands::tests::*", "editor_toolbar_window::tests::*"]
+commands = ["view.band_*", "view.activity_bar", "view.activity_bar_customize", "view.statusbar", "view.statusbar_customize", "view.toggle_toolbar", "toolbar.customize", "toolbar.reset", "editor_toolbar.customize"]
+
+[[case]]
+id = "MD-WIN-004"
+what = "테마(라이트·다크·전환)·언어(한국어·English·전환 — 매니저 안내 글·기본 플러그인 이름·그룹도 따라옴)"
+kind = "ui"
+tests = ["ui_tests::mcp_review::list_commands_menu_shortcut_runs_and_hidden_tools", "ui_tests::plugin_extras::plugin_manager_follows_the_ui_language"]
+commands = ["app.toggle_theme", "app.theme.*", "app.switch_language", "app.language.*"]
+
+[[case]]
+id = "MD-WIN-005"
+what = "글꼴 확대·축소(편집기 글꼴만·상한)"
+kind = "ui"
+tests = ["ui_tests::a6::zoom_limit_caps_zoom_in", "ui_tests::editor_toolbar_custom::zoom_changes_only_the_editor_font"]
+commands = ["view.zoom_in", "view.zoom_out", "view.zoom_reset"]
+
+[[case]]
+id = "MD-WIN-006"
+what = "탭 메뉴(다른·오른쪽·저장한·모두 닫기·고정·경로 복사)·많은 탭 스크롤"
+kind = "ui"
+tests = ["ui_tests::k11::tab_menu_close_many_pin_copy_and_recent", "ui_tests::tab_scroll::many_tabs_scroll_with_the_wheel_and_buttons", "md-studio-commands::tabs::tests::*"]
+commands = ["tabs.close_others", "tabs.close_right", "tabs.close_saved", "tabs.close_all", "tabs.pin", "tabs.copy_path"]
+
+[[case]]
+id = "MD-WIN-007"
+what = "편집기째 새 창으로·주 창으로 돌려놓기"
+kind = "ui"
+tests = ["ui_tests::g9::editor_moves_to_a_new_window_and_back", "ui_tests::q16::move_to_main_window_closes_the_editor_window"]
+commands = ["window.move_to_new_window", "window.move_to_main_window"]
+
+[[case]]
+id = "MD-WIN-008"
+what = "여러 모니터·DPI 바뀜·창 위치 기억의 실제 동작"
+kind = "manual"
+tests = []
+
+[[case]]
+id = "MD-WIN-009"
+what = "첫 출시는 한국어만(Store 10.7): 제목 표시줄 언어 버튼 없음, 언어 명령은 메뉴·명령 팔레트·MCP 에 없음(셸 스위치 `language_switch` — lumi-shell 시험 `language_switch_tests::*`)"
+kind = "ui"
+tests = ["ui_tests::release_locale::language_switch_is_hidden_in_this_release"]
+
+# ───────────────────────────── SYS ─────────────────────────────
+[[case]]
+id = "MD-SYS-001"
+what = "파일 연결 쪽(등록·제거·.lumiplugin 줄)·시작 때 묻기(아니요·다시 묻지 않음) — 패키지 밖(zip) 판만(스토어 판은 없음: store_build_has_no_file_association_ui, 판 판단 `package::desktop_integration`)"
+kind = "ui"
+tests = ["ui_tests::c7::file_assoc_page_registers_and_removes", "ui_tests::c7::store_build_has_no_file_association_ui", "ui_tests::c7::non_windows_has_no_file_association_ui", "ui_tests::plugin_assoc::file_assoc_page_has_plugin_row", "ui_tests::j10::startup_prompt_registers_pending_types_and_remembers_dont_ask", "ui_tests::j10::startup_prompt_no_leaves_registry_and_dialog_checkbox_toggles", "file_assoc::tests::*", "md-studio-files::assoc::tests::*"]
+commands = ["tools.file_assoc"]
+
+[[case]]
+id = "MD-SYS-002"
+what = "단일 실행·시작 인자(--mcp 표지 넘기기·다시 시작 대기)·시작 규칙"
+kind = "unit"
+tests = ["start_mode::tests::*", "md-studio-files::start::tests::*", "md-studio-files::external::tests::*"]
+
+[[case]]
+id = "MD-SYS-003"
+what = "성능(큰 문서 열기·타자·탭 바꿈·줄 바꿈 다시 계산 — 무시된 측정 시험)"
+kind = "ui"
+tests = ["ui_tests::perf::*", "ui_tests::preview_tables::perf_tables_many_and_large", "md-studio-preview::preview_window_costs", "md-studio-preview::syntax_ext_costs"]
+
+[[case]]
+id = "MD-SYS-004"
+what = "번들 글꼴 D2Coding 설치(시험·거부 때 설치 안 함)"
+kind = "unit"
+tests = ["font_install::tests::*"]
+
+[[case]]
+id = "MD-SYS-005"
+what = "실제 탐색기 두 번 클릭·둘째 실행 창 앞으로·작업 표시줄 아이콘"
+kind = "manual"
+tests = []
+
+[[case]]
+id = "MD-SYS-006"
+what = "Windows 10 실기·macOS·Linux 실행"
+kind = "manual"
+tests = []
+
+[[case]]
+id = "MD-SYS-007"
+what = "인쇄·OS 저장/열기 창의 실제 모양"
+kind = "manual"
+tests = []
+
+[[case]]
+id = "MD-SYS-008"
+what = "비정상 종료 미니덤프 감시·크래시 보고서"
+kind = "manual"
+tests = []
+
+[[case]]
+id = "MD-SYS-009"
+what = "설치 폴더 resources\\ 자료(글꼴·문구·설명서·라이선스·강조 정의)를 한 곳 규칙으로 읽고, 없으면 죽지 않고 재설치 안내"
+kind = "unit"
+tests = ["resources::tests::*", "font_install::resource_tests::*", "ext::help::tests::pages_come_from_resources_and_missing_folder_is_empty", "manage::licenses::tests::missing_install_files_name_what_to_reinstall", "catalog_tests::catalogs_come_from_resources_and_unreadable_ones_are_skipped"]
+
+# ───────────────────────────── 예외 ─────────────────────────────
+[exempt]
+"list.*" = "공용 목록 키(lumi-shell list_keys) — 탐색기·목록 키 문맥에서만 쓰는 셸 명령, 셸 시험 몫"

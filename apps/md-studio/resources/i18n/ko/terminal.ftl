@@ -1,0 +1,42 @@
+# 터미널 도구 창 — SQLStudio 와 같은 내장 터미널(src/terminal.rs, 공용 lumi-terminal-view)
+tool-terminal = 터미널
+action-view-terminal = 터미널
+action-view-terminal-key = L
+action-terminal-new = 새 터미널
+action-terminal-new-key = N
+terminal-new = 새 터미널
+terminal-shells = 셸 선택
+terminal-close = 닫기
+terminal-copy = 복사
+terminal-paste = 붙여넣기
+terminal-select_all = 모두 선택
+terminal-clear = 스크롤백 지우기
+terminal-restart = 다시 시작
+terminal-exited = 종료됨 · 코드 { $code }
+terminal-exited-unknown = 종료됨
+terminal-exited-short = 종료됨
+terminal-empty-title = 열린 터미널이 없습니다.
+terminal-empty-hint = 셸을 열어 명령을 실행합니다.
+terminal-error-title = 터미널을 시작하지 못했습니다
+terminal-paste-title = 여러 줄을 붙여넣을까요?
+terminal-paste-message = { $lines }줄이 셸에 입력되어 줄마다 실행될 수 있습니다.
+terminal-paste-ok = 붙여넣기
+terminal-find-placeholder = 터미널에서 찾기
+terminal-find-none = 없음
+terminal-find-prev = 이전 일치
+terminal-find-next = 다음 일치
+terminal-find-case = 대소문자 구분
+terminal-find-close = 찾기 닫기
+mdterm-page = 터미널
+mdterm-settings-shell = 셸
+mdterm-settings-shell_auto = 자동
+mdterm-settings-shell_not_found = 셸을 찾지 못했습니다: { $name }
+mdterm-settings-scrollback = 스크롤백 줄 수
+mdterm-settings-font_size = 글꼴 크기
+mdterm-settings-font_size_hint = 0 = 편집기 글꼴 크기
+mdterm-settings-blink = 커서 깜빡임
+mdterm-settings-confirm_paste = 여러 줄 붙여넣기 확인
+mdterm-settings-start_doc_dir = 현재 문서가 있는 폴더에서 시작
+mdterm-settings-document_env = 현재 문서 경로를 환경 변수로 전달
+mdterm-settings-document_env_tip = LUMI_DOC = 현재 문서 경로(저장한 문서만)
+mdterm-settings-next_terminal = 새 터미널부터 적용됩니다.

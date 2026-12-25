@@ -1,0 +1,17 @@
+[package]
+name = "lumi-highlight"
+version = "0.1.0"
+description = "구문 강조 규칙 엔진: 델파이 TextEditor 강조 정의(JSON) 125종을 읽어 코드 → (범위, 토큰 종류). UI 툴킷에 의존하지 않는다."
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+# 정의 파일 인코딩 판별(UTF-8 이 아니면 CP949 → windows-1252, 델파이 로더처럼 관대하게)
+encoding_rs = "0.8"
+# 줄 강조(`HighlightLine`: Makefile 대상 줄·로그 error/warning 줄)의 정규식 — 잠금에 있던 판
+regex = "1"
+
+[lints]
+workspace = true

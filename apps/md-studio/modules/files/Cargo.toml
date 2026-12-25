@@ -1,0 +1,27 @@
+[package]
+name = "md-studio-files"
+description = "MDStudio 파일·작업 영역의 순수 규칙: 이름 검사·옮기기·세션·작업 영역·최근 파일·바깥 변경 판정·서식·새 문서 떼어 내기·단일 실행 (툴킷 독립, Delphi LumiMD.ExplorerTree·FileWatch·Workspace·Templates·NoteCompose·SingleInstance 이식)"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+lumi-atomic = { workspace = true }
+# 서식 토큰의 날짜·시각(`tokens`)
+chrono = { workspace = true }
+# 파일 연결·URL 프로토콜 규칙(SQLStudio 와 공용, 9차 G)
+lumi-file-assoc = { workspace = true }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# 텍스트팩(zip) 풀기·묶기. MIT (잠금에 있던 판·기능)
+zip = { version = "8", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+# 사례 뭉치 uri.json 의 만들기 사례를 묶음 L 의 만들기 함수로 잰다
+md-studio-commands = { path = "../commands" }

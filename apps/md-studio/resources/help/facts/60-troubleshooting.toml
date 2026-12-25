@@ -1,0 +1,213 @@
+# 60-troubleshooting.md(문제 해결과 자주 묻는 질문) 근거. docs/96 6절 형식. 실행 파일에 묻지 않는다.
+# checked = 작성 기준 커밋. 이 쪽의 「…」 인용은 모두 resources/i18n/ko/*.ftl 값의 일부다(자리 표시 { $name } 앞뒤를 잘라 인용).
+# 메뉴 경로는 다른 완성 쪽(10·12·16·40·41)에서 이미 쓰고 시험을 통과한 것만 썼다. **도구 > 설정 > 시스템** 만 새 조합(쪽 이름 mdsys-page = 시스템, system.ftl).
+# 웹 FAQ(E:\works\PROJECTS\mdstudio\support.html)와 같은 질문: 복구 사본·진단 파일. 나머지 FAQ 질문(지원 Windows·문서 위치·AI 비용·MCP·내보내기 형식·단축키)은 61-data·40·41·30·51 몫.
+# 실행 확인은 하지 않았다(소스·시험 이름으로만).
+
+# ── 문서가 깨져 보이거나 열리지 않을 때 ──
+
+[[fact]]
+quote = "인코딩은 BOM, UTF-8, CP949 차례로 알아봅니다. 그 밖의 인코딩으로 쓴 문서는 글자가 깨지거나 읽기 전용으로 열릴 수 있습니다."
+kind = "behavior"
+source = "apps/md-studio/modules/document/src/lib.rs:117-145 decode_bytes (BOM UTF-8·UTF-16 → UTF-8 → CP949(EUC_KR) → 그래도 못 풀면 lossy UTF-8 + damaged). CP949 는 대부분 바이트를 받아 다른 인코딩도 오류 없이 엉뚱한 글자로 풀린다(:118 주석). 시험 modules/document/src/tests.rs converted_from_clears_after_a_successful_save"
+checked = "e0958f39"
+
+[[fact]]
+quote = "원래 프로그램에서 UTF-8 로 저장한 뒤 다시 엽니다."
+kind = "behavior"
+source = "앱에 인코딩을 골라 다시 여는 명령이 없다(menu_map.txt 에 해당 명령 없음) — 우회 안내. 앱 결함 후보로 보고"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「읽을 수 없는 바이트가 있어 읽기 전용으로 열었습니다」가 나왔으면 손상된 문서입니다. **파일 > 다른 이름으로 저장...**(Ctrl+Shift+S)으로 사본을 만들어 고칩니다."
+kind = "behavior"
+source = "src/area.rs:529-531 (read_damaged → files.damaged.opened 경고); resources/i18n/ko/files.ftl:171,173; 10-documents.md '손상된 문서 열기' 절과 facts/10-documents.toml"
+checked = "e0958f39"
+
+[[fact]]
+quote = "**편집 > 읽기 전용**이 켜져 있습니다. 상태 표시줄의 자물쇠 아이콘을 클릭해 끕니다."
+kind = "menu"
+source = "src/ui_tests/menu_map.txt edit 900 view.read_only; 10-documents.md '읽기 전용으로 보기' 절(같은 경로·자물쇠 아이콘)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「파일이 너무 커서 열 수 없습니다」: 256MB 를 넘은 파일입니다. 다른 도구로 나눈 뒤 엽니다."
+kind = "limit"
+source = "src/area.rs:251 (ErrorKind::FileTooLarge → files.open.too_large, md_studio_document::MAX_OPEN_BYTES); files.ftl:179"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「응답이 없어 열기를 중단했습니다」: 파일을 읽는 데 너무 오래 걸렸습니다. 잠시 뒤 다시 엽니다."
+kind = "behavior"
+source = "src/area.rs:603-607 (읽기 기한이 지나면 그 파일만 포기하고 files.open.timeout 경고); files.ftl:184"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「파일을 찾을 수 없어 최근 목록에서 뺐습니다」: 파일이 옮겨졌거나 지워졌습니다. **파일 > 열기...**(Ctrl+O)로 새 위치에서 엽니다."
+kind = "behavior"
+source = "src/tab_menu.rs:183 files.recent.missing; files.ftl:43; 메뉴 경로·키는 10-documents.md 와 같음"
+checked = "e0958f39"
+
+# ── 다른 형식 문서를 가져오지 못할 때 ──
+
+[[fact]]
+quote = "「이 PDF에는 텍스트 레이어가 없습니다」 … 「배포용 문서는 본문이 암호화되어 있어 가져올 수 없습니다」 … 「문서가 너무 큽니다」"
+kind = "behavior"
+source = "src/hwp_import.rs:422-424 (DocError::Distribution·TooLarge·NoText); misc6.ftl:3,6,7; facts/11-import.toml"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「암호가 맞지 않습니다」: 암호를 다시 입력합니다. 암호가 걸린 Word·엑셀 문서는 원래 프로그램에서 암호를 푼 뒤 엽니다."
+kind = "behavior"
+source = "src/hwp_import.rs:512 docimp.pw.wrong; misc6.ftl:22; 11-import.md '암호 문서 열기' 절과 facts/11-import.toml"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「이 형식은 Pandoc으로 가져옵니다」: ODT·EPUB 같은 문서는 「Pandoc 사용」을 켜고 Pandoc 을 찾을 수 있어야 열립니다."
+kind = "behavior"
+source = "src/hwp_import.rs:171,334 docimp.need_pandoc; misc6.ftl:18 (ko 값 뒤 「Pandoc을 직접 설치하세요」는 숨긴 기능 검사 때문에 인용하지 않음); 11-import.md 'Pandoc 으로 다른 형식 열기' 절"
+checked = "e0958f39"
+
+# ── 저장하지 못할 때 ──
+
+[[fact]]
+quote = "알림에 파일 경로와 운영체제가 알려 준 이유가 나옵니다."
+kind = "screen"
+source = "src/area.rs:245-253 error_text (Error::Io → doc.error.io = '{ $path }: { $message }', message = io::Error 문자열); main.ftl:31"
+checked = "e0958f39"
+
+[[fact]]
+quote = "저장에 실패해도 디스크의 파일은 그대로이고 탭은 수정됨으로 남습니다."
+kind = "behavior"
+source = "modules/document/src/plan.rs:49 lumi_atomic::atomic_write (임시 파일에 쓰고 바꿈); modules/document/src/lib.rs:488-497 save_as (실패하면 finish_save 를 건너뛰어 기준값을 옮기지 않음 — 수정됨 유지). 시험 없음 — 코드로만 확인"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「지금 내용으로 덮어쓸까요?」 … **[덮어쓰기]** 버튼은 지금 내용을 쓰고, **[다시 불러오기]** 버튼은 디스크 내용으로 바꿉니다."
+kind = "behavior"
+source = "src/area.rs:1026 files.save_conflict.message; files.ftl:175-178; 12-recovery.md·10-documents.md 같은 내용(facts/12-recovery.toml)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "CP949·UTF-16 문서도 저장은 UTF-8 로만 합니다."
+kind = "behavior"
+source = "modules/document/src/lib.rs:403 주석(저장은 늘 UTF-8, SavePlan::encode); src/tab.rs:588 files.save.converted_utf8; 시험 ui_tests::save_encoding"
+checked = "e0958f39"
+
+# ── 다른 프로그램이 파일을 바꿨다는 알림 ──
+
+[[fact]]
+quote = "「외부에서 바뀌어 다시 불러왔습니다」 … 「파일이 바뀌었습니다」 창 … **[예]** 버튼은 다시 불러오기, **[아니요]** 버튼은 지금 내용을 그대로 둡니다. … 「디스크에서 사라졌습니다. 저장하면 다시 만들어집니다.」"
+kind = "behavior"
+source = "src/area/files.rs:453 files.watch.missing, :460 files.watch.reloaded, :477 files.watch.changed_title; files.ftl:37-41; 12-recovery.md '외부에서 바뀐 파일 처리하기' 절(facts/12-recovery.toml); 시험 ui_tests::save_watch"
+checked = "e0958f39"
+
+# ── 저장하지 않은 내용과 비정상 종료 ──
+
+[[fact]]
+quote = "비정상 종료 뒤 다시 실행하면 복구 사본이 저절로 되살아납니다. 「내용을 확인하고 저장하세요」"
+kind = "behavior"
+source = "src/main.rs:344 files.recovered; files.ftl:167; facts/12-recovery.toml"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「저장 안 함」을 선택해 닫은 문서는 되살릴 수 없습니다. 복구 사본은 탭을 닫거나 정상적으로 끝내면 지워집니다."
+kind = "behavior"
+source = "12-recovery.md '비정상 종료 뒤 복구하기'(복구 사본은 저장하거나 탭을 닫으면 지워짐, 정상 종료에도 지워짐)와 facts/12-recovery.toml; src/recovery.rs:297-299 (gone 파일 삭제); main.ftl:35 doc-save_prompt-discard"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「복구 사본을 암호화할 수 없어 만들지 못했습니다」가 나오면 그 실행 동안 복구 사본이 없습니다."
+kind = "behavior"
+source = "src/recovery.rs:287-289 (봉인 키가 없으면 사본을 쓰지 않음, 실행 끝까지 유지), :335 files.recovery.unsealed; files.ftl:183"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「지난 실행이 비정상 종료되었습니다」가 나오면 진단 파일이 이 PC 에 남은 것입니다. 자동으로 보내지 않습니다. **도구 > 설정 > 시스템**의 「로그 폴더 열기」·「크래시 폴더 열기」로 위치를 엽니다."
+kind = "behavior"
+source = "src/system_prefs.rs:228 mdsys.crash.notice_title, :317-322 (시스템 쪽 로그·크래시 폴더 버튼); system.ftl:4 mdsys-page, :29 mdsys-crash-hint(이 PC 에만 저장), :36 consent_hint(보내지 않음); docs/93 보안 점검; 웹 support.html FAQ '오류가 나거나 앱이 종료됐습니다'"
+checked = "e0958f39"
+
+[[fact]]
+quote = "진단 파일에는 문서 내용이 들어갈 수 있습니다. 문의할 때는 무엇을 하다가 어떤 문구가 보였는지 적습니다."
+kind = "behavior"
+source = "system.ftl:29,36 (문서 내용이 들어갈 수 있음); support.html FAQ 같은 답"
+checked = "e0958f39"
+
+# ── 내보낸 PDF 와 그림 ──
+
+[[fact]]
+quote = "「한글 글꼴을 찾지 못했습니다」 … 맑은 고딕·Noto Sans CJK KR·나눔고딕 중 하나를 설치합니다."
+kind = "behavior"
+source = "src/export.rs:192 (FontSet::system_with 가 None → export.err_no_font); modules/export/src/pdf.rs:53-54 SANS_FAMILIES, :94 (본문 글꼴이 없으면 None); export.ftl:76"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「찾지 못해 넣지 않았습니다」: 없는 그림이나 문서 폴더 밖의 그림은 PDF 에 넣지 않습니다."
+kind = "behavior"
+source = "modules/export/src/pdf.rs:151-152 missing_images(없음·폴더 밖·형식), :997-1016 image_block; src/export.rs:196-197 export.note_missing_images; export.ftl:72"
+checked = "e0958f39"
+
+[[fact]]
+quote = "웹 주소로 건 그림은 PDF 에 들어가지 않습니다. **도구 > 웹 그림 다운로드**로 문서 옆에 내려받은 뒤 내보냅니다."
+kind = "behavior"
+source = "modules/export/src/pdf.rs:998-1002 (local_image_path 가 없고 '://' 주소면 세지도 않고 건너뜀 — 알림 없음, 앱 결함 후보); 메뉴는 16-insert.md '웹 그림 내려받기' 절(facts/16-insert.toml)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "웹 주소, 폴더 밖, 저장하지 않은 문서의 그림은 미리보기에 보이지 않습니다."
+kind = "limit"
+source = "facts/20-preview.toml 같은 문장(src/preview/links.rs:18-40 image_path; 시험 preview::tests::missing_and_blocked_images_show_a_placeholder, images_stay_inside_the_document_folder; MD-PREV-008)"
+checked = "e0958f39"
+
+# ── AI 가 응답하지 않을 때 ──
+
+[[fact]]
+quote = "「키가 없습니다」: **도구 > 설정 > AI**에서 키를 저장합니다. **[연결 테스트]** 버튼을 클릭해 「연결됨」이 나오는지 확인합니다."
+kind = "behavior"
+source = "src/ext/ai_providers.rs:193 aiprov.no_key; aiprov.ftl:29-31,40; 40-ai.md 'AI 제공자 준비하기'(facts/40-ai.toml)"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「설정 > AI에서 [다시 찾기]를 클릭하세요」: 쓰려는 CLI 가 설치돼 있는지 확인하고 **도구 > 설정 > AI**에서 **[다시 찾기]** 버튼을 클릭합니다."
+kind = "behavior"
+source = "src/ext/ai_providers.rs:163 aiprov.cli.unavailable; aiprov.ftl:42; 40-ai.md (CLI 는 [다시 찾기])"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「먼저 AI로 다룰 텍스트를 선택하세요」"
+kind = "behavior"
+source = "src/ext/ai_ui.rs:229,233 ai.need_selection (교정 등 문서 전체를 쓸 수 있는 작업은 aiprov.need_doc); ext.ftl:116"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「답이 출력 한도에서 잘렸습니다」: 「최대 출력 토큰」을 늘립니다."
+kind = "behavior"
+source = "src/ext/ai_ui.rs:128, src/ext/ai_agent.rs:273 (StopReason::MaxTokens → ai.truncated); ext.ftl:49 mdset-ai-max_tokens, :119"
+checked = "e0958f39"
+
+# ── AI 앱이 MDStudio 에 연결되지 않을 때 ──
+
+[[fact]]
+quote = "상태 표시줄의 서버 아이콘에 「MCP 서버 꺼짐」이 나오면 **도구 > MCP 서버**를 클릭해 켭니다."
+kind = "menu"
+source = "src/editing/status.rs:261 status.mcp_tip_off; ext.ftl:175; menu_map.txt tools 610 tools.mcp_toggle; 41-mcp.md '서버 켜기'"
+checked = "e0958f39"
+
+[[fact]]
+quote = "「MCP 서버를 열 수 없습니다」: 포트가 다른 프로그램과 겹칠 수 있습니다. **도구 > 설정 > MCP**에서 「포트」를 바꾸고 **[복사]** 버튼으로 연결 설정을 다시 붙여 넣습니다."
+kind = "behavior"
+source = "src/ext/mcp_ui.rs:417 mcp.start_error(바인드 오류 문자열 포함); ext.ftl:176; 41-mcp.md '서버 켜기'·'포트를 바꾸면 [복사]로 다시 복사' 참고 문장(facts/41-mcp.toml). 포트 충돌이 원인이라는 것은 일반 추정 — '수 있습니다'로 적음"
+checked = "e0958f39"
+
+[[fact]]
+quote = "문서를 고치는 도구가 보이지 않으면 「쓰기 도구 허용」을 선택합니다."
+kind = "behavior"
+source = "41-mcp.md '쓰기 허용과 확인'(쓰기 도구 허용을 선택했을 때만 도구 목록에 나옴, facts/41-mcp.toml); ext.ftl:62 mdset-mcp-allow_write"
+checked = "e0958f39"
+
+[[fact]]
+quote = '「프로그램 파일 일부가 없습니다. MDStudio 를 다시 설치하세요.」'
+kind = "behavior"
+source = 'src/resources.rs check_at_start·notify_missing (resources 하위 폴더 존재 검사)'
+checked = "e6e4badf"

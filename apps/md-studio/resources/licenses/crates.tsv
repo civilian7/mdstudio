@@ -1,0 +1,1070 @@
+ab_glyph	0.2.32	Apache-2.0	https://github.com/alexheretic/ab-glyph	crates.io
+ab_glyph_rasterizer	0.1.10	Apache-2.0	https://github.com/alexheretic/ab-glyph	crates.io
+accesskit	0.24.1	MIT OR Apache-2.0	https://github.com/AccessKit/accesskit	crates.io
+accesskit_atspi_common	0.19.1	MIT OR Apache-2.0	https://github.com/AccessKit/accesskit	crates.io
+accesskit_consumer	0.38.0	MIT OR Apache-2.0	https://github.com/AccessKit/accesskit	crates.io
+accesskit_macos	0.26.3	MIT OR Apache-2.0	https://github.com/AccessKit/accesskit	crates.io
+accesskit_unix	0.22.1	MIT OR Apache-2.0	https://github.com/AccessKit/accesskit	crates.io
+accesskit_windows	0.34.0	MIT OR Apache-2.0	https://github.com/AccessKit/accesskit	crates.io
+addr2line	0.27.1	Apache-2.0 OR MIT	https://github.com/gimli-rs/addr2line	crates.io
+adler2	2.0.1	0BSD OR MIT OR Apache-2.0	https://github.com/oyvindln/adler2	crates.io
+adobe-cmap-parser	0.4.1	MIT	https://github.com/jrmuizel/adobe-cmap-parser	crates.io
+aes	0.8.4	MIT OR Apache-2.0	https://github.com/RustCrypto/block-ciphers	crates.io
+aes	0.9.4	MIT OR Apache-2.0	https://github.com/RustCrypto/block-ciphers	crates.io
+ahash	0.8.12	MIT OR Apache-2.0	https://github.com/tkaitchuck/ahash	crates.io
+aho-corasick	1.1.5	Unlicense OR MIT	https://github.com/BurntSushi/aho-corasick	crates.io
+alacritty_terminal	0.26.0	Apache-2.0	https://github.com/alacritty/alacritty	crates.io
+aligned	0.4.3	MIT OR Apache-2.0	https://github.com/rust-embedded-community/aligned	crates.io
+aligned-vec	0.6.4	MIT	https://github.com/sarah-ek/aligned-vec/	crates.io
+allocator-api2	0.2.21	MIT OR Apache-2.0	https://github.com/zakarumych/allocator-api2	crates.io
+ammonia	4.2.5	MIT OR Apache-2.0	https://github.com/rust-ammonia/ammonia	crates.io
+android_system_properties	0.1.6	MIT OR Apache-2.0	https://github.com/nical/android_system_properties	crates.io
+annotate-snippets	0.12.17	MIT OR Apache-2.0	https://github.com/rust-lang/annotate-snippets-rs	crates.io
+anstyle	1.0.14	MIT OR Apache-2.0	https://github.com/rust-cli/anstyle.git	crates.io
+anyhow	1.0.104	MIT OR Apache-2.0	https://github.com/dtolnay/anyhow	crates.io
+apple-native-keyring-store	1.0.2	MIT OR Apache-2.0	https://github.com/open-source-cooperative/apple-native-keyring-store.git	crates.io
+approx	0.5.1	Apache-2.0	https://github.com/brendanzab/approx	crates.io
+arbitrary	1.5.0	MIT OR Apache-2.0	https://github.com/rust-fuzz/arbitrary/	crates.io
+arc-swap	1.9.3	MIT OR Apache-2.0	https://github.com/vorner/arc-swap	crates.io
+arg_enum_proc_macro	0.3.4	MIT	https://github.com/lu-zero/arg_enum_proc_macro	crates.io
+arraydeque	0.5.1	MIT/Apache-2.0	https://github.com/andylokandy/arraydeque	crates.io
+arrayref	0.3.9	BSD-2-Clause	https://github.com/droundy/arrayref	crates.io
+arrayvec	0.7.8	MIT OR Apache-2.0	https://github.com/bluss/arrayvec	crates.io
+as-raw-xcb-connection	1.0.1	MIT OR Apache-2.0	https://github.com/psychon/as-raw-xcb-connection	crates.io
+as-slice	0.2.1	MIT OR Apache-2.0	https://github.com/japaric/as-slice	crates.io
+ash	0.38.0+1.3.281	MIT OR Apache-2.0	https://github.com/ash-rs/ash	crates.io
+ashpd	0.13.13	MIT	https://github.com/bilelmoussaoui/ashpd	crates.io
+ast_node	5.0.0	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+async-broadcast	0.7.2	MIT OR Apache-2.0	https://github.com/smol-rs/async-broadcast	crates.io
+async-channel	2.5.0	Apache-2.0 OR MIT	https://github.com/smol-rs/async-channel	crates.io
+async-executor	1.14.1	Apache-2.0 OR MIT	https://github.com/smol-rs/async-executor	crates.io
+async-fs	2.2.0	Apache-2.0 OR MIT	https://github.com/smol-rs/async-fs	crates.io
+async-io	2.6.0	Apache-2.0 OR MIT	https://github.com/smol-rs/async-io	crates.io
+async-lock	3.5.0	Apache-2.0 OR MIT	https://github.com/smol-rs/async-lock	crates.io
+async-net	2.0.0	Apache-2.0 OR MIT	https://github.com/smol-rs/async-net	crates.io
+async-process	2.5.0	Apache-2.0 OR MIT	https://github.com/smol-rs/async-process	crates.io
+async-recursion	1.2.0	MIT OR Apache-2.0	https://github.com/dcchut/async-recursion	crates.io
+async-signal	0.2.14	Apache-2.0 OR MIT	https://github.com/smol-rs/async-signal	crates.io
+async-task	4.7.1	Apache-2.0 OR MIT	https://github.com/smol-rs/async-task	crates.io
+async-trait	0.1.92	MIT OR Apache-2.0	https://github.com/dtolnay/async-trait	crates.io
+atoi_simd	0.18.1	MIT OR Apache-2.0	https://github.com/RoDmitry/atoi_simd	crates.io
+atomic	0.5.3	Apache-2.0/MIT	https://github.com/Amanieu/atomic-rs	crates.io
+atomic-waker	1.1.2	Apache-2.0 OR MIT	https://github.com/smol-rs/atomic-waker	crates.io
+atspi	0.29.0	Apache-2.0 OR MIT	https://github.com/odilia-app/atspi	crates.io
+atspi-common	0.13.0	Apache-2.0 OR MIT	https://github.com/odilia-app/atspi	crates.io
+atspi-proxies	0.13.0	Apache-2.0 OR MIT	https://github.com/odilia-app/atspi	crates.io
+av-scenechange	0.14.1	MIT	https://github.com/rust-av/av-scenechange	crates.io
+av1-grain	0.2.5	BSD-2-Clause	https://github.com/rust-av/av1-grain	crates.io
+avif-serialize	0.8.9	BSD-3-Clause	https://github.com/kornelski/avif-serialize	crates.io
+aws-lc-rs	1.19.0	ISC AND (Apache-2.0 OR ISC)	https://github.com/aws/aws-lc-rs	crates.io
+aws-lc-sys	0.47.0	ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)	https://github.com/aws/aws-lc-rs	crates.io
+axum	0.8.9	MIT	https://github.com/tokio-rs/axum	crates.io
+axum-core	0.5.6	MIT	https://github.com/tokio-rs/axum	crates.io
+backtrace	0.3.77	MIT OR Apache-2.0	https://github.com/rust-lang/backtrace-rs	crates.io
+base62	2.2.6	MIT	https://github.com/fbernier/base62	crates.io
+base64	0.22.1	MIT OR Apache-2.0	https://github.com/marshallpierce/rust-base64	crates.io
+base64	0.23.1	MIT OR Apache-2.0	https://github.com/marshallpierce/rust-base64	crates.io
+better_scoped_tls	1.0.1	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+bit-set	0.11.1	Apache-2.0 OR MIT	https://github.com/contain-rs/bit-vec	crates.io
+bit-set	0.8.0	Apache-2.0 OR MIT	https://github.com/contain-rs/bit-set	crates.io
+bit-set	0.9.1	Apache-2.0 OR MIT	https://github.com/contain-rs/bit-set	crates.io
+bit-vec	0.10.1	Apache-2.0 OR MIT	https://github.com/contain-rs/bit-vec	crates.io
+bit-vec	0.8.0	Apache-2.0 OR MIT	https://github.com/contain-rs/bit-vec	crates.io
+bit-vec	0.9.1	Apache-2.0 OR MIT	https://github.com/contain-rs/bit-vec	crates.io
+bit_field	0.10.3	Apache-2.0/MIT	https://github.com/phil-opp/rust-bit-field	crates.io
+bitflags	1.3.2	MIT/Apache-2.0	https://github.com/bitflags/bitflags	crates.io
+bitflags	2.13.2	MIT OR Apache-2.0	https://github.com/bitflags/bitflags	crates.io
+bitstream-io	4.10.0	MIT/Apache-2.0	https://github.com/tuffy/bitstream-io	crates.io
+block	0.1.6	MIT	http://github.com/SSheldon/rust-block	crates.io
+block-buffer	0.10.4	MIT OR Apache-2.0	https://github.com/RustCrypto/utils	crates.io
+block-buffer	0.12.1	MIT OR Apache-2.0	https://github.com/RustCrypto/utils	crates.io
+block-padding	0.3.3	MIT OR Apache-2.0	https://github.com/RustCrypto/utils	crates.io
+block-padding	0.4.2	MIT OR Apache-2.0	https://github.com/RustCrypto/utils	crates.io
+block2	0.5.1	MIT	https://github.com/madsmtm/objc2	crates.io
+block2	0.6.2	MIT	https://github.com/madsmtm/objc2	crates.io
+blocking	1.7.0	Apache-2.0 OR MIT	https://github.com/smol-rs/blocking	crates.io
+borsh	1.8.1	MIT OR Apache-2.0	https://github.com/near/borsh-rs	crates.io
+borsh-derive	1.8.1	Apache-2.0	https://github.com/near/borsh-rs	crates.io
+bstr	1.13.1	MIT OR Apache-2.0	https://github.com/BurntSushi/bstr	crates.io
+bumpalo	3.20.3	MIT OR Apache-2.0	https://github.com/fitzgen/bumpalo	crates.io
+by_address	1.2.1	MIT OR Apache-2.0	https://github.com/mbrubeck/by_address	crates.io
+bytemuck	1.25.2	Zlib OR Apache-2.0 OR MIT	https://github.com/Lokathor/bytemuck	crates.io
+bytemuck_derive	1.12.1	Zlib OR Apache-2.0 OR MIT	https://github.com/Lokathor/bytemuck	crates.io
+byteorder	1.5.0	Unlicense OR MIT	https://github.com/BurntSushi/byteorder	crates.io
+byteorder-lite	0.1.0	Unlicense OR MIT	https://github.com/image-rs/byteorder-lite	crates.io
+bytes	1.12.1	MIT	https://github.com/tokio-rs/bytes	crates.io
+bytes-str	0.2.9	Apache-2.0	https://github.com/dudykr/ddbase.git	crates.io
+calamine	0.36.1	MIT	https://github.com/tafia/calamine	crates.io
+calloop	0.14.5	MIT	https://github.com/Smithay/calloop	crates.io
+calloop-wayland-source	0.4.1	MIT	https://github.com/smithay/calloop-wayland-source	crates.io
+capacity_builder	0.5.0	MIT	https://github.com/dsherret/capacity_builder	crates.io
+capacity_builder_macros	0.3.0	MIT	https://github.com/dsherret/capacity_builder	crates.io
+cbc	0.1.2	MIT OR Apache-2.0	https://github.com/RustCrypto/block-modes	crates.io
+cbc	0.2.1	MIT OR Apache-2.0	https://github.com/RustCrypto/block-modes	crates.io
+cfb	0.14.0	MIT	https://github.com/mdsteele/rust-cfb	crates.io
+cff-parser	0.2.0	MIT OR Apache-2.0	https://github.com/jrmuizel/cff-parser	crates.io
+cfg-if	1.0.5	MIT OR Apache-2.0	https://github.com/rust-lang/cfg-if	crates.io
+chacha20	0.10.2	MIT OR Apache-2.0	https://github.com/RustCrypto/stream-ciphers	crates.io
+chrono	0.4.45	MIT OR Apache-2.0	https://github.com/chronotope/chrono	crates.io
+cipher	0.4.4	MIT OR Apache-2.0	https://github.com/RustCrypto/traits	crates.io
+cipher	0.5.2	MIT OR Apache-2.0	https://github.com/RustCrypto/traits	crates.io
+cmov	0.5.4	Apache-2.0 OR MIT	https://github.com/RustCrypto/utils	crates.io
+cocoa	0.25.0	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+cocoa	0.26.1	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+cocoa-foundation	0.1.2	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+cocoa-foundation	0.2.1	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+codepage	0.1.3	Apache-2.0 OR MIT	https://github.com/hsivonen/codepage	crates.io
+codespan-reporting	0.13.1	Apache-2.0	https://github.com/brendanzab/codespan	crates.io
+color_quant	1.1.0	MIT	https://github.com/image-rs/color_quant.git	crates.io
+combine	4.6.9	MIT	https://github.com/Marwes/combine	crates.io
+concurrent-queue	2.5.0	Apache-2.0 OR MIT	https://github.com/smol-rs/concurrent-queue	crates.io
+console_error_panic_hook	0.1.7	Apache-2.0/MIT	https://github.com/rustwasm/console_error_panic_hook	crates.io
+const-oid	0.10.2	Apache-2.0 OR MIT	https://github.com/RustCrypto/formats	crates.io
+const-random	0.1.18	MIT OR Apache-2.0	https://github.com/tkaitchuck/constrandom	crates.io
+const-random-macro	0.1.16	MIT OR Apache-2.0	https://github.com/tkaitchuck/constrandom	crates.io
+convert_case	0.10.0	MIT	https://github.com/rutrum/convert-case	crates.io
+convert_case	0.11.0	MIT	https://github.com/rutrum/convert-case	crates.io
+core-foundation	0.10.1	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+core-foundation	0.9.4	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+core-foundation-sys	0.8.7	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+core-graphics	0.23.2	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+core-graphics	0.24.0	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+core-graphics-helmer-fork	0.24.0	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+core-graphics-types	0.1.3	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+core-graphics-types	0.2.0	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+core-text	21.0.0	MIT OR Apache-2.0	https://github.com/servo/core-foundation-rs	crates.io
+core_detect	1.0.0	MIT/Apache-2.0	https://github.com/thomcc/core_detect	crates.io
+core_maths	0.1.1	MIT	https://github.com/robertbastian/core_maths	crates.io
+cosmic-text	0.19.0	MIT OR Apache-2.0	https://github.com/pop-os/cosmic-text	crates.io
+cpubits	0.1.1	MIT OR Apache-2.0	https://github.com/RustCrypto/utils	crates.io
+cpufeatures	0.2.17	MIT OR Apache-2.0	https://github.com/RustCrypto/utils	crates.io
+cpufeatures	0.3.1	MIT OR Apache-2.0	https://github.com/RustCrypto/utils	crates.io
+crash-context	0.8.0	MIT	https://github.com/rust-minidump/minidump-writer	crates.io
+crash-handler	0.8.1	MIT OR Apache-2.0	https://github.com/EmbarkStudios/crash-handling	crates.io
+crc32fast	1.5.4	MIT OR Apache-2.0	https://github.com/srijs/rust-crc32fast	crates.io
+critical-section	1.2.0	MIT OR Apache-2.0	https://github.com/rust-embedded/critical-section	crates.io
+crossbeam-channel	0.5.17	MIT OR Apache-2.0	https://github.com/crossbeam-rs/crossbeam	crates.io
+crossbeam-deque	0.8.8	MIT OR Apache-2.0	https://github.com/crossbeam-rs/crossbeam	crates.io
+crossbeam-epoch	0.9.21	MIT OR Apache-2.0	https://github.com/crossbeam-rs/crossbeam	crates.io
+crossbeam-queue	0.3.14	MIT OR Apache-2.0	https://github.com/crossbeam-rs/crossbeam	crates.io
+crossbeam-utils	0.8.23	MIT OR Apache-2.0	https://github.com/crossbeam-rs/crossbeam	crates.io
+crunchy	0.2.4	MIT	https://github.com/eira-fransham/crunchy	crates.io
+crypto-common	0.1.7	MIT OR Apache-2.0	https://github.com/RustCrypto/traits	crates.io
+crypto-common	0.2.2	MIT OR Apache-2.0	https://github.com/RustCrypto/traits	crates.io
+cssparser	0.36.0	MPL-2.0	https://github.com/servo/rust-cssparser	crates.io
+cssparser	0.38.0	MPL-2.0	https://github.com/servo/rust-cssparser	crates.io
+cssparser-macros	0.6.1	MPL-2.0	https://github.com/servo/rust-cssparser	crates.io
+cssparser-macros	0.7.1	MPL-2.0	https://github.com/servo/rust-cssparser	crates.io
+ctor	1.0.13	Apache-2.0 OR MIT	https://github.com/mmastrac/linktime	crates.io
+ctutils	0.4.8	Apache-2.0 OR MIT	https://github.com/RustCrypto/utils	crates.io
+cursor-icon	1.2.0	MIT OR Apache-2.0 OR Zlib	https://github.com/rust-windowing/cursor-icon	crates.io
+data-url	0.3.2	MIT OR Apache-2.0	https://github.com/servo/rust-url	crates.io
+debug_unsafe	0.1.4	MIT OR Apache-2.0	https://github.com/RoDmitry/debug_unsafe	crates.io
+debugid	0.8.0	Apache-2.0	https://github.com/getsentry/rust-debugid	crates.io
+deno_ast	0.53.3	MIT	https://github.com/denoland/deno_ast	crates.io
+deno_error	0.7.3	MIT	https://github.com/denoland/deno_error	crates.io
+deno_error_macro	0.7.3	MIT	https://github.com/denoland/deno_error	crates.io
+deno_media_type	0.4.0	MIT	https://github.com/denoland/deno_media_type	crates.io
+deno_terminal	0.2.3	MIT	https://github.com/denoland/deno_terminal	crates.io
+deranged	0.5.9	MIT OR Apache-2.0	https://github.com/jhpratt/deranged	crates.io
+derive_more	2.1.1	MIT	https://github.com/JelteF/derive_more	crates.io
+derive_more-impl	2.1.1	MIT	https://github.com/JelteF/derive_more	crates.io
+des	0.9.0	MIT OR Apache-2.0	https://github.com/RustCrypto/block-ciphers	crates.io
+digest	0.10.7	MIT OR Apache-2.0	https://github.com/RustCrypto/traits	crates.io
+digest	0.11.3	MIT OR Apache-2.0	https://github.com/RustCrypto/traits	crates.io
+directories	6.0.0	MIT OR Apache-2.0	https://github.com/soc/directories-rs	crates.io
+dirs	5.0.1	MIT OR Apache-2.0	https://github.com/soc/dirs-rs	crates.io
+dirs	6.0.0	MIT OR Apache-2.0	https://github.com/soc/dirs-rs	crates.io
+dirs	7.0.0	MIT OR Apache-2.0	https://codeberg.org/dirs/dirs-rs	crates.io
+dirs-sys	0.4.1	MIT OR Apache-2.0	https://github.com/dirs-dev/dirs-sys-rs	crates.io
+dirs-sys	0.5.0	MIT OR Apache-2.0	https://github.com/dirs-dev/dirs-sys-rs	crates.io
+dispatch	0.2.0	MIT	http://github.com/SSheldon/rust-dispatch	crates.io
+dispatch2	0.3.1	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+displaydoc	0.2.7	MIT OR Apache-2.0	https://github.com/yaahc/displaydoc	crates.io
+dlib	0.5.3	MIT	https://github.com/elinorbgr/dlib	crates.io
+document-features	0.2.12	MIT OR Apache-2.0	https://github.com/slint-ui/document-features	crates.io
+dom_query	0.27.0	MIT	https://github.com/niklak/dom_query	crates.io
+dom_smoothie	0.17.0	MIT	https://github.com/niklak/dom_smoothie	crates.io
+downcast-rs	1.2.1	MIT/Apache-2.0	https://github.com/marcianx/downcast-rs	crates.io
+dprint-core	0.67.4	MIT	https://github.com/dprint/dprint	crates.io
+dprint-core-macros	0.1.0	MIT	https://github.com/dprint/dprint	crates.io
+dprint-plugin-typescript	0.96.1	MIT	https://github.com/dprint/dprint-plugin-typescript	crates.io
+dprint-swc-ext	0.26.2	MIT	https://github.com/dprint/dprint-swc-ext	crates.io
+dtoa	1.0.11	MIT OR Apache-2.0	https://github.com/dtolnay/dtoa	crates.io
+dtoa-short	0.3.5	MPL-2.0	https://github.com/upsuper/dtoa-short	crates.io
+dugong	0.9.3	MIT OR Apache-2.0	https://github.com/Latias94/merman	crates.io
+dugong-graphlib	0.9.3	MIT OR Apache-2.0	https://github.com/Latias94/merman	crates.io
+dunce	1.0.5	CC0-1.0 OR MIT-0 OR Apache-2.0	https://gitlab.com/kornelski/dunce	crates.io
+dwrote	0.11.5	MPL-2.0	https://github.com/servo/dwrote-rs	crates.io
+dyn-clone	1.0.20	MIT OR Apache-2.0	https://github.com/dtolnay/dyn-clone	crates.io
+ecb	0.1.2	MIT	https://github.com/magic-akari/ecb	crates.io
+either	1.19.0	MIT OR Apache-2.0	https://github.com/rayon-rs/either	crates.io
+encoding_rs	0.8.44	(Apache-2.0 OR MIT) AND BSD-3-Clause	https://github.com/hsivonen/encoding_rs	crates.io
+encoding_rs_io	0.1.8	MIT OR Apache-2.0	https://github.com/BurntSushi/encoding_rs_io	crates.io
+endi	1.1.1	MIT	https://github.com/zeenix/endi	crates.io
+enum-iterator	2.3.0	0BSD	https://github.com/stephaneyfx/enum-iterator.git	crates.io
+enum-iterator-derive	1.5.0	0BSD	https://github.com/stephaneyfx/enum-iterator.git	crates.io
+enumflags2	0.7.12	MIT OR Apache-2.0	https://github.com/meithecatte/enumflags2	crates.io
+enumflags2_derive	0.7.12	MIT OR Apache-2.0	https://github.com/meithecatte/enumflags2	crates.io
+enumn	0.1.14	MIT OR Apache-2.0	https://github.com/dtolnay/enumn	crates.io
+equator	0.4.2	MIT	https://github.com/sarah-ek/equator/	crates.io
+equator-macro	0.4.2	MIT	https://github.com/sarah-ek/equator/	crates.io
+equivalent	1.0.3	Apache-2.0 OR MIT	https://github.com/indexmap-rs/equivalent	crates.io
+errno	0.3.14	MIT OR Apache-2.0	https://github.com/lambda-fairy/rust-errno	crates.io
+error-graph	0.1.1	MIT	https://github.com/marti4d/error-graph	crates.io
+etagere	0.2.15	MIT/Apache-2.0	https://github.com/nical/etagere	crates.io
+euclid	0.20.14	MIT / Apache-2.0	https://github.com/servo/euclid	crates.io
+euclid	0.22.14	MIT OR Apache-2.0	https://github.com/servo/euclid	crates.io
+event-listener	5.4.2	Apache-2.0 OR MIT	https://github.com/smol-rs/event-listener	crates.io
+event-listener-strategy	0.5.4	Apache-2.0 OR MIT	https://github.com/smol-rs/event-listener-strategy	crates.io
+eventsource-stream	0.2.3	MIT OR Apache-2.0	https://github.com/jpopesculian/eventsource-stream	crates.io
+exr	1.74.2	BSD-3-Clause	https://github.com/johannesvollmer/exrs	crates.io
+failspot	0.2.0	MIT	https://github.com/marti4d/failspot	crates.io
+fallible-iterator	0.2.0	MIT/Apache-2.0	https://github.com/sfackler/rust-fallible-iterator	crates.io
+fallible-iterator	0.3.0	MIT/Apache-2.0	https://github.com/sfackler/rust-fallible-iterator	crates.io
+fallible-streaming-iterator	0.1.9	MIT/Apache-2.0	https://github.com/sfackler/fallible-streaming-iterator	crates.io
+fancy-regex	0.14.0	MIT	https://github.com/fancy-regex/fancy-regex	crates.io
+fast-float2	0.2.4	MIT OR Apache-2.0	https://github.com/Alexhuszagh/fast-float-rust	crates.io
+fastrand	2.5.0	Apache-2.0 OR MIT	https://github.com/smol-rs/fastrand	crates.io
+fax	0.2.7	MIT	https://github.com/pdf-rs/fax	crates.io
+fdeflate	0.3.7	MIT OR Apache-2.0	https://github.com/image-rs/fdeflate	crates.io
+filedescriptor	0.8.3	MIT	https://github.com/wezterm/wezterm	crates.io
+fixedbitset	0.5.7	MIT OR Apache-2.0	https://github.com/petgraph/fixedbitset	crates.io
+flagset	0.4.7	Apache-2.0	https://github.com/enarx/flagset	crates.io
+flate2	1.1.10	MIT OR Apache-2.0	https://github.com/rust-lang/flate2-rs	crates.io
+float-cmp	0.9.0	MIT	https://github.com/mikedilger/float-cmp	crates.io
+float-ord	0.3.2	MIT / Apache-2.0	https://github.com/notriddle/rust-float-ord	crates.io
+float_next_after	1.0.0	MIT	https://gitlab.com/bronsonbdevost/next_afterf	crates.io
+fluent-bundle	0.16.0	Apache-2.0 OR MIT	https://github.com/projectfluent/fluent-rs	crates.io
+fluent-langneg	0.13.1	Apache-2.0 OR MIT	https://github.com/projectfluent/fluent-langneg-rs	crates.io
+fluent-syntax	0.12.0	Apache-2.0 OR MIT	https://github.com/projectfluent/fluent-rs	crates.io
+fluent-uri	0.1.4	MIT	https://github.com/yescallop/fluent-uri-rs	crates.io
+flume	0.12.0	Apache-2.0/MIT	https://github.com/zesterer/flume	crates.io
+fnv	1.0.7	Apache-2.0 / MIT	https://github.com/servo/rust-fnv	crates.io
+foldhash	0.1.5	Zlib	https://github.com/orlp/foldhash	crates.io
+foldhash	0.2.0	Zlib	https://github.com/orlp/foldhash	crates.io
+font-types	0.11.3	MIT OR Apache-2.0	https://github.com/googlefonts/fontations	crates.io
+font-types	0.12.7	MIT OR Apache-2.0	https://github.com/googlefonts/fontations	crates.io
+fontconfig-parser	0.5.8	MIT	https://github.com/Riey/fontconfig-parser	crates.io
+fontdb	0.23.0	MIT	https://github.com/RazrFalcon/fontdb	crates.io
+foreign-types	0.5.0	MIT/Apache-2.0	https://github.com/sfackler/foreign-types	crates.io
+foreign-types-macros	0.2.4	MIT/Apache-2.0	https://github.com/sfackler/foreign-types	crates.io
+foreign-types-shared	0.3.1	MIT/Apache-2.0	https://github.com/sfackler/foreign-types	crates.io
+form_urlencoded	1.2.2	MIT OR Apache-2.0	https://github.com/servo/rust-url	crates.io
+freetype-sys	0.20.1	MIT	https://github.com/PistonDevelopers/freetype-sys.git	crates.io
+from_variant	3.0.0	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+futf	0.1.5	MIT / Apache-2.0	https://github.com/servo/futf	crates.io
+futures	0.3.34	MIT OR Apache-2.0	https://github.com/rust-lang/futures-rs	crates.io
+futures-channel	0.3.34	MIT OR Apache-2.0	https://github.com/rust-lang/futures-rs	crates.io
+futures-concurrency	7.7.1	MIT OR Apache-2.0	https://github.com/yoshuawuyts/futures-concurrency	crates.io
+futures-core	0.3.34	MIT OR Apache-2.0	https://github.com/rust-lang/futures-rs	crates.io
+futures-executor	0.3.34	MIT OR Apache-2.0	https://github.com/rust-lang/futures-rs	crates.io
+futures-io	0.3.34	MIT OR Apache-2.0	https://github.com/rust-lang/futures-rs	crates.io
+futures-lite	2.6.1	Apache-2.0 OR MIT	https://github.com/smol-rs/futures-lite	crates.io
+futures-macro	0.3.34	MIT OR Apache-2.0	https://github.com/rust-lang/futures-rs	crates.io
+futures-sink	0.3.34	MIT OR Apache-2.0	https://github.com/rust-lang/futures-rs	crates.io
+futures-task	0.3.34	MIT OR Apache-2.0	https://github.com/rust-lang/futures-rs	crates.io
+futures-util	0.3.34	MIT OR Apache-2.0	https://github.com/rust-lang/futures-rs	crates.io
+fuzzy-matcher	0.3.7	MIT	https://github.com/lotabout/fuzzy-matcher	crates.io
+generic-array	0.14.7	MIT	https://github.com/fizyk20/generic-array.git	crates.io
+gethostname	1.1.0	Apache-2.0	https://codeberg.org/swsnr/gethostname.rs.git	crates.io
+getrandom	0.2.17	MIT OR Apache-2.0	https://github.com/rust-random/getrandom	crates.io
+getrandom	0.3.4	MIT OR Apache-2.0	https://github.com/rust-random/getrandom	crates.io
+getrandom	0.4.3	MIT OR Apache-2.0	https://github.com/rust-random/getrandom	crates.io
+gif	0.14.2	MIT OR Apache-2.0	https://github.com/image-rs/image-gif	crates.io
+gimli	0.34.0	MIT OR Apache-2.0	https://github.com/gimli-rs/gimli	crates.io
+gjson	0.8.1	MIT	https://github.com/tidwall/gjson.rs	crates.io
+glob	0.3.4	MIT OR Apache-2.0	https://github.com/rust-lang/glob	crates.io
+globset	0.4.21	Unlicense OR MIT	https://github.com/BurntSushi/ripgrep/tree/master/crates/globset	crates.io
+globwalk	0.8.1	MIT	https://github.com/gilnaa/globwalk	crates.io
+glow	0.17.0	MIT OR Apache-2.0 OR Zlib	https://github.com/grovesNL/glow	crates.io
+glutin_wgl_sys	0.6.1	Apache-2.0	https://github.com/rust-windowing/glutin	crates.io
+goblin	0.9.3	MIT	https://github.com/m4b/goblin	crates.io
+gpu-allocator	0.28.0	MIT OR Apache-2.0	https://github.com/Traverse-Research/gpu-allocator	crates.io
+gpu-descriptor	0.3.2	MIT OR Apache-2.0	https://github.com/zakarumych/gpu-descriptor	crates.io
+gpu-descriptor-types	0.2.0	MIT OR Apache-2.0	https://github.com/zakarumych/gpu-descriptor	crates.io
+gpui-base	0.7.3	Apache-2.0	https://github.com/longbridge/gpui-kit	path:forks
+gpui-component	0.7.3	Apache-2.0	https://github.com/longbridge/gpui-kit	path:forks
+gpui-component-macros	0.7.3	Apache-2.0		path:forks
+gpui-kit	0.7.3	Apache-2.0	https://github.com/longbridge/gpui-kit	path:forks
+gpui-kit-assets	0.7.3	Apache-2.0	https://github.com/longbridge/gpui-kit	path:forks
+gpui-pre	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-apple	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-collections	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-derive-refineable	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-http-client	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-linux	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-macos	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-macros	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-platform	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-refineable	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-reqwest	0.12.15	MIT OR Apache-2.0	https://github.com/seanmonstar/reqwest	path:forks
+gpui-pre-scheduler	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-shared-string	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-sum-tree	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-util	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-web	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-wgpu	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-windows	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-ztracing	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+gpui-pre-ztracing-macro	0.3.9	Apache-2.0	https://github.com/zed-industries/zed	path:forks
+granit-parser	1.3.0	MIT OR Apache-2.0	https://github.com/bourumir-wyngs/granit-parser	crates.io
+granit-parser	2.1.0	MIT OR Apache-2.0	https://github.com/bourumir-wyngs/granit-parser	crates.io
+grep-matcher	0.1.9	Unlicense OR MIT	https://github.com/BurntSushi/ripgrep/tree/master/crates/matcher	crates.io
+grep-regex	0.1.14	Unlicense OR MIT	https://github.com/BurntSushi/ripgrep/tree/master/crates/regex	crates.io
+grep-searcher	0.1.17	Unlicense OR MIT	https://github.com/BurntSushi/ripgrep/tree/master/crates/searcher	crates.io
+h2	0.4.20	MIT	https://github.com/hyperium/h2	crates.io
+half	2.7.1	MIT OR Apache-2.0	https://github.com/VoidStarKat/half-rs	crates.io
+hangul	0.1.3	MIT	https://github.com/YujinGaya/hangul	crates.io
+harfrust	0.5.2	MIT	https://github.com/harfbuzz/harfrust	crates.io
+hash32	0.3.1	MIT OR Apache-2.0	https://github.com/japaric/hash32	crates.io
+hashbrown	0.14.5	MIT OR Apache-2.0	https://github.com/rust-lang/hashbrown	crates.io
+hashbrown	0.15.5	MIT OR Apache-2.0	https://github.com/rust-lang/hashbrown	crates.io
+hashbrown	0.16.1	MIT OR Apache-2.0	https://github.com/rust-lang/hashbrown	crates.io
+hashbrown	0.17.1	MIT OR Apache-2.0	https://github.com/rust-lang/hashbrown	crates.io
+heapless	0.9.3	MIT OR Apache-2.0	https://github.com/rust-embedded/heapless	crates.io
+heck	0.5.0	MIT OR Apache-2.0	https://github.com/withoutboats/heck	crates.io
+hermit-abi	0.5.3	MIT OR Apache-2.0	https://github.com/hermit-os/hermit-rs	crates.io
+hex	0.4.3	MIT OR Apache-2.0	https://github.com/KokaKiwi/rust-hex	crates.io
+hexf-parse	0.2.1	CC0-1.0	https://github.com/lifthrasiir/hexf	crates.io
+hkdf	0.12.4	MIT OR Apache-2.0	https://github.com/RustCrypto/KDFs/	crates.io
+hkdf	0.13.0	MIT OR Apache-2.0	https://github.com/RustCrypto/KDFs/	crates.io
+hmac	0.12.1	MIT OR Apache-2.0	https://github.com/RustCrypto/MACs	crates.io
+hmac	0.13.0	MIT OR Apache-2.0	https://github.com/RustCrypto/MACs	crates.io
+home	0.5.12	MIT OR Apache-2.0	https://github.com/rust-lang/cargo	crates.io
+hstr	3.0.6	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+htmd	0.5.6	Apache-2.0	https://github.com/letmutex/htmd	crates.io
+html-escape	0.2.15	MIT	https://github.com/magiclen/html-escape	crates.io
+html5ever	0.27.0	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+html5ever	0.38.0	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+html5ever	0.40.1	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+htmlize	1.1.0	MIT OR Apache-2.0	https://github.com/danielparks/htmlize	crates.io
+http	1.5.0	MIT OR Apache-2.0	https://github.com/hyperium/http	crates.io
+http-body	1.1.0	MIT	https://github.com/hyperium/http-body	crates.io
+http-body-util	0.1.5	MIT	https://github.com/hyperium/http-body	crates.io
+httparse	1.10.1	MIT OR Apache-2.0	https://github.com/seanmonstar/httparse	crates.io
+httpdate	1.0.3	MIT OR Apache-2.0	https://github.com/pyfisch/httpdate	crates.io
+hybrid-array	0.4.15	MIT OR Apache-2.0	https://github.com/RustCrypto/hybrid-array	crates.io
+hyper	1.12.0	MIT	https://github.com/hyperium/hyper	crates.io
+hyper-rustls	0.27.10	Apache-2.0 OR ISC OR MIT	https://github.com/rustls/hyper-rustls	crates.io
+hyper-util	0.1.21	MIT	https://github.com/hyperium/hyper-util	crates.io
+iana-time-zone	0.1.65	MIT OR Apache-2.0	https://github.com/strawlab/iana-time-zone	crates.io
+iana-time-zone-haiku	0.1.2	MIT OR Apache-2.0	https://github.com/strawlab/iana-time-zone	crates.io
+icu_collections	2.4.0	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+icu_locale_core	2.4.0	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+icu_normalizer	2.4.0	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+icu_normalizer_data	2.4.0	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+icu_properties	2.4.0	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+icu_properties_data	2.4.0	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+icu_provider	2.4.0	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+idna	1.1.0	MIT OR Apache-2.0	https://github.com/servo/rust-url/	crates.io
+idna_adapter	1.2.2	Apache-2.0 OR MIT	https://github.com/hsivonen/idna_adapter	crates.io
+ignore	0.4.34	Unlicense OR MIT	https://github.com/BurntSushi/ripgrep/tree/master/crates/ignore	crates.io
+image	0.25.10	MIT OR Apache-2.0	https://github.com/image-rs/image	crates.io
+image-webp	0.2.4	MIT OR Apache-2.0	https://github.com/image-rs/image-webp	crates.io
+imagesize	0.14.0	MIT	https://github.com/Roughsketch/imagesize	crates.io
+imgref	1.12.3	CC0-1.0 OR Apache-2.0	https://github.com/kornelski/imgref	crates.io
+indexmap	2.14.2	Apache-2.0 OR MIT	https://github.com/indexmap-rs/indexmap	crates.io
+inotify	0.11.5	ISC	https://github.com/hannobraun/inotify-rs	crates.io
+inotify-sys	0.1.8	ISC	https://github.com/hannobraun/inotify-sys	crates.io
+inout	0.1.4	MIT OR Apache-2.0	https://github.com/RustCrypto/utils	crates.io
+inout	0.2.5	MIT OR Apache-2.0	https://github.com/RustCrypto/utils	crates.io
+instant	0.1.13	BSD-3-Clause	https://github.com/sebcrozet/instant	crates.io
+interpolate_name	0.2.4	MIT	https://github.com/lu-zero/interpolate_name	crates.io
+intl-memoizer	0.5.3	Apache-2.0 OR MIT	https://github.com/projectfluent/fluent-rs	crates.io
+intl_pluralrules	7.0.2	Apache-2.0/MIT	https://github.com/zbraniecki/pluralrules	crates.io
+inventory	0.3.25	MIT OR Apache-2.0	https://github.com/dtolnay/inventory	crates.io
+ipnet	2.12.2	MIT OR Apache-2.0	https://github.com/krisprice/ipnet	crates.io
+is-docker	0.2.0	MIT	https://github.com/TheLarkInn/is-docker	crates.io
+is-macro	0.3.8	Apache-2.0	https://github.com/dudykr/ddbase.git	crates.io
+is-wsl	0.4.0	MIT	https://github.com/TheLarkInn/is-wsl	crates.io
+itertools	0.11.0	MIT OR Apache-2.0	https://github.com/rust-itertools/itertools	crates.io
+itertools	0.13.0	MIT OR Apache-2.0	https://github.com/rust-itertools/itertools	crates.io
+itertools	0.14.0	MIT OR Apache-2.0	https://github.com/rust-itertools/itertools	crates.io
+itoa	1.0.18	MIT OR Apache-2.0	https://github.com/dtolnay/itoa	crates.io
+jni	0.22.4	MIT OR Apache-2.0	https://github.com/jni-rs/jni-rs	crates.io
+jni-macros	0.22.4	MIT OR Apache-2.0	https://github.com/jni-rs/jni-rs	crates.io
+jni-sys	0.3.1	MIT OR Apache-2.0	https://github.com/jni-rs/jni-sys	crates.io
+jni-sys	0.4.1	MIT OR Apache-2.0	https://github.com/jni-rs/jni-sys	crates.io
+jni-sys-macros	0.4.1	MIT OR Apache-2.0	https://github.com/jni-rs/jni-sys	crates.io
+js-sys	0.3.107	MIT OR Apache-2.0	https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/js-sys	crates.io
+json5	1.3.7	MIT	https://github.com/callum-oakley/json5-rs	crates.io
+keyring	4.2.0	MIT OR Apache-2.0	https://github.com/open-source-cooperative/keyring-rs	crates.io
+keyring-core	1.0.1	MIT OR Apache-2.0	https://github.com/open-source-cooperative/keyring-core.git	crates.io
+khronos-egl	6.0.0	MIT/Apache-2.0	https://github.com/timothee-haudebourg/khronos-egl	crates.io
+kqueue	1.2.1	MIT	https://gitlab.com/rust-kqueue/rust-kqueue	crates.io
+kqueue-sys	1.1.2	MIT	https://gitlab.com/rust-kqueue/rust-kqueue-sys	crates.io
+krilla	0.8.2	MIT OR Apache-2.0	https://github.com/LaurenzV/krilla	crates.io
+kurbo	0.13.1	Apache-2.0 OR MIT	https://github.com/linebender/kurbo	crates.io
+lalrpop-util	0.23.2	Apache-2.0 OR MIT	https://github.com/lalrpop/lalrpop	crates.io
+layout-rs	0.1.3	MIT	https://github.com/nadavrot/layout	crates.io
+lazy_static	1.5.1	MIT OR Apache-2.0	https://github.com/rust-lang-nursery/lazy-static.rs	crates.io
+lebe	0.5.3	BSD-3-Clause	https://github.com/johannesvollmer/lebe	crates.io
+libc	0.2.191	MIT OR Apache-2.0	https://github.com/rust-lang/libc	crates.io
+libfuzzer-sys	0.4.13	(MIT OR Apache-2.0) AND NCSA	https://github.com/rust-fuzz/libfuzzer	crates.io
+libloading	0.8.9	ISC	https://github.com/nagisa/rust_libloading/	crates.io
+libm	0.2.16	MIT	https://github.com/rust-lang/compiler-builtins	crates.io
+libredox	0.1.25	MIT	https://gitlab.redox-os.org/redox-os/libredox.git	crates.io
+libsqlite3-sys	0.38.2	MIT	https://github.com/rusqlite/rusqlite	path:vendor
+linebender_resource_handle	0.1.1	Apache-2.0 OR MIT	https://github.com/linebender/raw_resource_handle	crates.io
+link-section	0.19.3	Apache-2.0 OR MIT	https://github.com/mmastrac/linktime	crates.io
+linktime-proc-macro	0.2.3	Apache-2.0 OR MIT	https://github.com/mmastrac/linktime	crates.io
+linux-raw-sys	0.12.1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://github.com/sunfishcode/linux-raw-sys	crates.io
+litemap	0.8.3	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+litrs	1.0.1	MIT OR Apache-2.0	https://github.com/LukasKalbertodt/litrs	crates.io
+lock_api	0.4.14	MIT OR Apache-2.0	https://github.com/Amanieu/parking_lot	crates.io
+log	0.4.35	MIT OR Apache-2.0	https://github.com/rust-lang/log	crates.io
+loop9	0.1.5	MIT	https://gitlab.com/kornelski/loop9.git	crates.io
+lopdf	0.42.0	MIT	https://github.com/J-F-Liu/lopdf.git	crates.io
+lru-slab	0.1.3	MIT OR Apache-2.0 OR Zlib	https://github.com/Ralith/lru-slab	crates.io
+lsp-types	0.97.0	MIT	https://github.com/gluon-lang/lsp-types	crates.io
+lyon	1.0.19	MIT OR Apache-2.0	https://github.com/nical/lyon	crates.io
+lyon_algorithms	1.0.22	MIT OR Apache-2.0	https://github.com/nical/lyon	crates.io
+lyon_geom	1.0.20	MIT OR Apache-2.0	https://github.com/nical/lyon	crates.io
+lyon_path	1.0.19	MIT OR Apache-2.0	https://github.com/nical/lyon	crates.io
+lyon_tessellation	1.0.23	MIT OR Apache-2.0	https://github.com/nical/lyon	crates.io
+mac	0.1.1	MIT/Apache-2.0	https://github.com/reem/rust-mac.git	crates.io
+mac-notification-sys	0.6.15	MIT/Apache-2.0	https://github.com/h4llow3En/mac-notification-sys	crates.io
+mach2	0.6.0	BSD-2-Clause OR MIT OR Apache-2.0	https://github.com/JohnTitor/mach2	crates.io
+malloc_buf	0.0.6	MIT	https://github.com/SSheldon/malloc_buf	crates.io
+manatee	0.9.3	MIT OR Apache-2.0	https://github.com/Latias94/merman	crates.io
+maplit	1.0.2	MIT/Apache-2.0	https://github.com/bluss/maplit	crates.io
+markdown	1.0.0	MIT	https://github.com/wooorm/markdown-rs	crates.io
+markup5ever	0.12.1	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+markup5ever	0.38.0	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+markup5ever	0.40.0	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+markup5ever_rcdom	0.3.0	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+markup5ever_rcdom	0.38.0+unofficial	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+matchers	0.2.0	MIT	https://github.com/hawkw/matchers	crates.io
+matchit	0.8.4	MIT AND BSD-3-Clause	https://github.com/ibraheemdev/matchit	crates.io
+maybe-rayon	0.1.1	MIT	https://github.com/shssoichiro/maybe-rayon	crates.io
+md-5	0.10.6	MIT OR Apache-2.0	https://github.com/RustCrypto/hashes	crates.io
+md-5	0.11.0	MIT OR Apache-2.0	https://github.com/RustCrypto/hashes	crates.io
+memchr	2.8.3	Unlicense OR MIT	https://github.com/BurntSushi/memchr	crates.io
+memmap2	0.9.12	MIT OR Apache-2.0	https://github.com/RazrFalcon/memmap2-rs	crates.io
+memoffset	0.9.1	MIT	https://github.com/Gilnaa/memoffset	crates.io
+merman	0.9.3	MIT OR Apache-2.0	https://github.com/Latias94/merman	crates.io
+merman-analysis	0.9.3	MIT OR Apache-2.0	https://github.com/Latias94/merman	crates.io
+merman-ascii	0.9.3	MIT OR Apache-2.0	https://github.com/Latias94/merman	crates.io
+merman-core	0.9.3	MIT OR Apache-2.0	https://github.com/Latias94/merman	crates.io
+merman-editor-core	0.9.3	MIT OR Apache-2.0	https://github.com/Latias94/merman	crates.io
+merman-export	0.9.3	MIT OR Apache-2.0	https://github.com/Latias94/merman	crates.io
+merman-render	0.9.3	MIT OR Apache-2.0	https://github.com/Latias94/merman	crates.io
+merman-unicode-linebreak	0.9.3	Apache-2.0	https://github.com/Latias94/merman	crates.io
+metal	0.33.0	MIT OR Apache-2.0	https://github.com/gfx-rs/metal-rs	crates.io
+mime	0.3.17	MIT OR Apache-2.0	https://github.com/hyperium/mime	crates.io
+mime_guess	2.0.5	MIT	https://github.com/abonander/mime_guess	crates.io
+minidump-common	0.26.1	MIT	https://github.com/rust-minidump/rust-minidump	crates.io
+minidump-writer	0.13.0	MIT	https://github.com/rust-minidump/minidump-writer	crates.io
+minidumper	0.11.0	MIT OR Apache-2.0	https://github.com/EmbarkStudios/crash-handling	crates.io
+minimal-lexical	0.2.1	MIT/Apache-2.0	https://github.com/Alexhuszagh/minimal-lexical	crates.io
+miniz_oxide	0.8.9	MIT OR Zlib OR Apache-2.0	https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide	crates.io
+miniz_oxide	0.9.1	MIT OR Zlib OR Apache-2.0	https://github.com/Frommi/miniz_oxide/tree/master/miniz_oxide	crates.io
+mio	1.2.4	MIT	https://github.com/tokio-rs/mio	crates.io
+miow	0.6.1	MIT OR Apache-2.0	https://github.com/yoshuawuyts/miow	crates.io
+moxcms	0.8.1	BSD-3-Clause OR Apache-2.0	https://github.com/awxkee/moxcms.git	crates.io
+multiversion_no_op	1.0.0	Apache-2.0 OR MIT	https://github.com/hsivonen/multiversion_no_op	crates.io
+naga	29.0.4	MIT OR Apache-2.0	https://github.com/gfx-rs/wgpu	crates.io
+ndk-sys	0.6.0+11769913	MIT OR Apache-2.0	https://github.com/rust-mobile/ndk	crates.io
+new_debug_unreachable	1.0.6	MIT	https://github.com/mbrubeck/rust-debug-unreachable	crates.io
+no_std_io2	0.9.4	Apache-2.0 OR MIT	https://github.com/wcampbell0x2a/no-std-io2	crates.io
+nohash-hasher	0.2.0	Apache-2.0 OR MIT	https://github.com/paritytech/nohash-hasher	crates.io
+nom	7.1.3	MIT	https://github.com/Geal/nom	crates.io
+nom	8.0.0	MIT	https://github.com/rust-bakery/nom	crates.io
+noop_proc_macro	0.3.0	MIT	https://github.com/lu-zero/noop_proc_macro	crates.io
+normpath	1.5.2	MIT OR Apache-2.0	https://github.com/dylni/normpath	crates.io
+notify	8.2.1	CC0-1.0	https://github.com/notify-rs/notify.git	crates.io
+notify-rust	4.18.2	MIT OR Apache-2.0	https://github.com/hoodie/notify-rust	crates.io
+notify-types	2.2.0	MIT OR Apache-2.0	https://github.com/notify-rs/notify.git	crates.io
+ntapi	0.4.3	Apache-2.0 OR MIT	https://github.com/MSxDOS/ntapi	crates.io
+nu-ansi-term	0.50.3	MIT	https://github.com/nushell/nu-ansi-term	crates.io
+num	0.4.3	MIT OR Apache-2.0	https://github.com/rust-num/num	crates.io
+num-bigint	0.4.8	MIT OR Apache-2.0	https://github.com/rust-num/num-bigint	crates.io
+num-bigint-dig	0.9.1	MIT/Apache-2.0	https://github.com/dignifiedquire/num-bigint	crates.io
+num-complex	0.4.6	MIT OR Apache-2.0	https://github.com/rust-num/num-complex	crates.io
+num-conv	0.2.2	MIT OR Apache-2.0	https://github.com/jhpratt/num-conv	crates.io
+num-derive	0.4.2	MIT OR Apache-2.0	https://github.com/rust-num/num-derive	crates.io
+num-integer	0.1.47	MIT OR Apache-2.0	https://github.com/rust-num/num-integer	crates.io
+num-iter	0.1.46	MIT OR Apache-2.0	https://github.com/rust-num/num-iter	crates.io
+num-rational	0.4.2	MIT OR Apache-2.0	https://github.com/rust-num/num-rational	crates.io
+num-traits	0.2.19	MIT OR Apache-2.0	https://github.com/rust-num/num-traits	crates.io
+num_cpus	1.17.0	MIT OR Apache-2.0	https://github.com/seanmonstar/num_cpus	crates.io
+objc	0.2.7	MIT	http://github.com/SSheldon/rust-objc	crates.io
+objc-foundation	0.1.1	MIT	http://github.com/SSheldon/rust-objc-foundation	crates.io
+objc-sys	0.3.5	MIT	https://github.com/madsmtm/objc2	crates.io
+objc2	0.5.3	MIT	https://github.com/madsmtm/objc2	crates.io
+objc2	0.6.5	MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-app-kit	0.2.2	MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-app-kit	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-cloud-kit	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-core-data	0.2.2	MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-core-data	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-core-foundation	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-core-graphics	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-core-image	0.2.2	MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-core-image	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-core-services	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-core-text	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-core-video	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-encode	4.1.0	MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-foundation	0.2.2	MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-foundation	0.3.2	MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-io-surface	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-metal	0.2.2	MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-metal	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-quartz-core	0.2.2	MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-quartz-core	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-security	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc2-user-notifications	0.3.2	Zlib OR Apache-2.0 OR MIT	https://github.com/madsmtm/objc2	crates.io
+objc_exception	0.1.2	MIT	http://github.com/SSheldon/rust-objc-exception	crates.io
+objc_id	0.1.1	MIT	http://github.com/SSheldon/rust-objc-id	crates.io
+object	0.40.0	Apache-2.0 OR MIT	https://github.com/gimli-rs/object	crates.io
+once_cell	1.21.4	MIT OR Apache-2.0	https://github.com/matklad/once_cell	crates.io
+oo7	0.6.0	MIT	https://github.com/linux-credentials/oo7	crates.io
+open	5.4.5	MIT	https://github.com/Byron/open-rs	crates.io
+openssl-probe	0.2.2	MIT OR Apache-2.0	https://github.com/rustls/openssl-probe	crates.io
+option-ext	0.2.0	MPL-2.0	https://github.com/soc/option-ext.git	crates.io
+ordered-float	5.5.1	MIT	https://github.com/reem/rust-ordered-float	crates.io
+ordered-stream	0.2.0	MIT OR Apache-2.0	https://github.com/danieldg/ordered-stream	crates.io
+owned_ttf_parser	0.25.1	Apache-2.0	https://github.com/alexheretic/owned-ttf-parser	crates.io
+palette	0.7.7	MIT OR Apache-2.0	https://github.com/Ogeon/palette	crates.io
+palette_derive	0.7.7	MIT OR Apache-2.0	https://github.com/Ogeon/palette	crates.io
+palette_math	0.7.7	MIT OR Apache-2.0	https://github.com/Ogeon/palette	crates.io
+parking	2.2.1	Apache-2.0 OR MIT	https://github.com/smol-rs/parking	crates.io
+parking_lot	0.12.5	MIT OR Apache-2.0	https://github.com/Amanieu/parking_lot	crates.io
+parking_lot_core	0.9.12	MIT OR Apache-2.0	https://github.com/Amanieu/parking_lot	crates.io
+paste	1.0.15	MIT OR Apache-2.0	https://github.com/dtolnay/paste	crates.io
+pastey	0.1.1	MIT OR Apache-2.0	https://github.com/as1100k/pastey	crates.io
+pastey	0.2.3	MIT OR Apache-2.0	https://github.com/as1100k/pastey	crates.io
+pathfinder_geometry	0.5.1	MIT/Apache-2.0	https://github.com/servo/pathfinder	crates.io
+pathfinder_simd	0.5.6	MIT OR Apache-2.0	https://github.com/servo/pathfinder	crates.io
+pbkdf2	0.12.2	MIT OR Apache-2.0	https://github.com/RustCrypto/password-hashes/tree/master/pbkdf2	crates.io
+pdf-extract	0.12.1	MIT	https://github.com/jrmuizel/pdf-extract	crates.io
+pdf-writer	0.15.0	MIT OR Apache-2.0	https://github.com/typst/pdf-writer	crates.io
+percent-encoding	2.3.2	MIT OR Apache-2.0	https://github.com/servo/rust-url/	crates.io
+phf	0.11.3	MIT	https://github.com/rust-phf/rust-phf	crates.io
+phf	0.13.1	MIT	https://github.com/rust-phf/rust-phf	crates.io
+phf	0.14.0	MIT	https://github.com/rust-phf/rust-phf	crates.io
+phf_generator	0.11.3	MIT	https://github.com/rust-phf/rust-phf	crates.io
+phf_generator	0.13.1	MIT	https://github.com/rust-phf/rust-phf	crates.io
+phf_generator	0.14.0	MIT	https://github.com/rust-phf/rust-phf	crates.io
+phf_macros	0.11.3	MIT	https://github.com/rust-phf/rust-phf	crates.io
+phf_macros	0.13.1	MIT	https://github.com/rust-phf/rust-phf	crates.io
+phf_macros	0.14.0	MIT	https://github.com/rust-phf/rust-phf	crates.io
+phf_shared	0.11.3	MIT	https://github.com/rust-phf/rust-phf	crates.io
+phf_shared	0.13.1	MIT	https://github.com/rust-phf/rust-phf	crates.io
+phf_shared	0.14.0	MIT	https://github.com/rust-phf/rust-phf	crates.io
+pico-args	0.5.0	MIT	https://github.com/RazrFalcon/pico-args	crates.io
+pin-project	1.1.13	Apache-2.0 OR MIT	https://github.com/taiki-e/pin-project	crates.io
+pin-project-internal	1.1.13	Apache-2.0 OR MIT	https://github.com/taiki-e/pin-project	crates.io
+pin-project-lite	0.2.17	Apache-2.0 OR MIT	https://github.com/taiki-e/pin-project-lite	crates.io
+piper	0.2.5	MIT OR Apache-2.0	https://github.com/smol-rs/piper	crates.io
+plain	0.2.3	MIT/Apache-2.0	https://github.com/randomites/plain	crates.io
+png	0.17.16	MIT OR Apache-2.0	https://github.com/image-rs/image-png	crates.io
+png	0.18.1	MIT OR Apache-2.0	https://github.com/image-rs/image-png	crates.io
+polling	3.11.0	Apache-2.0 OR MIT	https://github.com/smol-rs/polling	crates.io
+pollster	0.2.5	Apache-2.0/MIT	https://github.com/zesterer/pollster	crates.io
+pollster	0.4.0	Apache-2.0/MIT	https://github.com/zesterer/pollster	crates.io
+polycool	0.4.0	MIT OR Apache-2.0	https://github.com/linebender/kurbo	crates.io
+pom	1.1.0	MIT	https://github.com/J-F-Liu/pom.git	crates.io
+portable-atomic	1.15.0	Apache-2.0 OR MIT	https://github.com/taiki-e/portable-atomic	crates.io
+portable-atomic-util	0.2.8	Apache-2.0 OR MIT	https://github.com/taiki-e/portable-atomic-util	crates.io
+postage	0.5.0	MIT	https://github.com/austinjones/postage-rs	crates.io
+postgres-protocol	0.6.12	MIT OR Apache-2.0	https://github.com/rust-postgres/rust-postgres	crates.io
+postgres-types	0.2.14	MIT OR Apache-2.0	https://github.com/rust-postgres/rust-postgres	crates.io
+postscript	0.14.1	Apache-2.0/MIT	https://github.com/bodoni/postscript	crates.io
+potential_utf	0.1.6	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+powerfmt	0.2.1	MIT OR Apache-2.0	https://github.com/jhpratt/powerfmt	crates.io
+ppv-lite86	0.2.21	MIT OR Apache-2.0	https://github.com/cryptocorrosion/cryptocorrosion	crates.io
+precomputed-hash	0.1.1	MIT	https://github.com/emilio/precomputed-hash	crates.io
+presser	0.3.1	MIT OR Apache-2.0	https://github.com/EmbarkStudios/presser	crates.io
+proc-macro-crate	3.5.0	MIT OR Apache-2.0	https://github.com/bkchr/proc-macro-crate	crates.io
+proc-macro2	1.0.107	MIT OR Apache-2.0	https://github.com/dtolnay/proc-macro2	crates.io
+process-backend	0.1.0	MIT	https://github.com/rust-minidump/minidump-writer	crates.io
+process-reader	0.1.0	MIT	https://github.com/rust-minidump/minidump-writer	crates.io
+procfs-core	0.18.0	MIT OR Apache-2.0	https://github.com/eminence/procfs	crates.io
+profiling	1.0.18	MIT OR Apache-2.0	https://github.com/aclysma/profiling	crates.io
+profiling-procmacros	1.0.18	MIT OR Apache-2.0	https://github.com/aclysma/profiling	crates.io
+proptest	1.12.0	MIT OR Apache-2.0	https://github.com/proptest-rs/proptest	crates.io
+proptest-macro	0.6.0	MIT OR Apache-2.0	https://github.com/proptest-rs/proptest	crates.io
+psm	0.1.32	MIT OR Apache-2.0	https://github.com/rust-lang/stacker/	crates.io
+pulldown-cmark	0.13.6	MIT	https://github.com/raphlinus/pulldown-cmark	crates.io
+pulp	0.22.3	MIT	https://github.com/sarah-quinones/pulp/	crates.io
+pulp-wasm-simd-flag	0.1.1	MIT	https://github.com/sarah-quinones/pulp/	crates.io
+pxfm	0.1.30	BSD-3-Clause OR Apache-2.0	https://github.com/awxkee/pxfm	crates.io
+qoi	0.4.1	MIT/Apache-2.0	https://github.com/aldanor/qoi-rust	crates.io
+quick-error	1.2.3	MIT/Apache-2.0	http://github.com/tailhook/quick-error	crates.io
+quick-error	2.0.1	MIT/Apache-2.0	http://github.com/tailhook/quick-error	crates.io
+quick-xml	0.41.0	MIT	https://github.com/tafia/quick-xml	crates.io
+quick-xml	0.42.0	MIT	https://github.com/tafia/quick-xml	crates.io
+quinn	0.11.12	MIT OR Apache-2.0	https://github.com/quinn-rs/quinn	crates.io
+quinn-proto	0.11.19	MIT OR Apache-2.0	https://github.com/quinn-rs/quinn	crates.io
+quinn-udp	0.5.16	MIT OR Apache-2.0	https://github.com/quinn-rs/quinn	crates.io
+quote	1.0.47	MIT OR Apache-2.0	https://github.com/dtolnay/quote	crates.io
+r-efi	5.3.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later	https://github.com/r-efi/r-efi	crates.io
+r-efi	6.0.0	MIT OR Apache-2.0 OR LGPL-2.1-or-later	https://github.com/r-efi/r-efi	crates.io
+rand	0.10.3	MIT OR Apache-2.0	https://github.com/rust-random/rand	crates.io
+rand	0.8.8	MIT OR Apache-2.0	https://github.com/rust-random/rand	crates.io
+rand	0.9.5	MIT OR Apache-2.0	https://github.com/rust-random/rand	crates.io
+rand_chacha	0.3.1	MIT OR Apache-2.0	https://github.com/rust-random/rand	crates.io
+rand_chacha	0.9.0	MIT OR Apache-2.0	https://github.com/rust-random/rand	crates.io
+rand_core	0.10.1	MIT OR Apache-2.0	https://github.com/rust-random/rand_core	crates.io
+rand_core	0.6.4	MIT OR Apache-2.0	https://github.com/rust-random/rand	crates.io
+rand_core	0.9.5	MIT OR Apache-2.0	https://github.com/rust-random/rand	crates.io
+rand_pcg	0.10.2	MIT OR Apache-2.0	https://github.com/rust-random/rngs	crates.io
+rand_xorshift	0.5.0	MIT OR Apache-2.0	https://github.com/rust-random/rngs	crates.io
+range-alloc	0.1.5	MIT OR Apache-2.0	https://github.com/gfx-rs/range-alloc	crates.io
+range-map	0.2.0	MIT/Apache-2.0	http://github.com/jneem/range-map	crates.io
+rangemap	1.8.0	MIT/Apache-2.0	https://github.com/jeffparsons/rangemap	crates.io
+ratex-font	0.1.15	MIT	https://github.com/erweixin/RaTeX	crates.io
+ratex-font-loader	0.1.15	MIT	https://github.com/erweixin/RaTeX	crates.io
+ratex-katex-fonts	0.1.15	MIT	https://github.com/erweixin/RaTeX	crates.io
+ratex-layout	0.1.15	MIT	https://github.com/erweixin/RaTeX	crates.io
+ratex-lexer	0.1.15	MIT	https://github.com/erweixin/RaTeX	crates.io
+ratex-parser	0.1.15	MIT	https://github.com/erweixin/RaTeX	crates.io
+ratex-svg	0.1.15	MIT	https://github.com/erweixin/RaTeX	crates.io
+ratex-types	0.1.15	MIT	https://github.com/erweixin/RaTeX	crates.io
+ratex-unicode-font	0.1.15	MIT	https://github.com/erweixin/RaTeX	crates.io
+rav1e	0.8.1	BSD-2-Clause	https://github.com/xiph/rav1e/	crates.io
+ravif	0.13.0	BSD-3-Clause	https://github.com/kornelski/cavif-rs	crates.io
+raw-cpuid	11.6.0	MIT	https://github.com/gz/rust-cpuid	crates.io
+raw-window-handle	0.6.2	MIT OR Apache-2.0 OR Zlib	https://github.com/rust-windowing/raw-window-handle	crates.io
+raw-window-metal	1.1.0	MIT OR Apache-2.0	https://github.com/rust-windowing/raw-window-metal	crates.io
+rayon	1.12.0	MIT OR Apache-2.0	https://github.com/rayon-rs/rayon	crates.io
+rayon-core	1.13.0	MIT OR Apache-2.0	https://github.com/rayon-rs/rayon	crates.io
+read-fonts	0.37.0	MIT OR Apache-2.0	https://github.com/googlefonts/fontations	crates.io
+read-fonts	0.39.2	MIT OR Apache-2.0	https://github.com/googlefonts/fontations	crates.io
+read-fonts	0.41.0	MIT OR Apache-2.0	https://github.com/googlefonts/fontations	crates.io
+reborrow	0.5.5	MIT	https://github.com/sarah-ek/reborrow/	crates.io
+recursive	0.1.1	MIT	https://github.com/orlp/recursive	crates.io
+recursive-proc-macro-impl	0.1.1	MIT	https://github.com/orlp/recursive	crates.io
+redox_syscall	0.5.18	MIT	https://gitlab.redox-os.org/redox-os/syscall	crates.io
+redox_users	0.4.6	MIT	https://gitlab.redox-os.org/redox-os/users	crates.io
+redox_users	0.5.3	MIT	https://gitlab.redox-os.org/redox-os/users	crates.io
+ref-cast	1.0.27	MIT OR Apache-2.0	https://github.com/dtolnay/ref-cast	crates.io
+ref-cast-impl	1.0.27	MIT OR Apache-2.0	https://github.com/dtolnay/ref-cast	crates.io
+regex	1.13.1	MIT OR Apache-2.0	https://github.com/rust-lang/regex	crates.io
+regex-automata	0.4.18	MIT OR Apache-2.0	https://github.com/rust-lang/regex	crates.io
+regex-lite	0.1.9	MIT OR Apache-2.0	https://github.com/rust-lang/regex	crates.io
+regex-syntax	0.8.11	MIT OR Apache-2.0	https://github.com/rust-lang/regex	crates.io
+relative-path	2.0.3	MIT OR Apache-2.0	https://github.com/udoprog/relative-path	crates.io
+renderdoc-sys	1.1.0	MIT OR Apache-2.0	https://github.com/ebkalderon/renderdoc-rs	crates.io
+reqwest	0.13.5	MIT OR Apache-2.0	https://github.com/seanmonstar/reqwest	crates.io
+resvg	0.46.0	Apache-2.0 OR MIT	https://github.com/linebender/resvg	crates.io
+resvg	0.47.0	Apache-2.0 OR MIT	https://github.com/linebender/resvg	crates.io
+rgb	0.8.53	MIT	https://github.com/kornelski/rust-rgb	crates.io
+ring	0.17.14	Apache-2.0 AND ISC	https://github.com/briansmith/ring	crates.io
+rmcp	3.8.0	Apache-2.0	https://github.com/modelcontextprotocol/rust-sdk/	crates.io
+ropey	2.0.0-beta.1	MIT OR Apache-2.0	https://github.com/cessen/ropey	crates.io
+roughr-merman	0.12.5	MIT	https://github.com/Latias94/merman	crates.io
+roxmltree	0.20.0	MIT OR Apache-2.0	https://github.com/RazrFalcon/roxmltree	crates.io
+roxmltree	0.21.2	MIT OR Apache-2.0	https://github.com/RazrFalcon/roxmltree	crates.io
+rquickjs	0.14.0	MIT	https://github.com/DelSkayn/rquickjs.git	crates.io
+rquickjs-core	0.14.0	MIT	https://github.com/DelSkayn/rquickjs.git	crates.io
+rquickjs-sys	0.14.0	MIT	https://github.com/DelSkayn/rquickjs.git	crates.io
+rusqlite	0.40.2	MIT	https://github.com/rusqlite/rusqlite	crates.io
+rust-embed	8.13.0	MIT	https://pyrossh.dev/repos/rust-embed	crates.io
+rust-embed-impl	8.13.0	MIT	https://pyrossh.dev/repos/rust-embed	crates.io
+rust-embed-utils	8.13.0	MIT	https://pyrossh.dev/repos/rust-embed	crates.io
+rust-i18n	4.2.4	MIT	https://github.com/longbridge/rust-i18n	crates.io
+rust-i18n-macro	4.2.4	MIT	https://github.com/longbridge/rust-i18n	crates.io
+rust-i18n-support	4.2.4	MIT	https://github.com/longbridge/rust-i18n	crates.io
+rust_decimal	1.43.0	MIT	https://github.com/paupino/rust-decimal	crates.io
+rustc-demangle	0.1.28	MIT/Apache-2.0	https://github.com/rust-lang/rustc-demangle	crates.io
+rustc-hash	1.1.0	Apache-2.0/MIT	https://github.com/rust-lang-nursery/rustc-hash	crates.io
+rustc-hash	2.1.3	Apache-2.0 OR MIT	https://github.com/rust-lang/rustc-hash	crates.io
+rustix	1.1.6	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://github.com/bytecodealliance/rustix	crates.io
+rustix-openpty	0.2.0	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://github.com/sunfishcode/rustix-openpty	crates.io
+rustls	0.23.46	Apache-2.0 OR ISC OR MIT	https://github.com/rustls/rustls	crates.io
+rustls-native-certs	0.8.5	Apache-2.0 OR ISC OR MIT	https://github.com/rustls/rustls-native-certs	crates.io
+rustls-pemfile	2.2.0	Apache-2.0 OR ISC OR MIT	https://github.com/rustls/pemfile	crates.io
+rustls-pki-types	1.15.1	MIT OR Apache-2.0	https://github.com/rustls/pki-types	crates.io
+rustls-platform-verifier	0.7.1	MIT OR Apache-2.0	https://github.com/rustls/rustls-platform-verifier	crates.io
+rustls-platform-verifier-android	0.2.0	MIT OR Apache-2.0	https://github.com/rustls/rustls-platform-verifier	crates.io
+rustls-webpki	0.103.16	ISC	https://github.com/rustls/webpki	crates.io
+rustversion	1.0.23	MIT OR Apache-2.0	https://github.com/dtolnay/rustversion	crates.io
+rusty-fork	0.3.1	MIT/Apache-2.0	https://github.com/altsysrq/rusty-fork	crates.io
+rustybuzz	0.20.1	MIT	https://github.com/harfbuzz/rustybuzz	crates.io
+ryu	1.0.23	Apache-2.0 OR BSL-1.0	https://github.com/dtolnay/ryu	crates.io
+ryu-js	1.0.3	Apache-2.0 OR BSL-1.0	https://github.com/boa-dev/ryu-js	crates.io
+same-file	1.0.6	Unlicense/MIT	https://github.com/BurntSushi/same-file	crates.io
+schannel	0.1.30	MIT	https://github.com/steffengy/schannel-rs	crates.io
+schemars	1.2.3	MIT	https://github.com/GREsau/schemars	crates.io
+schemars_derive	1.2.3	MIT	https://github.com/GREsau/schemars	crates.io
+scoped-tls	1.0.1	MIT/Apache-2.0	https://github.com/alexcrichton/scoped-tls	crates.io
+scopeguard	1.2.0	MIT OR Apache-2.0	https://github.com/bluss/scopeguard	crates.io
+screencapturekit	0.2.8	MIT OR Apache-2.0	https://github.com/svtlabs/screencapturekit-rs/tree/main/screencapturekit	crates.io
+screencapturekit-sys	0.2.8	MIT OR Apache-2.0	https://github.com/svtlabs/screencapturekit-rs/tree/main/screencapturekit-sys	crates.io
+scroll	0.12.0	MIT	https://github.com/m4b/scroll	crates.io
+scroll_derive	0.12.1	MIT	https://github.com/m4b/scroll	crates.io
+seahash	4.1.0	MIT	https://gitlab.redox-os.org/redox-os/seahash	crates.io
+secret-service	5.2.0	MIT OR Apache-2.0	https://github.com/hwchen/secret-service-rs.git	crates.io
+security-framework	3.7.0	MIT OR Apache-2.0	https://github.com/kornelski/rust-security-framework	crates.io
+security-framework-sys	2.17.0	MIT OR Apache-2.0	https://github.com/kornelski/rust-security-framework	crates.io
+selectors	0.36.1	MPL-2.0	https://github.com/servo/stylo	crates.io
+self_cell	1.3.0	Apache-2.0 OR GPL-2.0-only	https://github.com/Voultapher/self_cell	crates.io
+semver	1.0.28	MIT OR Apache-2.0	https://github.com/dtolnay/semver	crates.io
+seq-macro	0.3.6	MIT OR Apache-2.0	https://github.com/dtolnay/seq-macro	crates.io
+serde	1.0.229	MIT OR Apache-2.0	https://github.com/serde-rs/serde	crates.io
+serde-saphyr	1.3.0	MIT OR Apache-2.0	https://github.com/bourumir-wyngs/serde-saphyr	crates.io
+serde-saphyr	2.1.0	MIT OR Apache-2.0	https://github.com/bourumir-wyngs/serde-saphyr	crates.io
+serde_bytes	0.11.19	MIT OR Apache-2.0	https://github.com/serde-rs/bytes	crates.io
+serde_core	1.0.229	MIT OR Apache-2.0	https://github.com/serde-rs/serde	crates.io
+serde_derive	1.0.229	MIT OR Apache-2.0	https://github.com/serde-rs/serde	crates.io
+serde_derive_internals	0.30.0	MIT OR Apache-2.0	https://github.com/serde-rs/serde	crates.io
+serde_json	1.0.154	MIT OR Apache-2.0	https://github.com/serde-rs/json	crates.io
+serde_repr	0.1.21	MIT OR Apache-2.0	https://github.com/dtolnay/serde-repr	crates.io
+serde_spanned	0.6.9	MIT OR Apache-2.0	https://github.com/toml-rs/toml	crates.io
+serde_spanned	1.1.2	MIT OR Apache-2.0	https://github.com/toml-rs/toml	crates.io
+serde_urlencoded	0.7.1	MIT/Apache-2.0	https://github.com/nox/serde_urlencoded	crates.io
+serde_yaml_ng	0.10.0	MIT	https://github.com/acatton/serde-yaml-ng	crates.io
+servo_arc	0.4.3	MIT OR Apache-2.0	https://github.com/servo/stylo	crates.io
+sha1	0.10.7	MIT OR Apache-2.0	https://github.com/RustCrypto/hashes	crates.io
+sha1_smol	1.0.1	BSD-3-Clause	https://github.com/mitsuhiko/sha1-smol	crates.io
+sha2	0.10.9	MIT OR Apache-2.0	https://github.com/RustCrypto/hashes	crates.io
+sha2	0.11.1	MIT OR Apache-2.0	https://github.com/RustCrypto/hashes	crates.io
+sharded-slab	0.1.7	MIT	https://github.com/hawkw/sharded-slab	crates.io
+shellexpand	3.1.2	MIT/Apache-2.0	https://gitlab.com/ijackson/rust-shellexpand	crates.io
+signal-hook	0.4.6	MIT OR Apache-2.0	https://github.com/vorner/signal-hook	crates.io
+signal-hook-registry	1.4.8	MIT OR Apache-2.0	https://github.com/vorner/signal-hook	crates.io
+simd-adler32	0.3.10	MIT	https://github.com/mcountryman/simd-adler32	crates.io
+simd_cesu8	1.2.0	Apache-2.0 OR MIT	https://github.com/seancroach/simd_cesu8	crates.io
+simd_helpers	0.1.0	MIT	https://github.com/lu-zero/simd_helpers	crates.io
+simdutf8	0.1.5	MIT OR Apache-2.0	https://github.com/rusticstuff/simdutf8	crates.io
+similar	2.7.0	Apache-2.0	https://github.com/mitsuhiko/similar	crates.io
+simplecss	0.2.2	Apache-2.0 OR MIT	https://github.com/linebender/simplecss	crates.io
+siphasher	0.3.11	MIT/Apache-2.0	https://github.com/jedisct1/rust-siphash	crates.io
+siphasher	1.0.4	MIT OR Apache-2.0	https://github.com/jedisct1/rust-siphash	crates.io
+skrifa	0.40.0	MIT OR Apache-2.0	https://github.com/googlefonts/fontations	crates.io
+skrifa	0.42.1	MIT OR Apache-2.0	https://github.com/googlefonts/fontations	crates.io
+skrifa	0.44.0	MIT OR Apache-2.0	https://github.com/googlefonts/fontations	crates.io
+slab	0.4.12	MIT	https://github.com/tokio-rs/slab	crates.io
+slotmap	1.1.1	Zlib	https://github.com/orlp/slotmap	crates.io
+smallvec	1.16.4	MIT OR Apache-2.0	https://github.com/servo/rust-smallvec	crates.io
+smart-default	0.7.1	MIT	https://github.com/idanarye/rust-smart-default	crates.io
+smartstring	1.0.1	MPL-2.0+	https://github.com/bodil/smartstring	crates.io
+smol	2.0.2	Apache-2.0 OR MIT	https://github.com/smol-rs/smol	crates.io
+smol_str	0.3.7	MIT OR Apache-2.0	https://github.com/rust-lang/rust-analyzer/tree/master/lib/smol_str	crates.io
+socket2	0.6.5	MIT OR Apache-2.0	https://github.com/rust-lang/socket2	crates.io
+spin	0.10.1	MIT	https://github.com/mvdnes/spin-rs.git	crates.io
+spin	0.9.9	MIT	https://github.com/mvdnes/spin-rs.git	crates.io
+spirv	0.4.0+sdk-1.4.341.0	Apache-2.0	https://github.com/gfx-rs/rspirv	crates.io
+sqlformat	0.5.0	MIT OR Apache-2.0	https://github.com/shssoichiro/sqlformat-rs	crates.io
+sqlparser	0.63.0	Apache-2.0	https://github.com/apache/datafusion-sqlparser-rs	crates.io
+sse-stream	0.2.6	MIT OR Apache-2.0	https://github.com/4t145/sse-stream/	crates.io
+stable_deref_trait	1.2.1	MIT OR Apache-2.0	https://github.com/storyyeller/stable_deref_trait	crates.io
+stacker	0.1.25	MIT OR Apache-2.0	https://github.com/rust-lang/stacker	crates.io
+static_assertions	1.1.0	MIT OR Apache-2.0	https://github.com/nvzqz/static-assertions-rs	crates.io
+str_indices	0.4.4	MIT OR Apache-2.0	https://github.com/cessen/str_indices	crates.io
+streaming-iterator	0.1.9	MIT OR Apache-2.0	https://github.com/sfackler/streaming-iterator	crates.io
+strict-num	0.1.1	MIT	https://github.com/RazrFalcon/strict-num	crates.io
+string_cache	0.11.0	MIT OR Apache-2.0	https://github.com/servo/string-cache	crates.io
+string_cache	0.8.9	MIT OR Apache-2.0	https://github.com/servo/string-cache	crates.io
+string_cache	0.9.0	MIT OR Apache-2.0	https://github.com/servo/string-cache	crates.io
+string_enum	1.0.2	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+stringprep	0.1.5	MIT/Apache-2.0	https://github.com/sfackler/rust-stringprep	crates.io
+strsim	0.11.1	MIT	https://github.com/rapidfuzz/strsim-rs	crates.io
+strum	0.28.0	MIT	https://github.com/Peternator7/strum	crates.io
+strum_macros	0.28.0	MIT	https://github.com/Peternator7/strum	crates.io
+subsetter	0.2.6	MIT OR Apache-2.0	https://github.com/typst/subsetter	crates.io
+subtle	2.6.1	BSD-3-Clause	https://github.com/dalek-cryptography/subtle	crates.io
+svg_fmt	0.4.5	MIT/Apache-2.0	https://github.com/nical/rust_debug	crates.io
+svgtypes	0.16.1	Apache-2.0 OR MIT	https://github.com/linebender/svgtypes	crates.io
+swash	0.2.10	Apache-2.0 OR MIT	https://github.com/dfrg/swash	crates.io
+swc_atoms	9.0.0	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+swc_common	17.0.1	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+swc_ecma_ast	18.0.0	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+swc_ecma_lexer	26.0.0	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+swc_ecma_parser	27.0.7	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+swc_eq_ignore_macros	1.0.1	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+swc_macros_common	1.0.1	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+swc_visit	2.0.2	Apache-2.0	https://github.com/swc-project/swc.git	crates.io
+symlink	0.1.0	MIT/Apache-2.0	https://gitlab.com/chris-morgan/symlink	crates.io
+syn	1.0.109	MIT OR Apache-2.0	https://github.com/dtolnay/syn	crates.io
+syn	2.0.119	MIT OR Apache-2.0	https://github.com/dtolnay/syn	crates.io
+syn	3.0.9	MIT OR Apache-2.0	https://github.com/dtolnay/syn	crates.io
+sync_wrapper	1.0.2	Apache-2.0	https://github.com/Actyx/sync_wrapper	crates.io
+synstructure	0.14.0	MIT	https://github.com/mystor/synstructure	crates.io
+sys-locale	0.3.2	MIT OR Apache-2.0	https://github.com/1Password/sys-locale	crates.io
+sysinfo	0.31.4	MIT	https://github.com/GuillaumeGomez/sysinfo	crates.io
+system-configuration	0.6.1	MIT OR Apache-2.0	https://github.com/mullvad/system-configuration-rs	crates.io
+system-configuration	0.7.0	MIT OR Apache-2.0	https://github.com/mullvad/system-configuration-rs	crates.io
+system-configuration-sys	0.6.0	MIT OR Apache-2.0	https://github.com/mullvad/system-configuration-rs	crates.io
+system-fonts	0.1.2	MIT OR Apache-2.0	https://github.com/yijehyung/system-fonts	crates.io
+taffy	0.13.0	MIT	https://github.com/DioxusLabs/taffy	crates.io
+tao-core-video-sys	0.2.0	MIT		crates.io
+tauri-winrt-notification	0.8.1	MIT OR Apache-2.0	https://github.com/tauri-apps/winrt-notification	crates.io
+tempfile	3.27.0	MIT OR Apache-2.0	https://github.com/Stebalien/tempfile	crates.io
+tendril	0.4.3	MIT/Apache-2.0	https://github.com/servo/tendril	crates.io
+tendril	0.5.1	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+termcolor	1.4.1	Unlicense OR MIT	https://github.com/BurntSushi/termcolor	crates.io
+text_lines	0.6.0	MIT		crates.io
+thiserror	1.0.69	MIT OR Apache-2.0	https://github.com/dtolnay/thiserror	crates.io
+thiserror	2.0.21	MIT OR Apache-2.0	https://github.com/dtolnay/thiserror	crates.io
+thiserror-impl	1.0.69	MIT OR Apache-2.0	https://github.com/dtolnay/thiserror	crates.io
+thiserror-impl	2.0.21	MIT OR Apache-2.0	https://github.com/dtolnay/thiserror	crates.io
+thread_local	1.1.10	MIT OR Apache-2.0	https://github.com/Amanieu/thread_local-rs	crates.io
+tiff	0.11.3	MIT	https://github.com/image-rs/image-tiff	crates.io
+time	0.3.55	MIT OR Apache-2.0	https://github.com/time-rs/time	crates.io
+time-core	0.1.9	MIT OR Apache-2.0	https://github.com/time-rs/time	crates.io
+time-macros	0.2.32	MIT OR Apache-2.0	https://github.com/time-rs/time	crates.io
+tiny-keccak	2.0.2	CC0-1.0	https://github.com/debris/tiny-keccak	crates.io
+tiny-skia	0.11.4	BSD-3-Clause	https://github.com/RazrFalcon/tiny-skia	crates.io
+tiny-skia	0.12.0	BSD-3-Clause	https://github.com/linebender/tiny-skia	crates.io
+tiny-skia-path	0.11.4	BSD-3-Clause	https://github.com/RazrFalcon/tiny-skia/tree/master/path	crates.io
+tiny-skia-path	0.12.0	BSD-3-Clause	https://github.com/linebender/tiny-skia/tree/master/path	crates.io
+tinystr	0.8.5	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+tinyvec	1.13.3	Zlib OR Apache-2.0 OR MIT	https://github.com/Lokathor/tinyvec	crates.io
+tokio	1.54.1	MIT	https://github.com/tokio-rs/tokio	crates.io
+tokio-macros	2.7.2	MIT	https://github.com/tokio-rs/tokio	crates.io
+tokio-rustls	0.26.6	MIT OR Apache-2.0	https://github.com/rustls/tokio-rustls	crates.io
+tokio-socks	0.5.3	MIT	https://github.com/sticnarf/tokio-socks	crates.io
+tokio-stream	0.1.19	MIT	https://github.com/tokio-rs/tokio	crates.io
+tokio-util	0.7.20	MIT	https://github.com/tokio-rs/tokio	crates.io
+toml	0.8.23	MIT OR Apache-2.0	https://github.com/toml-rs/toml	crates.io
+toml_datetime	0.6.11	MIT OR Apache-2.0	https://github.com/toml-rs/toml	crates.io
+toml_datetime	1.1.2+spec-1.1.0	MIT OR Apache-2.0	https://github.com/toml-rs/toml	crates.io
+toml_edit	0.22.27	MIT OR Apache-2.0	https://github.com/toml-rs/toml	crates.io
+toml_edit	0.25.18+spec-1.1.0	MIT OR Apache-2.0	https://github.com/toml-rs/toml	crates.io
+toml_parser	1.1.5+spec-1.1.0	MIT OR Apache-2.0	https://github.com/toml-rs/toml	crates.io
+toml_write	0.1.2	MIT OR Apache-2.0	https://github.com/toml-rs/toml	crates.io
+toml_writer	1.2.0+spec-1.1.0	MIT OR Apache-2.0	https://github.com/toml-rs/toml	crates.io
+tower	0.5.3	MIT	https://github.com/tower-rs/tower	crates.io
+tower-http	0.6.11	MIT	https://github.com/tower-rs/tower-http	crates.io
+tower-layer	0.3.3	MIT	https://github.com/tower-rs/tower	crates.io
+tower-service	0.3.3	MIT	https://github.com/tower-rs/tower	crates.io
+tracing	0.1.44	MIT	https://github.com/tokio-rs/tracing	crates.io
+tracing-appender	0.2.5	MIT	https://github.com/tokio-rs/tracing	crates.io
+tracing-attributes	0.1.31	MIT	https://github.com/tokio-rs/tracing	crates.io
+tracing-core	0.1.36	MIT	https://github.com/tokio-rs/tracing	crates.io
+tracing-log	0.2.0	MIT	https://github.com/tokio-rs/tracing	crates.io
+tracing-subscriber	0.3.23	MIT	https://github.com/tokio-rs/tracing	crates.io
+trash	5.2.9	MIT	https://github.com/ArturKovacs/trash	crates.io
+tree-sitter	0.26.13	MIT	https://github.com/tree-sitter/tree-sitter	crates.io
+tree-sitter-bash	0.23.3	MIT	https://github.com/tree-sitter/tree-sitter-bash	crates.io
+tree-sitter-c	0.24.2	MIT	https://github.com/tree-sitter/tree-sitter-c	crates.io
+tree-sitter-css	0.23.2	MIT	https://github.com/tree-sitter/tree-sitter-css	crates.io
+tree-sitter-diff	0.1.0	MIT	https://github.com/tree-sitter/tree-sitter-diff	crates.io
+tree-sitter-go	0.23.4	MIT	https://github.com/tree-sitter/tree-sitter-go	crates.io
+tree-sitter-html	0.23.2	MIT	https://github.com/tree-sitter/tree-sitter-html	crates.io
+tree-sitter-java	0.23.5	MIT	https://github.com/tree-sitter/tree-sitter-java	crates.io
+tree-sitter-javascript	0.23.1	MIT	https://github.com/tree-sitter/tree-sitter-javascript	crates.io
+tree-sitter-json	0.24.8	MIT	https://github.com/tree-sitter/tree-sitter-json	crates.io
+tree-sitter-language	0.1.9	MIT	https://github.com/tree-sitter/tree-sitter	crates.io
+tree-sitter-lua	0.4.1	MIT	https://github.com/tree-sitter-grammars/tree-sitter-lua	crates.io
+tree-sitter-md	0.5.4	MIT	https://github.com/tree-sitter-grammars/tree-sitter-markdown	crates.io
+tree-sitter-python	0.23.6	MIT	https://github.com/tree-sitter/tree-sitter-python	crates.io
+tree-sitter-rust	0.24.2	MIT	https://github.com/tree-sitter/tree-sitter-rust	crates.io
+tree-sitter-sequel	0.3.11	MIT	https://github.com/derekstride/tree-sitter-sql.git	crates.io
+tree-sitter-toml-ng	0.7.0	MIT	https://github.com/tree-sitter-grammars/tree-sitter-toml	crates.io
+tree-sitter-typescript	0.23.2	MIT	https://github.com/tree-sitter/tree-sitter-typescript	crates.io
+tree-sitter-xml	0.7.0	MIT	https://github.com/tree-sitter-grammars/tree-sitter-xml	crates.io
+tree-sitter-yaml	0.7.2	MIT	https://github.com/tree-sitter-grammars/tree-sitter-yaml	crates.io
+tree-sitter-zig	1.1.2	MIT	https://github.com/tree-sitter-grammars/tree-sitter-zig	crates.io
+triomphe	0.1.17	MIT OR Apache-2.0	https://github.com/Manishearth/triomphe	crates.io
+try-lock	0.2.5	MIT	https://github.com/seanmonstar/try-lock	crates.io
+ttf-parser	0.25.1	MIT OR Apache-2.0	https://github.com/harfbuzz/ttf-parser	crates.io
+type-map	0.5.1	MIT/Apache-2.0	https://github.com/kardeiz/type-map	crates.io
+type1-encoding-parser	0.1.1	MIT	https://github.com/jrmuizel/type1-encoding-parser	crates.io
+typed-path	0.12.4	MIT OR Apache-2.0	https://github.com/chipsenkbeil/typed-path	crates.io
+typenum	1.20.1	MIT OR Apache-2.0	https://github.com/paholg/typenum	crates.io
+ucd-trie	0.1.7	MIT OR Apache-2.0	https://github.com/BurntSushi/ucd-generate	crates.io
+uds	0.4.2	Apache-2.0 OR MIT	https://github.com/tormol/uds	crates.io
+uds_windows	1.2.1	MIT	https://github.com/haraldh/rust_uds_windows	crates.io
+unarray	0.1.4	MIT OR Apache-2.0	https://github.com/cameron1024/unarray	crates.io
+unic-langid	0.9.6	MIT OR Apache-2.0	https://github.com/zbraniecki/unic-locale	crates.io
+unic-langid-impl	0.9.6	MIT OR Apache-2.0	https://github.com/zbraniecki/unic-locale	crates.io
+unicase	2.10.0	MIT OR Apache-2.0	https://github.com/seanmonstar/unicase	crates.io
+unicode-bidi	0.3.18	MIT OR Apache-2.0	https://github.com/servo/unicode-bidi	crates.io
+unicode-bidi-mirroring	0.4.0	MIT/Apache-2.0	https://github.com/RazrFalcon/unicode-bidi-mirroring	crates.io
+unicode-ccc	0.4.0	MIT/Apache-2.0	https://github.com/RazrFalcon/unicode-ccc	crates.io
+unicode-general-category	1.1.0	Apache-2.0	https://github.com/yeslogic/unicode-general-category	crates.io
+unicode-id	0.3.7	MIT OR Apache-2.0	https://github.com/Boshen/unicode-id	crates.io
+unicode-id-start	1.5.0	(MIT OR Apache-2.0) AND Unicode-3.0	https://github.com/Boshen/unicode-id-start	crates.io
+unicode-ident	1.0.27	(MIT OR Apache-2.0) AND Unicode-3.0	https://github.com/dtolnay/unicode-ident	crates.io
+unicode-linebreak	0.1.5	Apache-2.0	https://github.com/axelf4/unicode-linebreak	crates.io
+unicode-normalization	0.1.26	(MIT OR Apache-2.0) AND Unicode-3.0	https://github.com/unicode-rs/unicode-normalization	crates.io
+unicode-properties	0.1.5	(MIT OR Apache-2.0) AND Unicode-3.0	https://github.com/unicode-rs/unicode-properties	crates.io
+unicode-script	0.5.9	MIT OR Apache-2.0	https://github.com/unicode-rs/unicode-script	crates.io
+unicode-segmentation	1.13.3	MIT OR Apache-2.0	https://github.com/unicode-rs/unicode-segmentation	crates.io
+unicode-vo	0.1.0	MIT/Apache-2.0	https://github.com/RazrFalcon/unicode-vo	crates.io
+unicode-width	0.2.3	MIT OR Apache-2.0	https://github.com/unicode-rs/unicode-width	crates.io
+unicode-xid	0.2.6	MIT OR Apache-2.0	https://github.com/unicode-rs/unicode-xid	crates.io
+unicode_categories	0.1.1	MIT OR Apache-2.0	https://github.com/swgillespie/unicode-categories	crates.io
+unsafe-libyaml	0.2.11	MIT	https://github.com/dtolnay/unsafe-libyaml	crates.io
+untrusted	0.9.0	ISC	https://github.com/briansmith/untrusted	crates.io
+url	2.5.8	MIT OR Apache-2.0	https://github.com/servo/rust-url	crates.io
+urlencoding	2.1.3	MIT	https://github.com/kornelski/rust_urlencoding	crates.io
+usvg	0.46.0	Apache-2.0 OR MIT	https://github.com/linebender/resvg	crates.io
+usvg	0.47.0	Apache-2.0 OR MIT	https://github.com/linebender/resvg	crates.io
+utf-8	0.7.6	MIT OR Apache-2.0	https://github.com/SimonSapin/rust-utf8	crates.io
+utf8_iter	1.1.0	Apache-2.0 OR MIT	https://github.com/hsivonen/utf8_iter	crates.io
+utf_types	1.0.0	Apache-2.0 OR MIT	https://github.com/hsivonen/utf_types	crates.io
+uuid	1.29.0	Apache-2.0 OR MIT	https://github.com/uuid-rs/uuid	crates.io
+v_frame	0.3.9	BSD-2-Clause	https://github.com/rust-av/v_frame	crates.io
+valuable	0.1.1	MIT	https://github.com/tokio-rs/valuable	crates.io
+vte	0.15.0	Apache-2.0 OR MIT	https://github.com/alacritty/vte	crates.io
+wait-timeout	0.2.1	MIT/Apache-2.0	https://github.com/alexcrichton/wait-timeout	crates.io
+waker-fn	1.2.0	Apache-2.0 OR MIT	https://github.com/smol-rs/waker-fn	crates.io
+walkdir	2.5.0	Unlicense/MIT	https://github.com/BurntSushi/walkdir	crates.io
+want	0.3.2	MIT	https://github.com/seanmonstar/want	crates.io
+wasi	0.11.1+wasi-snapshot-preview1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://github.com/bytecodealliance/wasi	crates.io
+wasip2	1.0.4+wasi-0.2.12	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://github.com/bytecodealliance/wasi-rs	crates.io
+wasm-bindgen	0.2.130	MIT OR Apache-2.0	https://github.com/wasm-bindgen/wasm-bindgen	crates.io
+wasm-bindgen-futures	0.4.80	MIT OR Apache-2.0	https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/futures	crates.io
+wasm-bindgen-macro	0.2.130	MIT OR Apache-2.0	https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/macro	crates.io
+wasm-bindgen-macro-support	0.2.130	MIT OR Apache-2.0	https://github.com/wasm-bindgen/wasm-bindgen/tree/main/crates/macro-support	crates.io
+wasm-bindgen-shared	0.2.130	MIT OR Apache-2.0	https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/shared	crates.io
+wasm-streams	0.4.2	MIT OR Apache-2.0	https://github.com/MattiasBuelens/wasm-streams/	crates.io
+wasm-streams	0.5.0	MIT OR Apache-2.0	https://github.com/MattiasBuelens/wasm-streams/	crates.io
+wasm_thread	0.3.3	Apache-2.0 OR MIT	https://github.com/chemicstry/wasm_thread	crates.io
+wayland-backend	0.3.17	MIT	https://github.com/smithay/wayland-rs	crates.io
+wayland-client	0.31.15	MIT	https://github.com/smithay/wayland-rs	crates.io
+wayland-cursor	0.31.14	MIT	https://github.com/smithay/wayland-rs	crates.io
+wayland-protocols	0.32.13	MIT	https://github.com/smithay/wayland-rs	crates.io
+wayland-protocols-plasma	0.3.12	MIT	https://github.com/smithay/wayland-rs	crates.io
+wayland-protocols-wlr	0.3.12	MIT	https://github.com/smithay/wayland-rs	crates.io
+wayland-scanner	0.31.11	MIT	https://github.com/smithay/wayland-rs	crates.io
+wayland-sys	0.31.11	MIT	https://github.com/smithay/wayland-rs	crates.io
+web-sys	0.3.107	MIT OR Apache-2.0	https://github.com/wasm-bindgen/wasm-bindgen/tree/master/crates/web-sys	crates.io
+web-time	1.1.0	MIT OR Apache-2.0	https://github.com/daxpedda/web-time	crates.io
+web_atoms	0.2.6	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+web_atoms	0.3.0	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+webpki-root-certs	1.0.11	CDLA-Permissive-2.0	https://github.com/rustls/webpki-roots	crates.io
+weezl	0.1.12	MIT OR Apache-2.0	https://github.com/image-rs/weezl	crates.io
+wgpu	29.0.4	MIT OR Apache-2.0	https://github.com/gfx-rs/wgpu	crates.io
+wgpu-core	29.0.4	MIT OR Apache-2.0	https://github.com/gfx-rs/wgpu	crates.io
+wgpu-core-deps-apple	29.0.4	MIT OR Apache-2.0	https://github.com/gfx-rs/wgpu	crates.io
+wgpu-core-deps-emscripten	29.0.4	MIT OR Apache-2.0	https://github.com/gfx-rs/wgpu	crates.io
+wgpu-core-deps-wasm	29.0.4	MIT OR Apache-2.0	https://github.com/gfx-rs/wgpu	crates.io
+wgpu-core-deps-windows-linux-android	29.0.4	MIT OR Apache-2.0	https://github.com/gfx-rs/wgpu	crates.io
+wgpu-hal	29.0.4	MIT OR Apache-2.0	https://github.com/gfx-rs/wgpu	crates.io
+wgpu-naga-bridge	29.0.4	MIT OR Apache-2.0	https://github.com/gfx-rs/wgpu	crates.io
+wgpu-types	29.0.4	MIT OR Apache-2.0	https://github.com/gfx-rs/wgpu	crates.io
+which	8.0.6	MIT	https://github.com/harryfei/which-rs.git	crates.io
+winapi	0.3.9	MIT/Apache-2.0	https://github.com/retep998/winapi-rs	crates.io
+winapi-i686-pc-windows-gnu	0.4.0	MIT/Apache-2.0	https://github.com/retep998/winapi-rs	crates.io
+winapi-util	0.1.11	Unlicense OR MIT	https://github.com/BurntSushi/winapi-util	crates.io
+winapi-x86_64-pc-windows-gnu	0.4.0	MIT/Apache-2.0	https://github.com/retep998/winapi-rs	crates.io
+windows	0.57.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows	0.58.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows	0.61.3	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows	0.62.2	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-capture	1.5.0	MIT	https://github.com/NiiightmareXD/windows-capture	crates.io
+windows-collections	0.2.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-collections	0.3.2	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-core	0.57.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-core	0.58.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-core	0.61.2	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-core	0.62.2	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-future	0.2.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-future	0.3.2	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-implement	0.57.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-implement	0.58.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-implement	0.60.2	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-interface	0.57.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-interface	0.58.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-interface	0.59.3	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-link	0.1.3	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-link	0.2.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-native-keyring-store	1.1.0	MIT OR Apache-2.0	https://github.com/open-source-cooperative/windows-native-keyring-store.git	crates.io
+windows-numerics	0.2.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-numerics	0.3.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-registry	0.4.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-registry	0.6.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-result	0.1.2	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-result	0.2.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-result	0.3.4	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-result	0.4.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-strings	0.1.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-strings	0.3.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-strings	0.4.2	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-strings	0.5.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-sys	0.48.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-sys	0.52.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-sys	0.59.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-sys	0.61.2	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-targets	0.48.5	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-targets	0.52.6	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-targets	0.53.5	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-threading	0.1.0	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-threading	0.2.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows-version	0.1.7	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_aarch64_gnullvm	0.48.5	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_aarch64_gnullvm	0.52.6	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_aarch64_gnullvm	0.53.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_aarch64_msvc	0.48.5	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_aarch64_msvc	0.52.6	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_aarch64_msvc	0.53.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_i686_gnu	0.48.5	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_i686_gnu	0.52.6	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_i686_gnu	0.53.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_i686_gnullvm	0.52.6	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_i686_gnullvm	0.53.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_i686_msvc	0.48.5	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_i686_msvc	0.52.6	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_i686_msvc	0.53.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_x86_64_gnu	0.48.5	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_x86_64_gnu	0.52.6	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_x86_64_gnu	0.53.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_x86_64_gnullvm	0.48.5	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_x86_64_gnullvm	0.52.6	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_x86_64_gnullvm	0.53.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_x86_64_msvc	0.48.5	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_x86_64_msvc	0.52.6	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+windows_x86_64_msvc	0.53.1	MIT OR Apache-2.0	https://github.com/microsoft/windows-rs	crates.io
+winnow	0.7.15	MIT	https://github.com/winnow-rs/winnow	crates.io
+winnow	1.0.4	MIT	https://github.com/winnow-rs/winnow	crates.io
+wio	0.2.2	MIT/Apache-2.0	https://github.com/retep998/wio-rs	crates.io
+wit-bindgen	0.57.1	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	https://github.com/bytecodealliance/wit-bindgen	crates.io
+write-fonts	0.48.1	MIT OR Apache-2.0	https://github.com/googlefonts/fontations	crates.io
+writeable	0.6.4	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+x11	2.21.0	MIT	https://github.com/AltF02/x11-rs.git	crates.io
+x11rb	0.13.2	MIT OR Apache-2.0	https://github.com/psychon/x11rb	crates.io
+x11rb-protocol	0.13.2	MIT OR Apache-2.0	https://github.com/psychon/x11rb	crates.io
+xcb	1.7.1	MIT	https://github.com/rust-x-bindings/rust-xcb	crates.io
+xcursor	0.3.11	MIT	https://github.com/esposm03/xcursor-rs	crates.io
+xim-ctext	0.3.0	MIT	https://github.com/Riey/xim-rs	crates.io
+xim-parser	0.2.2	MIT	https://github.com/Riey/xim-rs	crates.io
+xkbcommon	0.8.0	MIT	https://github.com/rust-x-bindings/xkbcommon-rs	crates.io
+xkeysym	0.2.1	MIT OR Apache-2.0 OR Zlib	https://github.com/notgull/xkeysym	crates.io
+xml5ever	0.18.1	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+xml5ever	0.38.0	MIT OR Apache-2.0	https://github.com/servo/html5ever	crates.io
+xmlwriter	0.1.0	MIT	https://github.com/RazrFalcon/xmlwriter	crates.io
+xmp-writer	0.3.3	MIT OR Apache-2.0	https://github.com/typst/xmp-writer	crates.io
+y4m	0.8.0	MIT	https://github.com/image-rs/y4m.git	crates.io
+yazi	0.2.2	Apache-2.0 OR MIT	https://github.com/dfrg/yazi	crates.io
+yeslogic-fontconfig-sys	6.0.1	MIT	https://github.com/yeslogic/fontconfig-rs	crates.io
+yoke	0.8.4	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+yoke-derive	0.8.4	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+zbus	5.19.0	MIT	https://github.com/z-galaxy/zbus/	crates.io
+zbus-lockstep	0.5.2	MIT	https://github.com/luukvanderduim/zbus-lockstep	crates.io
+zbus-lockstep-macros	0.5.2	MIT	https://github.com/luukvanderduim/zbus-lockstep	crates.io
+zbus-secret-service-keyring-store	1.0.1	MIT OR Apache-2.0	https://github.com/open-source-cooperative/zbus-secret-service-keyring-store.git	crates.io
+zbus_macros	5.19.0	MIT	https://github.com/z-galaxy/zbus/	crates.io
+zbus_names	4.3.5	MIT	https://github.com/z-galaxy/zbus/	crates.io
+zbus_xml	5.2.1	MIT	https://github.com/z-galaxy/zbus/	crates.io
+zcheapstr	1.2.0	MIT	https://github.com/z-galaxy/zcheapstr/	crates.io
+zed-font-kit	0.14.1-zed	MIT OR Apache-2.0	https://github.com/servo/font-kit	crates.io
+zed-scap	0.0.8-zed	MIT	https://github.com/helmerapp/scap	crates.io
+zed-xim	0.4.0-zed	MIT	https://github.com/Riey/xim-rs	crates.io
+zeno	0.3.3	Apache-2.0 OR MIT	https://github.com/dfrg/zeno	crates.io
+zerocopy	0.8.63	BSD-2-Clause OR Apache-2.0 OR MIT	https://github.com/google/zerocopy	crates.io
+zerocopy-derive	0.8.63	BSD-2-Clause OR Apache-2.0 OR MIT	https://github.com/google/zerocopy	crates.io
+zerofrom	0.1.8	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+zerofrom-derive	0.1.8	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+zeroize	1.9.1	Apache-2.0 OR MIT	https://github.com/RustCrypto/utils	crates.io
+zeroize_derive	1.5.0	Apache-2.0 OR MIT	https://github.com/RustCrypto/utils	crates.io
+zerotrie	0.2.5	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+zerovec	0.11.9	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+zerovec-derive	0.11.7	Unicode-3.0	https://github.com/unicode-org/icu4x	crates.io
+zip	8.6.0	MIT	https://github.com/zip-rs/zip2	crates.io
+zlib-rs	0.6.8	Zlib	https://github.com/trifectatechfoundation/zlib-rs	crates.io
+zmij	1.0.23	MIT	https://github.com/dtolnay/zmij	crates.io
+zopfli	0.8.4	Apache-2.0	https://github.com/zopfli-rs/zopfli	crates.io
+zune-core	0.5.3	MIT OR Apache-2.0 OR Zlib	https://github.com/etemesi254/zune-image	crates.io
+zune-inflate	0.2.54	MIT OR Apache-2.0 OR Zlib	https://github.com/etemesi254/zune-image/tree/main/zune-inflate	crates.io
+zune-jpeg	0.5.15	MIT OR Apache-2.0 OR Zlib	https://github.com/etemesi254/zune-image/tree/dev/crates/zune-jpeg	crates.io
+zvariant	5.15.1	MIT	https://github.com/z-galaxy/zbus/	crates.io
+zvariant_derive	5.15.1	MIT	https://github.com/z-galaxy/zbus/	crates.io
+zvariant_utils	4.2.0	MIT	https://github.com/z-galaxy/zbus/	crates.io

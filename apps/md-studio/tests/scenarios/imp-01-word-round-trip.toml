@@ -1,0 +1,21 @@
+# 가져오기: Word 로 내보낸 파일을 다시 열면 같은 폴더에 .md 로 바꿔 연다(원본 .md 는 덮어쓰지 않는다)
+id = "SC-IMP-01"
+title = "Word 내보내기 → 열기(가져오기) 왕복"
+cases = ["MD-IMP-001"]
+
+steps = [
+  { open = "fixtures/report.md" },
+  { command = "file.export_docx" },
+  { key = "enter" },
+  { wait_file = "report.docx" },
+  { settle = true },
+  { assert_tab_count = 2 },
+  { command = "file.open", note = "파일 > 열기가 가져오기 형식을 가른다" },
+  { answer_open = "report.docx" },
+  { wait_file = "report (2).md", note = "같은 이름 .md 가 있으면 번호를 붙인다" },
+  { wait_text_contains = "보고서" },
+  { assert_tab_count = 3 },
+  { assert_title = "report (2).md" },
+  { assert_contains = ["보고서", "늘었다"] },
+  { assert_file = { path = "report.md", contains = ["## 개요"] }, note = "원본은 그대로" },
+]

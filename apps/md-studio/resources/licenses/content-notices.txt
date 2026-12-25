@@ -1,0 +1,30 @@
+[ko]
+## MDStudio 자체 자료
+- 기호 표 Symbols.json(673자, modules/insert/data): 원본 LumiMD 자료. 자체 저작물.
+- 새 문서 서식·조각 194개(resources/templates, resources/snippets): 원본 LumiMD 자료. 자체 저작물.
+- 사용 설명서(resources/help): MDStudio 기능으로 새로 쓴 글.
+
+## 아래한글 빈 문서 틀
+- modules/export/src/hwpx_template: rhwp(MIT) 엔진이 지은 빈 HWPX 문서 틀. rhwp 를 링크하지 않고 틀 파일만 담는다.
+- modules/export/src/hwp_template/blank.hwp: rhwp(MIT) 저장소의 빈 HWP 5.0 문서(saved/blank2010.hwp, 한글에서 저장된 빈 문서). rhwp 를 링크하지 않고 틀 파일만 담는다.
+
+## 원본 LumiMD 의 고지 중 해당 없음
+원본 licenses 폴더의 TipTap·markdown-it·mermaid·KaTeX·WebView2 SDK·sc_*.dll 이 담은 C 라이브러리(libjpeg-turbo·libwebp 등)·
+EverythingSDK for Delphi·TTextEditor·Markdown4D 는 MDStudio 에 들어 있지 않다(웹뷰·델파이 구성 요소). MDStudio 가 실제로
+링크하는 것은 아래 「앱 구성 요소」와 「서드파티 크레이트」 목록이다. EverythingSDK 는 Rust 이식본 lumi-everything 으로 들어 있다.
+
+[en]
+## MDStudio's own material
+- Symbol table Symbols.json (673 characters, modules/insert/data): from the original LumiMD. Own work.
+- 194 document templates and snippets (resources/templates, resources/snippets): from the original LumiMD. Own work.
+- User guide (resources/help): newly written for MDStudio.
+
+## Hangul empty document skeleton
+- modules/export/src/hwpx_template: an empty HWPX skeleton produced by the rhwp (MIT) engine. Only the skeleton files are included; rhwp is not linked.
+- modules/export/src/hwp_template/blank.hwp: the empty HWP 5.0 document from the rhwp (MIT) repository (saved/blank2010.hwp, an empty document saved by Hangul). Only the file is included; rhwp is not linked.
+
+## Notices of the original LumiMD that do not apply
+TipTap, markdown-it, mermaid, KaTeX, the WebView2 SDK, the C libraries inside sc_*.dll (libjpeg-turbo, libwebp, ...),
+EverythingSDK for Delphi, TTextEditor and Markdown4D from the original licenses folder are not part of MDStudio (web view and
+Delphi components). What MDStudio actually links is listed under "App components" and "Third-party crates". EverythingSDK is
+included as the Rust port lumi-everything.

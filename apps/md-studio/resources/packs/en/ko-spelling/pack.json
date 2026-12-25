@@ -1,0 +1,7 @@
+{
+  "id": "ko-spelling",
+  "name": "Korean Spelling Tables",
+  "version": "1.0.0",
+  "author": "MDStudio",
+  "description": "Two correction tables the built-in plugin 'Common Korean misspellings' also uses — more common misspellings (about 50) and loanword spelling (about 50)"
+}
